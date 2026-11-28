@@ -273,7 +273,7 @@ Item {
                                     anchors.centerIn: parent
                                     spacing: 6
                                     Text { text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: parent.parent.on ? modelData.tint : Atelier.subtext }
-                                    Text { text: modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: parent.parent.on ? Atelier.text : Atelier.subtext }
+                                    Text { text: modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: parent.parent.on ? Atelier.text : Atelier.subtext }
                                 }
                                 MouseArea { id: tMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.setTab(modelData.id) }
                             }

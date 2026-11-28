@@ -182,7 +182,7 @@ Item {
                 }
                 ColumnLayout {
                     spacing: 0
-                    Text { text: "Games"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.text }
+                    Text { text: "Games"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wStrong; color: Atelier.text }
                     Text {
                         text: !gv.scanned ? "Looking…"
                             : gv.shown.length === gv.all.length ? gv.all.length + (gv.all.length === 1 ? " game" : " games")
@@ -287,7 +287,7 @@ Item {
                             text: gv.current ? gv.current.title : ""
                             font.family: Atelier.fontUi
                             font.pixelSize: Atelier.iconLg
-                            font.weight: Font.DemiBold
+                            font.weight: Atelier.wStrong
                             color: Atelier.text
                             elide: Text.ElideRight
                         }
@@ -321,7 +321,7 @@ Item {
                             anchors.centerIn: parent
                             spacing: Atelier.space2
                             Text { text: "󰐊"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.onSelected }
-                            Text { text: "Play"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.onSelected }
+                            Text { text: "Play"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wStrong; color: Atelier.onSelected }
                         }
                         MouseArea {
                             id: playMa
@@ -475,7 +475,7 @@ Item {
             anchors.centerIn: parent
             spacing: 6
             Text { visible: pl.icon !== ""; text: pl.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: pl.on ? Atelier.onSelected : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
-            Text { text: pl.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: pl.on ? Atelier.onSelected : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: pl.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: pl.on ? Atelier.onSelected : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
         }
         MouseArea { id: plMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: pl.clicked() }
     }
@@ -510,7 +510,7 @@ Item {
                     Layout.alignment: Qt.AlignHCenter
                     visible: !!po.game && !po.game.icon
                     text: po.game ? po.game.title.charAt(0).toUpperCase() : ""
-                    font.family: Atelier.fontUi; font.pixelSize: Math.round(po.width * 0.36); font.weight: Font.DemiBold
+                    font.family: Atelier.fontUi; font.pixelSize: Math.round(po.width * 0.36); font.weight: Atelier.wStrong
                     color: po.game ? gv.tintFor(po.game.source) : Atelier.accent
                     Behavior on color { CAnim {} }
                 }

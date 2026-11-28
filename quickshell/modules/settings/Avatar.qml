@@ -15,7 +15,7 @@ Item {
         color: Atelier.fill(Atelier.accent)
         visible: avImg.status !== Image.Ready
         Text { anchors.centerIn: parent; text: Atelier.userName.charAt(0).toUpperCase(); font.family: Atelier.fontUi
-            font.pixelSize: av.size * 0.42; font.weight: Font.DemiBold; color: Atelier.onFill }
+            font.pixelSize: av.size * 0.42; font.weight: Atelier.wStrong; color: Atelier.onFill }
     }
     ClippingRectangle {
         anchors.fill: parent

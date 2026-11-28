@@ -236,7 +236,7 @@ Item {
                         text: root.greeting + (Atelier.userName ? ", " + Atelier.userName : "")
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsLg
-                        font.weight: Font.Medium
+                        font.weight: Atelier.wLabel
                         color: Atelier.mauve
                         elide: Text.ElideRight
                     }
@@ -291,7 +291,7 @@ Item {
                         Layout.alignment: Qt.AlignVCenter
                         spacing: 3
                         Text { Layout.fillWidth: true; text: Qt.formatDate(root.now, "dddd"); elide: Text.ElideRight
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium; color: Atelier.text }
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
                         Text { Layout.fillWidth: true; text: Qt.formatDate(root.now, "d MMMM yyyy"); elide: Text.ElideRight
                             font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
                         // battery: a slim bar + number
@@ -456,7 +456,7 @@ Item {
                         Layout.minimumWidth: 0
                         spacing: 1
                         Text { Layout.fillWidth: true; text: IPhone.name; elide: Text.ElideRight
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium; color: Atelier.text }
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
                         Text { Layout.fillWidth: true; text: IPhone.status; elide: Text.ElideRight
                             font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
                     }
@@ -512,7 +512,7 @@ Item {
                         spacing: 1
                         Text { Layout.fillWidth: true; elide: Text.ElideRight
                             text: Updates.count + (Updates.count === 1 ? " update" : " updates") + " available"
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium; color: Atelier.text }
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
                         Text { Layout.fillWidth: true; elide: Text.ElideRight
                             text: (Updates.aur.length > 0 ? Updates.repo.length + " system · " + Updates.aur.length + " AUR" : "System packages")
                                   + (Updates.checkedAt > 0 ? " · " + Notifs.ago(Updates.checkedAt) : "")
@@ -523,7 +523,7 @@ Item {
                         color: root.tone(false, upMa.containsMouse)
                         border.width: 1; border.color: root.toneEdge(false)
                         Text { id: upTxt; anchors.centerIn: parent; text: "Update"
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: root.toneInk(false) }
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: root.toneInk(false) }
                     }
                 }
             }
@@ -559,7 +559,7 @@ Item {
                             Layout.minimumWidth: 0
                             spacing: 1
                             Text { Layout.fillWidth: true; elide: Text.ElideRight; text: drv.modelData.label
-                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium; color: Atelier.text }
+                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
                             Text { Layout.fillWidth: true; elide: Text.ElideRight
                                 text: drv.modelData.size + " · " + (drv.modelData.mount ? drv.modelData.mount : "Not opened yet")
                                 font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
@@ -619,7 +619,7 @@ Item {
                     }
                     Text {
                         text: "Customise"
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.Medium
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Atelier.wLabel
                         color: cuMa.containsMouse ? Atelier.text : Atelier.subtext
                         Behavior on color { CAnim {} }
                         MouseArea { id: cuMa; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -670,7 +670,7 @@ Item {
                                     Text { visible: seg.kind === "chips"; anchors.verticalCenter: parent.verticalCenter; text: tile.modelData.icon
                                            font.family: Atelier.font; font.pixelSize: Atelier.iconSm; color: tile.on ? root.toneInk(false) : Atelier.subtext }
                                     Text { anchors.verticalCenter: parent.verticalCenter; text: tile.modelData.short
-                                           font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: tile.on ? Font.DemiBold : Font.Medium
+                                           font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: tile.on ? Atelier.wStrong : Atelier.wLabel
                                            color: tile.on ? root.toneInk(false) : Atelier.subtext }
                                 }
                                 Text {
@@ -690,7 +690,7 @@ Item {
                                         Behavior on color { CAnim {} } }
                                     Text { anchors.horizontalCenter: parent.horizontalCenter; text: tile.modelData.short
                                         font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
-                                        font.weight: tile.on ? Font.DemiBold : Font.Medium
+                                        font.weight: tile.on ? Atelier.wStrong : Atelier.wLabel
                                         color: tile.on ? root.toneInk(false) : Atelier.subtext }
                                 }
                                 MouseArea { id: tileMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -806,7 +806,7 @@ Item {
                     active: Notifs.dnd; onClicked: Notifs.dnd = !Notifs.dnd }
                 Text {
                     text: "Open"
-                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium
+                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel
                     color: openNMa.containsMouse ? Atelier.text : Atelier.subtext
                     Behavior on color { CAnim {} }
                     MouseArea { id: openNMa; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true; cursorShape: Qt.PointingHandCursor

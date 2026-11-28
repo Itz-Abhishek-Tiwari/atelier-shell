@@ -210,7 +210,7 @@ Item {
                     }
                     ColumnLayout {
                         spacing: 0
-                        Text { text: Atelier.userName; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.text }
+                        Text { text: Atelier.userName; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wStrong; color: Atelier.text }
                         Text { text: "Settings · " + Atelier.themeName; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
                     }
                 }
@@ -302,7 +302,7 @@ Item {
                                     anchors.left: parent.left; anchors.leftMargin: 10
                                     anchors.bottom: parent.bottom; anchors.bottomMargin: 5
                                     text: srow.modelData.header || ""
-                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.DemiBold
+                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Atelier.wStrong
                                     color: Atelier.subtext
                                 }
 
@@ -332,7 +332,7 @@ Item {
                                             text: srow.modelData.label || ""
                                             font.family: Atelier.fontUi
                                             font.pixelSize: Atelier.fsLg
-                                            font.weight: srow.on ? Font.DemiBold : Font.Normal
+                                            font.weight: srow.on ? Atelier.wStrong : Atelier.wBody
                                             color: srow.on ? Atelier.onSelected : Atelier.subtext1
                                             Behavior on color { CAnim {} }
                                             elide: Text.ElideRight
@@ -381,7 +381,7 @@ Item {
                         x: Math.max(28, (parent.width - pageCol.width) / 2)
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 2
-                        Text { text: win.current.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsTitle; font.weight: Font.DemiBold; color: Atelier.text }
+                        Text { text: win.current.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsTitle; font.weight: Atelier.wStrong; color: Atelier.text }
                         Text { text: win.current.sub; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
                     }
                     Rectangle {

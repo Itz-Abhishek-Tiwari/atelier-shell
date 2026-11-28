@@ -167,7 +167,7 @@ Item {
                     text: "Audio output"
                     font.family: Atelier.fontUi
                     font.pixelSize: Atelier.fsLg
-                    font.weight: Font.DemiBold
+                    font.weight: Atelier.wStrong
                     color: Atelier.text
                 }
                 Chip {

@@ -46,7 +46,7 @@ Rectangle {
                            text: seg.modelData.icon || ""; font.family: Atelier.font; font.pixelSize: Atelier.fsLg
                            color: seg.on ? Atelier.onSelected : Atelier.subtext }
                     Text { anchors.verticalCenter: parent.verticalCenter
-                           text: seg.modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
+                           text: seg.modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong
                            color: seg.on ? Atelier.onSelected : Atelier.text }
                     Text { anchors.verticalCenter: parent.verticalCenter; visible: (seg.modelData.badge || "") !== ""
                            text: seg.modelData.badge || ""; font.family: Atelier.font; font.pixelSize: Atelier.fsSm

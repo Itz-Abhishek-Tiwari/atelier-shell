@@ -33,6 +33,8 @@ python3 -I quickshell/scripts/plugins-scan.py examples/plugins 2>/dev/null | pyt
     && ok "plugin scanner outputs valid JSON" || fail "quickshell/scripts/plugins-scan.py does not output JSON"
 out=$(python3 -I setup/check-standins.py 2>&1) && ok "greeter + music stand-ins match the shell's tokens and components" \
     || fail "stand-ins out of step with the shell (missing tokens or component links):"$'\n'"$out"
+out=$(python3 -I setup/check-weights.py 2>&1) && ok "no mono text asks SpaceMono for a weight it lacks" \
+    || fail "mono text with an in-between weight (renders italic):"$'\n'"$out"
 
 echo "Lua (Hyprland config)"
 luafail=0

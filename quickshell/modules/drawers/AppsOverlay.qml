@@ -163,7 +163,7 @@ Item {
                     text: "Applications"
                     font.family: Atelier.fontUi
                     font.pixelSize: Atelier.fsHead
-                    font.weight: Font.DemiBold
+                    font.weight: Atelier.wStrong
                     color: Atelier.text
                 }
                 Text {
@@ -243,7 +243,7 @@ Item {
                             text: parent.modelData.label
                             font.family: Atelier.fontUi
                             font.pixelSize: Atelier.fsMd
-                            font.weight: parent.on ? Font.DemiBold : Font.Normal
+                            font.weight: parent.on ? Atelier.wStrong : Atelier.wBody
                             color: parent.on ? parent.modelData.tint : Atelier.subtext
                             Behavior on color { CAnim {} }
                         }
@@ -347,7 +347,7 @@ Item {
                     text: cell.app ? cell.app.name.charAt(0).toUpperCase() : ""
                     font.family: Atelier.fontUi
                     font.pixelSize: 19
-                    font.weight: Font.DemiBold
+                    font.weight: Atelier.wStrong
                     color: Atelier.lavender
                 }
             }

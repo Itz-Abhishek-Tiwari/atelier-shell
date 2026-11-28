@@ -226,7 +226,7 @@ Item {
                             text: sessBtn.modelData.label
                             font.family: Atelier.fontUi
                             font.pixelSize: Atelier.fsMicro
-                            font.weight: Font.Medium
+                            font.weight: Atelier.wLabel
                             color: sessBtn.isActive ? sessBtn.modelData.accent : powerRoot.colSubtext
                             Behavior on color { CAnim {} }
                             opacity: 0.8

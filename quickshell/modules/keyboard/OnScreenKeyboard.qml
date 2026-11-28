@@ -176,7 +176,7 @@ PanelWindow {
                 Layout.fillWidth: true
                 spacing: 10
                 Text { text: "󰌌"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.accent }
-                Text { text: "On-screen keyboard"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold; color: Atelier.text }
+                Text { text: "On-screen keyboard"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: Atelier.text }
                 Text {
                     visible: root.hasWtype
                     text: "types into the focused window  ·  Super+/ to close"

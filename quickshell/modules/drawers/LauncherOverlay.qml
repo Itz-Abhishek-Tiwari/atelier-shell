@@ -553,7 +553,7 @@ Item {
                                 text: row.modelData.title
                                 font.family: Atelier.fontUi
                                 font.pixelSize: row.modelData.kind === "calc" ? 15 : 13
-                                font.bold: true
+                                font.weight: Atelier.wStrong
                                 color: launchRoot.colText
                                 elide: Text.ElideRight
                             }
@@ -665,7 +665,7 @@ Item {
                     Layout.fillWidth: true
                     font.family: Atelier.fontUi
                     font.pixelSize: Atelier.iconSm
-                    font.bold: true
+                    font.weight: Atelier.wStrong
                     color: launchRoot.colText
                     selectByMouse: true
                     clip: true

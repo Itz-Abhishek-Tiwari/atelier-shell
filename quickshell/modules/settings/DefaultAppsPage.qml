@@ -152,7 +152,7 @@ ColumnLayout {
                     Text {
                         text: !page.loaded ? "…" : cr.current ? cr.current.name
                             : (cr.c && cr.c.currentName ? cr.c.currentName : "Not set")
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel
                         color: cr.current || (cr.c && cr.c.currentName) ? Atelier.text : Atelier.peach
                         Behavior on color { CAnim {} }
                         Layout.maximumWidth: 200
@@ -215,7 +215,7 @@ ColumnLayout {
                         }
                         Text {
                             text: opt.modelData.name
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel
                             color: opt.on ? Atelier.onSelected : Atelier.text
                             Behavior on color { CAnim {} }
                         }

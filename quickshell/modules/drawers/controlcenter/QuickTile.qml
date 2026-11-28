@@ -43,7 +43,7 @@ ActionSurface {
         Text { anchors.horizontalCenter: parent.horizontalCenter; text: qt.d.icon; font.family: Atelier.font; font.pixelSize: Atelier.iconMd
             color: qt.on ? root.toneInk(qt.d.red) : (qt.d.warn ? Atelier.peach : Atelier.text) }
         Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: qt.d.short; elide: Text.ElideRight
-            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.Medium
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Atelier.wLabel
             color: qt.on ? root.toneInk(false) : Atelier.subtext }
     }
     WarnDot { root: _quickTileP; visible: qt.d.warn }

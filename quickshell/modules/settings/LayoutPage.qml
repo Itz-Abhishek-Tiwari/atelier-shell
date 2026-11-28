@@ -64,7 +64,7 @@ ColumnLayout {
                 Text {
                     visible: page.inUse
                     text: "󰄬  In use"
-                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: Atelier.accent
+                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: Atelier.accent
                 }
                 PrimaryButton {
                     visible: !page.inUse

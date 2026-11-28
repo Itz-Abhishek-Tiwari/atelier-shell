@@ -351,7 +351,7 @@ Item {
                         text: "Password for " + wifiOverlayRoot.selectedSsid
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsLg
-                        font.bold: true
+                        font.weight: Atelier.wStrong
                         color: wifiOverlayRoot.colText
                         Layout.fillWidth: true
                         elide: Text.ElideRight
@@ -474,7 +474,7 @@ Item {
                                 text: "Connect"
                                 font.family: Atelier.fontUi
                                 font.pixelSize: Atelier.fsMd
-                                font.bold: true
+                                font.weight: Atelier.wStrong
                                 color: wifiOverlayRoot.colOnPrimary
                             }
 
@@ -499,7 +499,7 @@ Item {
                         text: "Wi-Fi"
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsXl
-                        font.bold: true
+                        font.weight: Atelier.wStrong
                         color: wifiOverlayRoot.colText
                     }
 
@@ -615,7 +615,7 @@ Item {
                                         id: actLabel
                                         text: modelData.inUse ? "Disconnect" : "Connect"
                                         font.family: Atelier.fontUi
-                                        font.pixelSize: Atelier.fsSm; font.weight: Font.DemiBold
+                                        font.pixelSize: Atelier.fsSm; font.weight: Atelier.wStrong
                                         color: modelData.inUse ? wifiOverlayRoot.colOnPrimary : wifiOverlayRoot.colText
                                         Behavior on color { CAnim {} }
                                     }
@@ -679,7 +679,7 @@ Item {
                                 text: "Open settings"
                                 font.family: Atelier.fontUi
                                 font.pixelSize: Atelier.fsMd
-                                font.bold: true
+                                font.weight: Atelier.wStrong
                                 color: Atelier.accent
                                 anchors.verticalCenter: parent.verticalCenter
                             }

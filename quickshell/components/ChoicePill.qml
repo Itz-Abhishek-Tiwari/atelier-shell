@@ -31,7 +31,7 @@ ActionSurface {
         Text { anchors.verticalCenter: parent.verticalCenter; visible: cp.icon !== ""; text: cp.icon
                font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: cp.on ? Atelier.onSelected : Atelier.subtext }
         Text { anchors.verticalCenter: parent.verticalCenter; text: cp.label
-               font.family: cp.mono ? Atelier.font : Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
+               font.family: cp.mono ? Atelier.font : Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: cp.mono ? Atelier.wMono : Atelier.wStrong
                color: cp.on ? Atelier.onSelected : Atelier.text }
     }
     MouseArea { id: cpMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: cp.activated() }

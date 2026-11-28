@@ -240,7 +240,7 @@ Item {
                                 model: monthCard.mondayFirst ? ["M", "T", "W", "T", "F", "S", "S"] : ["S", "M", "T", "W", "T", "F", "S"]
                                 Text { required property string modelData; width: monthCard.cell; height: 24
                                     horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                                    text: modelData; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.DemiBold
+                                    text: modelData; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Atelier.wStrong
                                     color: Atelier.subtext }
                             }
                             Repeater {
@@ -253,7 +253,7 @@ Item {
                                     Rectangle { anchors.centerIn: parent; width: Math.min(parent.width, parent.height) - 2; height: width; radius: width / 2
                                         visible: parent.today; color: Atelier.selected }
                                     Text { anchors.centerIn: parent; visible: parent.day >= 1 && parent.day <= monthCard.days; text: parent.day
-                                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: parent.today ? Font.Bold : Font.Normal
+                                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: parent.today ? Atelier.wStrong : Atelier.wBody
                                         color: parent.today ? Atelier.onSelected : Atelier.text }
                                 }
                             }
@@ -343,7 +343,7 @@ Item {
                         Layout.alignment: Qt.AlignHCenter
                         Layout.topMargin: 10
                         text: c.userName
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsHead; font.weight: Font.DemiBold
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsHead; font.weight: Atelier.wStrong
                         color: Atelier.text
                     }
 
@@ -409,7 +409,7 @@ Item {
                         Layout.topMargin: 10
                         text: c.lockRoot.message || (c.isPreview ? "Preview · Esc to close" : "Enter to unlock")
                         font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
-                        font.weight: c.lockRoot.message ? Font.DemiBold : Font.Normal
+                        font.weight: c.lockRoot.message ? Atelier.wStrong : Atelier.wBody
                         color: c.lockRoot.message ? Atelier.red : Atelier.subtext
                         Behavior on color { CAnim {} }
                     }
@@ -519,7 +519,7 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 2
-                                Text { Layout.fillWidth: true; text: c.player ? (c.player.trackTitle || c.player.identity) : ""; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.text; elide: Text.ElideRight }
+                                Text { Layout.fillWidth: true; text: c.player ? (c.player.trackTitle || c.player.identity) : ""; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wStrong; color: Atelier.text; elide: Text.ElideRight }
                                 Text { Layout.fillWidth: true; text: c.player ? (c.player.trackArtist || "") : ""; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext; elide: Text.ElideRight }
                             }
                         }
@@ -593,7 +593,7 @@ Item {
                                             Text { Layout.fillWidth: true; text: modelData.appName || "Notification"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMicro; color: Atelier.subtext; elide: Text.ElideRight }
                                             Text { text: Notifs.timeAgo(Notifs.receivedAt(modelData)); font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMicro; color: Atelier.subtext; opacity: 0.7 }
                                         }
-                                        Text { Layout.fillWidth: true; text: modelData.summary; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: Atelier.text; elide: Text.ElideRight }
+                                        Text { Layout.fillWidth: true; text: modelData.summary; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: Atelier.text; elide: Text.ElideRight }
                                     }
                                 }
                             }
@@ -602,7 +602,7 @@ Item {
                             Layout.alignment: Qt.AlignHCenter
                             visible: c.notifs.length > (c.player ? 2 : 4)
                             text: "+" + (c.notifs.length - (c.player ? 2 : 4)) + " more"
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.DemiBold
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Atelier.wStrong
                             color: Atelier.subtext
                         }
                     }

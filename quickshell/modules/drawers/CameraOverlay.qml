@@ -515,7 +515,7 @@ Item {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     width: Math.min(460, implicitWidth); horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
                                     text: waitBox.title
-                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.Medium; color: "white"
+                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wLabel; color: "white"
                                 }
                                 Text {
                                     anchors.horizontalCenter: parent.horizontalCenter
@@ -540,7 +540,7 @@ Item {
                                             font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: Atelier.onSelected }
                                         Text { anchors.verticalCenter: parent.verticalCenter
                                             text: waitBox.failed ? "Try again" : "Connect iPhone"
-                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold; color: Atelier.onSelected }
+                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: Atelier.onSelected }
                                     }
                                     MouseArea { id: cbMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                         onClicked: waitBox.failed ? win.retry() : PhoneCam.start("drawer") }
@@ -695,7 +695,7 @@ Item {
 
                                     Text {
                                         text: win.source === "iphone" ? "iPhone camera" : "Laptop camera"
-                                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold; color: "white"
+                                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: "white"
                                     }
 
                                     // brightness
@@ -865,7 +865,7 @@ Item {
                                         model: [{ id: "photo", label: "PHOTO" }, { id: "video", label: "VIDEO" }]
                                         Text {
                                             text: modelData.label
-                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; font.letterSpacing: 1.6
+                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; font.letterSpacing: 1.6
                                             color: win.mode === modelData.id ? Atelier.yellow : Qt.rgba(1, 1, 1, 0.75)
                                             Behavior on color { CAnim {} }
                                             MouseArea { anchors.fill: parent; anchors.margins: -8; cursorShape: Qt.PointingHandCursor
@@ -967,7 +967,7 @@ Item {
                                     x: 22; y: 18
                                     width: parent.width - 44
                                     spacing: Atelier.space3
-                                    Text { text: "Keyboard shortcuts"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: "white" }
+                                    Text { text: "Keyboard shortcuts"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wStrong; color: "white" }
                                     Grid {
                                         columns: 2
                                         columnSpacing: Atelier.space5; rowSpacing: Atelier.space2
@@ -1050,7 +1050,7 @@ Item {
                                         spacing: 7
                                         Text { anchors.verticalCenter: parent.verticalCenter; text: "\u{F004D}"; font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: "white" }
                                         Text { anchors.verticalCenter: parent.verticalCenter; text: "Camera"
-                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: "white" }
+                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: "white" }
                                     }
                                     MouseArea { id: backMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.closeGallery() }
                                 }
@@ -1061,7 +1061,7 @@ Item {
                                     Text {
                                         anchors.horizontalCenter: parent.horizontalCenter
                                         text: win.shots.length ? (win.shotIndex + 1) + " of " + win.shots.length : "No photos yet"
-                                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold; color: "white"
+                                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: "white"
                                     }
                                     Text {
                                         anchors.horizontalCenter: parent.horizontalCenter

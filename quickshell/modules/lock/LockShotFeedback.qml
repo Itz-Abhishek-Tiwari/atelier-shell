@@ -45,7 +45,7 @@ Item {
             anchors.centerIn: parent
             spacing: Atelier.space2
             Text { anchors.verticalCenter: parent.verticalCenter; text: fb.ok ? "󰄀" : "󰀦"; font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: pill.tint }
-            Text { anchors.verticalCenter: parent.verticalCenter; text: fb.text; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium; color: Atelier.text }
+            Text { anchors.verticalCenter: parent.verticalCenter; text: fb.text; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
         }
         SequentialAnimation {
             id: pillAnim

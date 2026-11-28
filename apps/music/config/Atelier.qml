@@ -79,6 +79,14 @@ Singleton {
     readonly property string font: "SpaceMono Nerd Font Propo"
     readonly property string fontUi: "Inter"
     readonly property string fontDisplay: "Inter Display"
+
+    // Font weights. Inter (fontUi) uses these three roles; SpaceMono (font) has only Regular and
+    // Bold, and any weight in between renders ITALIC, so mono text is Normal or wMono.
+    // (setup/check-weights.py enforces the mono rule.)
+    readonly property int wBody: Font.Normal        // body text
+    readonly property int wLabel: Font.Medium       // quiet labels, secondary buttons
+    readonly property int wStrong: Font.DemiBold    // titles, names, primary buttons
+    readonly property int wMono: Font.Bold          // emphasis on Atelier.font
     readonly property int fsMicro: 10
     readonly property int fsSm: 11
     readonly property int fsMd: 12

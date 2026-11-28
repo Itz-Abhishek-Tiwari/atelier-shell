@@ -27,7 +27,7 @@ Item {
         Text { anchors.verticalCenter: parent.verticalCenter; text: sb.glyph; font.family: Atelier.font; font.pixelSize: Atelier.iconSm
             color: sb.on ? camRoot.camWin.inkOnLight : "white" }
         Text { anchors.verticalCenter: parent.verticalCenter; text: sb.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd
-            font.weight: Font.DemiBold; color: sb.on ? camRoot.camWin.inkOnLight : "white" }
+            font.weight: Atelier.wStrong; color: sb.on ? camRoot.camWin.inkOnLight : "white" }
     }
     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: camRoot.camWin.pickSource(sb.key) }
 }

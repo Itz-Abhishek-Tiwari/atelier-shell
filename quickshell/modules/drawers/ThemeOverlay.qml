@@ -276,7 +276,7 @@ Item {
                                 Text {
                                     Layout.fillWidth: true
                                     text: row.modelData.name
-                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold
+                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong
                                     color: Atelier.text
                                     elide: Text.ElideRight
                                 }
@@ -468,7 +468,7 @@ Item {
                                     color: Qt.alpha(pv.mauve, 0.14); border.width: 1; border.color: Qt.alpha(pv.mauve, 0.35)
                                     Row { id: chipRow; anchors.centerIn: parent; spacing: Atelier.space1
                                         Text { text: "󰌾"; font.family: Atelier.font; font.pixelSize: 8; color: pv.mauve }
-                                        Text { text: "Good evening"; font.family: Atelier.fontUi; font.pixelSize: 8; font.weight: Font.DemiBold; color: pv.mauve } }
+                                        Text { text: "Good evening"; font.family: Atelier.fontUi; font.pixelSize: 8; font.weight: Atelier.wStrong; color: pv.mauve } }
                                 }
                                 Item { Layout.fillHeight: true }
                                 Row {
@@ -508,7 +508,7 @@ Item {
                                 text: "󰑐"; font.family: Atelier.font; font.pixelSize: Atelier.iconSm; color: Atelier.accent
                                 RotationAnimation on rotation { running: root.applying !== "" && root.visible; loops: Animation.Infinite; from: 0; to: 360; duration: 900 }
                             }
-                            Text { text: "Applying…"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: Atelier.text }
+                            Text { text: "Applying…"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: Atelier.text }
                         }
                     }
                 }
@@ -524,7 +524,7 @@ Item {
                             spacing: Atelier.space2
                             Text {
                                 text: root.sel ? root.sel.name : ""
-                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsHead; font.weight: Font.DemiBold
+                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsHead; font.weight: Atelier.wStrong
                                 color: Atelier.text
                             }
                             Chip {
@@ -563,7 +563,7 @@ Item {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: applyBtn.inUse ? "In use" : "Apply"
-                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold
+                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong
                                 color: applyBtn.inUse ? Atelier.green : Atelier.accent
                                 Behavior on color { CAnim {} }
                             }

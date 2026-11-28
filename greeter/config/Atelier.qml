@@ -13,6 +13,14 @@ Singleton {
 
     readonly property string font: GreeterData.monoFont
     readonly property string fontUi: "Inter"
+
+    // Font weights. Inter (fontUi) uses these three roles; SpaceMono (font) has only Regular and
+    // Bold, and any weight in between renders ITALIC, so mono text is Normal or wMono.
+    // (setup/check-weights.py enforces the mono rule.)
+    readonly property int wBody: Font.Normal        // body text
+    readonly property int wLabel: Font.Medium       // quiet labels, secondary buttons
+    readonly property int wStrong: Font.DemiBold    // titles, names, primary buttons
+    readonly property int wMono: Font.Bold          // emphasis on Atelier.font
     readonly property int rounding: Settings.appearance.rounding
 
     // Type scale and corner radii: keep the same numbers as quickshell/config/Atelier.qml

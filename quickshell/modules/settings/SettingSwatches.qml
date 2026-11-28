@@ -68,7 +68,7 @@ Item {
                 Layout.fillWidth: true
                 spacing: 2
                 Text { Layout.fillWidth: true; text: root.label; elide: Text.ElideRight
-                       font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium; color: Atelier.text }
+                       font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
                 Text { Layout.fillWidth: true; text: root.hovered ? root.currentLabel : (root.description || root.currentLabel)
                        wrapMode: Text.Wrap; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
             }
@@ -148,7 +148,7 @@ Item {
                             anchors.centerIn: parent
                             visible: sw.id_ === "auto" || sw.id_ === "text"
                             text: sw.id_ === "auto" ? "A" : "T"
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMicro; font.weight: Font.Bold
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMicro; font.weight: Atelier.wStrong
                             color: sw.id_ === "text" ? Atelier.base : Atelier.text
                             Behavior on color { CAnim {} }
                         }

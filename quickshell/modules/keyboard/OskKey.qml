@@ -45,7 +45,7 @@ Rectangle {
         text: key.label
         font.family: key.label.length > 2 ? Atelier.fontUi : Atelier.font
         font.pixelSize: key.label.length > 2 ? 12 : key.labelSize
-        font.weight: Font.DemiBold
+        font.weight: key.label.length > 2 ? Atelier.wStrong : Atelier.wMono   // SpaceMono has no DemiBold (renders italic)
         color: key.active ? key.tint : Atelier.text
         Behavior on color { CAnim {} }
     }

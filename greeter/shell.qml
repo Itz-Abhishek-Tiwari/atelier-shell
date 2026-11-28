@@ -339,7 +339,7 @@ ShellRoot {
                 Image { id: pcPic; anchors.fill: parent; source: pc.image; fillMode: Image.PreserveAspectCrop; asynchronous: true
                         sourceSize.width: 44; sourceSize.height: 44 }
             }
-            Text { anchors.verticalCenter: parent.verticalCenter; text: pc.label; font.family: Atelier.fontUi; font.pixelSize: 13; font.weight: Font.Medium; color: "white" }
+            Text { anchors.verticalCenter: parent.verticalCenter; text: pc.label; font.family: Atelier.fontUi; font.pixelSize: 13; font.weight: Atelier.wLabel; color: "white" }
             Text { anchors.verticalCenter: parent.verticalCenter; visible: pc.more; text: "󰅀"; font.family: Atelier.font; font.pixelSize: 12; color: Qt.alpha("white", 0.7) }
             Text { anchors.verticalCenter: parent.verticalCenter; visible: pc.more && pc.hint !== ""; text: pc.hint
                    font.family: Atelier.font; font.pixelSize: 10; color: Qt.alpha("white", 0.45) }

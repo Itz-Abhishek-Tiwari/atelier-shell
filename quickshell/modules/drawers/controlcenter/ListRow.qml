@@ -55,7 +55,7 @@ Item {
         }
         Text {
             text: lr.d.label
-            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel
             color: Atelier.text
         }
         Text {

@@ -32,7 +32,7 @@ Rectangle {
         id: c2t
         anchors.centerIn: parent
         text: c2.label
-        font.family: c2.mono ? Atelier.font : Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
+        font.family: c2.mono ? Atelier.font : Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: c2.mono ? Atelier.wMono : Atelier.wStrong
         color: c2.on ? Atelier.onSelected : Atelier.text
         Behavior on color { CAnim {} }
     }

@@ -56,7 +56,7 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: Atelier.space2
-                Text { text: row.title; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold
+                Text { text: row.title; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong
                     color: Atelier.text; elide: Text.ElideRight; Layout.maximumWidth: 260 }
                 Chip { visible: row.sourceLabel !== ""; text: row.sourceLabel; tint: row.sourceTint; implicitHeight: 20; pad: 7 }
                 Text { Layout.fillWidth: true; text: row.meta; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm

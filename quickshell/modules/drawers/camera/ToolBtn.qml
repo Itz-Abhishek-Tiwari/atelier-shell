@@ -36,7 +36,7 @@ Rectangle {
         Text { anchors.verticalCenter: parent.verticalCenter; text: tb.glyph; font.family: Atelier.font; font.pixelSize: Atelier.fsXl
             color: tb.on ? camRoot.camWin.inkOnLight : "white" }
         Text { anchors.verticalCenter: parent.verticalCenter; visible: tb.badge !== ""; text: tb.badge
-            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: tb.on ? camRoot.camWin.inkOnLight : "white" }
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: tb.on ? camRoot.camWin.inkOnLight : "white" }
     }
     // tooltip under the button
     Rectangle {

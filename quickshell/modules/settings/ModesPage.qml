@@ -64,7 +64,7 @@ ColumnLayout {
                         Text { anchors.centerIn: parent; text: card.modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: card.modelData.tint }
                     }
                     Text { text: card.modelData.label; width: parent.width; elide: Text.ElideRight
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: Atelier.text }
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: Atelier.text }
                     Text { text: card.modelData.blurb; width: parent.width; wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideRight
                         font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
                 }

@@ -368,7 +368,7 @@ Item {
                                 Text { anchors.horizontalCenter: parent.horizontalCenter
                                        text: Timers.pomoRunning ? (Timers.phase === "focus" ? "Focusing" : "On a break")
                                            : Timers.pomoPaused >= 0 ? "Paused" : "Ready"
-                                       font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium; color: root.phaseTint }
+                                       font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel; color: root.phaseTint }
                             }
                         }
                     }

@@ -191,7 +191,7 @@ Item {
                     spacing: 0
                     Text { Layout.fillWidth: true; elide: Text.ElideRight
                            text: root.current ? root.current.title : (root.loaded ? "No open windows" : "Windows")
-                           font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.text }
+                           font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wStrong; color: Atelier.text }
                     Text { Layout.fillWidth: true; elide: Text.ElideRight
                            text: root.current ? root.nameFor(root.current) + "  ·  workspace " + root.current.ws : ""
                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
@@ -258,7 +258,7 @@ Item {
                                     Layout.fillWidth: true
                                     elide: Text.ElideRight
                                     text: root.nameFor(tile.modelData)
-                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: tile.on ? Font.DemiBold : Font.Medium
+                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: tile.on ? Atelier.wStrong : Atelier.wLabel
                                     color: tile.on ? Atelier.text : Atelier.subtext1
                                     Behavior on color { CAnim {} }
                                 }

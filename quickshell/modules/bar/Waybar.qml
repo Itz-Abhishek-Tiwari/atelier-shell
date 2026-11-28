@@ -402,7 +402,7 @@ Item {
                     id: flatApp
                     anchors.verticalCenter: parent.verticalCenter
                     text: titleSlot.appName
-                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold
+                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong
                     color: Atelier.text
                 }
                 Text {
@@ -672,7 +672,7 @@ Item {
                 visible: Atelier.flatBar
                 text: Qt.formatDate(bar.now, "ddd d MMM") + "    "
                     + (Atelier.clock24 ? Qt.formatTime(bar.now, "HH:mm") : Qt.formatTime(bar.now, "h:mm AP"))
-                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium
+                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel
                 font.features: { "tnum": 1 }
                 color: Atelier.text
             }

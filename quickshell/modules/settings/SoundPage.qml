@@ -175,7 +175,7 @@ ColumnLayout {
                 RowLayout {
                     Layout.fillWidth: true
                     Text { Layout.fillWidth: true; text: vr.label; elide: Text.ElideRight
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium; color: Atelier.text }
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
                     Text { visible: vr.description !== ""; Layout.maximumWidth: 220; text: vr.description; elide: Text.ElideRight
                         font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
                 }

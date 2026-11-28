@@ -106,7 +106,7 @@ Item {
                     Text { anchors.centerIn: parent; text: st.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: st.tint }
                 }
                 Text { Layout.fillWidth: true; text: st.name; elide: Text.ElideRight
-                       font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: Atelier.text }
+                       font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: Atelier.text }
                 Text { visible: st.side !== ""; text: st.side; font.family: Atelier.font; font.pixelSize: Atelier.fsSm; color: st.sideTint }
             }
             Row {
@@ -307,7 +307,7 @@ Item {
                                             Layout.fillWidth: true
                                             spacing: 6
                                             Text { Layout.fillWidth: true; text: app.modelData.name; elide: Text.ElideRight
-                                                   font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium; color: Atelier.text }
+                                                   font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel; color: Atelier.text }
                                             Text { visible: app.modelData.n > 1; text: app.modelData.n + " processes"
                                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMicro; color: Atelier.subtext }
                                             Text { Layout.preferredWidth: 58; horizontalAlignment: Text.AlignRight
@@ -371,7 +371,7 @@ Item {
                                 Layout.fillWidth: true
                                 spacing: 10
                                 Text { Layout.fillWidth: true; text: "Conservation mode"
-                                       font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium; color: Atelier.text }
+                                       font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
                                 ToggleSwitch { on: !!(root.bat && root.bat.limited); enabled: !SysMon.limitBusy
                                                onToggled: SysMon.setChargeLimit(!on) }
                             }
@@ -513,7 +513,7 @@ Item {
                                         RowLayout {
                                             Layout.fillWidth: true
                                             Text { Layout.fillWidth: true; text: ScreenTime.appName(use.modelData.id); elide: Text.ElideRight
-                                                   font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium; color: Atelier.text }
+                                                   font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel; color: Atelier.text }
                                             Text { text: ScreenTime.fmt(use.modelData.secs); font.family: Atelier.font; font.pixelSize: Atelier.fsSm; color: Atelier.teal }
                                         }
                                         LevelBar { Layout.fillWidth: true; implicitHeight: 3; tint: Atelier.teal

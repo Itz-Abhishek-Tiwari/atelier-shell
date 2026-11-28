@@ -80,7 +80,7 @@ Item {
                 spacing: 6
                 Text { anchors.verticalCenter: parent.verticalCenter; text: "󰎟"; font.family: Atelier.font; font.pixelSize: Atelier.fsMd
                     color: clearMa.containsMouse ? Atelier.red : Atelier.subtext }
-                Text { anchors.verticalCenter: parent.verticalCenter; text: "Clear all"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.DemiBold
+                Text { anchors.verticalCenter: parent.verticalCenter; text: "Clear all"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Atelier.wStrong
                     color: clearMa.containsMouse ? Atelier.red : Atelier.text }
             }
             MouseArea { id: clearMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Notifs.dismissPopups() }

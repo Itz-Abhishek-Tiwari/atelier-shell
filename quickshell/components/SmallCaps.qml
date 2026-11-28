@@ -5,7 +5,7 @@ import qs.config
 Text {
     font.family: Atelier.fontUi
     font.pixelSize: Atelier.fsMicro
-    font.weight: Font.DemiBold
+    font.weight: Atelier.wStrong
     font.letterSpacing: 1.3
     font.capitalization: Font.AllUppercase
     color: Atelier.subtext

@@ -45,7 +45,7 @@ SettingRow {
                         text: modelData.label
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsMd
-                        font.weight: Font.DemiBold
+                        font.weight: Atelier.wStrong
                         color: parent.on ? Atelier.onSelected : Atelier.text
                         Behavior on color { CAnim {} }
                     }

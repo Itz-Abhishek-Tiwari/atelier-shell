@@ -44,7 +44,7 @@ Item {
         anchors.top: parent.top
         anchors.topMargin: Atelier.space3
         spacing: 2
-        Text { text: root.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium; color: Atelier.text }
+        Text { text: root.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
         Text {
             Layout.fillWidth: true
             visible: text.length > 0
@@ -98,7 +98,7 @@ Item {
                     text: tile.modelData.label
                     font.family: Atelier.fontUi
                     font.pixelSize: Atelier.fsMd
-                    font.weight: tile.on ? Font.DemiBold : Font.Normal
+                    font.weight: tile.on ? Atelier.wStrong : Atelier.wBody
                     color: tile.on ? Atelier.text : Atelier.subtext1
                     Behavior on color { CAnim {} }
                 }

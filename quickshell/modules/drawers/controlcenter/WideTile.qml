@@ -53,7 +53,7 @@ ActionSurface {
             Layout.minimumWidth: 0
             spacing: 0
             Text { Layout.fillWidth: true; text: wt.d.label; elide: Text.ElideRight
-                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold
+                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong
                 color: wt.on ? root.toneInk(false) : Atelier.text }
             Text { Layout.fillWidth: true; text: wt.d.sub; elide: Text.ElideRight
                 font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm

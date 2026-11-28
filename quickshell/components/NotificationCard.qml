@@ -206,7 +206,7 @@ Rectangle {
                     text: root.notif ? (root.notif.summary || root.appLabel) : ""
                     font.family: Atelier.fontUi
                     font.pixelSize: Atelier.iconSm
-                    font.weight: Font.DemiBold
+                    font.weight: Atelier.wStrong
                     color: Atelier.text
                     elide: Text.ElideRight
                     maximumLineCount: 1
@@ -322,7 +322,7 @@ Rectangle {
                     Layout.leftMargin: 6
                     Layout.topMargin: 2
                     text: "Show less"
-                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
+                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong
                     color: lessMa.containsMouse ? Atelier.accent : Atelier.subtext
                     Behavior on color { CAnim {} }
                     MouseArea { id: lessMa; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true
@@ -410,7 +410,7 @@ Rectangle {
                         text: root.appLabel
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsMicro
-                        font.weight: Font.Medium
+                        font.weight: Atelier.wLabel
                         color: Atelier.subtext
                         opacity: 0.85
                     }
@@ -492,7 +492,7 @@ Rectangle {
                 text: tb.label
                 font.family: Atelier.fontUi
                 font.pixelSize: Atelier.fsMd
-                font.weight: Font.DemiBold
+                font.weight: Atelier.wStrong
                 color: tb.accent ? Atelier.accent : Atelier.subtext
                 Behavior on color { CAnim {} }
                 elide: Text.ElideRight

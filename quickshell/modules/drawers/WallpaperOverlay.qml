@@ -358,7 +358,7 @@ Item {
                         anchors.centerIn: parent
                         spacing: 5
                         Text { text: "󰕥"; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: Atelier.green; anchors.verticalCenter: parent.verticalCenter }
-                        Text { text: "Safe for work"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.Medium; color: Atelier.subtext1; anchors.verticalCenter: parent.verticalCenter }
+                        Text { text: "Safe for work"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Atelier.wLabel; color: Atelier.subtext1; anchors.verticalCenter: parent.verticalCenter }
                     }
                 }
 
@@ -651,7 +651,7 @@ Item {
                         implicitWidth: retryT.implicitWidth + 28; implicitHeight: 30; radius: Atelier.radiusLg
                         color: Atelier.container
                         StateLayer { mouseArea: retryMa }
-                        Text { id: retryT; anchors.centerIn: parent; text: "Try again"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: Atelier.text }
+                        Text { id: retryT; anchors.centerIn: parent; text: "Try again"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: Atelier.text }
                         MouseArea { id: retryMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: wallRoot.searchWallhaven(true) }
                     }
                 }
@@ -701,7 +701,7 @@ Item {
             anchors.centerIn: parent
             spacing: 6
             Text { visible: ch.icon !== ""; text: ch.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: ch.on ? Atelier.onSelected : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
-            Text { text: ch.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: ch.on ? Atelier.onSelected : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: ch.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: ch.on ? Atelier.onSelected : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
         }
         MouseArea { id: chMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ch.clicked() }
     }

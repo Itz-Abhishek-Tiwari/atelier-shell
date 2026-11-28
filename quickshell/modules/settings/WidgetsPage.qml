@@ -58,7 +58,9 @@ ColumnLayout {
                     verticalAlignment: Text.AlignVCenter
                     font.family: parent.option.id === "mono" ? Atelier.font : parent.option.id === "serif" ? "Noto Serif" : "Inter Display"
                     font.pixelSize: 30
-                    font.weight: ({ thin: Font.Thin, light: Font.Light, regular: Font.Normal, bold: Font.Bold })[Settings.widgets.clockWeight]
+                    // SpaceMono has only Regular and Bold (anything else renders italic)
+                    font.weight: parent.option.id === "mono" ? (Settings.widgets.clockWeight === "bold" ? Font.Bold : Font.Normal)
+                        : ({ thin: Font.Thin, light: Font.Light, regular: Font.Normal, bold: Font.Bold })[Settings.widgets.clockWeight]
                     color: !parent.selected ? Atelier.subtext
                         : Settings.widgets.clockColor.startsWith("#") ? Settings.widgets.clockColor
                         : Atelier[Settings.widgets.clockColor] !== undefined ? Atelier[Settings.widgets.clockColor] : Atelier.text

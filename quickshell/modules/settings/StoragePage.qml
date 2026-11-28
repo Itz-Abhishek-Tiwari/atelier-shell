@@ -202,7 +202,7 @@ ColumnLayout {
                         text: quickProc.running ? "Cleaning…"
                             : quick.result ? quick.result
                             : storage.d.cleanup ? Fmt.bytes(quick.total) + " can be freed" : "Measuring…"
-                        font.family: Atelier.fontUi; font.pixelSize: 18; font.weight: Font.Bold; color: Atelier.text
+                        font.family: Atelier.fontUi; font.pixelSize: 18; font.weight: Atelier.wStrong; color: Atelier.text
                     }
                     Text {
                         Layout.fillWidth: true
@@ -225,7 +225,7 @@ ColumnLayout {
                         id: cleanLabel
                         anchors.centerIn: parent
                         text: quickProc.running ? "Cleaning…" : quick.ask ? "Click to confirm" : "Clean now"
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold; color: Atelier.onFill
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: Atelier.onFill
                     }
                     MouseArea {
                         anchors.fill: parent

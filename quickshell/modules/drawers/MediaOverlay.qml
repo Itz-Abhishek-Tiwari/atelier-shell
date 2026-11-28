@@ -263,14 +263,14 @@ Item {
                         }
                         Text {
                             text: root.hasPlayer ? root.player.identity : "Music"
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.Medium
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Atelier.wLabel
                             color: Atelier.subtext
                         }
                     }
                     Text {
                         Layout.fillWidth: true
                         text: root.hasPlayer ? (root.title || "Unknown track") : "Nothing playing"
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsHead; font.weight: Font.DemiBold
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsHead; font.weight: Atelier.wStrong
                         color: Atelier.text
                         elide: Text.ElideRight
                     }
@@ -422,7 +422,7 @@ Item {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: modelData.identity
-                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.DemiBold
+                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Atelier.wStrong
                                 color: parent.parent.on ? Atelier.onSelected : Atelier.text
                                 Behavior on color { CAnim {} }
                             }
@@ -503,7 +503,7 @@ Item {
                                 text: ln.modelData[1] === "" ? "♪" : ln.modelData[1]
                                 font.family: Atelier.fontUi
                                 font.pixelSize: ln.current ? 17 : 14
-                                font.weight: ln.current ? Font.DemiBold : Font.Normal
+                                font.weight: ln.current ? Atelier.wStrong : Atelier.wBody
                                 color: ln.current ? Atelier.accent : (lnMa.containsMouse ? Atelier.text : Atelier.subtext)
                                 Behavior on color { CAnim {} }
                                 opacity: ln.current ? 1 : Math.max(0.35, 1 - ln.dist * 0.16)
@@ -576,7 +576,7 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 1
-                                Text { Layout.fillWidth: true; text: ud.modelData.title || ""; elide: Text.ElideRight; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium; color: Atelier.text }
+                                Text { Layout.fillWidth: true; text: ud.modelData.title || ""; elide: Text.ElideRight; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
                                 Text { Layout.fillWidth: true; text: ud.modelData.artist || ""; elide: Text.ElideRight; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
                             }
                             Text {
@@ -642,7 +642,7 @@ Item {
                             Text {
                                 Layout.fillWidth: true
                                 text: root.sinkName(od.modelData)
-                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: od.on ? Font.DemiBold : Font.Normal
+                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: od.on ? Atelier.wStrong : Atelier.wBody
                                 color: Atelier.text
                                 elide: Text.ElideRight
                             }
@@ -693,7 +693,7 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 1
-                                Text { Layout.fillWidth: true; text: rd.modelData.title; elide: Text.ElideRight; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium; color: Atelier.text }
+                                Text { Layout.fillWidth: true; text: rd.modelData.title; elide: Text.ElideRight; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
                                 Text { Layout.fillWidth: true; text: [rd.modelData.artist, rd.modelData.app].filter(x => x).join("  ·  "); elide: Text.ElideRight; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
                             }
                             Text {
@@ -716,7 +716,7 @@ Item {
                     visible: root.tab === "timer"
                     spacing: 10
 
-                    Text { text: "Sleep timer"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold; color: Atelier.text }
+                    Text { text: "Sleep timer"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: Atelier.text }
                     Text {
                         text: root.sleepEndOfTrack ? "Music pauses when this track ends"
                             : root.sleepAt > 0 ? "Music pauses in " + Fmt.clock(root.sleepLeft)
@@ -747,7 +747,7 @@ Item {
 
                     Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: Atelier.outline; Layout.topMargin: 4; Layout.bottomMargin: 2 }
 
-                    Text { text: "Playback speed"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold; color: Atelier.text }
+                    Text { text: "Playback speed"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: Atelier.text }
                     Text {
                         visible: !root.canRate
                         text: root.hasPlayer ? root.player.identity + " doesn't support changing the speed" : "Play something first"

@@ -235,7 +235,9 @@ PanelWindow {
     }
     readonly property string clockFamily: w.clockFont === "mono" ? Atelier.font
         : w.clockFont === "serif" ? "Noto Serif" : "Inter Display"
-    readonly property int clockWeight: ({ thin: Font.Thin, light: Font.Light, regular: Font.Normal, bold: Font.Bold })[w.clockWeight] ?? Font.Light
+    // SpaceMono has only Regular and Bold: a thin/light mono clock would render italic
+    readonly property int clockWeight: w.clockFont === "mono" ? (w.clockWeight === "bold" ? Font.Bold : Font.Normal)
+        : ({ thin: Font.Thin, light: Font.Light, regular: Font.Normal, bold: Font.Bold })[w.clockWeight] ?? Font.Light
     // ── Colours you pick (Settings → Widgets → Colours) ─────────────────────
     // "text" = the ink above · "auto" = the theme colour that stands out most on the wallpaper
     // behind the widget (the accent when it reads, since wallpaper themes take their accent from
@@ -329,7 +331,7 @@ PanelWindow {
             Layout.alignment: root.halign
             text: root.dateText
             font.family: Atelier.fontUi; font.pixelSize: Math.round((root.w.dateCaps ? 13 : 15) * root.k)
-            font.weight: root.w.dateCaps ? Font.DemiBold : Font.Medium
+            font.weight: root.w.dateCaps ? Atelier.wStrong : Atelier.wLabel
             font.letterSpacing: (root.w.dateCaps ? 3 : 0.3) * root.k
             color: dateMa.containsMouse ? Qt.lighter(root.dateInk, 1.1) : root.dateInk
             Behavior on color { CAnim {} }
@@ -432,7 +434,7 @@ PanelWindow {
                 anchors.top: clock.top
                 anchors.topMargin: Math.round(clock.px * 0.25)
                 text: Atelier.ampm(root.now)
-                font.family: Atelier.fontUi; font.pixelSize: Math.round(15 * root.k); font.weight: Font.DemiBold
+                font.family: Atelier.fontUi; font.pixelSize: Math.round(15 * root.k); font.weight: Atelier.wStrong
                 font.letterSpacing: 2 * root.k
                 color: root.inkFaint
             }

@@ -128,7 +128,7 @@ ColumnLayout {
                             Layout.fillWidth: true
                             spacing: 2
                             Text { text: pr.modelData.name + (pr.isActive ? "  ·  in use" : ""); elide: Text.ElideRight; Layout.fillWidth: true
-                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium; color: Atelier.text }
+                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
                             Text {
                                 Layout.fillWidth: true; elide: Text.ElideRight
                                 text: [page.when(pr.modelData.saved), pr.modelData.theme, pr.modelData.wallpaper ? pr.modelData.wallpaper.split("/").pop() : ""]

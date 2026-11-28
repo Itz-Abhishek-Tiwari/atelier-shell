@@ -33,7 +33,7 @@ ActionSurface {
         Text { anchors.verticalCenter: parent.verticalCenter; visible: pb.icon !== ""; text: pb.icon
                font.family: Atelier.font; font.pixelSize: pb.label ? Atelier.iconSm : Math.round(pb.size * 0.44); color: Atelier.inkOn(pb.fill) }
         Text { anchors.verticalCenter: parent.verticalCenter; visible: pb.label !== ""; text: pb.label
-               font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold; color: Atelier.inkOn(pb.fill) }
+               font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: Atelier.inkOn(pb.fill) }
     }
     MouseArea { id: pbMa; anchors.fill: parent; enabled: pb.enabled; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: pb.activated() }
 }

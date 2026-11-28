@@ -123,7 +123,7 @@ Item {
                 Layout.fillWidth: true
                 spacing: Atelier.space2
                 Text { text: "󰅌"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.yellow }
-                Text { text: "Clipboard"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.text }
+                Text { text: "Clipboard"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wStrong; color: Atelier.text }
                 Chip { text: clipRoot.entries.length; mono: true; tint: Atelier.yellow; implicitHeight: 20; pad: 7 }
                 Item { Layout.fillWidth: true }
 
@@ -203,7 +203,7 @@ Item {
                             anchors.centerIn: parent
                             spacing: 5
                             Text { text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: parent.parent.on ? modelData.tint : Atelier.subtext }
-                            Text { text: modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.DemiBold; color: parent.parent.on ? modelData.tint : Atelier.text }
+                            Text { text: modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Atelier.wStrong; color: parent.parent.on ? modelData.tint : Atelier.text }
                         }
                         MouseArea { id: fMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { clipRoot.filter = modelData.id; list.currentIndex = 0; } }
                     }

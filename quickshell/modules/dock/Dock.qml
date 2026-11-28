@@ -291,7 +291,7 @@ Item {
             border.width: 1
             border.color: Atelier.outline
             Text { id: tip; anchors.centerIn: parent; text: win.hoveredSlot ? win.hoveredSlot.label : ""
-                   font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium; color: Atelier.text }
+                   font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel; color: Atelier.text }
         }
 
         // ── right-click menu ─────────────────────────────────────────────────
@@ -334,7 +334,7 @@ Item {
                     leftPadding: 8; topPadding: 4; bottomPadding: 6
                     text: menu.trash ? "Trash" : menu.app ? root.nameOf(menu.app) : ""
                     elide: Text.ElideRight
-                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: Atelier.text
+                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: Atelier.text
                 }
                 // the app's windows: click one to bring it forward (macOS "Show All Windows")
                 Repeater {

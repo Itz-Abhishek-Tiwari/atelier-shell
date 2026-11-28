@@ -120,7 +120,7 @@ Item {
 
                     Text {   // small app line, like macOS
                         text: "AIRDROP"
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMicro; font.weight: Font.DemiBold; font.letterSpacing: 1.4
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMicro; font.weight: Atelier.wStrong; font.letterSpacing: 1.4
                         color: Atelier.subtext
                     }
                     Text {
@@ -136,7 +136,7 @@ Item {
                             : AirDrop.phase === "done" ? "Received from " + AirDrop.sender
                             : AirDrop.phase === "declined" ? "Declined"
                             : "AirDrop failed"
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wStrong
                         color: Atelier.text
                     }
                     Text {
@@ -243,7 +243,7 @@ Item {
                                 Layout.fillWidth: true
                                 text: modelData.name
                                 elide: Text.ElideRight
-                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium
+                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel
                                 color: Atelier.text
                             }
                             Text { text: "\u{F0142}"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.subtext }
@@ -343,7 +343,7 @@ Item {
             id: bt
             anchors.centerIn: parent
             text: b.label
-            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong
             color: b.primary ? Atelier.onSelected : Atelier.text
             Behavior on color { CAnim {} }
         }

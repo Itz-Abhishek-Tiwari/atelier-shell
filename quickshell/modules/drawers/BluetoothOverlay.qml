@@ -237,7 +237,7 @@ get_devices()
                         text: "Bluetooth"
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsXl
-                        font.bold: true
+                        font.weight: Atelier.wStrong
                         color: btOverlayRoot.colText
                     }
 
@@ -365,7 +365,7 @@ get_devices()
                                         id: actLabel
                                         text: modelData.connected ? "Disconnect" : "Connect"
                                         font.family: Atelier.fontUi
-                                        font.pixelSize: Atelier.fsSm; font.weight: Font.DemiBold
+                                        font.pixelSize: Atelier.fsSm; font.weight: Atelier.wStrong
                                         color: modelData.connected ? btOverlayRoot.colOnPrimary : btOverlayRoot.colText
                                         Behavior on color { CAnim {} }
                                     }
@@ -417,7 +417,7 @@ get_devices()
                                 text: "Open settings"
                                 font.family: Atelier.fontUi
                                 font.pixelSize: Atelier.fsMd
-                                font.bold: true
+                                font.weight: Atelier.wStrong
                                 color: Atelier.accent
                                 anchors.verticalCenter: parent.verticalCenter
                             }

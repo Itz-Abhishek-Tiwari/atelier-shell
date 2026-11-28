@@ -81,7 +81,7 @@ Item {
                         text: "Notifications"
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsLg
-                        font.weight: Font.Medium
+                        font.weight: Atelier.wLabel
                         color: Atelier.text
                     }
                     Rectangle {
@@ -97,7 +97,7 @@ Item {
                         text: "Clear all"
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsMd
-                        font.weight: Font.Medium
+                        font.weight: Atelier.wLabel
                         color: clearMa.containsMouse ? Atelier.text : Atelier.subtext
                         Behavior on color { CAnim {} }
                         MouseArea { id: clearMa; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Notifs.clearAll() }
@@ -150,7 +150,7 @@ Item {
                                 text: slot.app || "Other"
                                 font.family: Atelier.fontUi
                                 font.pixelSize: Atelier.fsSm
-                                font.weight: Font.DemiBold
+                                font.weight: Atelier.wStrong
                                 color: Atelier.subtext
                             }
                             Text {
@@ -165,7 +165,7 @@ Item {
                                 text: "Clear"
                                 font.family: Atelier.fontUi
                                 font.pixelSize: Atelier.fsSm
-                                font.weight: Font.Medium
+                                font.weight: Atelier.wLabel
                                 color: appClearMa.containsMouse ? Atelier.text : Atelier.subtext
                                 Behavior on color { CAnim {} }
                                 MouseArea { id: appClearMa; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true
@@ -195,7 +195,7 @@ Item {
                     visible: !root.showAll && root.hiddenCount > 0
                     Layout.alignment: Qt.AlignHCenter
                     text: "Show " + root.hiddenCount + " more"
-                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium
+                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel
                     color: moreMa.containsMouse ? Atelier.text : Atelier.subtext
                     Behavior on color { CAnim {} }
                     MouseArea { id: moreMa; anchors.fill: parent; anchors.margins: -8; hoverEnabled: true; cursorShape: Qt.PointingHandCursor

@@ -56,7 +56,7 @@ Item {
                 text: row.label.trim()
                 font.family: Atelier.fontUi
                 font.pixelSize: Atelier.fsLg
-                font.weight: Font.Medium
+                font.weight: Atelier.wLabel
                 color: Atelier.text
                 elide: Text.ElideRight
             }

@@ -52,7 +52,7 @@ ColumnLayout {
                         Layout.fillWidth: true
                         text: parent.parent.d.on && parent.parent.d.sub !== "On" ? parent.parent.d.sub : parent.parent.d.label
                         elide: Text.ElideRight
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel
                         color: parent.parent.d.on ? Atelier.text : Atelier.subtext
                         Behavior on color { CAnim {} }
                     }

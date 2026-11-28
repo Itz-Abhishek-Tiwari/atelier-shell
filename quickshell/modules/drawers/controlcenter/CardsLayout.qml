@@ -62,7 +62,7 @@ RowLayout {
                             Layout.minimumWidth: 0
                             spacing: 0
                             Text { Layout.fillWidth: true; text: parent.parent.parent.d.label; elide: Text.ElideRight
-                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: Atelier.text }
+                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: Atelier.text }
                             Text { Layout.fillWidth: true; text: parent.parent.parent.d.sub; elide: Text.ElideRight
                                 font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
                                 color: parent.parent.parent.d.warn ? Atelier.peach : Atelier.subtext }
@@ -96,7 +96,7 @@ RowLayout {
                     spacing: Atelier.space2
                     Text { anchors.verticalCenter: parent.verticalCenter; text: parent.parent.d.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg
                         color: parent.parent.d.on ? root.toneInk(parent.parent.d.red) : parent.parent.d.warn ? Atelier.peach : Atelier.subtext }
-                    Text { anchors.verticalCenter: parent.verticalCenter; text: parent.parent.d.short; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium
+                    Text { anchors.verticalCenter: parent.verticalCenter; text: parent.parent.d.short; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel
                         color: parent.parent.d.on ? root.toneInk(false) : Atelier.text }
                 }
                 MouseArea { id: chMa2; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor

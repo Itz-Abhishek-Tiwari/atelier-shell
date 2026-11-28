@@ -24,7 +24,7 @@ RowLayout {
         Layout.minimumWidth: 0
         spacing: 0
         Text { Layout.fillWidth: true; text: dt.title; elide: Text.ElideRight
-               font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.text }
+               font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wStrong; color: Atelier.text }
         Text { Layout.fillWidth: true; visible: dt.subtitle !== ""; text: dt.subtitle; elide: Text.ElideRight
                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
     }

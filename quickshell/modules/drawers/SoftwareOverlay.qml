@@ -241,7 +241,7 @@ Item {
                                                    font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: tile.hue }
                                         }
                                         Text { anchors.verticalCenter: parent.verticalCenter; text: tile.modelData.label
-                                               font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
+                                               font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong
                                                color: Atelier.text }
                                     }
                                     MouseArea { id: tMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor

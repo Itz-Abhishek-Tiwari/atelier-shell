@@ -41,7 +41,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
                 Text { Layout.fillWidth: true; text: Atelier.userName; elide: Text.ElideRight
-                    font.family: Atelier.fontUi; font.pixelSize: 22; font.weight: Font.DemiBold; color: Atelier.text }
+                    font.family: Atelier.fontUi; font.pixelSize: 22; font.weight: Atelier.wStrong; color: Atelier.text }
                 Text { Layout.fillWidth: true; elide: Text.ElideRight
                     text: Profile.login + (Profile.host ? " @ " + Profile.host : "") + (Profile.realName && Profile.realName !== Atelier.userName ? "  ·  " + Profile.realName : "")
                     font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }

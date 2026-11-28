@@ -40,7 +40,7 @@ Item {
         anchors.centerIn: parent
         spacing: -2 * p.u
         Text { anchors.horizontalCenter: parent.horizontalCenter; text: gg.cap
-            font.family: /^[A-Z]+$/.test(gg.cap) ? p.display : Atelier.font; font.pixelSize: Atelier.iconMd * p.u; font.weight: Font.DemiBold
+            font.family: /^[A-Z]+$/.test(gg.cap) ? p.display : Atelier.font; font.pixelSize: Atelier.iconMd * p.u; font.weight: /^[A-Z]+$/.test(gg.cap) ? Font.DemiBold : Atelier.wMono
             color: Qt.rgba(1, 1, 1, 0.85) }
         Text { anchors.horizontalCenter: parent.horizontalCenter; text: gg.big
             font.family: p.display; font.pixelSize: 34 * p.u; font.weight: Font.DemiBold; color: "white" }

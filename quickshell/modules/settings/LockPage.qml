@@ -161,7 +161,7 @@ ColumnLayout {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
-                Text { text: parent.parent.title; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.text }
+                Text { text: parent.parent.title; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wStrong; color: Atelier.text }
                 Text { Layout.fillWidth: true; text: parent.parent.sub; wrapMode: Text.Wrap
                     font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
             }
@@ -252,7 +252,7 @@ ColumnLayout {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 1
-                    Text { Layout.fillWidth: true; text: tc.modelData.name; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold; color: Atelier.text; elide: Text.ElideRight }
+                    Text { Layout.fillWidth: true; text: tc.modelData.name; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: Atelier.text; elide: Text.ElideRight }
                     Text {
                         Layout.fillWidth: true
                         text: tc.modelData.note

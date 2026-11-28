@@ -189,7 +189,7 @@ Item {
                         text: calOverlayRoot.monthNames[calOverlayRoot.viewMonth] + " " + calOverlayRoot.viewYear
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsLg
-                        font.bold: true
+                        font.weight: Atelier.wStrong
                         color: Atelier.peach
                     }
 
@@ -242,7 +242,7 @@ Item {
                             text: modelData
                             font.family: Atelier.fontUi
                             font.pixelSize: Atelier.fsMicro
-                            font.bold: true
+                            font.weight: Atelier.wStrong
                             color: calOverlayRoot.isLight ? Atelier.overlay1 : Atelier.subtext
                             Behavior on color { CAnim {} }
                         }
@@ -335,7 +335,7 @@ Item {
                         text: "Back to today · " + Qt.formatDateTime(calOverlayRoot.today, "d MMMM")
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsSm
-                        font.weight: Font.DemiBold
+                        font.weight: Atelier.wStrong
                         color: Atelier.text
                     }
                 }
