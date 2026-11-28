@@ -20,7 +20,7 @@ Rectangle {
     signal clicked()
     width: 64 * p.u; height: 64 * p.u; radius: width / 2
     color: Qt.rgba(1, 1, 1, rbMa.containsMouse ? 0.3 : 0.18)
-    scale: rbMa.pressed ? 0.9 : 1
+    scale: Atelier.zoom(rbMa.pressed ? 0.9 : 1)
     Behavior on scale { Anim { type: "fastSpatial" } }
     Text { anchors.centerIn: parent; text: rb.icon; font.family: Atelier.font; font.pixelSize: 26 * p.u; color: "white" }
     MouseArea { id: rbMa; anchors.fill: parent; enabled: !p.thumb; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: rb.clicked() }

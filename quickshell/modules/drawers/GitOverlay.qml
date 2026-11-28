@@ -474,7 +474,7 @@ Item {
         color: atMa.containsMouse && enabled ? Atelier.containerHigh : Atelier.container
         border.width: 1
         border.color: Atelier.outline
-        scale: atMa.pressed ? 0.95 : 1
+        scale: Atelier.zoom(atMa.pressed ? 0.95 : 1)
         Behavior on scale { Anim { type: "fastSpatial" } }
         Column {
             anchors.centerIn: parent

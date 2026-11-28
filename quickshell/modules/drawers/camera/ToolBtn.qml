@@ -26,7 +26,7 @@ Rectangle {
          : tbMa.containsMouse ? (danger ? Qt.alpha(Atelier.red, 0.55) : Qt.rgba(0, 0, 0, 0.6))
          : Qt.rgba(0, 0, 0, 0.42)
     border.width: on ? 0 : 1; border.color: Qt.rgba(1, 1, 1, 0.12)
-    scale: tbMa.pressed ? 0.9 : 1
+    scale: Atelier.zoom(tbMa.pressed ? 0.9 : 1)
     Behavior on color { CAnim {} }
     Behavior on scale { Anim { type: "fastSpatial" } }
     Row {

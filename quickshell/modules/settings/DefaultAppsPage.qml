@@ -200,7 +200,7 @@ ColumnLayout {
                     border.width: 1
                     border.color: on ? "transparent" : Atelier.outline
                     Behavior on color { CAnim {} }
-                    scale: optMa.pressed ? 0.94 : 1
+                    scale: Atelier.zoom(optMa.pressed ? 0.94 : 1)
                     Behavior on scale { Anim { type: "fastSpatial" } }
 
                     RowLayout {

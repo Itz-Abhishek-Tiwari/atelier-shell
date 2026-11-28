@@ -219,7 +219,7 @@ Item {
                         color: Atelier.container
                         StateLayer { mouseArea: dMa }
                         border.width: 1; border.color: Atelier.outline
-                        scale: dMa.pressed ? 0.97 : 1
+                        scale: Atelier.zoom(dMa.pressed ? 0.97 : 1)
                         Behavior on color { CAnim {} }
                         Behavior on scale { Anim { type: "fastSpatial" } }
                         RowLayout {
@@ -336,7 +336,7 @@ Item {
         color: primary ? (bMa.containsMouse ? Qt.lighter(Atelier.selected, 1.1) : Atelier.selected)
              : (bMa.containsMouse ? Atelier.containerHigh : Atelier.container)
         border.width: primary ? 0 : 1; border.color: Atelier.outline
-        scale: bMa.pressed ? 0.94 : 1
+        scale: Atelier.zoom(bMa.pressed ? 0.94 : 1)
         Behavior on color { CAnim {} }
         Behavior on scale { Anim { type: "fastSpatial" } }
         Text {

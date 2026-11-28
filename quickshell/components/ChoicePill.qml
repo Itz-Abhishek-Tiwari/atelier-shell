@@ -20,7 +20,7 @@ ActionSurface {
     color: on ? Atelier.selected : Atelier.container
     border.width: on ? 0 : 1
     border.color: Atelier.outline
-    scale: cpMa.pressed ? 0.96 : 1
+    scale: Atelier.zoom(cpMa.pressed ? 0.96 : 1)
     Behavior on color { CAnim {} }
     Behavior on scale { Anim { type: "fastSpatial" } }
     StateLayer { mouseArea: cpMa; color: cp.on ? Atelier.onSelected : Atelier.text }

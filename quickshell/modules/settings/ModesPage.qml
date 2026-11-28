@@ -50,7 +50,7 @@ ColumnLayout {
                 StateLayer { mouseArea: cardMa }
                 border.width: on ? 2 : 1
                 border.color: on ? Qt.alpha(modelData.tint, 0.65) : Atelier.outline
-                scale: cardMa.pressed ? 0.97 : 1
+                scale: Atelier.zoom(cardMa.pressed ? 0.97 : 1)
                 Behavior on color { CAnim {} }
                 Behavior on scale { Anim { type: "fastSpatial" } }
 

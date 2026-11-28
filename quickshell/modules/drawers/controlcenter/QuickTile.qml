@@ -33,7 +33,7 @@ ActionSurface {
     color: on ? root.tone(d.red, qtMa.containsMouse) : (qtMa.containsMouse ? Atelier.containerHigh : Atelier.container)
     border.width: d.warn ? 1.5 : 1
     border.color: on ? root.toneEdge(d.red) : Atelier.outline   // "needs attention" is the WarnDot only
-    scale: qtMa.pressed ? 0.94 : 1
+    scale: Atelier.zoom(qtMa.pressed ? 0.94 : 1)
     Behavior on color { CAnim {} }
     Behavior on scale { Anim { type: "fastSpatial" } }
     Column {

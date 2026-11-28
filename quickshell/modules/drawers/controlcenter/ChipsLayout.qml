@@ -37,7 +37,7 @@ Flow {
             color: on ? flow.root.tone(d.red, chMa.containsMouse) : (chMa.containsMouse ? Atelier.containerHigh : Atelier.container)
             border.width: 1
             border.color: on ? flow.root.toneEdge(d.red) : Atelier.outline
-            scale: chMa.pressed ? 0.95 : 1
+            scale: Atelier.zoom(chMa.pressed ? 0.95 : 1)
             Behavior on color { CAnim {} }
             Behavior on scale { Anim { type: "fastSpatial" } }
             Row {

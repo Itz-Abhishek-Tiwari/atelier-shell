@@ -313,7 +313,7 @@ Item {
                         implicitHeight: 44
                         radius: Math.min(height / 2, Atelier.radiusSm)
                         color: playMa.containsMouse ? Qt.lighter(Atelier.selected, 1.08) : Atelier.selected
-                        scale: playMa.pressed ? 0.94 : (playMa.containsMouse ? 1.04 : 1)
+                        scale: Atelier.zoom(playMa.pressed ? 0.94 : (playMa.containsMouse ? 1.04 : 1))
                         Behavior on scale { Anim { type: "fastSpatial" } }
                         Behavior on color { CAnim {} }
                         RowLayout {
@@ -398,7 +398,7 @@ Item {
                         Item {
                             anchors.fill: parent
                             anchors.margins: 6
-                            scale: tileMa.pressed ? 0.96 : (tileMa.containsMouse ? 1.03 : 1)
+                            scale: Atelier.zoom(tileMa.pressed ? 0.96 : (tileMa.containsMouse ? 1.03 : 1))
                             Behavior on scale { Anim { type: "fastSpatial" } }
 
                             Poster { anchors.fill: parent; game: tile.modelData; radius: Atelier.radiusMd }

@@ -226,7 +226,7 @@ Item {
                                     color: tMa.containsMouse ? Qt.alpha(hue, 0.16) : Atelier.container
                                     border.width: 1
                                     border.color: tMa.containsMouse ? Qt.alpha(hue, 0.45) : Atelier.outline
-                                    scale: tMa.pressed ? 0.97 : 1
+                                    scale: Atelier.zoom(tMa.pressed ? 0.97 : 1)
                                     Behavior on color { CAnim {} }
                                     Behavior on scale { Anim { type: "fastSpatial" } }
                                     Row {

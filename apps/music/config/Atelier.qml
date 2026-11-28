@@ -179,6 +179,7 @@ Singleton {
     readonly property var curveStandard: [0.2, 0, 0, 1, 1, 1]
     readonly property var curveSmooth: [0.05, 0.7, 0.1, 1, 1, 1]
     readonly property int durFast: 180
+    function zoom(s) { return s; }      // shell: Settings → Animations → Buttons squish
     readonly property int durMedium: 300
     readonly property int durOpen: 420
     readonly property int durClose: 200

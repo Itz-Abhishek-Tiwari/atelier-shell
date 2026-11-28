@@ -366,7 +366,7 @@ Item {
                 Rectangle {
                     implicitWidth: 50; implicitHeight: 50; radius: 25
                     color: Atelier.selected
-                    scale: playMa.pressed ? 0.9 : (playMa.containsMouse ? 1.06 : 1)
+                    scale: Atelier.zoom(playMa.pressed ? 0.9 : (playMa.containsMouse ? 1.06 : 1))
                     Behavior on scale { Anim { type: "fastSpatial" } }
                     Text {
                         anchors.centerIn: parent

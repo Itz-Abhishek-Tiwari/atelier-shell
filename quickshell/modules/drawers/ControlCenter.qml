@@ -658,7 +658,7 @@ Item {
                                 StateLayer { mouseArea: tileMa }
                                 border.width: seg.kind === "segment" ? 0 : 1
                                 border.color: on ? root.toneEdge(false) : Atelier.outline
-                                scale: tileMa.pressed ? 0.95 : 1
+                                scale: Atelier.zoom(tileMa.pressed ? 0.95 : 1)
                                 Behavior on color { CAnim {} }
                                 Behavior on scale { Anim { type: "fastSpatial" } }
                                 // tiles: glyph over the name · icons: the glyph only · chips: glyph + name in a line ·
@@ -722,7 +722,7 @@ Item {
                             radius: root.look.shortcuts === "round" ? Math.min(21, Atelier.radiusLg) : Atelier.radiusMd
                             color: Atelier.container
                             StateLayer { mouseArea: scMa }
-                            scale: scMa.pressed ? 0.92 : 1
+                            scale: Atelier.zoom(scMa.pressed ? 0.92 : 1)
                             Behavior on scale { Anim { type: "fastSpatial" } }
                             Behavior on color { CAnim {} }
                             Text {

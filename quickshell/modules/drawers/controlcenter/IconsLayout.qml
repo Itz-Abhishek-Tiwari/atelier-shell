@@ -72,7 +72,7 @@ ColumnLayout {
                 color: d.on ? root.tone(d.red, icMa.containsMouse) : (icMa.containsMouse ? Atelier.containerHigh : Atelier.container)
                 border.width: d.warn ? 1.5 : 1
                 border.color: d.on ? root.toneEdge(d.red) : Atelier.outline
-                scale: icMa.pressed ? 0.9 : (icMa.containsMouse ? 1.06 : 1)
+                scale: Atelier.zoom(icMa.pressed ? 0.9 : (icMa.containsMouse ? 1.06 : 1))
                 Behavior on color { CAnim {} }
                 Behavior on scale { Anim { type: "fastSpatial" } }
                 Text { anchors.centerIn: parent; text: parent.d.icon; font.family: Atelier.font; font.pixelSize: Atelier.iconMd

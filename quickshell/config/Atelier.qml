@@ -283,6 +283,8 @@ Singleton {
         slowEffects:     [0.34, 0.88, 0.34, 1, 1, 1]
     })
     function ms(base) { return still ? 0 : Math.round(base / speed); }
+    // press / hover scale of buttons; 1 when Settings → Animations → Buttons squish is off
+    function zoom(s) { return still || !Settings.motion.press ? 1 : s; }
     readonly property var m3dur: ({
         small: ms(200), normal: ms(400), large: ms(600), extraLarge: ms(1000),
         standard: ms(400), standardAccel: ms(200), standardDecel: ms(400),

@@ -333,7 +333,7 @@ Item {
             height: 44
             anchors.horizontalCenter: parent.horizontalCenter
             y: 12
-            scale: cellMa.pressed ? 0.9 : 1
+            scale: Atelier.zoom(cellMa.pressed ? 0.9 : 1)
             Behavior on scale { Anim { type: "fastSpatial" } }
             readonly property string src: cell.app ? root.iconFor(cell.app) : ""
             IconImage { anchors.fill: parent; visible: iconBox.src !== ""; source: iconBox.src; asynchronous: true }

@@ -248,16 +248,29 @@ Item {
             Rectangle {
                 id: wsActive
                 readonly property real along: 4 + (bar.activeWs - 1) * wsPill.slot + (wsPill.slot - 28) / 2
-                x: bar.vertical ? (parent.width - width) / 2 : along
-                y: bar.vertical ? along : (parent.height - height) / 2
-                width: 28
-                height: 28
+                // Settings → Animations → Workspace indicator. Two ends chase `along`: the same speed
+                // = slide; the leading end faster = stretch (it stretches, then pulls its tail in);
+                // fade = jump there and fade in.
+                readonly property string style: Settings.motion.workspaces
+                property real head: along
+                property real tail: along
+                Behavior on head { enabled: wsActive.style !== "fade"
+                    NumberAnimation { duration: Atelier.ms(wsActive.style === "stretch" ? 240 : 340); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveOpen } }
+                Behavior on tail { enabled: wsActive.style !== "fade"
+                    NumberAnimation { duration: Atelier.ms(wsActive.style === "stretch" ? 520 : 340); easing.type: Easing.BezierSpline
+                        easing.bezierCurve: wsActive.style === "stretch" ? Atelier.curveSmooth : Atelier.curveOpen } }
+                readonly property real lo: Math.min(head, tail)
+                readonly property real span: Math.abs(head - tail) + 28
+                onAlongChanged: if (style === "fade") fadeIn.restart()
+                NumberAnimation { id: fadeIn; target: wsActive; property: "opacity"; from: 0; to: 1; duration: Atelier.ms(260); easing.type: Easing.OutCubic }
+                x: bar.vertical ? (parent.width - width) / 2 : lo
+                y: bar.vertical ? lo : (parent.height - height) / 2
+                width: bar.vertical ? 28 : span
+                height: bar.vertical ? span : 28
                 radius: Atelier.radiusSm
                 color: Qt.alpha(Atelier.accent, 0.22)     // tinted, not solid: coloured app icons stay readable on it
                 border.width: 1
                 border.color: Qt.alpha(Atelier.accent, 0.55)
-                Behavior on x { enabled: !bar.vertical; NumberAnimation { duration: Atelier.ms(340); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveOpen } }
-                Behavior on y { enabled: bar.vertical; NumberAnimation { duration: Atelier.ms(340); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveOpen } }
             }
 
             Grid {

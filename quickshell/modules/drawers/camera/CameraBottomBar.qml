@@ -82,7 +82,7 @@ Item {
         width: 54; height: 54
         visible: camRoot.lastShot !== ""
         opacity: win.recording ? 0.4 : 1
-        scale: thMa.pressed ? 0.9 : (thMa.containsMouse ? 1.06 : 1)
+        scale: Atelier.zoom(thMa.pressed ? 0.9 : (thMa.containsMouse ? 1.06 : 1))
         Behavior on scale { Anim { type: "fastSpatial" } }
         ClippingRectangle {
             anchors.fill: parent
@@ -125,7 +125,7 @@ Item {
             width: win.recording ? 28 : 60; height: width
             radius: win.recording ? 7 : width / 2
             color: win.mode === "video" ? Atelier.red : "white"
-            scale: shMa.pressed ? 0.86 : (shMa.containsMouse ? 0.96 : 1)
+            scale: Atelier.zoom(shMa.pressed ? 0.86 : (shMa.containsMouse ? 0.96 : 1))
             Behavior on width { Anim { type: "fastSpatial" } }
             Behavior on radius { Anim { type: "fastSpatial" } }
             Behavior on color { CAnim {} }

@@ -678,7 +678,7 @@ Item {
         color: Qt.alpha(tint, tbMa.containsMouse ? 0.26 : 0.14)
         border.width: 1
         border.color: Qt.alpha(tint, 0.38)
-        scale: tbMa.pressed ? 0.92 : 1
+        scale: Atelier.zoom(tbMa.pressed ? 0.92 : 1)
         Behavior on scale { Anim { type: "fastSpatial" } }
         Behavior on color { CAnim {} }
         Text { anchors.centerIn: parent; text: tb.icon; font.family: Atelier.font; font.pixelSize: tb.size * 0.38; color: tb.tint }

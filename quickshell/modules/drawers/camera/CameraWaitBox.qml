@@ -81,7 +81,7 @@ Column {
         visible: waitBox.failed || (waitBox.iph && !PhoneCam.running)
         width: cbRow.implicitWidth + 36; height: 38; radius: Math.min(height / 2, Atelier.radiusSm)
         color: cbMa.containsMouse ? Qt.lighter(Atelier.selected, 1.1) : Atelier.selected
-        scale: cbMa.pressed ? 0.94 : 1
+        scale: Atelier.zoom(cbMa.pressed ? 0.94 : 1)
         Behavior on scale { Anim { type: "fastSpatial" } }
         Row {
             id: cbRow

@@ -23,7 +23,7 @@ ActionSurface {
     radius: size / 2
     opacity: enabled ? 1 : 0.35
     color: active ? Qt.alpha(Atelier.accent, 0.16) : "transparent"
-    scale: ibMa.pressed ? 0.9 : 1
+    scale: Atelier.zoom(ibMa.pressed ? 0.9 : 1)
     Behavior on color { CAnim {} }
     Behavior on scale { Anim { type: "fastSpatial" } }
     StateLayer { mouseArea: ibMa; color: ib.active ? Atelier.accent : Atelier.text }

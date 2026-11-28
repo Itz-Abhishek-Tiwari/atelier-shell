@@ -508,7 +508,7 @@ Item {
                             id: card
                             anchors.fill: parent
                             anchors.margins: 6
-                            scale: tileMa.pressed ? 0.97 : 1
+                            scale: Atelier.zoom(tileMa.pressed ? 0.97 : 1)
                             Behavior on scale { Anim { type: "fastSpatial" } }
 
                             RoundImage {

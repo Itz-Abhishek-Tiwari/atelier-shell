@@ -150,6 +150,7 @@ Singleton {
         slowEffects:     [0.34, 0.88, 0.34, 1, 1, 1]
     })
     function ms(base) { return Math.round(base / speed); }
+    function zoom(s) { return s; }
     readonly property var m3dur: ({
         small: ms(200), normal: ms(400), large: ms(600), extraLarge: ms(1000),
         standard: ms(400), standardAccel: ms(200), standardDecel: ms(400),

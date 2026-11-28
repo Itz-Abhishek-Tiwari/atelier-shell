@@ -202,7 +202,7 @@ Item {
                         border.color: isActive
                             ? Qt.rgba(modelData.accent.r, modelData.accent.g, modelData.accent.b, 0.6)
                             : Atelier.container
-                        scale: btnMa.pressed ? 0.90 : (btnMa.containsMouse ? 1.06 : 1.0)
+                        scale: Atelier.zoom(btnMa.pressed ? 0.90 : (btnMa.containsMouse ? 1.06 : 1.0))
 
                         Behavior on radius { Anim { type: "spatial" } }
                         Behavior on scale { Anim { type: "fastSpatial" } }

@@ -44,7 +44,7 @@ GridView {
             text: root.glyph(ec.modelData)
             font.family: Atelier.fontEmoji
             font.pixelSize: 26
-            scale: eMa.pressed ? 0.86 : (eMa.containsMouse ? 1.15 : 1)
+            scale: Atelier.zoom(eMa.pressed ? 0.86 : (eMa.containsMouse ? 1.15 : 1))
             Behavior on scale { Anim { type: "fastSpatial" } }
         }
         MouseArea {

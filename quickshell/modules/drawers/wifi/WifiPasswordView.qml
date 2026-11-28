@@ -80,7 +80,7 @@ ColumnLayout {
             anchors.verticalCenter: parent.verticalCenter
             color: eyeMa.containsMouse ? wifiOverlayRoot.colContainer : "transparent"
             Behavior on color { CAnim {} }
-            scale: eyeMa.pressed ? 0.86 : (eyeMa.containsMouse ? 1.18 : 1.0)
+            scale: Atelier.zoom(eyeMa.pressed ? 0.86 : (eyeMa.containsMouse ? 1.18 : 1.0))
             Behavior on scale { Anim { type: "fastSpatial" } }
 
             Text {

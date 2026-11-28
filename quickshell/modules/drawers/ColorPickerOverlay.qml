@@ -200,7 +200,7 @@ Item {
                             color: modelData
                             border.width: on ? 2 : 1
                             border.color: on ? Atelier.text : Atelier.outline
-                            scale: swMa.pressed ? 0.86 : (swMa.containsMouse ? 1.18 : 1)
+                            scale: Atelier.zoom(swMa.pressed ? 0.86 : (swMa.containsMouse ? 1.18 : 1))
                             Behavior on scale { Anim { type: "fastSpatial" } }
                             MouseArea { id: swMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                         onClicked: { root.selected = sw.modelData; root.copy("HEX", sw.modelData.toUpperCase()); } }

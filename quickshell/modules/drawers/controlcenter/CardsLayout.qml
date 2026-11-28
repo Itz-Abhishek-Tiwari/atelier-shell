@@ -88,7 +88,7 @@ RowLayout {
                 border.width: d.warn ? 1.5 : 1
                 border.color: d.on ? root.toneEdge(d.red) : Atelier.outline
                 Behavior on color { CAnim {} }
-                scale: chMa2.pressed ? 0.96 : 1
+                scale: Atelier.zoom(chMa2.pressed ? 0.96 : 1)
                 Behavior on scale { Anim { type: "fastSpatial" } }
                 Row {
                     anchors.verticalCenter: parent.verticalCenter

@@ -32,7 +32,7 @@ ActionSurface {
     color: on ? root.tone(false, wtMa.containsMouse) : (wtMa.containsMouse ? Atelier.containerHigh : Atelier.container)
     border.width: 1
     border.color: on ? root.toneEdge(false) : Atelier.outline
-    scale: wtMa.pressed ? 0.97 : 1
+    scale: Atelier.zoom(wtMa.pressed ? 0.97 : 1)
     Behavior on color { CAnim {} }
     Behavior on scale { Anim { type: "fastSpatial" } }
 

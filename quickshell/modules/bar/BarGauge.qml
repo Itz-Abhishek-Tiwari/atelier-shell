@@ -96,7 +96,7 @@ Item {
             text: g.icon
             font.family: Atelier.font; font.pixelSize: g.size
             color: g.tint
-            scale: gma.pressed ? 0.85 : 1
+            scale: Atelier.zoom(gma.pressed ? 0.85 : 1)
             Behavior on scale { Anim { type: "fastSpatial" } }
         }
         Rectangle {
@@ -138,7 +138,7 @@ Item {
                 anchors.fill: parent
                 radius: Atelier.radiusMd
                 color: Atelier.selected
-                scale: logoMa.pressed ? 0.9 : logoMa.containsMouse ? 1.06 : 1
+                scale: Atelier.zoom(logoMa.pressed ? 0.9 : logoMa.containsMouse ? 1.06 : 1)
                 Behavior on scale { Anim { type: "fastSpatial" } }
                 Text { anchors.centerIn: parent; text: "󰣇"; font.family: Atelier.font; font.pixelSize: 15; color: Atelier.onSelected }
             }

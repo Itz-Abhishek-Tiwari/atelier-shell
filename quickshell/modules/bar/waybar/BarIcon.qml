@@ -46,7 +46,7 @@ ActionSurface {
         font.family: Atelier.font
         font.pixelSize: bi.size
         color: bi.iconColor
-        scale: biMa.pressed ? 0.85 : (biMa.containsMouse ? 1.15 : 1)
+        scale: Atelier.zoom(biMa.pressed ? 0.85 : (biMa.containsMouse ? 1.15 : 1))
         Behavior on scale { Anim { type: "fastSpatial" } }
     }
     MouseArea {

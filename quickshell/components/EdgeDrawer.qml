@@ -44,6 +44,7 @@ Item {
         }
     }
 
+    readonly property string style: Settings.motion.drawers
     readonly property bool horizontal: edge === "top" || edge === "bottom"
     readonly property real depthFull: horizontal ? bodyHeight : bodyWidth
     readonly property real lengthBody: horizontal ? bodyWidth : bodyHeight
@@ -109,9 +110,12 @@ Item {
         height: root.horizontal ? root.height + 40 : root.height + 80
 
         // Everything that moves: slides out from the frame edge by (1 - progress) * depth.
+        // Settings → Animations → Drawers: slide (all the way out), fade (a short slide while it
+        // fades in) or rise (slides, and the contents trail in after the glass)
         Item {
             id: sheet
-            readonly property real slide: (1 - Math.min(1, root.progress)) * root.depthFull
+            readonly property real slide: (1 - Math.min(1, root.progress)) * root.depthFull * (root.style === "fade" ? 0.3 : 1)
+            opacity: root.style === "fade" ? Math.min(1, root.progress * 1.6) : 1
             x: root.edge === "left" ? -slide : root.edge === "right" ? slide : 0
             y: root.edge === "top" ? -slide : root.edge === "bottom" ? slide : 0
             width: window.width
@@ -234,7 +238,14 @@ Item {
                     height: root.bodyHeight
                     // content arrives slightly after the sheet, so the glass leads and the
                     // contents settle in behind it
-                    opacity: Math.max(0, Math.min(1, (root.progress - 0.2) / 0.6))
+                    readonly property real arrive: Math.max(0, Math.min(1, (root.progress - 0.2) / 0.6))
+                    opacity: arrive
+                    // rise: the contents lag 28px behind the glass toward the frame, then catch up
+                    readonly property real lag: root.style === "rise" ? (1 - arrive) * 28 : 0
+                    transform: Translate {
+                        x: root.edge === "left" ? -contentHolder.lag : root.edge === "right" ? contentHolder.lag : 0
+                        y: root.edge === "top" ? -contentHolder.lag : root.edge === "bottom" ? contentHolder.lag : 0
+                    }
                 }
             }
         }

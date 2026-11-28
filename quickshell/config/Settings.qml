@@ -244,6 +244,9 @@ Singleton {
                 property string feel: "bouncy"          // bouncy (M3 expressive, one soft overshoot) | smooth (no overshoot)
                 property string notifications: "slide"  // pop-ups arrive: slide | fade | none
                 property bool loginIntro: true          // the desktop fades in out of black after you sign in
+                property string drawers: "slide"        // drawers open: slide | fade (short slide + fade) | rise (contents trail in)
+                property string workspaces: "slide"     // bar's workspace indicator: slide | stretch | fade
+                property bool press: true               // buttons shrink when pressed and grow on hover
             }
 
             property JsonObject windows: JsonObject {   // Hyprland

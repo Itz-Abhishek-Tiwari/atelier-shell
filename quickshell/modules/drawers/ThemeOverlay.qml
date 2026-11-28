@@ -553,7 +553,7 @@ Item {
                         border.width: 1
                         border.color: inUse ? Qt.alpha(Atelier.green, 0.4) : Qt.alpha(Atelier.accent, 0.5)
                         Behavior on color { CAnim {} }
-                        scale: applyMa.pressed && !inUse ? 0.95 : 1
+                        scale: Atelier.zoom(applyMa.pressed && !inUse ? 0.95 : 1)
                         Behavior on scale { Anim { type: "fastSpatial" } }
                         Row {
                             id: applyRow

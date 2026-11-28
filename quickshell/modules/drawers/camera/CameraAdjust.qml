@@ -81,7 +81,7 @@ Rectangle {
                     width: 16; height: 16; radius: Atelier.radiusSm; color: "white"
                     anchors.verticalCenter: parent.verticalCenter
                     x: (parent.width - width) * brTrack.frac
-                    scale: brMa.pressed ? 1.2 : 1
+                    scale: Atelier.zoom(brMa.pressed ? 1.2 : 1)
                     Behavior on scale { Anim { type: "fastSpatial" } }
                 }
                 MouseArea {

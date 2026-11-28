@@ -6,7 +6,7 @@ import qs.config
 import qs.services
 
 // Settings → Animations: every motion setting in one place.
-//   Shell     Settings.motion (on/off, feel, pop-ups, login intro) + general.animSpeed
+//   Shell     Settings.motion (on/off, feel, drawers, press, workspaces, pop-ups, login intro) + general.animSpeed
 //   Windows   Settings.windows.animations / animSpeed / animWindows / animWorkspaces, applied by
 //             Hyprland (hypr/atelier-mode.lua M.normal_motion, Normal mode only)
 //   Wallpaper Settings.appearance.wall* (modules/background/Background.qml)
@@ -42,6 +42,25 @@ ColumnLayout {
                                                                      : "Things arrive with one soft overshoot, then settle"
             options: [{ id: "bouncy", label: "Bouncy" }, { id: "smooth", label: "Smooth" }]
             value: Settings.motion.feel === "smooth" ? "smooth" : "bouncy"; onPicked: (id) => Settings.motion.feel = id }
+        SettingChoice { visible: Settings.motion.shell
+            label: "Drawers open"
+            description: ({ slide: "The panel slides all the way out of the frame", fade: "A short slide while the panel fades in",
+                            rise: "The panel slides out and its contents follow a moment later" })[Settings.motion.drawers] || ""
+            options: [{ id: "slide", label: "Slide" }, { id: "fade", label: "Fade" }, { id: "rise", label: "Rise" }]
+            value: Settings.motion.drawers; onPicked: (id) => Settings.motion.drawers = id }
+        SettingSwitch { visible: Settings.motion.shell
+            label: "Buttons squish"; description: "Buttons shrink a little when pressed and grow on hover. Off: only their colour changes"
+            checked: Settings.motion.press; onToggled: (v) => Settings.motion.press = v }
+    }
+
+    SettingCard {
+        title: "Bar"; icon: "󰕮"; tint: Atelier.teal
+        visible: Settings.motion.shell
+        SettingChoice { label: "Workspace indicator"; tint: Atelier.teal
+            description: ({ slide: "Glides to the workspace you switch to", stretch: "Stretches toward the new workspace, then pulls its tail in",
+                            fade: "Jumps there and fades in" })[Settings.motion.workspaces] || ""
+            options: [{ id: "slide", label: "Slide" }, { id: "stretch", label: "Stretch" }, { id: "fade", label: "Fade" }]
+            value: Settings.motion.workspaces; onPicked: (id) => Settings.motion.workspaces = id }
     }
 
     SettingCard {

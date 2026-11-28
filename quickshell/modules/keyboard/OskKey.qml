@@ -22,7 +22,7 @@ Rectangle {
     StateLayer { mouseArea: ma }
     border.width: 1
     border.color: active ? Qt.alpha(tint, 0.7) : Atelier.outline
-    scale: ma.pressed ? 0.94 : 1
+    scale: Atelier.zoom(ma.pressed ? 0.94 : 1)
     Behavior on color { CAnim {} }
     Behavior on scale { Anim { type: "fastSpatial" } }
 

@@ -91,7 +91,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 96 * p.u; height: 96 * p.u; radius: width / 2
                 color: shelf.parent.hot
-                scale: unlockMa.pressed ? 0.92 : unlockMa.containsMouse ? 1.05 : 1
+                scale: Atelier.zoom(unlockMa.pressed ? 0.92 : unlockMa.containsMouse ? 1.05 : 1)
                 Behavior on scale { Anim { type: "fastSpatial" } }
                 Text { anchors.centerIn: parent; text: "󰌾"; font.family: Atelier.font; font.pixelSize: 40 * p.u; color: "white" }
                 MouseArea { id: unlockMa; anchors.fill: parent; enabled: !p.thumb; hoverEnabled: true; cursorShape: Qt.PointingHandCursor

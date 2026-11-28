@@ -393,7 +393,7 @@ Item {
             height: width
             anchors.bottom: parent.bottom
             anchors.bottomMargin: -sl.lift
-            scale: ma.pressed ? 0.9 : 1
+            scale: Atelier.zoom(ma.pressed ? 0.9 : 1)
             Behavior on scale { Anim { type: "fastSpatial" } }
 
             IconImage {

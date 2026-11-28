@@ -70,7 +70,7 @@ Item {
             font.family: Atelier.font
             font.pixelSize: Atelier.iconMd
             color: c.tint
-            scale: ma.pressed ? 0.85 : ma.containsMouse ? 1.1 : 1
+            scale: Atelier.zoom(ma.pressed ? 0.85 : ma.containsMouse ? 1.1 : 1)
             Behavior on scale { Anim { type: "fastSpatial" } }
         }
         Text {
