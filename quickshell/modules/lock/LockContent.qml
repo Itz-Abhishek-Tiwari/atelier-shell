@@ -121,7 +121,7 @@ Item {
         id: coverBg
         anchors.fill: parent
         visible: false
-        source: c.player && c.player.isPlaying ? (c.player.trackArtUrl || "") : ""
+        source: Settings.lock.coverGlow && c.player && c.player.isPlaying ? (c.player.trackArtUrl || "") : ""
         sourceSize: Qt.size(64, 64)
         fillMode: Image.PreserveAspectCrop
         asynchronous: true

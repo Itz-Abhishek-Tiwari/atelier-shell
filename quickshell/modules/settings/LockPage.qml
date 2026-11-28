@@ -28,6 +28,8 @@ ColumnLayout {
         }
         SettingSwitch { label: "Show notifications"; description: "App name and title only, never the message text"
             checked: Settings.notifications.lockShowCount; onToggled: (v) => Settings.notifications.lockShowCount = v }
+        SettingSwitch { label: "Song cover glow"; description: "While music plays, its cover tints the background. Every style, and the login screen"
+            checked: Settings.lock.coverGlow; onToggled: (v) => Settings.lock.coverGlow = v }
         SettingChoice { label: "Clock"; description: Settings.lock.clock === "system" ? "Follows Appearance → 24-hour clock (now " + (Atelier.clock24 ? "24" : "12") + "-hour)" : "For every built-in style"
             options: [{ id: "system", label: "System" }, { id: "12", label: "12-hour" }, { id: "24", label: "24-hour" }]
             value: Settings.lock.clock; onPicked: (id) => Settings.lock.clock = id }

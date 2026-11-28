@@ -357,6 +357,7 @@ Singleton {
                 // cupertino, hyper, harmony, oxygen, material, dot, terminal, analog, aurora, poster, flip, split, hud
                 property string theme: "atelier"
                 property string clock: "system"             // system (General → 24-hour clock) | 12 | 24, for every built-in style
+                property bool coverGlow: true               // the playing song's cover tints the background, every style
             }
 
             // the phone-inspired lock styles (modules/lock/PhoneLock.qml), each one's own options

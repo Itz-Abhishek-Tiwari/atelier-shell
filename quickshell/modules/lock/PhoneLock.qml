@@ -154,7 +154,7 @@ Item {
         id: coverBg
         anchors.fill: parent
         visible: false
-        source: !p.thumb && p.player && p.player.isPlaying ? (p.player.trackArtUrl || "") : ""
+        source: Settings.lock.coverGlow && !p.thumb && p.player && p.player.isPlaying ? (p.player.trackArtUrl || "") : ""
         sourceSize: Qt.size(64, 64)
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
