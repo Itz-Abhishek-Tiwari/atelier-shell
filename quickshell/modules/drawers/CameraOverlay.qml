@@ -25,8 +25,9 @@ import "camera"
 Item {
     id: camRoot
     readonly property var _cameraOverlayP: camRoot    // handed to the files in camera/
-    // reached by the files in camera/
-    readonly property var camWin: win
+    // reached by the files in camera/; `win` sits inside the Loader's Component, which the
+    // root can't see, so win sets this itself when it is created
+    property var camWin: null
     visible: false
     anchors.fill: parent    // fills the shared DrawerHost window
 
@@ -97,6 +98,7 @@ Item {
             sourceComponent: Component {
                 Item {
                     id: win
+                    Component.onDestruction: if (camRoot.camWin === win) camRoot.camWin = null
                     readonly property var _devices: devices
                     readonly property var _camera: camera
                     readonly property var _recorder: recorder
@@ -367,7 +369,7 @@ Item {
 
                     // ── keys ──
                     focus: true
-                    Component.onCompleted: forceActiveFocus()
+                    Component.onCompleted: { camRoot.camWin = win; forceActiveFocus(); }
                     Keys.onPressed: (e) => {
                         if (e.isAutoRepeat && !(e.key === Qt.Key_Left || e.key === Qt.Key_Right)) return;
                         if (camRoot.fresh()) return;   // the opening shortcut may still be held
