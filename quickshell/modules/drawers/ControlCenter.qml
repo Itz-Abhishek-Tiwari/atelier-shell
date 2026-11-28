@@ -146,15 +146,40 @@ Item {
     readonly property var layouts: ["list", "tiles", "icons", "cards", "bento", "chips", "sections"]
     readonly property string layoutName: layouts.indexOf(Settings.controlCenter.layout) >= 0
         ? Settings.controlCenter.layout : "list"
+    // Each layout restyles the whole drawer, not only the switches:
+    //   header   full (big clock) | compact (one line)   — unless Settings picks one ("auto" = this)
+    //   weather  full (with the forecast) | slim (now only)
+    //   cards    card (bordered) | flat (no box, sits on the glass)
+    //   mode     tiles | icons | chips | segment
+    //   shortcuts squares | round | chips | rows
+    readonly property var looks: ({
+        list:     { header: "compact", weather: "slim", cards: "flat", mode: "segment", shortcuts: "rows" },
+        tiles:    { header: "full",    weather: "full", cards: "card", mode: "tiles",   shortcuts: "squares" },
+        icons:    { header: "compact", weather: "slim", cards: "card", mode: "icons",   shortcuts: "round" },
+        cards:    { header: "full",    weather: "full", cards: "card", mode: "chips",   shortcuts: "chips" },
+        bento:    { header: "full",    weather: "full", cards: "card", mode: "tiles",   shortcuts: "squares" },
+        chips:    { header: "compact", weather: "slim", cards: "flat", mode: "chips",   shortcuts: "chips" },
+        sections: { header: "full",    weather: "full", cards: "card", mode: "segment", shortcuts: "rows" }
+    })
+    readonly property var look: looks[layoutName] || looks.tiles
+    readonly property bool compactHeader: Settings.controlCenter.header === "compact"
+        || (Settings.controlCenter.header !== "full" && look.header === "compact")
+    readonly property bool flatCards: look.cards === "flat"
+    function runShortcut(s) {
+        if (s.cmd) { Quickshell.execDetached(["sh", "-c", s.cmd]); root.close(); }
+        else root.requestOverlay(s.id);
+    }
     function cycleLayout() {
         Settings.controlCenter.layout = layouts[(layouts.indexOf(layoutName) + 1) % layouts.length];
     }
     property string hint: ""                 // the hovered switch's status (icons / tiles)
     // "On" for tiles, icon buttons and chips: a soft tonal wash of the accent (or red for
     // recording) with the glyph in that colour, not a solid saturated fill (too loud)
-    function tone(red, hovered) { return Qt.alpha(red ? Atelier.red : Atelier.accent, (Atelier.isLight ? 0.15 : 0.22) + (hovered ? 0.06 : 0)); }
-    function toneInk(red) { return red ? Atelier.red : Atelier.accent; }
-    function toneEdge(red) { return Qt.alpha(red ? Atelier.red : Atelier.accent, 0.35); }
+    // "On" is a solid fill with its matching ink (Atelier.fill keeps 4.5:1 contrast), so it reads
+    // clearly in every theme: a faint accent tint vanished in muted themes (Kanagawa Dragon, Nord).
+    function tone(red, hovered) { const f = red ? Atelier.fill(Atelier.red) : Atelier.accentFill; return hovered ? Qt.lighter(f, 1.12) : f; }
+    function toneInk(red) { return Atelier.onFill; }
+    function toneEdge(red) { return tone(red, false); }
 
     // every shortcut the user can pick (Settings → Appearance → Control center)
     readonly property var allShortcuts: [
@@ -199,7 +224,7 @@ Item {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 6
-                readonly property bool compact: Settings.controlCenter.header === "compact"
+                readonly property bool compact: root.compactHeader
 
                 RowLayout {
                     Layout.fillWidth: true
@@ -337,9 +362,9 @@ Item {
                 Layout.fillWidth: true
                 implicitHeight: wxCol.implicitHeight + 24
                 radius: Atelier.radiusMd
-                color: Atelier.container
+                color: root.flatCards ? "transparent" : Atelier.container
                 StateLayer { mouseArea: wxMa }
-                border.width: 1
+                border.width: root.flatCards ? 0 : 1
                 border.color: Atelier.outline
                 Behavior on color { CAnim {} }
                 readonly property var w: Weather.w
@@ -372,6 +397,7 @@ Item {
                         }
                     }
                     RowLayout {
+                        visible: root.look.weather === "full"      // slim: now only, no forecast
                         Layout.fillWidth: true
                         spacing: Atelier.space2
                         Repeater {
@@ -406,9 +432,9 @@ Item {
                 Layout.fillWidth: true
                 implicitHeight: 54
                 radius: Atelier.radiusMd
-                color: Atelier.container
+                color: root.flatCards ? "transparent" : Atelier.container
                 StateLayer { mouseArea: phMa }
-                border.width: 1
+                border.width: root.flatCards ? 0 : 1
                 border.color: Atelier.outline
                 Behavior on color { CAnim {} }
                 readonly property real pct: IPhone.battery
@@ -463,9 +489,9 @@ Item {
                 Layout.fillWidth: true
                 implicitHeight: 54
                 radius: Atelier.radiusMd
-                color: Atelier.container
+                color: root.flatCards ? "transparent" : Atelier.container
                 StateLayer { mouseArea: upMa }
-                border.width: 1
+                border.width: root.flatCards ? 0 : 1
                 border.color: Atelier.outline
                 Behavior on color { CAnim {} }
                 MouseArea { id: upMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -497,7 +523,7 @@ Item {
                         color: root.tone(false, upMa.containsMouse)
                         border.width: 1; border.color: root.toneEdge(false)
                         Text { id: upTxt; anchors.centerIn: parent; text: "Update"
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: Atelier.accent }
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: Atelier.onFill }
                     }
                 }
             }
@@ -511,9 +537,9 @@ Item {
                     Layout.fillWidth: true
                     implicitHeight: 54
                     radius: Atelier.radiusMd
-                    color: Atelier.container
+                    color: root.flatCards ? "transparent" : Atelier.container
                     StateLayer { mouseArea: drvMa }
-                    border.width: 1
+                    border.width: root.flatCards ? 0 : 1
                     border.color: Atelier.outline
                     Behavior on color { CAnim {} }
                     MouseArea { id: drvMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -601,61 +627,99 @@ Item {
                     }
                 }
                 // one tile per mode: glyph over a short name, the active one tinted in its own colour
-                Row {
-                    id: seg
+                // the picker follows the layout's look: tiles | icons | chips | segment
+                // segment: one bordered track holding the options; the other looks have no track
+                Rectangle {
                     Layout.fillWidth: true
-                    spacing: 6
-                    readonly property real cell: (width - spacing * (Perf.info.length - 1)) / Perf.info.length
-                    Repeater {
-                        model: Perf.info
-                        Rectangle {
-                            id: tile
-                            required property var modelData
-                            readonly property bool on: Perf.mode === modelData.id
-                            width: seg.cell; height: 60
-                            radius: Atelier.radiusMd
-                            // the same "on" look as every other tile (accent tone), not the mode's own colour
-                            color: on ? root.tone(false, tileMa.containsMouse) : Atelier.container
-                            StateLayer { mouseArea: tileMa }
-                            border.width: 1
-                            border.color: on ? root.toneEdge(false) : Atelier.outline
-                            scale: tileMa.pressed ? 0.95 : 1
-                            Behavior on color { CAnim {} }
-                            Behavior on scale { Anim { type: "fastSpatial" } }
-                            Column {
-                                anchors.centerIn: parent
-                                spacing: 3
-                                Text { anchors.horizontalCenter: parent.horizontalCenter; text: tile.modelData.icon
+                    implicitHeight: seg.height + 2 * seg.y
+                    radius: Atelier.radiusMd
+                    color: seg.kind === "segment" ? Atelier.container : "transparent"
+                    border.width: seg.kind === "segment" ? 1 : 0
+                    border.color: Atelier.outline
+                    Row {
+                        id: seg
+                        readonly property string kind: root.look.mode
+                        x: kind === "segment" ? 3 : 0
+                        y: kind === "segment" ? 3 : 0
+                        width: parent.width - 2 * x
+                        spacing: kind === "segment" ? 2 : 6
+                        readonly property real cell: (width - spacing * (Perf.info.length - 1)) / Perf.info.length
+                        Repeater {
+                            model: Perf.info
+                            Rectangle {
+                                id: tile
+                                required property var modelData
+                                readonly property bool on: Perf.mode === modelData.id
+                                width: seg.cell
+                                height: seg.kind === "tiles" ? 60 : seg.kind === "icons" ? 42 : seg.kind === "chips" ? 34 : 30
+                                radius: seg.kind === "segment" ? Math.max(2, Atelier.radiusMd - 3) : Atelier.radiusMd
+                                // the same "on" look as every other tile (accent tone), not the mode's own colour
+                                color: on ? root.tone(false, tileMa.containsMouse) : seg.kind === "segment" ? "transparent" : Atelier.container
+                                StateLayer { mouseArea: tileMa }
+                                border.width: seg.kind === "segment" ? 0 : 1
+                                border.color: on ? root.toneEdge(false) : Atelier.outline
+                                scale: tileMa.pressed ? 0.95 : 1
+                                Behavior on color { CAnim {} }
+                                Behavior on scale { Anim { type: "fastSpatial" } }
+                                // tiles: glyph over the name · icons: the glyph only · chips: glyph + name in a line ·
+                                // segment: the name only
+                                Row {
+                                    visible: seg.kind === "chips" || seg.kind === "segment"
+                                    anchors.centerIn: parent
+                                    spacing: 6
+                                    Text { visible: seg.kind === "chips"; anchors.verticalCenter: parent.verticalCenter; text: tile.modelData.icon
+                                           font.family: Atelier.font; font.pixelSize: Atelier.iconSm; color: tile.on ? root.toneInk(false) : Atelier.subtext }
+                                    Text { anchors.verticalCenter: parent.verticalCenter; text: tile.modelData.short
+                                           font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: tile.on ? Font.DemiBold : Font.Medium
+                                           color: tile.on ? Atelier.onFill : Atelier.subtext }
+                                }
+                                Text {
+                                    visible: seg.kind === "icons"
+                                    anchors.centerIn: parent
+                                    text: tile.modelData.icon
                                     font.family: Atelier.font; font.pixelSize: Atelier.iconMd
                                     color: tile.on ? root.toneInk(false) : Atelier.subtext
-                                    Behavior on color { CAnim {} } }
-                                Text { anchors.horizontalCenter: parent.horizontalCenter; text: tile.modelData.short
-                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
-                                    font.weight: tile.on ? Font.DemiBold : Font.Medium
-                                    color: tile.on ? Atelier.text : Atelier.subtext }
+                                }
+                                Column {
+                                    visible: seg.kind === "tiles"
+                                    anchors.centerIn: parent
+                                    spacing: 3
+                                    Text { anchors.horizontalCenter: parent.horizontalCenter; text: tile.modelData.icon
+                                        font.family: Atelier.font; font.pixelSize: Atelier.iconMd
+                                        color: tile.on ? root.toneInk(false) : Atelier.subtext
+                                        Behavior on color { CAnim {} } }
+                                    Text { anchors.horizontalCenter: parent.horizontalCenter; text: tile.modelData.short
+                                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
+                                        font.weight: tile.on ? Font.DemiBold : Font.Medium
+                                        color: tile.on ? Atelier.onFill : Atelier.subtext }
+                                }
+                                MouseArea { id: tileMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                                    onClicked: Perf.set(tile.modelData.id)
+                                    // icons show no name: say it in the status line
+                                    onContainsMouseChanged: if (seg.kind === "icons") root.hint = containsMouse ? tile.modelData.short + " mode" : "" }
                             }
-                            MouseArea { id: tileMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                                onClicked: Perf.set(tile.modelData.id) }
                         }
                     }
                 }
             }
 
             // ── Shortcuts: the ones picked in Settings (up to five) ───────────────
+            // squares: icon box over a word · round: icon only · chips / rows: below
             Row {
                 id: shortcutRow
-                visible: root.shortcuts.length > 0
+                visible: root.shortcuts.length > 0 && (root.look.shortcuts === "squares" || root.look.shortcuts === "round")
                 Layout.fillWidth: true
                 Repeater {
                     model: root.shortcuts
                     Item {
                         required property var modelData
                         width: shortcutRow.width / Math.max(4, root.shortcuts.length)
-                        height: 62
+                        height: root.look.shortcuts === "round" ? 44 : 62
                         Rectangle {
                             id: scBtn
                             anchors.horizontalCenter: parent.horizontalCenter
-                            width: 42; height: 42; radius: Atelier.radiusMd
+                            width: 42; height: 42
+                            radius: root.look.shortcuts === "round" ? Math.min(21, Atelier.radiusLg) : Atelier.radiusMd
                             color: Atelier.container
                             StateLayer { mouseArea: scMa }
                             scale: scMa.pressed ? 0.92 : 1
@@ -671,6 +735,7 @@ Item {
                             }
                         }
                         Text {
+                            visible: root.look.shortcuts === "squares"
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.top: scBtn.bottom; anchors.topMargin: 5
                             text: modelData.label
@@ -679,7 +744,42 @@ Item {
                             color: Atelier.subtext
                         }
                         MouseArea { id: scMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                            onClicked: modelData.cmd ? (Quickshell.execDetached(["sh", "-c", modelData.cmd]), root.close()) : root.requestOverlay(modelData.id) }
+                            onClicked: root.runShortcut(modelData)
+                            onContainsMouseChanged: if (root.look.shortcuts === "round") root.hint = containsMouse ? modelData.label : "" }
+                    }
+                }
+            }
+            // chips (icon + word, wrapping) and rows (two columns of icon + name)
+            GridLayout {
+                visible: root.shortcuts.length > 0 && (root.look.shortcuts === "chips" || root.look.shortcuts === "rows")
+                Layout.fillWidth: true
+                columns: root.look.shortcuts === "rows" ? 2 : Math.min(root.shortcuts.length, 3)
+                rowSpacing: Atelier.space2
+                columnSpacing: Atelier.space2
+                Repeater {
+                    model: root.shortcuts
+                    Rectangle {
+                        id: scItem
+                        required property var modelData
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: 1
+                        implicitHeight: root.look.shortcuts === "rows" ? 38 : 32
+                        radius: Atelier.radiusSm
+                        color: scItemMa.containsMouse ? Atelier.containerHigh : root.flatCards ? "transparent" : Atelier.container
+                        border.width: root.flatCards ? 0 : 1
+                        border.color: Atelier.outline
+                        Behavior on color { CAnim {} }
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: Atelier.space3; anchors.rightMargin: Atelier.space3
+                            spacing: Atelier.space2
+                            Text { text: scItem.modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.iconSm
+                                   color: scItemMa.containsMouse ? Atelier.text : Atelier.subtext }
+                            Text { Layout.fillWidth: true; text: scItem.modelData.label; elide: Text.ElideRight
+                                   font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.text }
+                        }
+                        MouseArea { id: scItemMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                                    onClicked: root.runShortcut(scItem.modelData) }
                     }
                 }
             }

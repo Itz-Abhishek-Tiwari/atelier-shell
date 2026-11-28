@@ -20,6 +20,7 @@ Item {
     readonly property Item clockItem: clock
     readonly property Item wifiItem: wifi
     readonly property Item btItem: bt
+    readonly property Item gitItem: gitCell
 
     readonly property bool v: bar.vertical
     readonly property int thick: Atelier.barWidth                 // the bar's cross size
@@ -45,7 +46,7 @@ Item {
         signal clicked()
         color: "transparent"
         radius: Atelier.radiusSm
-        accessibleLabel: hoverName === "wifi" ? "Wi-Fi" : hoverName === "bluetooth" ? "Bluetooth" : ""
+        accessibleLabel: hoverName === "wifi" ? "Wi-Fi" : hoverName === "bluetooth" ? "Bluetooth" : hoverName === "git" ? "Git" : ""
         actionable: accessibleLabel !== ""
         onActivated: clicked()
         Layout.alignment: Qt.AlignCenter
@@ -198,6 +199,7 @@ Item {
         // git: dot-free, the branch icon tinted by state, the change count as a badge
         Cell {
             id: gitCell
+            hoverName: "git"
             visible: Settings.bar.showGit && GitStatus.active
             icon: "󰊢"
             badge: GitStatus.dirty > 0 ? (GitStatus.dirty > 99 ? "99+" : String(GitStatus.dirty)) : ""

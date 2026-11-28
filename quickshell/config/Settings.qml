@@ -192,7 +192,7 @@ Singleton {
 
             property JsonObject controlCenter: JsonObject {   // modules/drawers/ControlCenter.qml
                 property string layout: "list"          // list | tiles | icons | cards
-                property string header: "full"          // full (big clock) | compact (one line)
+                property string header: "auto"          // auto (the layout decides) | full (big clock) | compact (one line)
                 property var shortcuts: ["screenshot", "wallpaper", "theme", "keyboard", "keybinds"]
                 property int notifLimit: 4              // notifications shown before "Show N more"
             }

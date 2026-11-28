@@ -37,7 +37,7 @@ Item {
     signal openMedia()
 
     // ── Open on hover (Settings → Bar → Behaviour) ──────────────────────────
-    // hoverTarget: which hover-capable item the pointer is on ("wifi" | "bluetooth" | "calendar" | "").
+    // hoverTarget: which hover-capable item the pointer is on ("wifi" | "bluetooth" | "calendar" | "git" | "").
     // After a short dwell the shell opens that drawer (hoverOpen). shell.qml keeps a hover-opened
     // drawer open while the pointer is on it or on its icon (hoverTarget), Caelestia-style.
     property string hoverTarget: ""
@@ -56,8 +56,8 @@ Item {
     // spans ALONG the bar of the hover icons, for the drawer window (DrawerHost.barZones)
     function zones() {
         const out = [];
-        const list = bar.alt && bar.altItem ? [["calendar", bar.altItem.clockItem], ["wifi", bar.altItem.wifiItem], ["bluetooth", bar.altItem.btItem]]
-                                           : [["calendar", clockPill], ["wifi", wifiIcon], ["bluetooth", btIcon]];
+        const list = bar.alt && bar.altItem ? [["calendar", bar.altItem.clockItem], ["wifi", bar.altItem.wifiItem], ["bluetooth", bar.altItem.btItem], ["git", bar.altItem.gitItem]]
+                                           : [["calendar", clockPill], ["wifi", wifiIcon], ["bluetooth", btIcon], ["git", gitPill]];
         for (const [name, item] of list) {
             if (!item || !item.visible) continue;
             const p = item.mapToItem(null, 0, 0);
@@ -455,6 +455,7 @@ Item {
             pad: 8
             gap: bar.vertical ? 4 : 7
             onClicked: bar.openGit(bar.centerOf(gitPill))      // the Git drawer
+            hoverName: "git"                                    // …or hover it (Settings → Bar → open on hover)
             readonly property color tint: GitStatus.dirty > 0 ? Atelier.peach : Atelier.green
             readonly property int fs: bar.vertical ? 11 : Atelier.fsSm
             color: Qt.alpha(tint, 0.16)

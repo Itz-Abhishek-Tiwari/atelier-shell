@@ -31,8 +31,8 @@ ColumnLayout {
             options: [{ id: "list", label: "List" }, { id: "tiles", label: "Tiles" }, { id: "icons", label: "Icons" }, { id: "cards", label: "Cards" },
                       { id: "bento", label: "Bento" }, { id: "chips", label: "Chips" }, { id: "sections", label: "Sections" }]
             value: Settings.controlCenter.layout; onPicked: (id) => Settings.controlCenter.layout = id }
-        SettingChoice { label: "Header"; description: "Big clock with the date, or one compact line"; tint: Atelier.lavender
-            options: [{ id: "full", label: "Big clock" }, { id: "compact", label: "Compact" }]
+        SettingChoice { label: "Header"; description: "Big clock with the date, or one compact line. Match layout: each layout picks"; tint: Atelier.lavender
+            options: [{ id: "auto", label: "Match layout" }, { id: "full", label: "Big clock" }, { id: "compact", label: "Compact" }]
             value: Settings.controlCenter.header; onPicked: (id) => Settings.controlCenter.header = id }
         SettingSlider { label: "Notifications shown"; description: "The rest behind \"Show more\""; from: 1; to: 10; step: 1; tint: Atelier.lavender
             value: Settings.controlCenter.notifLimit; onMoved: (v) => Settings.controlCenter.notifLimit = Math.round(v) }

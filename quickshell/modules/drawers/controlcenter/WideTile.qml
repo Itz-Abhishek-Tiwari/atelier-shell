@@ -44,9 +44,9 @@ ActionSurface {
         spacing: 10
         Rectangle {
             implicitWidth: 32; implicitHeight: 32; radius: Atelier.radiusLg
-            color: wt.on ? root.tone(false, true) : Atelier.containerHigh
+            color: wt.on ? Qt.alpha(Atelier.onFill, 0.16) : Atelier.containerHigh
             Text { anchors.centerIn: parent; text: wt.d.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsXl
-                color: wt.on ? Atelier.accent : Atelier.text }
+                color: wt.on ? Atelier.onFill : Atelier.text }
         }
         ColumnLayout {
             Layout.fillWidth: true
@@ -54,21 +54,21 @@ ActionSurface {
             spacing: 0
             Text { Layout.fillWidth: true; text: wt.d.label; elide: Text.ElideRight
                 font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold
-                color: Atelier.text }
+                color: wt.on ? Atelier.onFill : Atelier.text }
             Text { Layout.fillWidth: true; text: wt.d.sub; elide: Text.ElideRight
                 font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
-                color: Atelier.subtext }
+                color: wt.on ? Qt.alpha(Atelier.onFill, 0.75) : Atelier.subtext }
         }
         ActionSurface {
             id: detailsButton
             accessibleLabel: wt.d.label + " details"
             onActivated: root.details(wt.tid)
-            implicitWidth: 26; implicitHeight: 26; radius: 13
+            implicitWidth: 26; implicitHeight: 26; radius: Math.min(13, Atelier.radiusSm)
             color: "transparent"
             Behavior on color { CAnim {} }
             StateLayer { mouseArea: detMa }
             Text { anchors.centerIn: parent; text: "󰅂"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg
-                color: wt.on ? Atelier.accent : Atelier.subtext }
+                color: wt.on ? Atelier.onFill : Atelier.subtext }
             MouseArea { id: detMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: detailsButton.activated() }
         }
     }

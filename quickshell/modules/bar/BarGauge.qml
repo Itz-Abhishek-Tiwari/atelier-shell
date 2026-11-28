@@ -25,6 +25,7 @@ Item {
     readonly property Item clockItem: clock
     readonly property Item wifiItem: wifi
     readonly property Item btItem: bt
+    readonly property Item gitItem: gitBox
 
     readonly property bool v: bar.vertical
     readonly property int cell: Math.max(26, Atelier.barWidth - 14)   // one square slot
@@ -300,7 +301,7 @@ Item {
 
         // git: branch icon tinted by state + the change count
         Item {
-            id: gitItem
+            id: gitBox
             visible: Settings.bar.showGit && GitStatus.active
             Layout.alignment: Qt.AlignCenter
             implicitWidth: root.v ? root.cell : gitCol.implicitWidth + 8
@@ -317,7 +318,9 @@ Item {
                 Text { visible: GitStatus.dirty > 0; text: GitStatus.dirty > 99 ? "99+" : GitStatus.dirty
                        font.family: Atelier.font; font.pixelSize: Atelier.fsMicro; font.bold: true; color: Atelier.subtext }
             }
-            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: bar.openGit(bar.centerOf(gitItem)) }   // the Git drawer
+            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; hoverEnabled: true
+                onClicked: bar.openGit(bar.centerOf(gitBox))                              // the Git drawer
+                onContainsMouseChanged: bar.setHover("git", gitBox, containsMouse) }      // …or hover it
         }
 
         // recording: red dot + time, click to stop

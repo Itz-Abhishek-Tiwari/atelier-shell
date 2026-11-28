@@ -28,12 +28,13 @@ ActionSurface {
     implicitWidth: 36
     implicitHeight: 20
     radius: Atelier.radiusSm
-    color: on ? (warn ? Atelier.fill(Atelier.peach) : Atelier.accentFill) : Atelier.containerHigh
+    color: on ? Atelier.accentFill : Atelier.containerHigh     // "needs attention" is the row's dot, not an orange track
     border.width: on ? 0 : 1
     border.color: Atelier.outline
     Behavior on color { CAnim {} }
     Rectangle {
-        width: 14; height: 14; radius: 7
+        width: 14; height: 14
+        radius: Math.min(7, Math.max(2, ps.radius - 2))     // follows the track's corners (round only when it is)
         y: 3
         x: ps.on ? parent.width - width - 3 : 3
         color: ps.on ? Atelier.onFill : Atelier.subtext

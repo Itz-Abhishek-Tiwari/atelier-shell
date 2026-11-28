@@ -44,7 +44,7 @@ ActionSurface {
             color: qt.on ? root.toneInk(qt.d.red) : (qt.d.warn ? Atelier.peach : Atelier.text) }
         Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: qt.d.short; elide: Text.ElideRight
             font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.Medium
-            color: qt.on ? Atelier.text : Atelier.subtext }
+            color: qt.on ? Atelier.onFill : Atelier.subtext }
     }
     WarnDot { root: _quickTileP; visible: qt.d.warn }
     MouseArea {
