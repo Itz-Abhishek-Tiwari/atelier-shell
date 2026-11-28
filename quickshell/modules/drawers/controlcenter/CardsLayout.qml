@@ -54,7 +54,7 @@ RowLayout {
                             color: parent.parent.d.on ? root.tone(false, false) : Atelier.containerHigh
                             Behavior on color { CAnim {} }
                             Text { anchors.centerIn: parent; text: parent.parent.parent.d.icon; font.family: Atelier.font; font.pixelSize: Atelier.iconSm
-                                color: parent.parent.parent.d.on ? Atelier.onFill : Atelier.subtext }
+                                color: parent.parent.parent.d.on ? root.toneInk(false) : Atelier.subtext }
                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.act(parent.parent.parent.modelData) }
                         }
                         ColumnLayout {
@@ -97,7 +97,7 @@ RowLayout {
                     Text { anchors.verticalCenter: parent.verticalCenter; text: parent.parent.d.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg
                         color: parent.parent.d.on ? root.toneInk(parent.parent.d.red) : parent.parent.d.warn ? Atelier.peach : Atelier.subtext }
                     Text { anchors.verticalCenter: parent.verticalCenter; text: parent.parent.d.short; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium
-                        color: parent.parent.d.on ? Atelier.onFill : Atelier.text }
+                        color: parent.parent.d.on ? root.toneInk(false) : Atelier.text }
                 }
                 MouseArea { id: chMa2; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                     acceptedButtons: Qt.LeftButton | Qt.RightButton

@@ -28,7 +28,7 @@ ActionSurface {
     implicitWidth: 36
     implicitHeight: 20
     radius: Atelier.radiusSm
-    color: on ? Atelier.accentFill : Atelier.containerHigh     // "needs attention" is the row's dot, not an orange track
+    color: on ? Atelier.accent : Atelier.containerHigh     // "needs attention" is the row's dot, not an orange track
     border.width: on ? 0 : 1
     border.color: Atelier.outline
     Behavior on color { CAnim {} }
@@ -37,7 +37,7 @@ ActionSurface {
         radius: Math.min(7, Math.max(2, ps.radius - 2))     // follows the track's corners (round only when it is)
         y: 3
         x: ps.on ? parent.width - width - 3 : 3
-        color: ps.on ? Atelier.onFill : Atelier.subtext
+        color: ps.on ? "#ffffff" : Atelier.subtext          // a white knob on the accent track, like a phone switch
         Behavior on x { Anim { type: "fastSpatial" } }
     }
     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: ps.activated() }

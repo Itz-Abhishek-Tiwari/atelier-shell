@@ -44,9 +44,9 @@ ActionSurface {
         spacing: 10
         Rectangle {
             implicitWidth: 32; implicitHeight: 32; radius: Atelier.radiusLg
-            color: wt.on ? Qt.alpha(Atelier.onFill, 0.16) : Atelier.containerHigh
+            color: wt.on ? Qt.alpha(root.toneInk(false), 0.12) : Atelier.containerHigh
             Text { anchors.centerIn: parent; text: wt.d.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsXl
-                color: wt.on ? Atelier.onFill : Atelier.text }
+                color: wt.on ? root.toneInk(false) : Atelier.text }
         }
         ColumnLayout {
             Layout.fillWidth: true
@@ -54,10 +54,10 @@ ActionSurface {
             spacing: 0
             Text { Layout.fillWidth: true; text: wt.d.label; elide: Text.ElideRight
                 font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold
-                color: wt.on ? Atelier.onFill : Atelier.text }
+                color: wt.on ? root.toneInk(false) : Atelier.text }
             Text { Layout.fillWidth: true; text: wt.d.sub; elide: Text.ElideRight
                 font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
-                color: wt.on ? Qt.alpha(Atelier.onFill, 0.75) : Atelier.subtext }
+                color: wt.on ? Qt.alpha(root.toneInk(false), 0.7) : Atelier.subtext }
         }
         ActionSurface {
             id: detailsButton
@@ -68,7 +68,7 @@ ActionSurface {
             Behavior on color { CAnim {} }
             StateLayer { mouseArea: detMa }
             Text { anchors.centerIn: parent; text: "󰅂"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg
-                color: wt.on ? Atelier.onFill : Atelier.subtext }
+                color: wt.on ? root.toneInk(false) : Atelier.subtext }
             MouseArea { id: detMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: detailsButton.activated() }
         }
     }

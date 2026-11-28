@@ -48,7 +48,7 @@ Flow {
                        color: ch.on ? flow.root.toneInk(ch.d.red) : (ch.d.warn ? Atelier.peach : Atelier.subtext) }
                 Text { anchors.verticalCenter: parent.verticalCenter; text: ch.d.short
                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium
-                       color: ch.on ? Atelier.onFill : Atelier.subtext }
+                       color: ch.on ? flow.root.toneInk(ch.d.red) : Atelier.subtext }
             }
             Rectangle {      // needs attention: the same dot as the tiles
                 visible: ch.d.warn

@@ -45,7 +45,7 @@ ColumnLayout {
                         implicitWidth: 28; implicitHeight: 28; radius: Atelier.radiusMd
                         color: parent.parent.d.on ? root.tone(false, true) : Atelier.containerHigh
                         Text { anchors.centerIn: parent; text: parent.parent.parent.d.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg
-                            color: parent.parent.parent.d.on ? Atelier.onFill : Atelier.subtext }
+                            color: parent.parent.parent.d.on ? root.toneInk(false) : Atelier.subtext }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.act(parent.parent.parent.modelData) }
                     }
                     Text {

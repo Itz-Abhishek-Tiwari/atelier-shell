@@ -175,10 +175,10 @@ Item {
     property string hint: ""                 // the hovered switch's status (icons / tiles)
     // "On" for tiles, icon buttons and chips: a soft tonal wash of the accent (or red for
     // recording) with the glyph in that colour, not a solid saturated fill (too loud)
-    // "On" is a solid fill with its matching ink (Atelier.fill keeps 4.5:1 contrast), so it reads
-    // clearly in every theme: a faint accent tint vanished in muted themes (Kanagawa Dragon, Nord).
-    function tone(red, hovered) { const f = red ? Atelier.fill(Atelier.red) : Atelier.accentFill; return hovered ? Qt.lighter(f, 1.12) : f; }
-    function toneInk(red) { return Atelier.onFill; }
+    // "On" is the theme's own accent, solid, with dark (or white) ink picked for contrast, like a
+    // phone's control centre. A faint tint vanished in muted themes; a darkened fill looked muddy.
+    function tone(red, hovered) { const f = red ? Atelier.red : Atelier.accent; return hovered ? Qt.lighter(f, 1.07) : f; }
+    function toneInk(red) { return Atelier.inkOn(red ? Atelier.red : Atelier.accent); }
     function toneEdge(red) { return tone(red, false); }
 
     // every shortcut the user can pick (Settings → Appearance → Control center)
@@ -523,7 +523,7 @@ Item {
                         color: root.tone(false, upMa.containsMouse)
                         border.width: 1; border.color: root.toneEdge(false)
                         Text { id: upTxt; anchors.centerIn: parent; text: "Update"
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: Atelier.onFill }
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: root.toneInk(false) }
                     }
                 }
             }
@@ -671,7 +671,7 @@ Item {
                                            font.family: Atelier.font; font.pixelSize: Atelier.iconSm; color: tile.on ? root.toneInk(false) : Atelier.subtext }
                                     Text { anchors.verticalCenter: parent.verticalCenter; text: tile.modelData.short
                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: tile.on ? Font.DemiBold : Font.Medium
-                                           color: tile.on ? Atelier.onFill : Atelier.subtext }
+                                           color: tile.on ? root.toneInk(false) : Atelier.subtext }
                                 }
                                 Text {
                                     visible: seg.kind === "icons"
@@ -691,7 +691,7 @@ Item {
                                     Text { anchors.horizontalCenter: parent.horizontalCenter; text: tile.modelData.short
                                         font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
                                         font.weight: tile.on ? Font.DemiBold : Font.Medium
-                                        color: tile.on ? Atelier.onFill : Atelier.subtext }
+                                        color: tile.on ? root.toneInk(false) : Atelier.subtext }
                                 }
                                 MouseArea { id: tileMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                     onClicked: Perf.set(tile.modelData.id)

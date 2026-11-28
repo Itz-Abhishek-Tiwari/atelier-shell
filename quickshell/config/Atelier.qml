@@ -170,6 +170,9 @@ Singleton {
         const x = luminance(a), y = luminance(b);
         return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
     }
+    // the ink for text on a colour used as-is (not darkened like fill()): dark on light colours,
+    // white on deep ones. For "on" states that keep the theme's real accent.
+    function inkOn(col) { return luminance(col) > 0.18 ? (isLight ? c.text : c.crust) : "#ffffff"; }
     function fill(col) {
         const ink = onFill, h = col.hslHue < 0 ? 0 : col.hslHue, sat = col.hslSaturation;
         let l = col.hslLightness, out = col;
