@@ -127,6 +127,10 @@ ShellRoot {
             }
         }
         function fail(msg) {
+            root.handoff = false;              // a launch that failed: never leave the screen black
+            handoffTimer.stop();
+            launchTimer.stop();
+            unlocking = false;
             checking = false;
             answered = false;
             buffer = "";
@@ -139,11 +143,18 @@ ShellRoot {
         id: demoTimer
         interval: 700
         onTriggered: {
-            if (greeterAuth.buffer === "demo") { greeterAuth.checking = false; greeterAuth.buffer = ""; greeterAuth.unlocking = true; demoDone.start(); }
+            if (greeterAuth.buffer === "demo") { greeterAuth.checking = false; greeterAuth.buffer = ""; greeterAuth.unlocking = true; handoffTimer.start(); demoDone.start(); }
             else greeterAuth.fail("Incorrect password (the demo password is “demo”)");
         }
     }
-    Timer { id: demoDone; interval: 1600; onTriggered: { greeterAuth.unlocking = false; greeterAuth.authMode = false; } }
+    Timer { id: demoDone; interval: 1600; onTriggered: { root.handoff = false; greeterAuth.unlocking = false; greeterAuth.authMode = false; } }
+
+    // ── hand-off to the desktop ──
+    // The style plays its unlock animation, then the screen fades to black and the session
+    // starts. Hyprland's background is black too, and the shell fades the desktop in out of it
+    // (its login intro, introWall in the shell config), so login → desktop is one move.
+    property bool handoff: false
+    Timer { id: handoffTimer; interval: 300; onTriggered: root.handoff = true }
 
     Connections {
         target: Greetd
@@ -169,13 +180,14 @@ ShellRoot {
             greeterAuth.message = "";
             greeterAuth.failCount = 0;
             greeterAuth.unlocking = true;          // the style plays its unlock animation
+            handoffTimer.start();                  // … then fades to black
             launchTimer.start();
         }
         function onError(e) { greeterAuth.fail(e); }
     }
     Timer {
         id: launchTimer
-        interval: 420
+        interval: 680                              // unlock animation + the fade to black
         onTriggered: {
             const s = root.session;
             const exec = s ? s.exec.split(" ").filter(x => x) : ["start-hyprland"];
@@ -253,6 +265,16 @@ ShellRoot {
         }
         // the style couldn't load (a broken copy): a plain sign-in so nobody is ever locked out
         FallbackLogin { anchors.fill: parent; visible: ui.status === Loader.Error }
+
+        // the fade to black before the session starts (root.handoff)
+        Rectangle {
+            anchors.fill: parent
+            z: 1000
+            color: "black"
+            opacity: root.handoff ? 1 : 0
+            visible: opacity > 0
+            Behavior on opacity { NumberAnimation { duration: 340; easing.type: Easing.InOutCubic } }
+        }
 
         // F1 = next person · F2 = next session · Esc closes the demo
         Shortcut { sequence: "F1"; onActivated: root.nextUser() }

@@ -148,6 +148,7 @@ Scope {
         Item {
             id: frameShadow
             anchors.fill: parent
+            opacity: Atelier.introFrame       // login: the frame and bar fade in after the wallpaper
             visible: !Perf.lean && Settings.appearance.shellShadow   // off in Game mode (Settings → Modes) or by choice (Appearance)
             layer.enabled: true
             layer.effect: MultiEffect {
@@ -170,7 +171,7 @@ Scope {
             }
         }
 
-        Ring { id: frameShape }
+        Ring { id: frameShape; opacity: Atelier.introFrame }
 
         IdleInhibitor {
             window: frameWindow
@@ -181,11 +182,13 @@ Scope {
         Dock {
             id: dock
             anchors.fill: parent
+            opacity: Atelier.introFrame
             onOpenApps: root.openApps()
         }
 
         Item {
             id: barArea
+            opacity: Atelier.introFrame
             x: Atelier.barEdge === "right" ? parent.width - Atelier.barWidth : 0
             y: Atelier.barEdge === "bottom" ? parent.height - Atelier.barWidth : 0
             width: Atelier.barVertical ? Atelier.barWidth : parent.width

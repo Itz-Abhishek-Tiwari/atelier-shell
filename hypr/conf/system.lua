@@ -4,6 +4,9 @@ hl.config({
     misc = {
         disable_hyprland_logo    = true,
         disable_splash_rendering = true,
+        -- pure black behind everything: the greeter fades to black and the shell fades the
+        -- wallpaper in from black at login, so Hyprland's own grey never shows in between
+        background_color         = "rgb(000000)",
         -- if the shell's lock screen ever crashes while locked, another locker (hyprlock,
         -- run from a TTY) may take over the lock instead of leaving a red "locked" screen
         allow_session_lock_restore = true,

@@ -277,4 +277,32 @@ Singleton {
         fastSpatial: ms(350), spatial: ms(500), slowSpatial: ms(650),
         fastEffects: ms(150), effects: ms(200), slowEffects: ms(300)
     })
+
+    // ── Login → desktop ──
+    // The greeter ends on black (greeter/shell.qml), Hyprland's background is black
+    // (hypr/conf/system.lua), and here the desktop comes up out of it: the wallpaper fades
+    // in once it has decoded (Background.qml calls playIntro), then the frame and bar
+    // (Frame.qml). Only in the first seconds of a Hyprland session: its instance signature
+    // is "<commit>_<start time>_<random>", so a shell restart or hot reload later never
+    // blacks the screen out.
+    readonly property bool sessionStart: {
+        const t = Number(String(Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") || "").split("_")[1]);
+        return t > 0 && Date.now() / 1000 - t < 25;
+    }
+    property real introWall: sessionStart ? 0 : 1
+    property real introFrame: sessionStart ? 0 : 1
+    function playIntro() {
+        if (introWall > 0 || intro.running) return;     // once, whichever screen is ready first
+        intro.start();
+    }
+    ParallelAnimation {
+        id: intro
+        NumberAnimation { target: root; property: "introWall"; to: 1; duration: root.ms(700); easing.type: Easing.OutCubic }
+        SequentialAnimation {           // the frame follows, overlapping the second half
+            PauseAnimation { duration: root.ms(320) }
+            NumberAnimation { target: root; property: "introFrame"; to: 1; duration: root.ms(450); easing.type: Easing.BezierSpline; easing.bezierCurve: root.curveSmooth }
+        }
+    }
+    // no wallpaper (or it never decodes): don't stay black
+    Timer { running: root.sessionStart; interval: 3000; onTriggered: root.playIntro() }
 }

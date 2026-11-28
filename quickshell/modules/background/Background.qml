@@ -39,6 +39,10 @@ PanelWindow {
 
     onTargetChanged: load()
 
+    // login: the desktop fades in from black once the first wallpaper has decoded (Atelier.playIntro)
+    readonly property bool wallReady: !!front && front.status === Image.Ready
+    onWallReadyChanged: if (wallReady) Atelier.playIntro()
+
     function load() {
         if (!slotA || !slotB) return;
         if (!front) front = slotA;
@@ -278,5 +282,14 @@ PanelWindow {
         easing.type: root.style === "spread" ? Easing.Linear   // the shader eases itself
                    : root.style === "slide" || root.style === "wipe" ? Easing.InOutCubic : Easing.OutCubic
         onFinished: root.finish()
+    }
+
+    // black veil over the wallpaper while the login intro runs (gone, and free, afterwards)
+    Rectangle {
+        anchors.fill: parent
+        z: 100
+        color: "black"
+        opacity: 1 - Atelier.introWall
+        visible: opacity > 0
     }
 }
