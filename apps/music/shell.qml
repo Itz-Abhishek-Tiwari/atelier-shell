@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls.Basic as Controls
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
@@ -104,7 +105,7 @@ ShellRoot {
                 Rectangle {
                     id: sidebar
                     readonly property bool rail: app.collapsed
-                    Layout.preferredWidth: rail ? 80 : 224
+                    Layout.preferredWidth: rail ? 60 : 224
                     Layout.fillHeight: true
                     // one surface with the pages, like Settings' sidebar: a faint tint, no box
                     color: Qt.alpha(Atelier.crust, 0.22)
@@ -141,9 +142,9 @@ ShellRoot {
                             }
                             IconBtn {
                                 Layout.alignment: sidebar.rail ? Qt.AlignHCenter : Qt.AlignRight
-                                Layout.leftMargin: sidebar.rail ? 4 : 0
+                                Layout.leftMargin: 0
                                 icon: sidebar.rail ? "menu" : "menu_open"
-                                size: 44; iconSize: 22
+                                size: 40; iconSize: 20
                                 onClicked: app.userCollapsed = !app.collapsed
                             }
                         }
@@ -153,7 +154,7 @@ ShellRoot {
                         NavItem { page: "library"; icon: "library"; label: "Library"; hint: Music.liked.length > 0 ? String(Music.liked.length) : "" }
                         NavItem { page: "offline"; icon: "offline"; label: "Offline"; alert: Music.online && !Music.netOnline; hint: Music.offlineTracks.length > 0 ? String(Music.offlineTracks.length) : "" }
                         NavItem { page: "queue"; icon: "queue"; label: "Queue"; hint: Music.queue.length > 0 ? String(Math.max(0, Music.queue.length - Music.index - 1)) : "" }
-                        NavItem { page: "now"; icon: "lyrics"; label: "Now playing"; railLabel: "Playing"; hint: "Ctrl+L" }
+                        NavItem { page: "now"; icon: "lyrics"; label: "Now playing"; hint: "Ctrl+L" }
 
                         Item { Layout.fillHeight: true }
 
@@ -262,13 +263,12 @@ ShellRoot {
         property string page
         property string icon
         property string label
-        property string railLabel: label
         property string hint: ""
         property bool alert: false           // a small dot on the icon (e.g. offline)
         readonly property bool on: app.page === page
         readonly property bool rail: app.collapsed
         Layout.fillWidth: true
-        implicitHeight: rail ? 62 : 38
+        implicitHeight: rail ? 48 : 38
         Behavior on implicitHeight { Anim { type: "spatial" } }
 
         // ── expanded: Settings' rows (faint accent tint + accent icon when active) ──
@@ -308,47 +308,29 @@ ShellRoot {
             }
         }
 
-        // ── rail: Material 3 navigation rail (pill indicator behind the icon, label below) ──
-        Item {
-            anchors.fill: parent
+        // ── rail: icon-only square buttons, like the shell's bar; the label is a tooltip ──
+        Rectangle {
             visible: nav.rail
-            Rectangle {
-                id: pill
-                anchors.horizontalCenter: parent.horizontalCenter
-                y: 6
-                height: 32
-                radius: Math.min(height / 2, Atelier.radiusSm)
-                width: nav.on ? 54 : (navMa.containsMouse ? 54 : 36)
-                color: nav.on ? Qt.alpha(Atelier.accent, 0.2) : (navMa.containsMouse ? Atelier.containerHigh : "transparent")
-                Behavior on width { Anim { type: "fastSpatial" } }
-                Behavior on color { CAnim {} }
-                SvgIcon {
-                    anchors.centerIn: parent
-                    name: nav.icon; size: 20
-                    color: nav.on ? Atelier.accent : Atelier.subtext1
-                    Behavior on color { CAnim {} }
-                }
-                Rectangle {
-                    visible: nav.alert
-                    anchors.right: parent.right; anchors.top: parent.top
-                    anchors.rightMargin: nav.on ? 10 : 4; anchors.topMargin: 3
-                    width: 7; height: 7; radius: 3.5
-                    color: Atelier.peach
-                    border.width: 1.5; border.color: Atelier.mantle
-                }
-            }
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.top: pill.bottom; anchors.topMargin: Atelier.space1
-                width: parent.width
-                horizontalAlignment: Text.AlignHCenter
-                elide: Text.ElideRight
-                text: nav.railLabel
-                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMicro
-                font.weight: nav.on ? Font.DemiBold : Font.Medium
-                color: nav.on ? Atelier.text : Atelier.subtext
+            anchors.centerIn: parent
+            width: 40; height: 40
+            radius: Atelier.radiusSm
+            color: nav.on ? Qt.alpha(Atelier.accent, 0.16) : (navMa.containsMouse ? Atelier.containerHigh : "transparent")
+            Behavior on color { CAnim {} }
+            SvgIcon {
+                anchors.centerIn: parent
+                name: nav.icon; size: 20
+                color: nav.on ? Atelier.accent : (navMa.containsMouse ? Atelier.text : Atelier.subtext)
                 Behavior on color { CAnim {} }
             }
+            Rectangle {      // offline etc.: a small dot on the corner
+                visible: nav.alert
+                anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 5
+                width: 7; height: 7; radius: 3.5
+                color: Atelier.peach
+            }
+            Controls.ToolTip.visible: navMa.containsMouse
+            Controls.ToolTip.text: nav.label + (nav.hint !== "" && /^Ctrl/.test(nav.hint) ? "  ·  " + nav.hint : "")
+            Controls.ToolTip.delay: 400
         }
         MouseArea { id: navMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: app.go(nav.page) }
     }
