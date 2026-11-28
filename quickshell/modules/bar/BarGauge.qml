@@ -56,7 +56,7 @@ Item {
             c.reset();
             const r = (Math.min(width, height) - stroke) / 2, cx = width / 2, cy = height / 2;
             c.lineWidth = stroke; c.lineCap = "round";
-            c.strokeStyle = Qt.alpha(Atelier.text, 0.12);
+            c.strokeStyle = Atelier.inkFaint;
             c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke();
             const v = Math.max(0, Math.min(1, value));
             if (v > 0.005) {

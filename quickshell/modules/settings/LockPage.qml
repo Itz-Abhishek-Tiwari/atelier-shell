@@ -177,7 +177,7 @@ ColumnLayout {
             radius: Atelier.radiusMd
             color: Atelier.container
             border.width: inUse ? 2 : 1
-            border.color: inUse ? Atelier.mauve : (hov.hovered ? Qt.alpha(Atelier.text, 0.25) : Atelier.outline)
+            border.color: inUse ? Atelier.mauve : (hov.hovered ? Atelier.inkDim : Atelier.outline)
             Behavior on border.color { CAnim {} }
             HoverHandler { id: hov }
 

@@ -269,8 +269,8 @@ Scope {
         }
 
         // crosshair (region mode, before dragging)
-        Rectangle { visible: root.mode === "region" && !picker.dragging; x: 0; y: picker.my; width: parent.width; height: 1; color: Qt.alpha(Atelier.text, 0.35) }
-        Rectangle { visible: root.mode === "region" && !picker.dragging; x: picker.mx; y: 0; width: 1; height: parent.height; color: Qt.alpha(Atelier.text, 0.35) }
+        Rectangle { visible: root.mode === "region" && !picker.dragging; x: 0; y: picker.my; width: parent.width; height: 1; color: Atelier.inkDim }
+        Rectangle { visible: root.mode === "region" && !picker.dragging; x: picker.mx; y: 0; width: 1; height: parent.height; color: Atelier.inkDim }
 
         // selection outline + size label
         Rectangle {

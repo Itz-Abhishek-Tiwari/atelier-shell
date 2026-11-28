@@ -84,7 +84,7 @@ ColumnLayout {
                                 x: 8; y: 9; spacing: Atelier.space1
                                 Repeater {
                                     model: 4
-                                    Rectangle { required property int index; width: [44, 30, 52, 24][index]; height: 3; radius: 1.5; color: Qt.alpha(Atelier.text, 0.25) }
+                                    Rectangle { required property int index; width: [44, 30, 52, 24][index]; height: 3; radius: 1.5; color: Atelier.inkDim }
                                 }
                             }
                         }

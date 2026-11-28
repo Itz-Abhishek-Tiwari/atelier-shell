@@ -606,8 +606,8 @@ Item {
                                     radius: Atelier.radiusSm
                                     color: modelData.inUse
                                         ? Atelier.fill(wifiOverlayRoot.colPrimary)   // fill + onFill ink: readable in every theme
-                                        : (actionMa.containsMouse ? Qt.alpha(Atelier.text, 0.12) : "transparent")
-                                    border.color: modelData.inUse ? "transparent" : Qt.alpha(Atelier.text, 0.12)
+                                        : (actionMa.containsMouse ? Atelier.inkFaint : "transparent")
+                                    border.color: modelData.inUse ? "transparent" : Atelier.inkFaint
                                     border.width: 1
 
                                     Text {

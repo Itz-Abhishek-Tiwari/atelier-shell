@@ -9,7 +9,7 @@ Row {
     id: row
     required property var ph
     property color ink: Atelier.text
-    property color fill: Qt.alpha(Atelier.text, 0.1)
+    property color fill: Atelier.pressed
     property real btnRadius: -1            // -1 = round
     property string family: Atelier.fontUi
     property bool upper: false

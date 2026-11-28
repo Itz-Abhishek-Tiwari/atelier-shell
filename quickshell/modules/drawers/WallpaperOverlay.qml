@@ -426,7 +426,7 @@ Item {
                                 width: sw.on ? 20 : 14; height: width; radius: width / 2
                                 color: "#" + sw.modelData
                                 border.width: sw.on ? 2 : 1
-                                border.color: sw.on ? Atelier.accent : Qt.alpha(Atelier.text, 0.2)
+                                border.color: sw.on ? Atelier.accent : Atelier.inkDim
                                 Behavior on width { Anim { type: "fastSpatial" } }
                             }
                             MouseArea {
@@ -578,7 +578,7 @@ Item {
                                         anchors.fill: parent
                                         preferredRendererType: Shape.CurveRenderer
                                         ShapePath {
-                                            strokeColor: Qt.alpha(Atelier.text, 0.25); strokeWidth: 4; fillColor: "transparent"; capStyle: ShapePath.RoundCap
+                                            strokeColor: Atelier.inkDim; strokeWidth: 4; fillColor: "transparent"; capStyle: ShapePath.RoundCap
                                             PathAngleArc { centerX: 22; centerY: 22; radiusX: 19; radiusY: 19; startAngle: 0; sweepAngle: 360 }
                                         }
                                         ShapePath {

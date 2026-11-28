@@ -85,7 +85,7 @@ Item {
         : barStyle === "square" ? Atelier.containerHigh : Atelier.container
     readonly property color pillEdge: barStyle === "outline" ? Qt.alpha(Atelier.accent, 0.75)
         : barStyle === "accent" ? Qt.alpha(Atelier.accent, 0.55)
-        : barStyle === "square" ? Qt.alpha(Atelier.text, 0.12) : "transparent"
+        : barStyle === "square" ? Atelier.inkFaint : "transparent"
     readonly property int pillBorder: barStyle === "outline" ? 2 : 1
     readonly property real pillRadius: barStyle === "square" ? 8 : pillWidth / 2
     readonly property int groupGap: barStyle === "flat" ? 16 : barStyle === "square" ? 6 : 8

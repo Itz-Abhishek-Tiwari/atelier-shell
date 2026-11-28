@@ -40,7 +40,7 @@ ColumnLayout {
                         radius: 4
                         color: "transparent"
                         border.width: 1
-                        border.color: Qt.alpha(Atelier.text, 0.22)
+                        border.color: Atelier.inkDim
                     }
                 }
             }
@@ -99,7 +99,7 @@ ColumnLayout {
                                             color: pv.col(parent.modelData[3] || "")
                                             opacity: parent.modelData[3] === "faint" ? 0.6 : 1
                                                             border.width: ["ring", "gring", "bring"].indexOf(parent.modelData[3]) >= 0 ? 1.5 : 0
-                                            border.color: parent.modelData[3] === "gring" ? Atelier.green : parent.modelData[3] === "bring" ? Atelier.blue : Qt.alpha(Atelier.text, 0.5)
+                                            border.color: parent.modelData[3] === "gring" ? Atelier.green : parent.modelData[3] === "bring" ? Atelier.blue : Atelier.inkSoft
                                         }
                                     }
                                 }
@@ -113,8 +113,8 @@ ColumnLayout {
                         color: "transparent"
                         border.width: 1
                         border.color: Qt.alpha(Atelier.text, pv.sel ? 0.3 : 0.18)
-                        Rectangle { x: 6; y: 6; width: parent.width * 0.4; height: 3; radius: 1.5; color: Qt.alpha(Atelier.text, 0.18) }
-                        Rectangle { x: 6; y: 13; width: parent.width * 0.6; height: 3; radius: 1.5; color: Qt.alpha(Atelier.text, 0.1) }
+                        Rectangle { x: 6; y: 6; width: parent.width * 0.4; height: 3; radius: 1.5; color: Atelier.inkFaint }
+                        Rectangle { x: 6; y: 13; width: parent.width * 0.6; height: 3; radius: 1.5; color: Atelier.pressed }
                     }
                 }
             }

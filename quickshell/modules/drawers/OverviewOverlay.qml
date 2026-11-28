@@ -342,7 +342,7 @@ Item {
             border.color: card.dropTarget ? Atelier.accent
                 : card.current ? Atelier.accent
                 : ov.selected === card.wsId ? Qt.alpha(Atelier.accent, 0.5)
-                : hover.hovered ? Qt.alpha(Atelier.text, 0.25) : Atelier.outline
+                : hover.hovered ? Atelier.inkDim : Atelier.outline
             Behavior on border.color { CAnim {} }
         }
 

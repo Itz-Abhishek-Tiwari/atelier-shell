@@ -12,7 +12,7 @@ Item {
     required property var ph
     readonly property real u: ph.u
     readonly property color line: Qt.alpha(Atelier.accent, 0.55)
-    readonly property color faint: Qt.alpha(Atelier.text, 0.05)
+    readonly property color faint: Atelier.hover
     readonly property string mono: Atelier.font
     readonly property bool a: ph.auth
     readonly property var lr: ph.lockRoot
@@ -56,7 +56,7 @@ Item {
         x: 0.07 * root.width; y: 0.075 * root.height
         spacing: 22 * root.u
         Text { text: "ATELIER // SESSION LOCKED"; font.family: root.mono; font.pixelSize: 22 * root.u; font.letterSpacing: 4 * root.u; color: Atelier.accent }
-        Text { text: Atelier.userName.toUpperCase(); font.family: root.mono; font.pixelSize: 22 * root.u; font.letterSpacing: 4 * root.u; color: Qt.alpha(Atelier.text, 0.55) }
+        Text { text: Atelier.userName.toUpperCase(); font.family: root.mono; font.pixelSize: 22 * root.u; font.letterSpacing: 4 * root.u; color: Atelier.inkSoft }
     }
 
     // ── time panel ──
@@ -81,7 +81,7 @@ Item {
             Column {
                 anchors.bottom: parent.bottom; anchors.bottomMargin: 42 * root.u
                 Text { text: Qt.formatTime(ph.now, "ss"); font.family: root.mono; font.pixelSize: 64 * root.u; color: Atelier.accent }
-                Text { visible: ph.ampm !== ""; text: ph.ampm; font.family: root.mono; font.pixelSize: 30 * root.u; color: Qt.alpha(Atelier.text, 0.6) }
+                Text { visible: ph.ampm !== ""; text: ph.ampm; font.family: root.mono; font.pixelSize: 30 * root.u; color: Atelier.inkSoft }
             }
         }
     }
@@ -106,13 +106,13 @@ Item {
             spacing: 30 * root.u
             Row {
                 spacing: 26 * root.u
-                Text { width: 150 * root.u; text: "USER"; font.family: root.mono; font.pixelSize: Atelier.fsXl * ph.ts * 1.6; color: Qt.alpha(Atelier.text, 0.5) }
+                Text { width: 150 * root.u; text: "USER"; font.family: root.mono; font.pixelSize: Atelier.fsXl * ph.ts * 1.6; color: Atelier.inkSoft }
                 Text { text: Atelier.userName.toUpperCase(); font.family: root.mono; font.pixelSize: Atelier.fsXl * ph.ts * 2.2; font.letterSpacing: 3 * root.u; color: Atelier.text }
             }
             Row {
                 spacing: 26 * root.u
                 transform: Translate { x: shaker.dx }
-                Text { width: 150 * root.u; text: "PASS"; font.family: root.mono; font.pixelSize: Atelier.fsXl * ph.ts * 1.6; color: Qt.alpha(Atelier.text, 0.5) }
+                Text { width: 150 * root.u; text: "PASS"; font.family: root.mono; font.pixelSize: Atelier.fsXl * ph.ts * 1.6; color: Atelier.inkSoft }
                 Rectangle {
                     width: 0.5 * timeBox.width - 80 * root.u; height: 76 * root.u
                     color: Qt.alpha(Atelier.accent, 0.08)
@@ -126,14 +126,14 @@ Item {
                     Text {
                         anchors.right: parent.right; anchors.rightMargin: 14 * root.u; anchors.verticalCenter: parent.verticalCenter
                         visible: root.lr.buffer.length > 0 && !root.lr.checking
-                        text: "[ENTER]"; font.family: root.mono; font.pixelSize: Atelier.fsMd * ph.ts; color: Qt.alpha(Atelier.text, 0.6)
+                        text: "[ENTER]"; font.family: root.mono; font.pixelSize: Atelier.fsMd * ph.ts; color: Atelier.inkSoft
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.lr.submit() }
                     }
                 }
             }
             Row {
                 spacing: 26 * root.u
-                Text { width: 150 * root.u; text: "STATE"; font.family: root.mono; font.pixelSize: Atelier.fsXl * ph.ts * 1.6; color: Qt.alpha(Atelier.text, 0.5) }
+                Text { width: 150 * root.u; text: "STATE"; font.family: root.mono; font.pixelSize: Atelier.fsXl * ph.ts * 1.6; color: Atelier.inkSoft }
                 Text {
                     text: root.lr.checking ? "VERIFYING..." : root.lr.message ? "ACCESS DENIED  (" + root.lr.failCount + ")"
                           : ph.capsOn ? "CAPS LOCK ON" : ph.isPreview ? "PREVIEW  /  ESC TO GO BACK" : "AWAITING INPUT"
@@ -144,7 +144,7 @@ Item {
             }
             // verification progress
             Rectangle {
-                width: parent.width; height: 8 * root.u; color: Qt.alpha(Atelier.text, 0.08)
+                width: parent.width; height: 8 * root.u; color: Atelier.outline
                 Rectangle {
                     id: bar
                     height: parent.height; color: Atelier.accent
@@ -186,7 +186,7 @@ Item {
             }
             Text {
                 anchors.right: parent.right; anchors.rightMargin: Atelier.space5 * root.u; anchors.bottom: parent.bottom; anchors.bottomMargin: Atelier.space4 * root.u
-                text: ph.condition.toUpperCase(); font.family: root.mono; font.pixelSize: 22 * root.u; color: Qt.alpha(Atelier.text, 0.6)
+                text: ph.condition.toUpperCase(); font.family: root.mono; font.pixelSize: 22 * root.u; color: Atelier.inkSoft
             }
         }
 
@@ -202,7 +202,7 @@ Item {
                 Shape {
                     anchors.fill: parent
                     ShapePath {
-                        strokeColor: Qt.alpha(Atelier.text, 0.14); strokeWidth: 10 * root.u; fillColor: "transparent"
+                        strokeColor: Atelier.inkFaint; strokeWidth: 10 * root.u; fillColor: "transparent"
                         PathAngleArc { centerX: ring.width / 2; centerY: ring.height / 2; radiusX: ring.width / 2 - 6 * root.u; radiusY: ring.height / 2 - 6 * root.u; startAngle: 0; sweepAngle: 360 }
                     }
                     ShapePath {
@@ -218,7 +218,7 @@ Item {
                 anchors.verticalCenter: ring.verticalCenter
                 spacing: Atelier.space1 * root.u
                 Text { text: ph.hasBattery ? (ph.charging ? "CHARGING" : "ON BATTERY") : "MAINS"; font.family: root.mono; font.pixelSize: Atelier.iconLg * root.u; color: Atelier.text }
-                Text { visible: ph.hasBattery; text: ph.batPct + " PERCENT"; font.family: root.mono; font.pixelSize: 20 * root.u; color: Qt.alpha(Atelier.text, 0.55) }
+                Text { visible: ph.hasBattery; text: ph.batPct + " PERCENT"; font.family: root.mono; font.pixelSize: 20 * root.u; color: Atelier.inkSoft }
             }
         }
 
@@ -231,7 +231,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter; anchors.verticalCenterOffset: 14 * root.u
                 spacing: Atelier.space2 * root.u
                 Text { text: SysState.wifiIcon + "  " + (SysState.wifiConnected ? SysState.ssid : "OFFLINE"); font.family: root.mono; font.pixelSize: Atelier.iconLg * root.u; color: Atelier.text }
-                Text { text: "󰂚  " + ph.notifs.length + " UNREAD"; font.family: root.mono; font.pixelSize: Atelier.iconLg * root.u; color: ph.notifs.length > 0 ? Atelier.accent : Qt.alpha(Atelier.text, 0.55) }
+                Text { text: "󰂚  " + ph.notifs.length + " UNREAD"; font.family: root.mono; font.pixelSize: Atelier.iconLg * root.u; color: ph.notifs.length > 0 ? Atelier.accent : Atelier.inkSoft }
             }
         }
     }

@@ -356,8 +356,8 @@ get_devices()
                                     radius: Atelier.radiusSm
                                     color: modelData.connected
                                         ? Atelier.fill(btOverlayRoot.colPrimary)   // fill + onFill ink: readable in every theme
-                                        : (actionBtnMa.containsMouse ? Qt.alpha(Atelier.text, 0.12) : "transparent")
-                                    border.color: modelData.connected ? "transparent" : Qt.alpha(Atelier.text, 0.12)
+                                        : (actionBtnMa.containsMouse ? Atelier.inkFaint : "transparent")
+                                    border.color: modelData.connected ? "transparent" : Atelier.inkFaint
                                     border.width: 1
 
                                     Text {

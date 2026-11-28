@@ -16,9 +16,9 @@ ActionSurface {
     implicitHeight: 22
     radius: height / 2
     opacity: enabled ? 1 : 0.45
-    color: on ? Atelier.selected : Qt.alpha(Atelier.text, 0.16)
+    color: on ? Atelier.selected : Atelier.inkFaint
     border.width: 1
-    border.color: on ? Qt.alpha(Atelier.accent, 0.55) : Qt.alpha(Atelier.text, 0.14)
+    border.color: on ? Qt.alpha(Atelier.accent, 0.55) : Atelier.inkFaint
     Behavior on color { CAnim {} }
     Behavior on border.color { CAnim {} }
 

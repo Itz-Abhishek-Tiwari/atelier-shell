@@ -116,7 +116,7 @@ Item {
         opacity: root.a ? 1 : 0
         visible: opacity > 0
         Behavior on opacity { NumberAnimation { duration: root.dur } }
-        Text { text: "authenticating " + Atelier.userName.toLowerCase() + " via PAM"; font.family: root.mono; font.pixelSize: Atelier.fsXl * ph.ts * 1.5; color: Qt.alpha(Atelier.text, 0.5) }
+        Text { text: "authenticating " + Atelier.userName.toLowerCase() + " via PAM"; font.family: root.mono; font.pixelSize: Atelier.fsXl * ph.ts * 1.5; color: Atelier.inkSoft }
         Row {
             transform: Translate { x: shaker.dx }
             Text { text: "[sudo] password for " + Atelier.userName.toLowerCase() + ": "; font.family: root.mono; font.pixelSize: Atelier.fsXl * ph.ts * 2; color: Atelier.text }
@@ -132,7 +132,7 @@ Item {
         }
         Text {
             text: ph.isPreview ? "# preview: esc to go back" : "# enter to submit, esc to cancel"
-            font.family: root.mono; font.pixelSize: Atelier.fsLg * ph.ts * 1.2; color: Qt.alpha(Atelier.text, 0.4)
+            font.family: root.mono; font.pixelSize: Atelier.fsLg * ph.ts * 1.2; color: Atelier.inkDim
         }
     }
     AuthPower {
@@ -156,7 +156,7 @@ Item {
                 width: seg1.width + 36 * root.u; height: statusBar.height; color: Atelier.green
                 Text { id: seg1; anchors.centerIn: parent; text: "[0] zsh*"; font.family: root.mono; font.pixelSize: Atelier.iconLg * root.u; font.bold: true; color: Atelier.crust }
             }
-            Text { anchors.verticalCenter: parent.verticalCenter; leftPadding: 22 * root.u; text: "locked  ·  type to unlock"; font.family: root.mono; font.pixelSize: Atelier.iconLg * root.u; color: Qt.alpha(Atelier.text, 0.6) }
+            Text { anchors.verticalCenter: parent.verticalCenter; leftPadding: 22 * root.u; text: "locked  ·  type to unlock"; font.family: root.mono; font.pixelSize: Atelier.iconLg * root.u; color: Atelier.inkSoft }
         }
         Row {
             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter

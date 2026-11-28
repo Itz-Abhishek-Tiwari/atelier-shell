@@ -30,9 +30,9 @@ Rectangle {
                 readonly property bool on: pad.h === ch && pad.vNorm === cv
                 width: (pad.width - 12 - 8) / 3; height: (pad.height - 12 - 8) / 3
                 radius: 4
-                color: on ? Atelier.selected : (cellMa.containsMouse ? Qt.alpha(Atelier.text, 0.10) : "transparent")
+                color: on ? Atelier.selected : (cellMa.containsMouse ? Atelier.pressed : "transparent")
                 Behavior on color { CAnim {} }
-                Rectangle { visible: !parent.on; anchors.centerIn: parent; width: 4; height: 4; radius: 2; color: Qt.alpha(Atelier.text, 0.3) }
+                Rectangle { visible: !parent.on; anchors.centerIn: parent; width: 4; height: 4; radius: 2; color: Atelier.inkDim }
                 Column {   // the widget, as two lines
                     visible: parent.on
                     anchors.centerIn: parent; spacing: 2

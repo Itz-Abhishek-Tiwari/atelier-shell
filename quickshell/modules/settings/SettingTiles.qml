@@ -79,7 +79,7 @@ Item {
                     radius: Atelier.radiusSm
                     color: Atelier.containerHigh
                     border.width: tile.on ? 2 : 1
-                    border.color: tile.on ? Atelier.accent : (ma.containsMouse ? Qt.alpha(Atelier.text, 0.25) : Atelier.outline)
+                    border.color: tile.on ? Atelier.accent : (ma.containsMouse ? Atelier.inkDim : Atelier.outline)
                     Behavior on border.color { CAnim {} }
                     clip: true
 

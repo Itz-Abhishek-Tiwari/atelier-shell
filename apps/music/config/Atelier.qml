@@ -135,6 +135,11 @@ Singleton {
     // THE "on / selected" look, everywhere: the theme's accent as it is, with ink picked for
     // contrast (dark on light accents, white on deep ones). accentFill (a darkened accent with
     // light ink) stays only for things that are not a selection.
+    // text-coloured ink at three strengths (instead of a different alpha in every file):
+    // faint = tracks, dividers, empty fills · dim = disabled, placeholders · soft = secondary
+    readonly property color inkFaint: Qt.alpha(c.text, 0.14)
+    readonly property color inkDim: Qt.alpha(c.text, 0.3)
+    readonly property color inkSoft: Qt.alpha(c.text, 0.55)
     readonly property color selected: accent
     readonly property color onSelected: inkOn(accent)
     function luminance(col) {

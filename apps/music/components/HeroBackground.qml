@@ -59,6 +59,6 @@ Item {
         radius: hb.radius
         color: "transparent"
         border.width: 1
-        border.color: Qt.alpha(Atelier.text, 0.08)
+        border.color: Atelier.outline
     }
 }
