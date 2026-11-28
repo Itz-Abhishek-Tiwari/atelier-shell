@@ -1,195 +1,111 @@
 # ==============================================================================
-#  Quickshell Atelier - Zsh Aliases & Helper Functions
+#  Atelier zsh: aliases and small helpers (sourced by .zshrc)
+#  Rules: never shadow a builtin or a real command with something else (`test`, `info`, `rg`
+#  were broken that way), and keep every alias cheap: nothing here runs at shell start.
 # ==============================================================================
 
-# ------------------------------------------------------------------------------
-# Navigation & Directory Listing (with eza support)
-# ------------------------------------------------------------------------------
-if command -v eza >/dev/null 2>&1; then
-    alias ls='eza --icons --group-directories-first'
-    alias ll='eza -lh --icons --group-directories-first'
-    alias la='eza -lah --icons --group-directories-first'
-    alias lt='eza --tree --level=2 --icons'
-    alias lta='eza --tree --level=3 -lah --icons'
-else
-    alias ls='ls --color=auto'
-    alias ll='ls -lh --color=auto'
-    alias la='ls -lah --color=auto'
+# ── Listing (eza) ────────────────────────────────────────────────────────────
+if (( $+commands[eza] )); then
+    alias ls='eza --icons=auto --group-directories-first'
+    alias l='eza -1 --icons=auto --group-directories-first'
+    alias ll='eza -lh --icons=auto --group-directories-first --git --time-style=relative'
+    alias la='eza -lah --icons=auto --group-directories-first --git --time-style=relative'
+    alias lt='eza --tree --level=2 --icons=auto --git-ignore'
+    alias lta='eza --tree --level=3 -a --icons=auto --git-ignore'
 fi
 
+# ── Moving around ────────────────────────────────────────────────────────────
 alias ..='cd ..'
 alias ...='cd ../..'
 alias ....='cd ../../..'
-alias .....='cd ../../../..'
+alias -- -='cd -'
+mkcd() { mkdir -p -- "$1" && cd -- "$1"; }
 
-# Quick directory creation + enter
-mkcd() {
-    mkdir -p "$1" && cd "$1"
-}
-
-# ------------------------------------------------------------------------------
-# Modern CLI Replacements
-# ------------------------------------------------------------------------------
-if command -v bat >/dev/null 2>&1; then
-    alias cat='bat --paging=never --style=plain'
-    alias catp='bat'
-fi
-
-if command -v btop >/dev/null 2>&1; then
-    alias top='btop'
-fi
-
+# ── Better defaults ──────────────────────────────────────────────────────────
+(( $+commands[bat] ))  && alias cat='bat --paging=never --style=plain' && alias catp='bat'
+(( $+commands[btop] )) && alias top='btop'
 alias grep='grep --color=auto'
 alias diff='diff --color=auto'
 alias ip='ip -color=auto'
+alias df='df -h'
+alias free='free -h'
+alias cp='cp -iv'
+alias mv='mv -iv'
+alias rm='rm -Iv'          # asks once for 3+ files or -r, not for every file
+alias c='clear'
 
-# ------------------------------------------------------------------------------
-# Git Workflow Aliases
-# ------------------------------------------------------------------------------
+# ── Git ──────────────────────────────────────────────────────────────────────
 alias g='git'
+alias gs='git status -sb'
 alias ga='git add'
 alias gaa='git add --all'
 alias gc='git commit -v'
 alias gcm='git commit -m'
 alias gca='git commit --amend'
-alias gp='git push'
-alias gpl='git pull --rebase'
-alias gst='git status -sb'
 alias gd='git diff'
 alias gds='git diff --staged'
-alias glog='git log --graph --oneline --decorate --all'
+alias gp='git push'
+alias gl='git pull --rebase'
 alias gco='git checkout'
 alias gcb='git checkout -b'
+alias gsw='git switch'
 alias gbr='git branch'
+alias glog='git log --graph --oneline --decorate -20'
+alias gloga='git log --graph --oneline --decorate --all'
+(( $+commands[lazygit] )) && alias lg='lazygit'
 
-# ------------------------------------------------------------------------------
-# Antigravity & AI Development
-# ------------------------------------------------------------------------------
-alias agy='antigravity'
-alias agy-code='antigravity code'
-alias agy-new='antigravity create'
-alias agy-list='antigravity list'
-alias agy-status='antigravity status'
+# ── Packages (Arch) ──────────────────────────────────────────────────────────
+alias update='yay -Syu'
+alias yai='yay -S'
+alias yar='yay -Rns'
+alias yas='yay -Ss'
+alias pkginfo='pacman -Si'                       # was `info`, which hid the real info(1)
+alias pkgfiles='pacman -Ql'
+alias orphans='pacman -Qdt'
+alias cleanorphans='sudo pacman -Rns $(pacman -Qdtq)'
+alias foreign='pacman -Qm'
+alias bigpkgs='pacman -Qq | xargs pacman -Qi | awk "/^Name/ {n=\$3} /^Installed Size/ {print \$4, \$5, n}" | sort -h | tail -20'
 
-# ------------------------------------------------------------------------------
-# Python Development
-# ------------------------------------------------------------------------------
+# ── Python / Node / mobile ───────────────────────────────────────────────────
 alias py='python3'
-alias pip='pip3'
 alias venv='python3 -m venv .venv'
-alias va='[ -f .venv/bin/activate ] && source .venv/bin/activate || ([ -f venv/bin/activate ] && source venv/bin/activate || echo "No .venv found. Run '\''venv'\'' first.")'
+alias va='source .venv/bin/activate 2>/dev/null || source venv/bin/activate'
 alias vd='deactivate'
 alias req='pip install -r requirements.txt'
-alias freeze='pip freeze > requirements.txt'
-alias pyclean='find . -type d -name "__pycache__" -exec rm -rf {} +; find . -type f -name "*.pyc" -delete'
-alias pytest='pytest -v'
+alias pyclean='find . -type d -name __pycache__ -prune -exec rm -rf {} + ; find . -name "*.pyc" -delete'
 alias ruff-fix='ruff check --fix . && ruff format .'
-
-# ------------------------------------------------------------------------------
-# React Native & Android Development
-# ------------------------------------------------------------------------------
-alias rn='npx react-native'
-alias rns='npx react-native start --reset-cache'
-alias rna='npx react-native run-android'
-alias rni='npx react-native run-ios'
-alias expo='npx expo'
-alias expos='npx expo start -c'
-alias expoa='npx expo run:android'
-
-# Android ADB & Device Mirror (scrcpy)
-alias adbl='adb devices -l'
-alias adbr='adb reverse tcp:8081 tcp:8081 && echo "✓ Port 8081 reversed to Android device."'
-alias adbkill='adb kill-server && adb start-server'
-alias adblog='adb logcat -v color'
-alias sc='scrcpy --stay-awake --turn-screen-off --show-touches'
-alias scrcpy-rec='scrcpy --record screen_$(date +%s).mp4'
-alias clean-android='cd android && ./gradlew clean && cd ..'
-
-# ------------------------------------------------------------------------------
-# iOS Device & Cloud Tools (Linux)
-# ------------------------------------------------------------------------------
-alias ios-devices='ideviceinfo -s'
-alias ios-logs='idevicesyslog'
-alias ios-install='ideviceinstaller -i'
-alias eas-ios='npx eas-cli build --platform ios'
-alias usbmuxd-restart='sudo systemctl restart usbmuxd'
-
-# ------------------------------------------------------------------------------
-# Lightweight Workspace, Editor & Terminal Tools
-# ------------------------------------------------------------------------------
-alias zed='zed'
-alias zj='zellij'
-alias y='yazi'
-alias rg='ripgrep'
-
-# ------------------------------------------------------------------------------
-# Node.js & Package Managers
-# ------------------------------------------------------------------------------
 alias ni='npm install'
 alias nr='npm run'
-alias ns='npm start'
+alias dev='npm run dev'
 alias nb='npm run build'
-alias nt='npm test'
-alias yi='yarn install'
-alias pi='pnpm install'
-alias bi='bun install'
+alias nt='npm test'                              # was `test`, which hid the shell's test builtin
 alias clean-modules='rm -rf node_modules package-lock.json pnpm-lock.yaml yarn.lock && npm install'
+alias rn='npx react-native'
+alias expo='npx expo'
+alias adbl='adb devices -l'
+alias adbr='adb reverse tcp:8081 tcp:8081 && echo "✓ port 8081 reversed"'
+alias sc='scrcpy --stay-awake --turn-screen-off --show-touches'
+alias agy='antigravity'
 
-# ------------------------------------------------------------------------------
-# Arch Linux / Package Management Shortcuts
-# ------------------------------------------------------------------------------
-if command -v yay >/dev/null 2>&1; then
-    alias update='yay -Syu'
-    alias in='yay -S'
-    alias un='yay -Rns'
-    alias search='yay -Ss'
-    alias info='yay -Si'
-    alias orphans='yay -Qdt'
-    alias cleanorphans='yay -Rns $(yay -Qdtq)'
-elif command -v pacman >/dev/null 2>&1; then
-    alias update='sudo pacman -Syu'
-    alias in='sudo pacman -S'
-    alias un='sudo pacman -Rns'
-    alias search='pacman -Ss'
-    alias info='pacman -Si'
-    alias orphans='pacman -Qdt'
-    alias cleanorphans='sudo pacman -Rns $(pacman -Qdtq)'
-fi
+# ── Tools ────────────────────────────────────────────────────────────────────
+alias zj='zellij'
+alias y='yazi'
+alias fetch='fastfetch'
+alias theme='atelier-theme'                      # theme list · theme apply tokyo-night · theme toggle-mode
 
-# ------------------------------------------------------------------------------
-# Atelier Quickshell & Hyprland Controls
-# ------------------------------------------------------------------------------
-alias qs-reload='pkill quickshell; quickshell &'
-alias qs-stop='pkill quickshell'
-alias qs-logs='journalctl --user -u quickshell -f 2>/dev/null || quickshell'
+# ── Desktop (Quickshell / Hyprland) ──────────────────────────────────────────
+alias qs-restart='pkill -x quickshell; hyprctl dispatch "hl.dsp.exec_cmd(\"quickshell -d\")" >/dev/null'
+alias qs-log='qs log -f'
 alias hypr-reload='hyprctl reload'
-alias hypr-logs='cat $XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/hyprland.log'
-alias theme='$HOME/.config/hypr/scripts/theme-switch.sh'
+alias hypr-errors='hyprctl configerrors'
 alias shot='qs ipc call screenshot region'
 alias shot-full='qs ipc call screenshot full'
-alias power='$HOME/.config/hypr/scripts/powermenu.sh'
-alias clip='$HOME/.config/hypr/scripts/clipmanager.sh'
-alias fetch='fastfetch'
 
-# ------------------------------------------------------------------------------
-# System, Network & Safety
-# ------------------------------------------------------------------------------
-alias cp='cp -iv'
-alias mv='mv -iv'
-alias rm='rm -Iv'
-alias df='df -h'
-alias free='free -m'
-
-# Find listening ports
-alias ports='netstat -tulanp 2>/dev/null || ss -tulpn'
-
-# Public & Local IP
-alias myip='curl -s https://ipinfo.io/ip && echo'
-alias localip='ip route get 1 | awk "{print \$7;exit}"'
-
-# Top 5 memory / CPU consuming processes
+# ── System ───────────────────────────────────────────────────────────────────
+alias ports='ss -tulpn'
+alias myip='curl -s https://ipinfo.io/ip; echo'
+alias localip='ip route get 1 | awk "{print \$7; exit}"'
 alias mem5='ps aux --sort=-%mem | head -n 6'
 alias cpu5='ps aux --sort=-%cpu | head -n 6'
-
-# Reload Zsh configuration
-alias zshreload='source ~/.zshrc && echo "⚡ ~/.zshrc reloaded!"'
+alias suspend='systemctl suspend'
+alias zshreload='exec zsh'

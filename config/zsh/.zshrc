@@ -1,5 +1,5 @@
 # ~/.zshrc — quickshell-atelier
-# Plain zsh + starship (oh-my-zsh is not installed, so it is no longer loaded).
+# Plain zsh + starship. Aliases: aliases.zsh · prompt look, fzf, keys, greeting: look.zsh.
 # Colours for syntax highlighting / suggestions / fzf / bat follow the system theme
 # (~/.config/atelier/theme.zsh, written by `atelier-theme apply <id>`).
 
@@ -67,87 +67,14 @@ ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 ### --- Prompt & tools ---
 command -v starship >/dev/null && eval "$(starship init zsh)"
-command -v zoxide   >/dev/null && eval "$(zoxide init zsh)"     # `z <dir>` jumps to frequent dirs
+command -v zoxide   >/dev/null && eval "$(zoxide init zsh --cmd cd)"   # `cd foo` jumps to your most-used "foo"; `cdi` picks with fzf
 command -v rbenv    >/dev/null && eval "$(rbenv init -)"
 
-### --- Safety Aliases ---
-alias rm="rm -i"
-alias cp="cp -i"
-alias mv="mv -i"
-
-### --- Git Shortcuts ---
-alias gs="git status"
-alias gp="git push"
-alias gl="git pull"
-alias ga="git add"
-alias gc="git commit"
-alias gd="git diff"
-alias glog="git log --oneline --graph --decorate -20"
-
-### --- NPM/Yarn Shortcuts ---
-alias serve="npx serve"
-alias start="npm start"
-alias test="npm test"
-alias lint="npm run lint"
-alias dev="npm run dev"
-alias py="python3"
-alias pipi="pip install"
-
-### --- Directory Shortcuts ---
-alias ..="cd .."
-alias ...="cd ../.."
-alias ....="cd ../../.."
-alias .....="cd ../../../.."
-alias c='clear'
-
-### --- Listing Aliases (Eza) ---
-alias ls="eza --icons=always --group-directories-first --color=always"
-alias ll="eza -lah --icons=always"
-alias la="eza -a --icons=always"
-alias l="eza -CF --icons=always"
-
-### --- Network Tools ---
-alias ping="ping -c 5"
-alias myip="curl ifconfig.me"
-alias ports="sudo lsof -i -P -n | grep LISTEN"
-
-### --- Pacman Shortcuts ---
-alias update="sudo pacman -Syu"
-alias upgrade="sudo pacman -Syu"
-alias install="sudo pacman -S"
-alias remove="sudo pacman -Rns"
-alias search="pacman -Ss"
-alias files="pacman -Ql"
-alias info="pacman -Si"
-
-### --- Yay Shortcuts ---
-alias ya="yay"
-alias yau="yay -Syu"
-alias yai="yay -S"
-alias yar="yay -Rns"
-alias yas="yay -Ss"
-
-### --- System Info & Cleanup ---
-# single quotes: the $(pacman ...) parts now run when you use the alias, not at every shell start
-alias orphan="pacman -Qdt"
-alias remove-orphan='sudo pacman -Rns $(pacman -Qdtq)'
-alias foreign="pacman -Qm"
-alias explicit="pacman -Qe"
-alias bigpkgs='pacman -Qq | xargs pacman -Qi | awk "/^Name/ {name=\$3} /^Installed Size/ {print \$4, \$5, name}" | sort -h | tail -20'
-alias badpkg="pacman -Qk"
-alias paccheck='paccache -r && sudo pacman -D --asdeps $(pacman -Qdtq) && sudo pacman -Qk'
-
-### --- System Control ---
-alias reboot="sudo systemctl reboot"
-alias poweroff="sudo systemctl poweroff"
-alias suspend="systemctl suspend"
-
-### --- Disk Usage ---
-alias dfh="df -h"
-alias duh="du -h --max-depth=1"
-
-### --- Theme ---
-alias theme="atelier-theme"                    # theme list | theme apply tokyo-night | theme toggle-mode
+### --- Aliases and the look (files next to this one, wherever ~/.zshrc links from) ---
+_atelier_zsh=${${(%):-%x}:A:h}
+[[ -r $_atelier_zsh/aliases.zsh ]] && source $_atelier_zsh/aliases.zsh
+[[ -r $_atelier_zsh/look.zsh ]] && source $_atelier_zsh/look.zsh
+unset _atelier_zsh
 
 ### --- Syntax highlighting must be sourced last ---
 [[ -r /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && \
