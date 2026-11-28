@@ -24,7 +24,7 @@ Item {
         anchors.fill: parent
         color: "white"
         opacity: 0
-        NumberAnimation on opacity { id: flash; running: false; from: 0.55; to: 0; duration: 380; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel }
+        NumberAnimation on opacity { id: flash; running: false; from: 0.55; to: 0; duration: Atelier.ms(380); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel }
     }
 
     Rectangle {
@@ -50,8 +50,8 @@ Item {
         SequentialAnimation {
             id: pillAnim
             NumberAnimation { target: pill; property: "opacity"; to: 1; duration: Atelier.durFast }
-            PauseAnimation { duration: 2200 }
-            NumberAnimation { target: pill; property: "opacity"; to: 0; duration: 300 }
+            PauseAnimation { duration: Atelier.ms(2200) }
+            NumberAnimation { target: pill; property: "opacity"; to: 0; duration: Atelier.ms(300) }
         }
     }
 }

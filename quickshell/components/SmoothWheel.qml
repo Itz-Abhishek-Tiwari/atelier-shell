@@ -38,7 +38,7 @@ WheelHandler {
     property NumberAnimation anim: NumberAnimation {
         target: root.flickable
         property: "contentY"
-        duration: 260
+        duration: Atelier.ms(260)
         easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel
     }
 }

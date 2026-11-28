@@ -167,7 +167,7 @@ Item {
         property real amount: magnifying ? 1 : 0
         Behavior on amount { NumberAnimation { duration: Atelier.durMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel } }
         property real px: 0
-        Behavior on px { enabled: win.amount > 0.01; SmoothedAnimation { duration: 90; velocity: -1 } }
+        Behavior on px { enabled: win.amount > 0.01; SmoothedAnimation { duration: Atelier.ms(90); velocity: -1 } }
         Connections {
             target: hover
             function onPointChanged() { if (hover.hovered) win.px = hover.point.position.x; }
@@ -384,7 +384,7 @@ Item {
         SequentialAnimation {
             id: bounceAnim
             NumberAnimation { target: sl; property: "lift"; to: -14; duration: Atelier.durFast; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.standardDecel }
-            NumberAnimation { target: sl; property: "lift"; to: 0; duration: 420; easing.type: Easing.OutBounce }
+            NumberAnimation { target: sl; property: "lift"; to: 0; duration: Atelier.ms(420); easing.type: Easing.OutBounce }
         }
 
         Item {   // grows upwards from the bottom of the slot

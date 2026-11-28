@@ -256,8 +256,8 @@ Item {
                 color: Qt.alpha(Atelier.accent, 0.22)     // tinted, not solid: coloured app icons stay readable on it
                 border.width: 1
                 border.color: Qt.alpha(Atelier.accent, 0.55)
-                Behavior on x { enabled: !bar.vertical; NumberAnimation { duration: 340; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveOpen } }
-                Behavior on y { enabled: bar.vertical; NumberAnimation { duration: 340; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveOpen } }
+                Behavior on x { enabled: !bar.vertical; NumberAnimation { duration: Atelier.ms(340); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveOpen } }
+                Behavior on y { enabled: bar.vertical; NumberAnimation { duration: Atelier.ms(340); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveOpen } }
             }
 
             Grid {

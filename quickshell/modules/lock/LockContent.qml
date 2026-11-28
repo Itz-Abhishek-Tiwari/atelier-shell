@@ -139,7 +139,7 @@ Item {
         scale: (c.lockRoot.unlocking ? 1.06 : 1) * 1.3     // past the edges: the blur's soft border never shows
         Behavior on scale { Anim { type: "spatial" } }
         opacity: coverBg.status === Image.Ready && coverBg.source != "" ? 1 : 0
-        Behavior on opacity { Anim { type: "slowEffects"; duration: 900 } }
+        Behavior on opacity { Anim { type: "slowEffects"; duration: Atelier.ms(900) } }
     }
     Rectangle { anchors.fill: parent; color: Atelier.crust; opacity: 0.38 }
 
@@ -618,11 +618,11 @@ Item {
     }
     SequentialAnimation {
         id: shakeAnim
-        NumberAnimation { target: shake; property: "x"; to: -18; duration: 60 }
-        NumberAnimation { target: shake; property: "x"; to: 16; duration: 70 }
-        NumberAnimation { target: shake; property: "x"; to: -10; duration: 70 }
-        NumberAnimation { target: shake; property: "x"; to: 6; duration: 60 }
-        NumberAnimation { target: shake; property: "x"; to: 0; duration: 60 }
+        NumberAnimation { target: shake; property: "x"; to: -18; duration: Atelier.ms(60) }
+        NumberAnimation { target: shake; property: "x"; to: 16; duration: Atelier.ms(70) }
+        NumberAnimation { target: shake; property: "x"; to: -10; duration: Atelier.ms(70) }
+        NumberAnimation { target: shake; property: "x"; to: 6; duration: Atelier.ms(60) }
+        NumberAnimation { target: shake; property: "x"; to: 0; duration: Atelier.ms(60) }
     }
 
     // ── Pieces ──────────────────────────────────────────────────────────────

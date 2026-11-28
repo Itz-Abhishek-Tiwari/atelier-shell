@@ -131,10 +131,10 @@ Item {
             // arrive: slide in from the right edge and fade in
             add: Transition {
                 ParallelAnimation {
-                    NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 220; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel }
-                    NumberAnimation { property: "x"; from: root.slideX; to: 0; duration: 420
+                    NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Atelier.ms(220); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel }
+                    NumberAnimation { property: "x"; from: root.slideX; to: 0; duration: Atelier.ms(420)
                         easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveSmooth }
-                    NumberAnimation { property: "y"; from: ViewTransition.destination.y + root.slideY; to: ViewTransition.destination.y; duration: 420
+                    NumberAnimation { property: "y"; from: ViewTransition.destination.y + root.slideY; to: ViewTransition.destination.y; duration: Atelier.ms(420)
                         easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveSmooth }
                 }
             }

@@ -578,7 +578,7 @@ Item {
                             // shutter flash
                             Rectangle {
                                 anchors.fill: parent; color: "white"; opacity: 0
-                                NumberAnimation on opacity { id: flash; running: false; from: 0.85; to: 0; duration: 380; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel }
+                                NumberAnimation on opacity { id: flash; running: false; from: 0.85; to: 0; duration: Atelier.ms(380); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel }
                             }
 
                             // ═══ top bar ═══
@@ -902,7 +902,7 @@ Item {
                                     }
                                     SequentialAnimation on scale {
                                         id: thumbPop; running: false
-                                        NumberAnimation { from: 0.6; to: 1.08; duration: 220; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel }
+                                        NumberAnimation { from: 0.6; to: 1.08; duration: Atelier.ms(220); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel }
                                         NumberAnimation { to: 1; duration: Atelier.durFast }
                                     }
                                     MouseArea { id: thMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor

@@ -165,8 +165,8 @@ Item {
                 height: root.v ? 16 : 3
                 radius: 1.5
                 color: Atelier.accent
-                Behavior on x { enabled: !root.v; NumberAnimation { duration: 320; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveOpen } }
-                Behavior on y { enabled: root.v; NumberAnimation { duration: 320; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveOpen } }
+                Behavior on x { enabled: !root.v; NumberAnimation { duration: Atelier.ms(320); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveOpen } }
+                Behavior on y { enabled: root.v; NumberAnimation { duration: Atelier.ms(320); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveOpen } }
             }
 
             Grid {

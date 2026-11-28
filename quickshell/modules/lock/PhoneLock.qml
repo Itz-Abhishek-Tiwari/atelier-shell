@@ -152,7 +152,7 @@ Item {
         blur: p.auth && !p.owns ? 0.9 : 0
         saturation: p.variant === "dot" ? -1 : 0
         scale: p.leaving ? 1.08 : 1
-        Behavior on blur { NumberAnimation { duration: 320; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel } }
+        Behavior on blur { NumberAnimation { duration: Atelier.ms(320); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel } }
         Behavior on scale { Anim { type: "spatial" } }
     }
     // While a song plays, its cover (blurred into colour) crossfades in over the wallpaper.
@@ -179,7 +179,7 @@ Item {
         // a tint over the wallpaper, not a replacement: a grey or busy cover used to wash the
         // whole screen out. The frosted cards sample this same mix (see Frost), so they match.
         opacity: coverBg.status === Image.Ready && coverBg.source != "" ? 0.55 : 0
-        Behavior on opacity { Anim { type: "slowEffects"; duration: 900 } }
+        Behavior on opacity { Anim { type: "slowEffects"; duration: Atelier.ms(900) } }
     }
     // the wallpaper blurred once (static: costs nothing per frame); every Frost card shows its
     // own patch of it, so cards read as frosted glass instead of a thin tint over busy pixels
@@ -477,11 +477,11 @@ Item {
     }
     SequentialAnimation {
         id: shakeAnim
-        NumberAnimation { target: shake; property: "x"; to: -20 * p.u; duration: 60 }
-        NumberAnimation { target: shake; property: "x"; to: 18 * p.u; duration: 70 }
-        NumberAnimation { target: shake; property: "x"; to: -10 * p.u; duration: 70 }
-        NumberAnimation { target: shake; property: "x"; to: 6 * p.u; duration: 60 }
-        NumberAnimation { target: shake; property: "x"; to: 0; duration: 60 }
+        NumberAnimation { target: shake; property: "x"; to: -20 * p.u; duration: Atelier.ms(60) }
+        NumberAnimation { target: shake; property: "x"; to: 18 * p.u; duration: Atelier.ms(70) }
+        NumberAnimation { target: shake; property: "x"; to: -10 * p.u; duration: Atelier.ms(70) }
+        NumberAnimation { target: shake; property: "x"; to: 6 * p.u; duration: Atelier.ms(60) }
+        NumberAnimation { target: shake; property: "x"; to: 0; duration: Atelier.ms(60) }
     }
 
     Loader {

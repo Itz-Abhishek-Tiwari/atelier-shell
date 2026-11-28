@@ -221,7 +221,7 @@ get_devices()
             anchorPos: btOverlayRoot.centerY > 0 ? btOverlayRoot.centerY : -1
             bodyWidth: btOverlayRoot.cardWidth
             bodyHeight: btOverlayRoot.cardHeight
-            Behavior on bodyHeight { NumberAnimation { duration: 240; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveStandard } }
+            Behavior on bodyHeight { NumberAnimation { duration: Atelier.ms(240); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveStandard } }
 
             // ── Menu Content Container (Offset by R=22) ───────────────────────
             Item {

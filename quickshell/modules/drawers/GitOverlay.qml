@@ -130,7 +130,7 @@ Item {
         anchorPos: root.centerY > 0 ? root.centerY : -1
         bodyWidth: 440
         bodyHeight: content.implicitHeight + 2 * Atelier.space4
-        Behavior on bodyHeight { NumberAnimation { duration: 240; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveStandard } }
+        Behavior on bodyHeight { NumberAnimation { duration: Atelier.ms(240); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveStandard } }
 
         MouseArea { anchors.fill: parent }   // clicks inside don't close
 

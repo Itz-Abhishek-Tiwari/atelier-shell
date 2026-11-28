@@ -62,7 +62,7 @@ Scope {
                 readonly property real bw: Math.max(2, (win.width - gap * (Spectrum.count - 1)) / Spectrum.count)
                 spacing: gap
                 opacity: Spectrum.bars.length ? 1 : 0
-                Behavior on opacity { NumberAnimation { duration: 600 } }
+                Behavior on opacity { NumberAnimation { duration: Atelier.ms(600) } }
                 Repeater {
                     model: Spectrum.count
                     Rectangle {
