@@ -298,6 +298,7 @@ Singleton {
 
             property JsonObject behavior: JsonObject {
                 property string terminal: "ghostty"
+                property bool uiSounds: false           // soft sounds: volume, screenshots, charger, timers (services/Sounds.qml)
                 property string searchUrl: "https://www.google.com/search?q="
                 property real osdSeconds: 1.6
                 property bool autoGameMode: true

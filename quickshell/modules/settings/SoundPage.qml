@@ -100,6 +100,17 @@ ColumnLayout {
         }
     }
 
+    // ── UI sounds ───────────────────────────────────────────────────────────
+    SettingCard {
+        title: "Feedback"
+        SettingSwitch {
+            label: "UI sounds"
+            description: "A soft tick for volume, a shutter for screenshots, a chime when the charger goes in or out. Silent in Do Not Disturb, Game and Battery saver"
+            checked: Settings.behavior.uiSounds
+            onToggled: (v) => Settings.behavior.uiSounds = v
+        }
+    }
+
     // ── Apps ────────────────────────────────────────────────────────────────
     SettingCard {
         title: "Apps"

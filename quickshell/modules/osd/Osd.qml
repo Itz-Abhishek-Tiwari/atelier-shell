@@ -68,7 +68,7 @@ Item {
 
     Connections {
         target: root.audio
-        function onVolumeChanged() { root.show("volume"); }
+        function onVolumeChanged() { root.show("volume"); Sounds.play("volume"); }
         function onMutedChanged() { root.show("volume"); }
     }
 

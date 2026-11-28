@@ -182,6 +182,7 @@ Scope {
                 try {
                     const r = JSON.parse(text.trim());
                     root.lastPath = r.path;
+                    Sounds.play("screenshot");
                     root.previewPath = r.path;
                     root.previewVideo = false;
                     if (root.editAfter) Quickshell.execDetached(["swappy", "-f", r.path, "-o", r.path]);

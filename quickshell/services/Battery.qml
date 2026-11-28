@@ -60,6 +60,7 @@ Singleton {
     Connections {
         target: UPower
         function onOnBatteryChanged() {
+            Sounds.play(UPower.onBattery ? "unplug" : "plug");
             root.check();
             if (!root.present || !Settings.battery.chargerToast) return;
             if (root.onBattery) {

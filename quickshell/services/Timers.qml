@@ -85,6 +85,7 @@ Singleton {
 
     function _alarm(title: string, body: string, icon: string, clr: color): void {
         Quickshell.execDetached(["notify-send", "-a", "Timer", "-i", "alarm-symbolic", title, body]);
+        // a finished timer always rings (it's the point of a timer), UI sounds on or off
         Quickshell.execDetached(["sh", "-c", "command -v canberra-gtk-play >/dev/null && canberra-gtk-play -i alarm-clock-elapsed -d atelier || true"]);
         toast(title + (body ? " · " + body : ""), icon, clr);
     }
