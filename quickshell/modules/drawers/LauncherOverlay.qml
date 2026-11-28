@@ -225,6 +225,9 @@ Item {
                                   match((app.keywords || []).join(" "), q, false) * 0.6,
                                   match(app.comment, q, false) * 0.4);
                 }
+                // Android apps (Waydroid) reuse names like Settings/Files/Clock: rank them under the
+                // Linux app of the same name, and let "android" find them all
+                if (isAndroid(app)) as = Math.max(as * 0.8, q && "android".startsWith(q) ? 40 : 0);
                 if (as > 0) scored.push({ score: as + usageBoost("app:" + app.id), item: appItem(app) });
             }
         }
@@ -236,15 +239,17 @@ Item {
         return out;
     }
 
+    function isAndroid(app) { return (app.categories || []).indexOf("X-WayDroid-App") >= 0; }
+
     function appItem(app) {
         var icon = app.icon || "";
         var src = icon.startsWith("/") ? "file://" + icon : (icon ? Quickshell.iconPath(icon, true) : "");
         return {
             // apps whose icon is missing from the theme get a letter tile instead of the checkerboard
             kind: src ? "app" : "appGlyph", title: app.name,
-            subtitle: app.comment || app.genericName || (app.command || []).join(" "),
+            subtitle: isAndroid(app) ? (app.id.toLowerCase().startsWith("waydroid.") ? "Android app" : "Start Android (Waydroid)") : app.comment || app.genericName || (app.command || []).join(" "),
             icon: src, glyph: app.name.charAt(0).toUpperCase(), color: Atelier.lavender,
-            tag: "App",
+            tag: isAndroid(app) ? "Android" : "App",
             run: function () {
                 launchRoot.bump("app:" + app.id);
                 if (app.runInTerminal) launchRoot.exec([launchRoot.terminal, "-e"].concat(app.command));

@@ -38,6 +38,8 @@ Item {
 
     // freedesktop main categories → our tabs (first match wins)
     readonly property var groups: [
+        // Waydroid's per-app entries (setup/waydroid.sh); first, so "Settings" etc. don't land in System
+        { id: "android",  label: "Android",  tint: Atelier.green,    cats: ["X-WayDroid-App"] },
         { id: "dev",      label: "Dev",      tint: Atelier.green,    cats: ["Development", "IDE", "TextEditor"] },
         { id: "internet", label: "Internet", tint: Atelier.blue,     cats: ["Network", "WebBrowser", "Email", "Chat", "InstantMessaging"] },
         { id: "media",    label: "Media",    tint: Atelier.pink,     cats: ["AudioVideo", "Audio", "Video", "Graphics", "Photography", "Music"] },
