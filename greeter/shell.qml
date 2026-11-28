@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import Quickshell.Widgets
 import Quickshell.Services.Greetd
 import qs.config
 import qs.services
@@ -269,6 +270,7 @@ ShellRoot {
             PickChip {
                 visible: root.users.length > 0
                 icon: "󰀄"
+                image: Profile.faceUrl          // their picture when they have one
                 label: root.users.length ? (root.users[root.userIdx].real || root.user) : ""
                 more: root.users.length > 1
                 hint: "F1"
@@ -290,6 +292,7 @@ ShellRoot {
     component PickChip: Rectangle {
         id: pc
         property string icon
+        property string image: ""
         property string label
         property string hint: ""
         property bool more: false
@@ -305,7 +308,15 @@ ShellRoot {
             id: pcRow
             anchors.centerIn: parent
             spacing: Atelier.space2
-            Text { anchors.verticalCenter: parent.verticalCenter; text: pc.icon; font.family: Atelier.font; font.pixelSize: 14; color: "white" }
+            Text { anchors.verticalCenter: parent.verticalCenter; visible: pcPic.status !== Image.Ready; text: pc.icon; font.family: Atelier.font; font.pixelSize: 14; color: "white" }
+            ClippingRectangle {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: pcPic.status === Image.Ready
+                width: 22; height: 22; radius: 11
+                color: "transparent"
+                Image { id: pcPic; anchors.fill: parent; source: pc.image; fillMode: Image.PreserveAspectCrop; asynchronous: true
+                        sourceSize.width: 44; sourceSize.height: 44 }
+            }
             Text { anchors.verticalCenter: parent.verticalCenter; text: pc.label; font.family: Atelier.fontUi; font.pixelSize: 13; font.weight: Font.Medium; color: "white" }
             Text { anchors.verticalCenter: parent.verticalCenter; visible: pc.more; text: "󰅀"; font.family: Atelier.font; font.pixelSize: 12; color: Qt.alpha("white", 0.7) }
             Text { anchors.verticalCenter: parent.verticalCenter; visible: pc.more && pc.hint !== ""; text: pc.hint
