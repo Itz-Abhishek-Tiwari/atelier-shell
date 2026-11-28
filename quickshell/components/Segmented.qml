@@ -33,18 +33,18 @@ Rectangle {
                 width: sg.segmentWidth
                 height: segRow.height
                 radius: Math.max(2, Atelier.radiusSm - 2)
-                color: on ? Atelier.accentFill : "transparent"
+                color: on ? Atelier.selected : "transparent"
                 Behavior on color { CAnim {} }
-                StateLayer { mouseArea: segMa; color: parent.on ? Atelier.onFill : Atelier.text }
+                StateLayer { mouseArea: segMa; color: parent.on ? Atelier.onSelected : Atelier.text }
                 Row {
                     anchors.centerIn: parent
                     spacing: 6
                     Text { anchors.verticalCenter: parent.verticalCenter; visible: !!seg.modelData.icon
                            text: seg.modelData.icon || ""; font.family: Atelier.font; font.pixelSize: Atelier.fsLg
-                           color: seg.on ? Atelier.onFill : Atelier.subtext }
+                           color: seg.on ? Atelier.onSelected : Atelier.subtext }
                     Text { anchors.verticalCenter: parent.verticalCenter
                            text: seg.modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
-                           color: seg.on ? Atelier.onFill : Atelier.text }
+                           color: seg.on ? Atelier.onSelected : Atelier.text }
                 }
                 MouseArea { id: segMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: seg.activated() }
             }

@@ -109,7 +109,7 @@ Item {
                     Rectangle {
                         y: 4; height: parent.height - 8; width: 124; radius: Math.max(2, Atelier.radiusSm - 2)
                         x: 4 + (root.tab === "find" ? 0 : 124)
-                        color: Atelier.accentFill
+                        color: Atelier.selected
                         Behavior on x { Anim { type: "spatial" } }
                     }
                     Row {
@@ -125,16 +125,16 @@ Item {
                                     anchors.centerIn: parent; spacing: 7
                                     Text { anchors.verticalCenter: parent.verticalCenter; text: tb.modelData.icon
                                            font.family: Atelier.font; font.pixelSize: Atelier.fsLg
-                                           color: tb.on ? Atelier.onFill : Atelier.subtext
+                                           color: tb.on ? Atelier.onSelected : Atelier.subtext
                                            Behavior on color { CAnim {} } }
                                     Text { anchors.verticalCenter: parent.verticalCenter; text: tb.modelData.label
                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
-                                           color: tb.on ? Atelier.onFill : Atelier.text
+                                           color: tb.on ? Atelier.onSelected : Atelier.text
                                            Behavior on color { CAnim {} } }
                                     Text { visible: tb.modelData.id === "installed" && Packages.installed.length > 0
                                            anchors.verticalCenter: parent.verticalCenter; text: Packages.installed.length
                                            font.family: Atelier.font; font.pixelSize: Atelier.fsMicro
-                                           color: tb.on ? Qt.alpha(Atelier.onFill, 0.7) : Atelier.subtext }
+                                           color: tb.on ? Qt.alpha(Atelier.onSelected, 0.7) : Atelier.subtext }
                                 }
                                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.setTab(tb.modelData.id) }
                             }

@@ -16,7 +16,7 @@ ActionSurface {
     implicitHeight: 22
     radius: height / 2
     opacity: enabled ? 1 : 0.45
-    color: on ? Atelier.accentFill : Qt.alpha(Atelier.text, 0.16)
+    color: on ? Atelier.selected : Qt.alpha(Atelier.text, 0.16)
     border.width: 1
     border.color: on ? Qt.alpha(Atelier.accent, 0.55) : Qt.alpha(Atelier.text, 0.14)
     Behavior on color { CAnim {} }
@@ -31,7 +31,7 @@ ActionSurface {
         radius: height / 2
         anchors.verticalCenter: parent.verticalCenter
         x: ts.on ? ts.width - width - ts.inset : ts.inset
-        color: ts.on ? Atelier.onFill : Qt.alpha(Atelier.text, 0.78)
+        color: ts.on ? "#ffffff" : Qt.alpha(Atelier.text, 0.78)      // white knob on the accent track
         border.width: 1
         border.color: Qt.rgba(0, 0, 0, 0.12)
         Behavior on x { Anim { type: "fastSpatial" } }

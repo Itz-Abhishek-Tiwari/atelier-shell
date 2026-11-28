@@ -313,14 +313,14 @@ Item {
                                 width: (tabRow.width - tabRow.spacing) / 2
                                 height: tabRow.height
                                 radius: Math.min(height / 2, Atelier.radiusSm)
-                                color: on ? Atelier.accentFill : "transparent"
+                                color: on ? Atelier.selected : "transparent"
                                 Behavior on color { CAnim {} }
                                 StateLayer { mouseArea: tabMa }
                                 Row {
                                     anchors.centerIn: parent
                                     spacing: 6
-                                    Text { text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: parent.parent.on ? Atelier.onFill : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
-                                    Text { text: modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: parent.parent.on ? Atelier.onFill : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
+                                    Text { text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: parent.parent.on ? Atelier.onSelected : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
+                                    Text { text: modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: parent.parent.on ? Atelier.onSelected : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
                                 }
                                 MouseArea { id: tabMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: wallRoot.setTab(modelData.id) }
                             }
@@ -559,8 +559,8 @@ Item {
                                 anchors.top: parent.top; anchors.right: parent.right
                                 anchors.margins: Atelier.space2
                                 width: 24; height: 24; radius: Atelier.radiusMd
-                                color: Atelier.accentFill
-                                Text { anchors.centerIn: parent; text: "󰄬"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.onFill }
+                                color: Atelier.selected
+                                Text { anchors.centerIn: parent; text: "󰄬"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.onSelected }
                             }
 
                             // Wallhaven: already saved
@@ -718,15 +718,15 @@ Item {
         implicitWidth: chRow.implicitWidth + 22
         implicitHeight: 30
         radius: Atelier.radiusMd
-        color: on ? Atelier.accentFill : Atelier.container
+        color: on ? Atelier.selected : Atelier.container
         Behavior on color { CAnim {} }
         StateLayer { mouseArea: chMa }
         Row {
             id: chRow
             anchors.centerIn: parent
             spacing: 6
-            Text { visible: ch.icon !== ""; text: ch.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: ch.on ? Atelier.onFill : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
-            Text { text: ch.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: ch.on ? Atelier.onFill : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
+            Text { visible: ch.icon !== ""; text: ch.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: ch.on ? Atelier.onSelected : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: ch.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: ch.on ? Atelier.onSelected : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
         }
         MouseArea { id: chMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ch.clicked() }
     }

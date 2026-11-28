@@ -365,7 +365,7 @@ Item {
                 }
                 Rectangle {
                     implicitWidth: 50; implicitHeight: 50; radius: 25
-                    color: Atelier.accentFill
+                    color: Atelier.selected
                     scale: playMa.pressed ? 0.9 : (playMa.containsMouse ? 1.06 : 1)
                     Behavior on scale { Anim { type: "fastSpatial" } }
                     Text {
@@ -373,7 +373,7 @@ Item {
                         anchors.horizontalCenterOffset: root.playing ? 0 : 2
                         text: root.playing ? "󰏤" : "󰐊"
                         font.family: Atelier.font; font.pixelSize: 22
-                        color: Atelier.onFill
+                        color: Atelier.onSelected
                     }
                     MouseArea { id: playMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: if (root.hasPlayer) root.player.togglePlaying() }
                 }
@@ -405,7 +405,7 @@ Item {
                         implicitWidth: chipRow.implicitWidth + 20
                         implicitHeight: 28
                         radius: Atelier.radiusMd
-                        color: on ? Atelier.accentFill : Atelier.container
+                        color: on ? Atelier.selected : Atelier.container
                         Behavior on color { CAnim {} }
                         StateLayer { mouseArea: chipMa }
                         Row {
@@ -423,7 +423,7 @@ Item {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: modelData.identity
                                 font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.DemiBold
-                                color: parent.parent.on ? Atelier.onFill : Atelier.text
+                                color: parent.parent.on ? Atelier.onSelected : Atelier.text
                                 Behavior on color { CAnim {} }
                             }
                         }
@@ -451,18 +451,18 @@ Item {
                             width: (tabsRow.width - (root.tabs.length - 1) * tabsRow.spacing) / root.tabs.length
                             height: tabsRow.height
                             radius: Math.min(height / 2, Atelier.radiusSm)
-                            color: on ? Atelier.accentFill : "transparent"
+                            color: on ? Atelier.selected : "transparent"
                             Behavior on color { CAnim {} }
                             StateLayer { mouseArea: tabMa }
                             Row {
                                 anchors.centerIn: parent
                                 spacing: 6
-                                Text { text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: parent.parent.on ? Atelier.onFill : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
+                                Text { text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: parent.parent.on ? Atelier.onSelected : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
                                 Text {
                                     text: modelData.id === "timer" && root.sleepAt > 0 ? Fmt.clock(root.sleepLeft) : modelData.label
                                     font.family: modelData.id === "timer" && root.sleepAt > 0 ? Atelier.font : Atelier.fontUi
                                     font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
-                                    color: parent.parent.on ? Atelier.onFill : Atelier.text
+                                    color: parent.parent.on ? Atelier.onSelected : Atelier.text
                                     Behavior on color { CAnim {} }
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
@@ -666,8 +666,8 @@ Item {
                             spacing: Atelier.space3
                             Rectangle {
                                 implicitWidth: 32; implicitHeight: 32; radius: Atelier.radiusLg
-                                color: od.on ? Atelier.accentFill : Atelier.containerHigh
-                                Text { anchors.centerIn: parent; text: root.sinkIcon(od.modelData); font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: od.on ? Atelier.onFill : Atelier.text }
+                                color: od.on ? Atelier.selected : Atelier.containerHigh
+                                Text { anchors.centerIn: parent; text: root.sinkIcon(od.modelData); font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: od.on ? Atelier.onSelected : Atelier.text }
                             }
                             Text {
                                 Layout.fillWidth: true

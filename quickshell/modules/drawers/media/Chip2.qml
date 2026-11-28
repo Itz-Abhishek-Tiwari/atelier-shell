@@ -23,7 +23,7 @@ Rectangle {
     implicitWidth: c2t.implicitWidth + 24
     implicitHeight: 30
     radius: Atelier.radiusMd
-    color: on ? Atelier.accentFill : Atelier.container
+    color: on ? Atelier.selected : Atelier.container
     StateLayer { mouseArea: c2Ma }
     border.width: on ? 0 : 1
     border.color: Atelier.outline
@@ -33,7 +33,7 @@ Rectangle {
         anchors.centerIn: parent
         text: c2.label
         font.family: c2.mono ? Atelier.font : Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
-        color: c2.on ? Atelier.onFill : Atelier.text
+        color: c2.on ? Atelier.onSelected : Atelier.text
         Behavior on color { CAnim {} }
     }
     MouseArea { id: c2Ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: c2.clicked() }

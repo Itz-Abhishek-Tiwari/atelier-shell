@@ -137,10 +137,10 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 radius: Atelier.radiusMd
-                color: Atelier.accentFill
+                color: Atelier.selected
                 scale: logoMa.pressed ? 0.9 : logoMa.containsMouse ? 1.06 : 1
                 Behavior on scale { Anim { type: "fastSpatial" } }
-                Text { anchors.centerIn: parent; text: "󰣇"; font.family: Atelier.font; font.pixelSize: 15; color: Atelier.onFill }
+                Text { anchors.centerIn: parent; text: "󰣇"; font.family: Atelier.font; font.pixelSize: 15; color: Atelier.onSelected }
             }
             MouseArea { id: logoMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: bar.openLauncher() }
         }

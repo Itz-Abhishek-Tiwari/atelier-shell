@@ -352,14 +352,14 @@ Item {
             anchors.top: parent.top
             anchors.margins: 7
             width: 24; height: 20; radius: Atelier.radiusSm
-            color: card.current ? Atelier.accentFill : Qt.alpha(Atelier.crust, 0.6)
+            color: card.current ? Atelier.selected : Qt.alpha(Atelier.crust, 0.6)
             Text {
                 anchors.centerIn: parent
                 text: card.wsId === 10 ? "0" : card.wsId
                 font.family: Atelier.font
                 font.pixelSize: Atelier.fsSm
                 font.bold: true
-                color: card.current ? Atelier.onFill : Atelier.text
+                color: card.current ? Atelier.onSelected : Atelier.text
                 Behavior on color { CAnim {} }
             }
         }

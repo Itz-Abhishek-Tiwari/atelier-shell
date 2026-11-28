@@ -389,7 +389,7 @@ ColumnLayout {
                 Rectangle {
                     anchors.fill: parent
                     radius: 28
-                    color: Atelier.accentFill
+                    color: Atelier.selected
                     Column {
                         id: idCol
                         anchors.centerIn: parent
@@ -398,7 +398,7 @@ ColumnLayout {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: idWin.modelData.name
                             font.family: Atelier.font; font.pixelSize: 44; font.bold: true
-                            color: Atelier.onFill
+                            color: Atelier.onSelected
                         }
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -406,7 +406,7 @@ ColumnLayout {
                                 // the model, unless it's only a raw panel code ("0xD1ED")
                                 + (idWin.modelData.model && !/^0x[0-9a-f]+$/i.test(idWin.modelData.model) ? "  ·  " + idWin.modelData.model : "")
                             font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl
-                            color: Qt.alpha(Atelier.onFill, 0.8)
+                            color: Qt.alpha(Atelier.onSelected, 0.8)
                         }
                     }
                 }

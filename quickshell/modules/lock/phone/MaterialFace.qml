@@ -20,9 +20,9 @@ Item {
     // opaque tonal surfaces (Material You): hours = the theme's accent fill with its light
     // ink, minutes = a deep accent-tinted tone with accent-tinted light digits
     readonly property color base: Qt.rgba(0.07, 0.07, 0.09, 1)
-    readonly property color toneA: Atelier.accentFill
+    readonly property color toneA: Atelier.selected
     readonly property color toneB: Qt.tint(base, Qt.alpha(Atelier.accent, 0.2))
-    readonly property color onA: Atelier.onFill
+    readonly property color onA: Atelier.onSelected
     readonly property color onTone: Qt.tint("white", Qt.alpha(Atelier.accent, 0.45))
     // the clock (Pixel style): chunky rounded digits, no tiles. Hours in a light accent
     // tone, minutes in white; stacked in "grid", one line in "line". AM/PM small beside.

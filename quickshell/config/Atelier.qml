@@ -162,6 +162,11 @@ Singleton {
     // (no "onAccent" alias: QML reads on+Capital names as signal handlers, so a property called
     // onAccent came out black and every chip/switch/OSD using it had black text on its fill)
     readonly property color accentFill: fill(accent)
+    // THE "on / selected" look, everywhere: the theme's accent as it is, with ink picked for
+    // contrast (dark on light accents, white on deep ones). accentFill (a darkened accent with
+    // light ink) stays only for things that are not a selection.
+    readonly property color selected: accent
+    readonly property color onSelected: inkOn(accent)
     function luminance(col) {
         const f = u => u <= 0.04045 ? u / 12.92 : Math.pow((u + 0.055) / 1.055, 2.4);
         return 0.2126 * f(col.r) + 0.7152 * f(col.g) + 0.0722 * f(col.b);

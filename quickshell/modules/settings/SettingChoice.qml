@@ -36,7 +36,7 @@ SettingRow {
                     width: label.implicitWidth + 26
                     height: 26
                     radius: Math.min(height / 2, Atelier.radiusSm)
-                    color: on ? Atelier.fill(root.hue) : "transparent"
+                    color: on ? Atelier.selected : "transparent"
                     Behavior on color { CAnim {} }
                     StateLayer { mouseArea: ma }
                     Text {
@@ -46,7 +46,7 @@ SettingRow {
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsMd
                         font.weight: Font.DemiBold
-                        color: parent.on ? Atelier.onFill : Atelier.text
+                        color: parent.on ? Atelier.onSelected : Atelier.text
                         Behavior on color { CAnim {} }
                     }
                     MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: segment.activated() }

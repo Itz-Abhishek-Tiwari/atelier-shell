@@ -251,10 +251,10 @@ Item {
                                     readonly property bool today: day === c.now.getDate()
                                     width: monthCard.cell; height: Math.min(monthCard.cell, 34)
                                     Rectangle { anchors.centerIn: parent; width: Math.min(parent.width, parent.height) - 2; height: width; radius: width / 2
-                                        visible: parent.today; color: Atelier.accentFill }
+                                        visible: parent.today; color: Atelier.selected }
                                     Text { anchors.centerIn: parent; visible: parent.day >= 1 && parent.day <= monthCard.days; text: parent.day
                                         font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: parent.today ? Font.Bold : Font.Normal
-                                        color: parent.today ? Atelier.onFill : Atelier.text }
+                                        color: parent.today ? Atelier.onSelected : Atelier.text }
                                 }
                             }
                         }

@@ -486,8 +486,8 @@ Item {
             visible: at.badge !== ""
             anchors.top: parent.top; anchors.right: parent.right; anchors.margins: 5
             width: Math.max(16, bt.implicitWidth + 8); height: 16; radius: 8
-            color: Atelier.accentFill
-            Text { id: bt; anchors.centerIn: parent; text: at.badge; font.family: Atelier.font; font.pixelSize: Atelier.fsMicro; font.bold: true; color: Atelier.onFill }
+            color: Atelier.selected
+            Text { id: bt; anchors.centerIn: parent; text: at.badge; font.family: Atelier.font; font.pixelSize: Atelier.fsMicro; font.bold: true; color: Atelier.onSelected }
         }
         MouseArea {
             id: atMa

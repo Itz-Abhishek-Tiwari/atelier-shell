@@ -120,9 +120,9 @@ ColumnLayout {
                         spacing: Atelier.space3
                         Rectangle {
                             implicitWidth: 34; implicitHeight: 34; radius: Atelier.radiusSm
-                            color: pr.isActive ? Atelier.accentFill : Qt.alpha(Atelier.accent, 0.14)
+                            color: pr.isActive ? Atelier.selected : Qt.alpha(Atelier.accent, 0.14)
                             Text { anchors.centerIn: parent; text: page.ruleFor(pr.modelData.name) ? "󰍹" : "󰒓"
-                                font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: pr.isActive ? Atelier.onFill : Atelier.accent }
+                                font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: pr.isActive ? Atelier.onSelected : Atelier.accent }
                         }
                         ColumnLayout {
                             Layout.fillWidth: true

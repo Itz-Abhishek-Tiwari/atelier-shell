@@ -296,10 +296,10 @@ Item {
                         Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
                             width: 18; height: 18; radius: 6
-                            color: root.always ? Atelier.accentFill : "transparent"
+                            color: root.always ? Atelier.selected : "transparent"
                             border.width: root.always ? 0 : 1.5; border.color: Atelier.overlay0
                             Behavior on color { CAnim {} }
-                            Text { anchors.centerIn: parent; visible: root.always; text: "\u{F012C}"; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: Atelier.onFill }
+                            Text { anchors.centerIn: parent; visible: root.always; text: "\u{F012C}"; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: Atelier.onSelected }
                         }
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
@@ -333,7 +333,7 @@ Item {
         implicitWidth: bt.implicitWidth + 32
         implicitHeight: 34
         radius: Atelier.radiusLg
-        color: primary ? (bMa.containsMouse ? Qt.lighter(Atelier.accentFill, 1.1) : Atelier.accentFill)
+        color: primary ? (bMa.containsMouse ? Qt.lighter(Atelier.selected, 1.1) : Atelier.selected)
              : (bMa.containsMouse ? Atelier.containerHigh : Atelier.container)
         border.width: primary ? 0 : 1; border.color: Atelier.outline
         scale: bMa.pressed ? 0.94 : 1
@@ -344,7 +344,7 @@ Item {
             anchors.centerIn: parent
             text: b.label
             font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold
-            color: b.primary ? Atelier.onFill : Atelier.text
+            color: b.primary ? Atelier.onSelected : Atelier.text
             Behavior on color { CAnim {} }
         }
         MouseArea { id: bMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: b.clicked() }

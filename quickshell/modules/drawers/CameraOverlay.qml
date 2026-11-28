@@ -529,7 +529,7 @@ Item {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     visible: waitBox.failed || (waitBox.iph && !PhoneCam.running)
                                     width: cbRow.implicitWidth + 36; height: 38; radius: Math.min(height / 2, Atelier.radiusSm)
-                                    color: cbMa.containsMouse ? Qt.lighter(Atelier.accentFill, 1.1) : Atelier.accentFill
+                                    color: cbMa.containsMouse ? Qt.lighter(Atelier.selected, 1.1) : Atelier.selected
                                     scale: cbMa.pressed ? 0.94 : 1
                                     Behavior on scale { Anim { type: "fastSpatial" } }
                                     Row {
@@ -537,10 +537,10 @@ Item {
                                         anchors.centerIn: parent
                                         spacing: Atelier.space2
                                         Text { anchors.verticalCenter: parent.verticalCenter; text: waitBox.failed ? "\u{F0450}" : "󰄜"
-                                            font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: Atelier.onFill }
+                                            font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: Atelier.onSelected }
                                         Text { anchors.verticalCenter: parent.verticalCenter
                                             text: waitBox.failed ? "Try again" : "Connect iPhone"
-                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold; color: Atelier.onFill }
+                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold; color: Atelier.onSelected }
                                     }
                                     MouseArea { id: cbMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                         onClicked: waitBox.failed ? win.retry() : PhoneCam.start("drawer") }

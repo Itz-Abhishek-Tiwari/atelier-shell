@@ -71,7 +71,7 @@ ColumnLayout {
                         return k === "accent" ? Atelier.accent : k === "pill" ? Atelier.containerHigh : k === "text" ? Atelier.text
                              : k === "sub" ? Atelier.subtext : k === "faint" ? Atelier.overlay1 : k === "sky" ? Atelier.sky
                              : k === "peach" ? Atelier.peach : k === "green" ? Atelier.green : k === "blue" ? Atelier.blue
-                             : k === "red" ? Atelier.red : k === "fill" ? Atelier.accentFill : "transparent";
+                             : k === "red" ? Atelier.red : k === "fill" ? Atelier.selected : "transparent";
                     }
                     Rectangle { anchors.fill: parent; radius: 6; color: Atelier.container }
                     Rectangle {   // the bar

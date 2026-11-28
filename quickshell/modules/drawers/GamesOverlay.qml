@@ -312,7 +312,7 @@ Item {
                         implicitWidth: playRow.implicitWidth + 40
                         implicitHeight: 44
                         radius: Math.min(height / 2, Atelier.radiusSm)
-                        color: playMa.containsMouse ? Qt.lighter(Atelier.accentFill, 1.08) : Atelier.accentFill
+                        color: playMa.containsMouse ? Qt.lighter(Atelier.selected, 1.08) : Atelier.selected
                         scale: playMa.pressed ? 0.94 : (playMa.containsMouse ? 1.04 : 1)
                         Behavior on scale { Anim { type: "fastSpatial" } }
                         Behavior on color { CAnim {} }
@@ -320,8 +320,8 @@ Item {
                             id: playRow
                             anchors.centerIn: parent
                             spacing: Atelier.space2
-                            Text { text: "󰐊"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.onFill }
-                            Text { text: "Play"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.onFill }
+                            Text { text: "󰐊"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.onSelected }
+                            Text { text: "Play"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.onSelected }
                         }
                         MouseArea {
                             id: playMa
@@ -467,15 +467,15 @@ Item {
         implicitWidth: plRow.implicitWidth + 22
         implicitHeight: 30
         radius: Atelier.radiusMd
-        color: on ? Atelier.accentFill : Atelier.container
+        color: on ? Atelier.selected : Atelier.container
         Behavior on color { CAnim {} }
         StateLayer { mouseArea: plMa }
         Row {
             id: plRow
             anchors.centerIn: parent
             spacing: 6
-            Text { visible: pl.icon !== ""; text: pl.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: pl.on ? Atelier.onFill : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
-            Text { text: pl.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: pl.on ? Atelier.onFill : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
+            Text { visible: pl.icon !== ""; text: pl.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: pl.on ? Atelier.onSelected : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: pl.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: pl.on ? Atelier.onSelected : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
         }
         MouseArea { id: plMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: pl.clicked() }
     }

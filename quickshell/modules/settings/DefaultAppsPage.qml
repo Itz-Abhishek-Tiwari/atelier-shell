@@ -196,7 +196,7 @@ ColumnLayout {
                     implicitWidth: optRow.implicitWidth + 22
                     implicitHeight: 34
                     radius: Atelier.radiusLg
-                    color: on ? Atelier.accentFill : (optMa.containsMouse ? Atelier.containerHigh : Atelier.surface)
+                    color: on ? Atelier.selected : (optMa.containsMouse ? Atelier.containerHigh : Atelier.surface)
                     border.width: 1
                     border.color: on ? "transparent" : Atelier.outline
                     Behavior on color { CAnim {} }
@@ -216,13 +216,13 @@ ColumnLayout {
                         Text {
                             text: opt.modelData.name
                             font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium
-                            color: opt.on ? Atelier.onFill : Atelier.text
+                            color: opt.on ? Atelier.onSelected : Atelier.text
                             Behavior on color { CAnim {} }
                         }
                         Text {
                             visible: opt.on
                             text: "󰄬"
-                            font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: Atelier.onFill
+                            font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: Atelier.onSelected
                         }
                     }
                     MouseArea {

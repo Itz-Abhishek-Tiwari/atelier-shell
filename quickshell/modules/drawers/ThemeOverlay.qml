@@ -223,9 +223,7 @@ Item {
                         width: seg.cell
                         height: parent.height - 6
                         radius: Math.min(height / 2, Atelier.radiusSm)
-                        color: Qt.alpha(Atelier.accent, 0.18)
-                        border.width: 1
-                        border.color: Qt.alpha(Atelier.accent, 0.4)
+                        color: Atelier.selected
                         Behavior on x { Anim { type: "spatial" } }
                     }
                     Row {
@@ -241,12 +239,12 @@ Item {
                                 Row {
                                     anchors.centerIn: parent
                                     spacing: 5
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsSm; color: parent.parent.on ? Atelier.accent : Atelier.subtext }
+                                    Text { anchors.verticalCenter: parent.verticalCenter; text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsSm; color: parent.parent.on ? Atelier.onSelected : Atelier.subtext }
                                     Text {
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: modelData.label
                                         font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.DemiBold
-                                        color: parent.parent.on ? Atelier.accent : Atelier.text
+                                        color: parent.parent.on ? Atelier.onSelected : Atelier.text
                                         Behavior on color { CAnim {} }
                                     }
                                 }

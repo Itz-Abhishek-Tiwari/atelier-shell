@@ -77,6 +77,11 @@ Singleton {
 
     readonly property color onFill: isLight ? c.base : c.text
     readonly property color accentFill: fill(accent)
+    // THE "on / selected" look, everywhere: the theme's accent as it is, with ink picked for
+    // contrast (dark on light accents, white on deep ones). accentFill (a darkened accent with
+    // light ink) stays only for things that are not a selection.
+    readonly property color selected: accent
+    readonly property color onSelected: inkOn(accent)
     function luminance(col) {
         const f = u => u <= 0.04045 ? u / 12.92 : Math.pow((u + 0.055) / 1.055, 2.4);
         return 0.2126 * f(col.r) + 0.7152 * f(col.g) + 0.0722 * f(col.b);
@@ -85,6 +90,7 @@ Singleton {
         const x = luminance(a), y = luminance(b);
         return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
     }
+    function inkOn(col) { return luminance(col) > 0.18 ? (isLight ? c.text : c.crust) : "#ffffff"; }
     function fill(col) {
         const ink = onFill, h = col.hslHue < 0 ? 0 : col.hslHue, sat = col.hslSaturation;
         let l = col.hslLightness, out = col;

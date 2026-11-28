@@ -134,7 +134,7 @@ Item {
                     implicitWidth: fl.implicitWidth + 28
                     implicitHeight: 32
                     radius: Math.min(height / 2, Atelier.radiusSm)
-                    color: on ? Atelier.accentFill : Atelier.container
+                    color: on ? Atelier.selected : Atelier.container
                     Behavior on color { CAnim {} }
                     StateLayer { mouseArea: fma }
                     Text {
@@ -142,7 +142,7 @@ Item {
                         anchors.centerIn: parent
                         text: modelData.label + "  " + modelData.n
                         font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
-                        color: parent.on ? Atelier.onFill : Atelier.text
+                        color: parent.on ? Atelier.onSelected : Atelier.text
                         Behavior on color { CAnim {} }
                     }
                     MouseArea { id: fma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.filter = modelData.id }

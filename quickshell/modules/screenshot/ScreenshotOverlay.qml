@@ -392,15 +392,15 @@ Scope {
                         implicitWidth: modeRow.implicitWidth + 24
                         implicitHeight: 38
                         radius: Math.min(height / 2, Atelier.radiusSm)
-                        color: on ? Atelier.accentFill : Atelier.container
+                        color: on ? Atelier.selected : Atelier.container
                         Behavior on color { CAnim {} }
                         StateLayer { mouseArea: modeMa }
                         RowLayout {
                             id: modeRow
                             anchors.centerIn: parent
                             spacing: 6
-                            Text { text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: parent.parent.on ? Atelier.onFill : Atelier.text }
-                            Text { text: modelData.label; font.family: Atelier.font; font.pixelSize: Atelier.fsSm; font.bold: true; color: parent.parent.on ? Atelier.onFill : Atelier.text }
+                            Text { text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: parent.parent.on ? Atelier.onSelected : Atelier.text }
+                            Text { text: modelData.label; font.family: Atelier.font; font.pixelSize: Atelier.fsSm; font.bold: true; color: parent.parent.on ? Atelier.onSelected : Atelier.text }
                         }
                         MouseArea { id: modeMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.mode = modelData.id }
                     }

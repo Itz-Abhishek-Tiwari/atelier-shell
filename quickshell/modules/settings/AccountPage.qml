@@ -31,9 +31,9 @@ ColumnLayout {
                 Rectangle {
                     anchors.right: parent.right; anchors.bottom: parent.bottom
                     width: 32; height: 32; radius: Atelier.radiusLg
-                    color: Atelier.accentFill
+                    color: Atelier.selected
                     border.width: 3; border.color: Atelier.container
-                    Text { anchors.centerIn: parent; text: Profile.busy ? "…" : "󰄀"; font.family: Atelier.font; font.pixelSize: Atelier.iconSm; color: Atelier.onFill }
+                    Text { anchors.centerIn: parent; text: Profile.busy ? "…" : "󰄀"; font.family: Atelier.font; font.pixelSize: Atelier.iconSm; color: Atelier.onSelected }
                 }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Profile.pick() }
             }

@@ -13,7 +13,7 @@ Rectangle {
     implicitWidth: size
     implicitHeight: size
     radius: size / 2
-    color: Atelier.accentFill
+    color: Atelier.selected
     scale: ma.pressed ? 0.92 : (ma.containsMouse ? 1.05 : 1)
     Behavior on scale { Anim { type: "fastSpatial" } }
 
@@ -22,7 +22,7 @@ Rectangle {
         anchors.horizontalCenterOffset: pb.playing ? 0 : Math.round(pb.size * 0.03)
         name: pb.playing ? "pause" : "play"
         size: Math.round(pb.size * 0.44)
-        color: Atelier.onFill
+        color: Atelier.onSelected
     }
 
     // loading ring

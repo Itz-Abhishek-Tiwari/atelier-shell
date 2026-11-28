@@ -310,7 +310,7 @@ Item {
                                     visible: !srow.isHeader
                                     anchors.fill: parent
                                     radius: Atelier.radiusSm
-                                    color: srow.on ? Qt.alpha(Atelier.accent, 0.16) : "transparent"
+                                    color: srow.on ? Atelier.selected : "transparent"
                                     Behavior on color { CAnim {} }
                                     StateLayer { mouseArea: ma }
 
@@ -324,7 +324,7 @@ Item {
                                             horizontalAlignment: Text.AlignHCenter
                                             text: srow.modelData.icon || ""
                                             font.family: Atelier.font; font.pixelSize: Atelier.fsXl
-                                            color: srow.on ? Atelier.accent : Atelier.subtext1
+                                            color: srow.on ? Atelier.onSelected : Atelier.subtext1
                                             Behavior on color { CAnim {} }
                                         }
                                         Text {
@@ -333,7 +333,7 @@ Item {
                                             font.family: Atelier.fontUi
                                             font.pixelSize: Atelier.fsLg
                                             font.weight: srow.on ? Font.DemiBold : Font.Normal
-                                            color: srow.on ? Atelier.text : Atelier.subtext1
+                                            color: srow.on ? Atelier.onSelected : Atelier.subtext1
                                             Behavior on color { CAnim {} }
                                             elide: Text.ElideRight
                                         }
