@@ -8,6 +8,7 @@ import Quickshell.Widgets
 import qs.components
 import qs.config
 import qs.services
+import "launcher"
 
 // Spotlight-style launcher in a Caelestia bottom drawer.
 // One search field for: apps (fuzzy + usage-ranked), shell actions (open the
@@ -17,6 +18,9 @@ import qs.services
 // Prefixes: = calculator, ? web, ?? Codex, ??? Claude, ???? Gemini, > actions, $ command
 Item {
     id: launchRoot
+    readonly property var _chatProcess: chatProcess
+    readonly property var _launchRoot: launchRoot
+    readonly property var _resultsList: resultsList
     visible: false
     anchors.fill: parent    // fills the shared DrawerHost window
 
@@ -162,7 +166,7 @@ Item {
     }
 
     // ── Results ──────────────────────────────────────────────────────────────
-    readonly property string query: searchInput.text
+    readonly property string query: launcherSearch.searchInputItem.text
     readonly property var results: {
         var raw = query.trim();
         if (raw.startsWith("??")) return question ? [questionItem(question, questionCli)] : [];
@@ -376,7 +380,7 @@ Item {
     function open() {
         visible = true;
         animActive = true;
-        searchInput.text = "";
+        launcherSearch.searchInputItem.text = "";
         usageFile.reload();
         resultsList.currentIndex = 0;
         resultsList.positionViewAtBeginning();
@@ -386,8 +390,8 @@ Item {
     // Open with text already typed (e.g. "=" for calculator mode, "?" for web)
     function openWith(text) {
         if (!visible || !animActive) open();
-        searchInput.text = text;
-        searchInput.cursorPosition = text.length;
+        launcherSearch.searchInputItem.text = text;
+        launcherSearch.searchInputItem.cursorPosition = text.length;
     }
 
     function close() {
@@ -400,7 +404,7 @@ Item {
         id: focusTimer
         interval: 30
         repeat: false
-        onTriggered: searchInput.forceActiveFocus()
+        onTriggered: launcherSearch.searchInputItem.forceActiveFocus()
     }
 
     Timer {
@@ -451,7 +455,7 @@ Item {
                         interactive: true
                         onClicked: {
                             launchRoot.openWith(launchRoot.questionPrefixes[modelData] + " " + launchRoot.question);
-                            searchInput.forceActiveFocus();
+                            launcherSearch.searchInputItem.forceActiveFocus();
                         }
                     }
                 }
@@ -474,7 +478,7 @@ Item {
                     interactive: true
                     onClicked: {
                         launchRoot.openWith(launchRoot.questionPrefixes[launchRoot.questionCli] + " ");
-                        searchInput.forceActiveFocus();
+                        launcherSearch.searchInputItem.forceActiveFocus();
                     }
                 }
             }
@@ -492,103 +496,9 @@ Item {
                 highlightMoveDuration: 0
                 model: launchRoot.results
 
-                delegate: Item {
-                    id: row
-                    required property var modelData
-                    required property int index
-                    readonly property bool isCurrent: resultsList.currentIndex === index
-
-                    width: resultsList.width
-                    height: launchRoot.rowHeight
-
-                    Rectangle {
-                        anchors.fill: parent
-                        radius: Atelier.radiusMd
-                        color: row.isCurrent ? launchRoot.colRowActive : (rowMa.containsMouse ? launchRoot.colRowHover : "transparent")
-                        Behavior on color { CAnim {} }
-                    }
-
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: 10
-                        anchors.rightMargin: Atelier.space3
-                        spacing: Atelier.space3
-
-                        // Icon: app icon, or a tinted glyph tile for actions/calc/web
-                        Item {
-                            implicitWidth: 34
-                            implicitHeight: 34
-                            Layout.alignment: Qt.AlignVCenter
-
-                            IconImage {
-                                anchors.fill: parent
-                                visible: row.modelData.kind === "app"
-                                source: row.modelData.icon || ""
-                                asynchronous: true
-                            }
-
-                            Rectangle {
-                                anchors.fill: parent
-                                visible: row.modelData.kind !== "app"
-                                radius: Atelier.radiusSm
-                                color: row.modelData.color ? Qt.alpha(row.modelData.color, 0.16) : "transparent"
-
-                                Text {
-                                    anchors.centerIn: parent
-                                    text: row.modelData.glyph || ""
-                                    font.family: launchRoot.fontMono
-                                    font.pixelSize: Atelier.iconMd
-                                    color: row.modelData.color || launchRoot.colText
-                                }
-                            }
-                        }
-
-                        ColumnLayout {
-                            Layout.fillWidth: true
-                            Layout.alignment: Qt.AlignVCenter
-                            spacing: 1
-
-                            Text {
-                                Layout.fillWidth: true
-                                text: row.modelData.title
-                                font.family: Atelier.fontUi
-                                font.pixelSize: row.modelData.kind === "calc" ? 15 : 13
-                                font.weight: Atelier.wStrong
-                                color: launchRoot.colText
-                                elide: Text.ElideRight
-                            }
-
-                            Text {
-                                Layout.fillWidth: true
-                                visible: text.length > 0
-                                text: row.modelData.subtitle || ""
-                                font.family: Atelier.fontUi
-                                font.pixelSize: Atelier.fsMicro
-                                color: launchRoot.colSubtext
-                                opacity: 0.8
-                                elide: Text.ElideRight
-                            }
-                        }
-
-                        Text {
-                            Layout.alignment: Qt.AlignVCenter
-                            text: row.isCurrent ? row.modelData.tag + "  ↵" : ""   // only the selected row says what Enter does
-                            font.family: Atelier.fontUi
-                            font.pixelSize: Atelier.fsMicro
-                            color: row.isCurrent ? launchRoot.colMauve : launchRoot.colSubtext
-                            Behavior on color { CAnim {} }
-                            opacity: row.isCurrent ? 1 : 0.6
-                        }
-                    }
-
-                    MouseArea {
-                        id: rowMa
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: launchRoot.activate(row.index)
-                        onPositionChanged: resultsList.currentIndex = row.index
-                    }
+                delegate: LauncherRow {
+                    launchRoot: _launchRoot
+                    resultsList: _resultsList
                 }
 
                 ScrollBar.vertical: ScrollBar {
@@ -644,100 +554,11 @@ Item {
             }
 
             // ── Search field (bottom, next to the edge) ────────────────────
-            RowLayout {
-                Layout.fillWidth: true
-                Layout.preferredHeight: 44
-                spacing: Atelier.space3
-
-                Text {
-                    text: {
-                        var c = launchRoot.query.trim()[0];
-                        return c === "=" ? "󰃬" : c === "?" ? "󰖟" : c === ">" ? "󱓞" : c === "$" ? "󰆍" : "󰍉";
-                    }
-                    font.family: Atelier.fontUi
-                    font.pixelSize: Atelier.iconMd
-                    color: launchRoot.colMauve
-                    Layout.alignment: Qt.AlignVCenter
-                }
-
-                TextInput {
-                    id: searchInput
-                    Layout.fillWidth: true
-                    font.family: Atelier.fontUi
-                    font.pixelSize: Atelier.iconSm
-                    font.weight: Atelier.wStrong
-                    color: launchRoot.colText
-                    selectByMouse: true
-                    clip: true
-                    focus: true
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        visible: !searchInput.text
-                        text: "Search apps, actions, or calculate…"
-                        font.family: Atelier.fontUi
-                        font.pixelSize: Atelier.fsLg
-                        color: launchRoot.colSubtext
-                        opacity: 0.6
-                    }
-
-                    Keys.onEscapePressed: launchRoot.close()
-                    // List grows upward, so Up moves away from the search field
-                    Keys.onUpPressed: resultsList.incrementCurrentIndex()
-                    Keys.onDownPressed: resultsList.decrementCurrentIndex()
-                    Keys.onTabPressed: resultsList.incrementCurrentIndex()
-                    Keys.onBacktabPressed: resultsList.decrementCurrentIndex()
-                    Keys.onReturnPressed: launchRoot.activate(resultsList.currentIndex)
-                    Keys.onEnterPressed: launchRoot.activate(resultsList.currentIndex)
-                }
-
-                // Prefix hints while empty, clear button while typing
-                Text {
-                    visible: !searchInput.text
-                    Layout.alignment: Qt.AlignVCenter
-                    text: "= calc   ? web   ?? / ??? / ???? Codex · Claude · Gemini   > actions   $ run"
-                    font.family: Atelier.fontUi
-                    font.pixelSize: Atelier.fsMicro
-                    color: launchRoot.colSubtext
-                    opacity: 0.55
-                }
-
-                Chip {
-                    visible: chatProcess.running
-                    interactive: !launchRoot.cancellingAnswer
-                    tint: Atelier.red
-                    text: launchRoot.cancellingAnswer ? "Cancelling…" : "Cancel"
-                    onClicked: {
-                        launchRoot.cancellingAnswer = true;
-                        chatProcess.signal(15); // SIGTERM, forwarded to Codex by timeout
-                        searchInput.forceActiveFocus();
-                    }
-                }
-
-                Rectangle {
-                    visible: searchInput.text.length > 0
-                    implicitWidth: 24
-                    implicitHeight: 24
-                    radius: Atelier.radiusMd
-                    color: clearMa.containsMouse ? launchRoot.colRowActive : "transparent"
-                    Layout.alignment: Qt.AlignVCenter
-
-                    Text {
-                        anchors.centerIn: parent
-                        text: "󰅖"
-                        font.family: launchRoot.fontMono
-                        font.pixelSize: Atelier.fsMd
-                        color: launchRoot.colSubtext
-                    }
-
-                    MouseArea {
-                        id: clearMa
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: { searchInput.text = ""; searchInput.forceActiveFocus(); }
-                    }
-                }
+            LauncherSearch {
+                id: launcherSearch
+                chatProcess: _chatProcess
+                launchRoot: _launchRoot
+                resultsList: _resultsList
             }
         }
     }

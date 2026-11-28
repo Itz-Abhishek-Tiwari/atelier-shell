@@ -97,6 +97,12 @@ Item {
             sourceComponent: Component {
                 Item {
                     id: win
+                    readonly property var _devices: devices
+                    readonly property var _camera: camera
+                    readonly property var _recorder: recorder
+                    readonly property var _topBar: topBar
+                    readonly property var _camRoot: camRoot
+                    readonly property var _win: win
                     function stopRecording() { recorder.stop(); }
 
                     // ── state ──
@@ -173,7 +179,7 @@ Item {
                     function photoDone(path) {
                         camRoot.lastShot = path; camRoot.lastIsVideo = false;
                         camRoot.shotStamp = Date.now();
-                        thumbPop.restart();
+                        cameraBottomBar.thumbPopItem.restart();
                         Quickshell.execDetached(["sh", "-c", 'wl-copy --type image/jpeg < "$1"', "sh", path]);
                         say("Saved · copied to clipboard");
                         loadShots();
@@ -347,7 +353,7 @@ Item {
                                 if (recorderState === MediaRecorder.StoppedState && actualLocation.toString() !== "") {
                                     camRoot.lastShot = actualLocation.toString().replace(/^file:\/\//, "");
                                     camRoot.lastIsVideo = true;
-                                    thumbPop.restart();
+                                    cameraBottomBar.thumbPopItem.restart();
                                     win.say("Video saved");
                                     win.loadShots();
                                 }
@@ -373,7 +379,7 @@ Item {
                             else if (k === Qt.Key_Delete) win.trashShot();
                             else if (k === Qt.Key_C) win.copyShot();
                             else if (k === Qt.Key_O && win.shot) Quickshell.execDetached(["xdg-open", win.shot.path]);
-                            else if ((k === Qt.Key_Space || k === Qt.Key_Return || k === Qt.Key_Enter) && viewer.item && viewer.item.toggle) viewer.item.toggle();
+                            else if ((k === Qt.Key_Space || k === Qt.Key_Return || k === Qt.Key_Enter) && cameraGallery.viewerItem.item && cameraGallery.viewerItem.item.toggle) cameraGallery.viewerItem.item.toggle();
                             else return;
                         } else if (k === Qt.Key_Escape) {
                             if (win.showHelp) win.showHelp = false;
@@ -463,97 +469,10 @@ Item {
                             }
 
                             // ── no picture yet: starting / connecting / failed ──
-                            Column {
-                                id: waitBox
-                                anchors.centerIn: parent
-                                anchors.verticalCenterOffset: -30
-                                spacing: 10
-                                visible: !win.showing
-                                readonly property bool iph: win.source === "iphone"
-                                readonly property bool failed: iph ? (PhoneCam.state === "error" || win.stuck) : (win.camError !== "" || win.slow)
-                                readonly property bool idle: iph && PhoneCam.state === "off"
-                                readonly property string title: !iph
-                                    ? (devices.videoInputs.length === 0 ? "No camera found"
-                                       : win.camError !== "" ? "The camera couldn't start"
-                                       : win.slow ? "The camera is taking a while"
-                                       : "Starting the camera…")
-                                    : win.stuck ? "Couldn't open the iPhone video"
-                                    : PhoneCam.state === "error" ? PhoneCam.error
-                                    : PhoneCam.state === "connecting" && PhoneCam.retries > 0 ? "Reconnecting to your iPhone (" + PhoneCam.retries + "/" + PhoneCam.maxRetries + ")…"
-                                    : PhoneCam.state === "connecting" ? "Connecting to your iPhone" + (PhoneCam.linkLabel ? " · " + PhoneCam.linkLabel : "") + "…"
-                                    : PhoneCam.live ? "Starting the iPhone camera…"
-                                    : "Use your iPhone as the camera"
-                                readonly property string hint: !iph
-                                    ? (win.camError !== "" || win.slow ? "Another app may be using it. Close it, then retry." : "")
-                                    : win.stuck ? "The stream is up but no video arrived. Retry, or reopen DroidCam."
-                                    : PhoneCam.state === "error" || PhoneCam.state === "connecting" || idle
-                                      ? "Open DroidCam on the iPhone and keep it unlocked · USB, hotspot or Wi-Fi"
-                                    : ""
-
-                                Rectangle {
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                    width: 72; height: 72; radius: 36
-                                    color: Qt.rgba(1, 1, 1, 0.07)
-                                    border.width: 1; border.color: waitBox.failed ? Qt.alpha(Atelier.peach, 0.5) : Qt.rgba(1, 1, 1, 0.12)
-                                    Text { anchors.centerIn: parent
-                                        text: waitBox.failed ? "\u{F0028}" : (waitBox.iph ? "󰄜" : "󰌢")
-                                        font.family: Atelier.font; font.pixelSize: 30
-                                        color: waitBox.failed ? Atelier.peach : Qt.rgba(1, 1, 1, 0.75) }
-                                    // spinner ring while connecting/starting
-                                    Rectangle {
-                                        anchors.fill: parent; anchors.margins: -5; radius: width / 2
-                                        color: "transparent"; border.width: 2; border.color: Qt.rgba(1, 1, 1, 0.12)
-                                        visible: !waitBox.failed && !waitBox.idle && devices.videoInputs.length > 0
-                                        Rectangle {
-                                            width: 10; height: 10; radius: 5; color: "white"
-                                            x: parent.width / 2 - 5; y: -4
-                                        }
-                                        RotationAnimation on rotation { running: parent.visible && waitBox.visible && camRoot.visible; loops: Animation.Infinite; from: 0; to: 360; duration: 1100 }
-                                    }
-                                }
-                                Text {
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                    width: Math.min(460, implicitWidth); horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
-                                    text: waitBox.title
-                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wLabel; color: "white"
-                                }
-                                Text {
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                    visible: text !== ""
-                                    width: Math.min(460, implicitWidth); horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
-                                    text: waitBox.hint
-                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Qt.rgba(1, 1, 1, 0.6)
-                                }
-                                Item { width: 1; height: 2 }
-                                Rectangle {
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                    visible: waitBox.failed || (waitBox.iph && !PhoneCam.running)
-                                    width: cbRow.implicitWidth + 36; height: 38; radius: Math.min(height / 2, Atelier.radiusSm)
-                                    color: cbMa.containsMouse ? Qt.lighter(Atelier.selected, 1.1) : Atelier.selected
-                                    scale: cbMa.pressed ? 0.94 : 1
-                                    Behavior on scale { Anim { type: "fastSpatial" } }
-                                    Row {
-                                        id: cbRow
-                                        anchors.centerIn: parent
-                                        spacing: Atelier.space2
-                                        Text { anchors.verticalCenter: parent.verticalCenter; text: waitBox.failed ? "\u{F0450}" : "󰄜"
-                                            font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: Atelier.onSelected }
-                                        Text { anchors.verticalCenter: parent.verticalCenter
-                                            text: waitBox.failed ? "Try again" : "Connect iPhone"
-                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: Atelier.onSelected }
-                                    }
-                                    MouseArea { id: cbMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                                        onClicked: waitBox.failed ? win.retry() : PhoneCam.start("drawer") }
-                                }
-                                Text {
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                    visible: waitBox.iph && !win.recording
-                                    text: "or use the laptop camera"
-                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.underline: lcMa.containsMouse
-                                    color: Qt.rgba(1, 1, 1, 0.7)
-                                    MouseArea { id: lcMa; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true
-                                        cursorShape: Qt.PointingHandCursor; onClicked: win.pickSource("laptop") }
-                                }
+                            CameraWaitBox {
+                                camRoot: _camRoot
+                                devices: _devices
+                                win: _win
                             }
 
                             // countdown: big number
@@ -582,217 +501,19 @@ Item {
                             }
 
                             // ═══ top bar ═══
-                            Item {
+                            CameraTopBar {
                                 id: topBar
-                                anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
-                                anchors.margins: 14
-                                height: 36
-
-                                // source switch (segmented)
-                                Rectangle {
-                                    id: seg
-                                    anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                                    width: segRow.implicitWidth + 8; height: 36; radius: Atelier.radiusLg
-                                    color: Qt.rgba(0, 0, 0, 0.42)
-                                    border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.12)
-                                    opacity: win.recording ? 0.45 : 1
-                                    // sliding highlight
-                                    Rectangle {
-                                        y: 4; height: 28; radius: Atelier.radiusMd; color: "white"
-                                        x: 4 + (win.source === "iphone" ? lapSeg.width : 0)
-                                        width: win.source === "iphone" ? iphSeg.width : lapSeg.width
-                                        Behavior on x { Anim { type: "fastSpatial" } }
-                                        Behavior on width { Anim { type: "fastSpatial" } }
-                                    }
-                                    Row {
-                                        id: segRow
-                                        x: 4; y: 4
-                                        SegBtn { camRoot: _cameraOverlayP; id: lapSeg; key: "laptop"; glyph: "󰌢"; label: "Laptop" }
-                                        SegBtn { camRoot: _cameraOverlayP; id: iphSeg; key: "iphone"; glyph: "󰄜"; label: PhoneCam.live && win.source === "iphone" ? "iPhone · " + PhoneCam.linkLabel : "iPhone" }
-                                    }
-                                }
-
-                                // format badge (what's actually being captured), or the REC pill
-                                Rectangle {
-                                    anchors.centerIn: parent
-                                    visible: !win.recording && win.showing && fmtText.text !== ""
-                                    width: fmtText.implicitWidth + 22; height: 26; radius: Math.min(height / 2, Atelier.radiusSm)
-                                    color: Qt.rgba(0, 0, 0, 0.42)
-                                    border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.12)
-                                    Text {
-                                        id: fmtText
-                                        anchors.centerIn: parent
-                                        readonly property var f: camera.cameraFormat
-                                        text: f && f.resolution.width > 0
-                                            ? f.resolution.width + "×" + f.resolution.height + " · " + Math.round(f.maxFrameRate) + " fps"
-                                              + (win.zoom > 1.01 ? " · " + win.zoom.toFixed(1) + "×" : "")
-                                            : ""
-                                        font.family: Atelier.font; font.pixelSize: Atelier.fsSm; color: Qt.rgba(1, 1, 1, 0.85)
-                                    }
-                                }
-                                Rectangle {
-                                    anchors.centerIn: parent
-                                    visible: win.recording
-                                    width: recRow.implicitWidth + 24; height: 32; radius: Atelier.radiusLg
-                                    color: Atelier.red
-                                    Row {
-                                        id: recRow
-                                        anchors.centerIn: parent
-                                        spacing: Atelier.space2
-                                        Rectangle {
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            width: 8; height: 8; radius: 4; color: "white"
-                                            SequentialAnimation on opacity {
-                                                running: win.recording; loops: Animation.Infinite
-                                                NumberAnimation { to: 0.25; duration: 600 } NumberAnimation { to: 1; duration: 600 }
-                                            }
-                                        }
-                                        Text {
-                                            anchors.verticalCenter: parent.verticalCenter
-                                            readonly property int s: Math.floor(recorder.duration / 1000)
-                                            text: String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0")
-                                            font.family: Atelier.font; font.pixelSize: Atelier.iconSm; font.bold: true; color: "white"
-                                        }
-                                    }
-                                }
-
-                                // tools
-                                Row {
-                                    anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                                    spacing: Atelier.space2
-                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "\u{F00DF}"; on: win.showAdjust; tip: "Adjust (B)"; onClicked: win.showAdjust = !win.showAdjust }
-                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "󰔛"; on: win.timer > 0; badge: win.timer ? win.timer + "s" : ""
-                                        tip: "Timer (T)"; onClicked: win.timer = win.timer === 0 ? 3 : (win.timer === 3 ? 10 : 0) }
-                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "󰋁"; on: camRoot.grid; tip: "Grid (G)"; onClicked: camRoot.grid = !camRoot.grid }
-                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "󰯎"; on: win.mirror; tip: "Mirror (M)"; onClicked: win.mirror = !win.mirror }
-                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "\u{F02D7}"; on: win.showHelp; tip: "Shortcuts (?)"; onClicked: win.showHelp = !win.showHelp }
-                                }
+                                camRoot: _camRoot
+                                camera: _camera
+                                recorder: _recorder
+                                win: _win
                             }
 
                             // ── adjust panel: brightness + resolution (laptop) / where the iPhone's live ──
-                            Rectangle {
-                                id: adjust
-                                anchors.right: parent.right; anchors.top: topBar.bottom
-                                anchors.rightMargin: 14; anchors.topMargin: 10
-                                width: 300
-                                height: adjCol.implicitHeight + 28
-                                radius: Atelier.radiusLg
-                                color: Qt.rgba(0, 0, 0, 0.62)
-                                border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.12)
-                                visible: opacity > 0
-                                opacity: win.showAdjust ? 1 : 0
-                                scale: win.showAdjust ? 1 : 0.94
-                                transformOrigin: Item.TopRight
-                                Behavior on opacity { Anim { type: "effects" } }
-                                Behavior on scale { Anim { type: "fastSpatial" } }
-                                MouseArea { anchors.fill: parent }     // don't let clicks reach the picture
-
-                                Column {
-                                    id: adjCol
-                                    x: 14; y: 14
-                                    width: parent.width - 28
-                                    spacing: Atelier.space3
-
-                                    Text {
-                                        text: win.source === "iphone" ? "iPhone camera" : "Laptop camera"
-                                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: "white"
-                                    }
-
-                                    // brightness
-                                    Column {
-                                        width: parent.width
-                                        spacing: Atelier.space2
-                                        visible: win.source === "laptop" && win.brVal >= 0
-                                        RowLayout {
-                                            width: parent.width
-                                            Text { text: "\u{F00DF}"; font.family: Atelier.font; font.pixelSize: Atelier.iconSm; color: Atelier.yellow }
-                                            Text { text: "Brightness"; Layout.fillWidth: true
-                                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Qt.rgba(1, 1, 1, 0.85) }
-                                            Text {
-                                                visible: win.brVal !== win.brDef
-                                                text: "Reset"
-                                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.underline: rsMa.containsMouse; color: Qt.rgba(1, 1, 1, 0.65)
-                                                MouseArea { id: rsMa; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true
-                                                    cursorShape: Qt.PointingHandCursor; onClicked: win.setBrightness(win.brDef) }
-                                            }
-                                        }
-                                        Item {
-                                            id: brTrack
-                                            width: parent.width; height: 18
-                                            readonly property real frac: win.brMax > win.brMin ? (win.brVal - win.brMin) / (win.brMax - win.brMin) : 0
-                                            Rectangle {
-                                                anchors.verticalCenter: parent.verticalCenter
-                                                width: parent.width; height: 6; radius: 3
-                                                color: Qt.rgba(1, 1, 1, 0.16)
-                                                Rectangle {
-                                                    width: Math.max(6, parent.width * brTrack.frac); height: parent.height; radius: 3
-                                                    gradient: Gradient {
-                                                        orientation: Gradient.Horizontal
-                                                        GradientStop { position: 0; color: Qt.alpha(Atelier.yellow, 0.55) }
-                                                        GradientStop { position: 1; color: Atelier.yellow }
-                                                    }
-                                                }
-                                            }
-                                            Rectangle {
-                                                width: 16; height: 16; radius: Atelier.radiusSm; color: "white"
-                                                anchors.verticalCenter: parent.verticalCenter
-                                                x: (parent.width - width) * brTrack.frac
-                                                scale: brMa.pressed ? 1.2 : 1
-                                                Behavior on scale { Anim { type: "fastSpatial" } }
-                                            }
-                                            MouseArea {
-                                                id: brMa
-                                                anchors.fill: parent; anchors.margins: -6
-                                                cursorShape: Qt.PointingHandCursor
-                                                function set(mx) { win.setBrightness(win.brMin + Math.max(0, Math.min(1, (mx - 6) / brTrack.width)) * (win.brMax - win.brMin)); }
-                                                onPressed: (m) => set(m.x)
-                                                onPositionChanged: (m) => { if (pressed) set(m.x); }
-                                            }
-                                        }
-                                    }
-
-                                    // resolution
-                                    Column {
-                                        width: parent.width
-                                        spacing: Atelier.space2
-                                        visible: win.source === "laptop" && win.sizes.length > 1
-                                        Text { text: "Resolution"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Qt.rgba(1, 1, 1, 0.85) }
-                                        Flow {
-                                            width: parent.width
-                                            spacing: 6
-                                            Repeater {
-                                                model: win.sizes
-                                                Rectangle {
-                                                    readonly property bool on: (camRoot.laptopWidth === 0 && index === 0) || camRoot.laptopWidth === modelData.w
-                                                    width: rsText.implicitWidth + 20; height: 28; radius: Atelier.radiusMd
-                                                    color: on ? "white" : (rsChip.containsMouse ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(1, 1, 1, 0.08))
-                                                    border.width: on ? 0 : 1; border.color: Qt.rgba(1, 1, 1, 0.14)
-                                                    Behavior on color { CAnim {} }
-                                                    Text { id: rsText; anchors.centerIn: parent
-                                                        text: modelData.h + "p" + (modelData.fps !== 30 ? " " + modelData.fps : "")
-                                                        font.family: Atelier.font; font.pixelSize: Atelier.fsSm; color: parent.on ? win.inkOnLight : "white" }
-                                                    MouseArea { id: rsChip; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                                                        enabled: !win.recording
-                                                        onClicked: camRoot.laptopWidth = index === 0 ? 0 : modelData.w }
-                                                }
-                                            }
-                                        }
-                                    }
-
-                                    Text {
-                                        width: parent.width; wrapMode: Text.WordWrap
-                                        visible: win.source === "iphone"
-                                        text: "Lens, resolution, focus and exposure are set in the DroidCam app on the iPhone."
-                                            + (PhoneCam.live ? "\nConnected over " + PhoneCam.linkLabel + "." : "")
-                                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; lineHeight: 1.15; color: Qt.rgba(1, 1, 1, 0.75)
-                                    }
-                                    Text {
-                                        width: parent.width; wrapMode: Text.WordWrap
-                                        visible: win.source === "laptop" && win.brVal < 0 && win.sizes.length <= 1
-                                        text: "This camera has no adjustable settings."
-                                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Qt.rgba(1, 1, 1, 0.75)
-                                    }
-                                }
+                            CameraAdjust {
+                                camRoot: _camRoot
+                                topBar: _topBar
+                                win: _win
                             }
 
                             // status toast
@@ -814,138 +535,10 @@ Item {
                             }
 
                             // ═══ bottom bar ═══
-                            Item {
-                                id: bottomBar
-                                anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
-                                anchors.leftMargin: 22; anchors.rightMargin: 22; anchors.bottomMargin: Atelier.space4
-                                height: 118
-
-                                // zoom pills (iPhone-camera style), photo mode only
-                                Rectangle {
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                    anchors.bottom: parent.top; anchors.bottomMargin: Atelier.space1
-                                    visible: opacity > 0
-                                    opacity: win.canZoom && win.showing ? 1 : 0
-                                    Behavior on opacity { Anim { type: "effects" } }
-                                    width: zRow.implicitWidth + 8; height: 34; radius: Atelier.radiusLg
-                                    color: Qt.rgba(0, 0, 0, 0.38)
-                                    Row {
-                                        id: zRow
-                                        anchors.centerIn: parent
-                                        spacing: 2
-                                        Repeater {
-                                            model: [1, 2, 3]
-                                            Rectangle {
-                                                // the pill nearest the current zoom shows the exact value
-                                                readonly property bool near: modelData === (win.zoom < 1.5 ? 1 : win.zoom < 2.5 ? 2 : 3)
-                                                width: near ? 40 : 28; height: 28; radius: Atelier.radiusMd
-                                                color: near ? Qt.rgba(0, 0, 0, 0.55) : "transparent"
-                                                Behavior on width { Anim { type: "fastSpatial" } }
-                                                Text {
-                                                    anchors.centerIn: parent
-                                                    text: parent.near ? (Math.abs(win.zoom - Math.round(win.zoom)) < 0.05 ? Math.round(win.zoom) : win.zoom.toFixed(1)) + "×" : modelData
-                                                    font.family: Atelier.font; font.pixelSize: parent.near ? 12 : 11; font.bold: parent.near
-                                                    color: parent.near ? Atelier.yellow : "white"
-                                                    Behavior on color { CAnim {} }
-                                                }
-                                                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.setZoom(modelData) }
-                                            }
-                                        }
-                                    }
-                                }
-
-                                // PHOTO · VIDEO
-                                Row {
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                    anchors.top: parent.top
-                                    spacing: 22
-                                    opacity: win.recording ? 0 : 1
-                                    Behavior on opacity { Anim { type: "effects" } }
-                                    Repeater {
-                                        model: [{ id: "photo", label: "PHOTO" }, { id: "video", label: "VIDEO" }]
-                                        Text {
-                                            text: modelData.label
-                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; font.letterSpacing: 1.6
-                                            color: win.mode === modelData.id ? Atelier.yellow : Qt.rgba(1, 1, 1, 0.75)
-                                            Behavior on color { CAnim {} }
-                                            MouseArea { anchors.fill: parent; anchors.margins: -8; cursorShape: Qt.PointingHandCursor
-                                                enabled: !win.recording; onClicked: win.mode = modelData.id }
-                                        }
-                                    }
-                                }
-
-                                // last shot → gallery
-                                Item {
-                                    id: thumb
-                                    anchors.left: parent.left; anchors.bottom: parent.bottom; anchors.bottomMargin: Atelier.space2
-                                    width: 54; height: 54
-                                    visible: camRoot.lastShot !== ""
-                                    opacity: win.recording ? 0.4 : 1
-                                    scale: thMa.pressed ? 0.9 : (thMa.containsMouse ? 1.06 : 1)
-                                    Behavior on scale { Anim { type: "fastSpatial" } }
-                                    ClippingRectangle {
-                                        anchors.fill: parent
-                                        radius: Atelier.radiusMd
-                                        color: Qt.rgba(1, 1, 1, 0.1)
-                                        border.width: 2; border.color: Qt.rgba(1, 1, 1, 0.85)
-                                        Image {
-                                            anchors.fill: parent
-                                            readonly property var hit: win.shots.find(s => s.path === camRoot.lastShot)
-                                            readonly property string src: camRoot.lastIsVideo ? (hit ? hit.thumb : "") : camRoot.lastShot
-                                            source: src ? "file://" + src + "?t=" + camRoot.shotStamp : ""
-                                            fillMode: Image.PreserveAspectCrop
-                                            asynchronous: true
-                                            sourceSize.width: 108; sourceSize.height: 108
-                                        }
-                                        Text { anchors.centerIn: parent; visible: camRoot.lastIsVideo; text: "\u{F040A}"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: "white"
-                                            style: Text.Outline; styleColor: Qt.rgba(0, 0, 0, 0.4) }
-                                    }
-                                    SequentialAnimation on scale {
-                                        id: thumbPop; running: false
-                                        NumberAnimation { from: 0.6; to: 1.08; duration: Atelier.ms(220); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel }
-                                        NumberAnimation { to: 1; duration: Atelier.durFast }
-                                    }
-                                    MouseArea { id: thMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                                        onClicked: win.openGallery(0) }
-                                }
-
-                                // shutter
-                                Item {
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                    anchors.bottom: parent.bottom
-                                    width: 76; height: 76
-                                    opacity: win.showing || win.recording ? 1 : 0.4
-                                    Rectangle {
-                                        anchors.fill: parent; radius: width / 2
-                                        color: "transparent"; border.width: 4; border.color: "white"
-                                    }
-                                    Rectangle {
-                                        anchors.centerIn: parent
-                                        width: win.recording ? 28 : 60; height: width
-                                        radius: win.recording ? 7 : width / 2
-                                        color: win.mode === "video" ? Atelier.red : "white"
-                                        scale: shMa.pressed ? 0.86 : (shMa.containsMouse ? 0.96 : 1)
-                                        Behavior on width { Anim { type: "fastSpatial" } }
-                                        Behavior on radius { Anim { type: "fastSpatial" } }
-                                        Behavior on color { CAnim {} }
-                                        Behavior on scale { Anim { type: "fastSpatial" } }
-                                    }
-                                    MouseArea { id: shMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.shutter() }
-                                }
-
-                                // switch camera
-                                Rectangle {
-                                    anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.bottomMargin: Atelier.space2
-                                    width: 54; height: 54; radius: 27
-                                    color: swMa.containsMouse ? Qt.rgba(0, 0, 0, 0.6) : Qt.rgba(0, 0, 0, 0.42)
-                                    border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.22)
-                                    opacity: win.recording ? 0.4 : 1
-                                    Text { anchors.centerIn: parent; text: "󰓡"; font.family: Atelier.font; font.pixelSize: 22; color: "white"
-                                        rotation: win.source === "iphone" ? 180 : 0
-                                        Behavior on rotation { Anim { type: "spatial" } } }
-                                    MouseArea { id: swMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                                        onClicked: win.pickSource(win.source === "iphone" ? "laptop" : "iphone") }
-                                }
+                            CameraBottomBar {
+                                id: cameraBottomBar
+                                camRoot: _camRoot
+                                win: _win
                             }
 
                             // ── keyboard shortcuts sheet ──
@@ -999,150 +592,10 @@ Item {
                         }
 
                         // ═══ gallery ═══
-                        Item {
-                            id: galleryView
-                            anchors.fill: parent
-                            visible: camRoot.gallery
-
-                            // the photo / video
-                            Loader {
-                                id: viewer
-                                anchors.fill: parent
-                                anchors.topMargin: 64; anchors.bottomMargin: 96
-                                active: camRoot.gallery && !!win.shot
-                                sourceComponent: win.shot && win.shot.type === "video" ? videoView : photoView
-                            }
-                            Component { id: photoView; PhotoView { camRoot: _cameraOverlayP } }
-                            Component { id: videoView; VideoView { camRoot: _cameraOverlayP } }
-
-                            // prev / next
-                            Repeater {
-                                model: [-1, 1]
-                                Rectangle {
-                                    anchors.verticalCenter: viewer.verticalCenter
-                                    x: modelData < 0 ? 14 : galleryView.width - width - 14
-                                    width: 40; height: 40; radius: 20
-                                    visible: win.shots.length > 1
-                                    color: navMa.containsMouse ? Qt.rgba(0, 0, 0, 0.6) : Qt.rgba(0, 0, 0, 0.38)
-                                    border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.16)
-                                    Text { anchors.centerIn: parent; text: modelData < 0 ? "\u{F0141}" : "\u{F0142}"
-                                        font.family: Atelier.font; font.pixelSize: 22; color: "white" }
-                                    MouseArea { id: navMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                                        onClicked: win.step(modelData) }
-                                }
-                            }
-
-                            // top bar: back · counter + date · actions
-                            Item {
-                                anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
-                                anchors.margins: 14
-                                height: 36
-
-                                Rectangle {
-                                    anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                                    width: backRow.implicitWidth + 26; height: 36; radius: Atelier.radiusLg
-                                    color: backMa.containsMouse ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(1, 1, 1, 0.08)
-                                    border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.14)
-                                    Behavior on color { CAnim {} }
-                                    Row {
-                                        id: backRow
-                                        anchors.centerIn: parent
-                                        spacing: 7
-                                        Text { anchors.verticalCenter: parent.verticalCenter; text: "\u{F004D}"; font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: "white" }
-                                        Text { anchors.verticalCenter: parent.verticalCenter; text: "Camera"
-                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: "white" }
-                                    }
-                                    MouseArea { id: backMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.closeGallery() }
-                                }
-
-                                Column {
-                                    anchors.centerIn: parent
-                                    spacing: 1
-                                    Text {
-                                        anchors.horizontalCenter: parent.horizontalCenter
-                                        text: win.shots.length ? (win.shotIndex + 1) + " of " + win.shots.length : "No photos yet"
-                                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: "white"
-                                    }
-                                    Text {
-                                        anchors.horizontalCenter: parent.horizontalCenter
-                                        visible: text !== ""
-                                        // Photo_2026-11-22_14-05-09.jpg → "22 Nov 2026 · 2:05 PM"
-                                        text: {
-                                            if (!win.shot) return "";
-                                            const m = win.shot.path.match(/(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})/);
-                                            if (!m) return win.shot.path.split("/").pop();
-                                            const d = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]);
-                                            return Qt.formatDateTime(d, Atelier.clock24 ? "d MMM yyyy · H:mm" : "d MMM yyyy · h:mm AP");
-                                        }
-                                        font.family: Atelier.font; font.pixelSize: Atelier.fsMicro; color: Qt.rgba(1, 1, 1, 0.6)
-                                    }
-                                }
-
-                                Row {
-                                    anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                                    spacing: Atelier.space2
-                                    visible: !!win.shot
-                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "\u{F0003}"; tip: "AirDrop to iPhone"; visible: AirDrop.available; onClicked: AirDrop.send([win.shot.path]) }
-                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "\u{F018F}"; tip: "Copy (C)"; onClicked: win.copyShot() }
-                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "\u{F03CC}"; tip: "Open (O)"; onClicked: Quickshell.execDetached(["xdg-open", win.shot.path]) }
-                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "󰉋"; tip: "Folder"; onClicked: Quickshell.execDetached(["xdg-open", camRoot.dir]) }
-                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "\u{F0A7A}"; tip: "Delete (Del)"; danger: true; onClicked: win.trashShot() }
-                                }
-                            }
-
-                            // filmstrip
-                            ListView {
-                                id: strip
-                                anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
-                                anchors.leftMargin: 14; anchors.rightMargin: 14; anchors.bottomMargin: Atelier.space4
-                                height: 64
-                                orientation: ListView.Horizontal
-                                spacing: Atelier.space2
-                                clip: true
-                                model: win.shots
-                                currentIndex: win.shotIndex
-                                highlightMoveDuration: 220
-                                preferredHighlightBegin: width / 2 - 32; preferredHighlightEnd: width / 2 + 32
-                                highlightRangeMode: ListView.ApplyRange
-                                delegate: Item {
-                                    width: 64; height: 64
-                                    readonly property bool cur: index === win.shotIndex
-                                    scale: cur ? 1 : (tMa.containsMouse ? 0.96 : 0.9)
-                                    opacity: cur ? 1 : 0.7
-                                    Behavior on scale { Anim { type: "fastSpatial" } }
-                                    Behavior on opacity { Anim { type: "effects" } }
-                                    ClippingRectangle {
-                                        anchors.fill: parent
-                                        radius: Atelier.radiusMd
-                                        color: Qt.rgba(1, 1, 1, 0.08)
-                                        border.width: parent.cur ? 2 : 0; border.color: "white"
-                                        Image {
-                                            anchors.fill: parent
-                                            source: modelData.thumb ? "file://" + modelData.thumb + (modelData.type === "photo" ? "?t=" + camRoot.shotStamp : "") : ""
-                                            fillMode: Image.PreserveAspectCrop
-                                            asynchronous: true
-                                            sourceSize.width: 128; sourceSize.height: 128
-                                        }
-                                        Text { anchors.centerIn: parent; visible: modelData.type === "video"; text: "\u{F040A}"
-                                            font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: "white"; style: Text.Outline; styleColor: Qt.rgba(0, 0, 0, 0.4) }
-                                    }
-                                    MouseArea { id: tMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.shotIndex = index }
-                                }
-                                WheelHandler {
-                                    onWheel: (ev) => win.step(ev.angleDelta.y > 0 || ev.angleDelta.x > 0 ? -1 : 1)
-                                }
-                            }
-
-                            // status toast (gallery)
-                            Rectangle {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                anchors.top: parent.top; anchors.topMargin: 62
-                                visible: win.status !== ""
-                                width: gsText.implicitWidth + 26; height: 34; radius: Atelier.radiusLg
-                                color: Qt.rgba(0, 0, 0, 0.6)
-                                border.width: 1; border.color: win.statusBad ? Qt.alpha(Atelier.red, 0.6) : Qt.rgba(1, 1, 1, 0.12)
-                                Text { id: gsText; anchors.centerIn: parent; text: win.status; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: "white" }
-                            }
+                        CameraGallery {
+                            id: cameraGallery
+                            camRoot: _camRoot
+                            win: _win
                         }
                     }
                 }

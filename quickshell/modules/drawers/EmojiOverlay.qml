@@ -5,6 +5,7 @@ import Quickshell.Io
 import Quickshell.Widgets
 import qs.components
 import qs.config
+import "emoji"
 
 // Emoji picker + GIF finder: one drawer out of the bottom edge with two tabs.
 //   Emoji: search (names + CLDR keywords, "lol" finds 😂), categories, recent, skin tone.
@@ -16,6 +17,11 @@ import qs.config
 // Keys: type to search · arrows move · Enter pick · Tab switch tab · Esc clear / close
 Item {
     id: root
+    readonly property var _emojiGrid: emojiGrid
+    readonly property var _gifDebounce: gifDebounce
+    readonly property var _gifProc: gifProc
+    readonly property var _root: root
+    readonly property var _search: emojiHeader.searchItem
     visible: false
     anchors.fill: parent    // fills the shared DrawerHost window
 
@@ -27,13 +33,13 @@ Item {
     signal toastRequested(string msg, string icon, color clr)
 
     readonly property string scripts: Quickshell.shellDir + "/scripts/"
-    readonly property string query: search.text.trim().toLowerCase()
+    readonly property string query: emojiHeader.searchItem.text.trim().toLowerCase()
 
     // ── Open / close ────────────────────────────────────────────────────────
     function toggle(t) { if (visible && animActive && (!t || t === tab)) close(); else open(t); }
     function open(t) {
         if (t) tab = t;
-        if (!animActive) { openedAt = Date.now(); search.text = ""; }
+        if (!animActive) { openedAt = Date.now(); emojiHeader.searchItem.text = ""; }
         visible = true;
         animActive = true;
         if (!emojiLoaded && !emojiProc.running) emojiProc.running = true;
@@ -49,12 +55,12 @@ Item {
     function setTab(t) {
         if (tab === t) return;
         tab = t;
-        search.text = "";
+        emojiHeader.searchItem.text = "";
         if (t === "gifs") loadGifs();
-        search.forceActiveFocus();
+        emojiHeader.searchItem.forceActiveFocus();
     }
-    function openSearch(t, q) { open(t); search.text = q; }
-    Timer { id: focusTimer; interval: 40; onTriggered: search.forceActiveFocus() }
+    function openSearch(t, q) { open(t); emojiHeader.searchItem.text = q; }
+    Timer { id: focusTimer; interval: 40; onTriggered: emojiHeader.searchItem.forceActiveFocus() }
     Timer { id: closeTimer; interval: Atelier.durClose + 40; onTriggered: if (!root.animActive) root.visible = false }
 
     // ── Emoji data ──────────────────────────────────────────────────────────
@@ -182,7 +188,7 @@ Item {
     function loadGifs() {
         if (!hasKey || tab !== "gifs") return;
         if (gifProc.running) { gifAgain = true; return; }
-        const q = search.text.trim();
+        const q = emojiHeader.searchItem.text.trim();
         if (q === "" && gifMode === "recent") return;
         gifProc.command = q ? [scripts + "gifs.py", "search", q] : [scripts + "gifs.py", "trending"];
         gifProc.running = true;
@@ -241,123 +247,11 @@ Item {
             spacing: Atelier.space3
 
             // header: tabs · search · tone / key
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: Atelier.space2
-
-                Rectangle {           // segmented tabs
-                    implicitWidth: tabRow.implicitWidth + 8
-                    implicitHeight: 34
-                    radius: Atelier.radiusLg
-                    color: Atelier.container
-                    border.width: 1
-                    border.color: Atelier.outline
-                    RowLayout {
-                        id: tabRow
-                        anchors.centerIn: parent
-                        spacing: 2
-                        Repeater {
-                            model: [{ id: "emoji", icon: "󰞅", label: "Emoji", tint: Atelier.yellow },
-                                    { id: "gifs", icon: "󰵸", label: "GIFs", tint: Atelier.pink }]
-                            Rectangle {
-                                required property var modelData
-                                readonly property bool on: root.tab === modelData.id
-                                implicitWidth: tRow.implicitWidth + 22
-                                implicitHeight: 26
-                                radius: Math.min(height / 2, Atelier.radiusSm)
-                                color: on ? Qt.alpha(modelData.tint, 0.18) : "transparent"
-                                Behavior on color { CAnim {} }
-                                StateLayer { mouseArea: tMa }
-                                RowLayout {
-                                    id: tRow
-                                    anchors.centerIn: parent
-                                    spacing: 6
-                                    Text { text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: parent.parent.on ? modelData.tint : Atelier.subtext }
-                                    Text { text: modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: parent.parent.on ? Atelier.text : Atelier.subtext }
-                                }
-                                MouseArea { id: tMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.setTab(modelData.id) }
-                            }
-                        }
-                    }
-                }
-
-                Rectangle {           // search
-                    Layout.fillWidth: true
-                    implicitHeight: 34
-                    radius: Atelier.radiusLg
-                    color: Atelier.container
-                    border.width: 1
-                    border.color: search.activeFocus ? Qt.alpha(Atelier.accent, 0.5) : Atelier.outline
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: Atelier.space3
-                        anchors.rightMargin: 10
-                        spacing: Atelier.space2
-                        Text { text: "󰍉"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
-                        TextInput {
-                            id: search
-                            Layout.fillWidth: true
-                            font.family: Atelier.fontUi
-                            font.pixelSize: Atelier.fsMd
-                            color: Atelier.text
-                            clip: true
-                            selectByMouse: true
-                            onTextChanged: {
-                                emojiGrid.currentIndex = 0;
-                                if (root.tab === "gifs") gifDebounce.restart();
-                            }
-                            Keys.onPressed: (e) => {
-                                const g = root.activeGrid;
-                                if (e.key === Qt.Key_Escape) {
-                                    if (e.isAutoRepeat || Date.now() - root.openedAt < 350) { e.accepted = true; return; }
-                                    if (text) text = ""; else if (root.editingKey) root.editingKey = false; else root.close();
-                                } else if (e.key === Qt.Key_Tab || e.key === Qt.Key_Backtab) {
-                                    root.setTab(root.tab === "emoji" ? "gifs" : "emoji");
-                                } else if (e.key === Qt.Key_Return || e.key === Qt.Key_Enter) {
-                                    root.pickCurrent(e.modifiers & Qt.ShiftModifier);
-                                } else if (e.key === Qt.Key_Down) g.moveCurrentIndexDown();
-                                else if (e.key === Qt.Key_Up) g.moveCurrentIndexUp();
-                                else if (e.key === Qt.Key_Right && (text === "" || cursorPosition === text.length)) g.moveCurrentIndexRight();
-                                else if (e.key === Qt.Key_Left && (text === "" || cursorPosition === 0)) g.moveCurrentIndexLeft();
-                                else return;
-                                e.accepted = true;
-                            }
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                visible: !search.text
-                                text: root.tab === "emoji" ? "Search emoji…  try “party” or “lol”"
-                                    : Settings.emoji.gifProvider === "tenor" ? "Search Tenor…" : "Search GIPHY…"
-                                font.family: Atelier.fontUi
-                                font.pixelSize: Atelier.fsMd
-                                color: Atelier.subtext
-                                opacity: 0.6
-                            }
-                        }
-                    }
-                }
-
-                Rectangle {           // skin tone (emoji) — click cycles
-                    visible: root.tab === "emoji"
-                    implicitWidth: 34; implicitHeight: 34; radius: Atelier.radiusLg
-                    color: Atelier.container
-                    StateLayer { mouseArea: toneMa }
-                    border.width: 1
-                    border.color: Atelier.outline
-                    Text { anchors.centerIn: parent; text: root.toneSwatches[Settings.emoji.tone] || "✋"; font.family: Atelier.fontEmoji; font.pixelSize: Atelier.iconMd }
-                    MouseArea {
-                        id: toneMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                        onClicked: Settings.emoji.tone = (Settings.emoji.tone + 1) % 6
-                    }
-                }
-                Rectangle {           // API key (GIFs)
-                    visible: root.tab === "gifs" && root.hasKey
-                    implicitWidth: 34; implicitHeight: 34; radius: Atelier.radiusLg
-                    color: keyMa.containsMouse || root.editingKey ? Atelier.containerHigh : Atelier.container
-                    border.width: 1
-                    border.color: Atelier.outline
-                    Text { anchors.centerIn: parent; text: "󰌆"; font.family: Atelier.font; font.pixelSize: Atelier.iconSm; color: Atelier.subtext }
-                    MouseArea { id: keyMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.editingKey = !root.editingKey }
-                }
+            EmojiHeader {
+                id: emojiHeader
+                emojiGrid: _emojiGrid
+                gifDebounce: _gifDebounce
+                root: _root
             }
 
             // ── Emoji tab ───────────────────────────────────────────────────
@@ -393,65 +287,10 @@ Item {
                 }
             }
 
-            GridView {
+            EmojiGrid {
                 id: emojiGrid
-                visible: root.tab === "emoji"
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                clip: true
-                readonly property int cols: Math.max(1, Math.floor(width / 46))
-                cellWidth: Math.floor(width / cols)
-                cellHeight: 46
-                model: root.shownEmoji
-                boundsBehavior: Flickable.StopAtBounds
-                keyNavigationWraps: false
-                highlightMoveDuration: 0
-                cacheBuffer: 200
-                SmoothWheel { flickable: emojiGrid }
-                delegate: Item {
-                    id: ec
-                    required property var modelData
-                    required property int index
-                    width: emojiGrid.cellWidth
-                    height: emojiGrid.cellHeight
-                    readonly property bool current: emojiGrid.currentIndex === index
-                    Rectangle {
-                        anchors.fill: parent
-                        anchors.margins: 2
-                        radius: Atelier.radiusSm
-                        color: ec.current ? Qt.alpha(Atelier.yellow, 0.18) : "transparent"
-                        StateLayer { mouseArea: eMa }
-                    }
-                    Text {
-                        anchors.centerIn: parent
-                        text: root.glyph(ec.modelData)
-                        font.family: Atelier.fontEmoji
-                        font.pixelSize: 26
-                        scale: eMa.pressed ? 0.86 : (eMa.containsMouse ? 1.15 : 1)
-                        Behavior on scale { Anim { type: "fastSpatial" } }
-                    }
-                    MouseArea {
-                        id: eMa
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onEntered: emojiGrid.currentIndex = ec.index
-                        onClicked: (m) => root.pickEmoji(ec.modelData, m.modifiers & Qt.ShiftModifier)
-                    }
-                }
-
-                Text {                 // empty states
-                    anchors.centerIn: parent
-                    visible: emojiGrid.count === 0
-                    horizontalAlignment: Text.AlignHCenter
-                    text: !root.emojiLoaded ? (root.emojiError ? "Couldn't download the emoji list.\nCheck the connection and open this again."
-                                                                : "Loading emoji…")
-                        : root.query ? "No emoji for “" + search.text.trim() + "”"
-                        : "Emoji you pick show up here"
-                    font.family: Atelier.fontUi
-                    font.pixelSize: Atelier.fsMd
-                    color: Atelier.subtext
-                }
+                root: _root
+                search: _search
             }
 
             // ── GIFs tab ────────────────────────────────────────────────────
@@ -478,169 +317,16 @@ Item {
                 }
             }
 
-            GridView {
+            GifGrid {
                 id: gifGrid
-                visible: root.tab === "gifs" && root.hasKey && !root.editingKey
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                clip: true
-                cellWidth: Math.floor(width / 4)
-                cellHeight: 112
-                model: root.shownGifs
-                boundsBehavior: Flickable.StopAtBounds
-                highlightMoveDuration: 0
-                SmoothWheel { flickable: gifGrid }
-                delegate: Item {
-                    id: gifCell
-                    required property var modelData
-                    required property int index
-                    width: gifGrid.cellWidth
-                    height: gifGrid.cellHeight
-                    readonly property bool current: gifGrid.currentIndex === index
-                    readonly property bool live: gMa.containsMouse && root.animActive
-                    ClippingRectangle {
-                        anchors.fill: parent
-                        anchors.margins: 3
-                        radius: Atelier.radiusMd
-                        color: Atelier.container
-                        Image {             // still frame: cheap, the grid never animates as a whole
-                            anchors.fill: parent
-                            source: gifCell.modelData.still
-                            fillMode: Image.PreserveAspectCrop
-                            asynchronous: true
-                            sourceSize.width: 160
-                            sourceSize.height: 112
-                            visible: !(anim.status === AnimatedImage.Ready && gifCell.live)
-                        }
-                        AnimatedImage {     // plays only while the pointer is on it
-                            id: anim
-                            anchors.fill: parent
-                            source: gifCell.live ? gifCell.modelData.preview : ""
-                            playing: gifCell.live
-                            fillMode: Image.PreserveAspectCrop
-                            asynchronous: true
-                            visible: gifCell.live && status === AnimatedImage.Ready
-                        }
-                    }
-                    Rectangle {             // selection ring (outside the clip, so the picture never shifts)
-                        anchors.fill: parent
-                        anchors.margins: 3
-                        radius: Atelier.radiusMd
-                        color: "transparent"
-                        border.width: 2
-                        border.color: Atelier.pink
-                        visible: gifCell.current
-                    }
-                    MouseArea {
-                        id: gMa
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        acceptedButtons: Qt.LeftButton | Qt.RightButton
-                        cursorShape: Qt.PointingHandCursor
-                        onEntered: gifGrid.currentIndex = gifCell.index
-                        onClicked: (m) => m.button === Qt.RightButton ? root.copyGifFile(gifCell.modelData) : root.pickGif(gifCell.modelData)
-                    }
-                }
-
-                Text {
-                    anchors.centerIn: parent
-                    visible: gifGrid.count === 0
-                    horizontalAlignment: Text.AlignHCenter
-                    text: gifProc.running ? "Searching…"
-                        : root.gifError === "badkey" ? "The API key was refused. Check it with the key button above."
-                        : root.gifError === "offline" ? "No connection to " + (Settings.emoji.gifProvider === "tenor" ? "Tenor" : "GIPHY") + "."
-                        : root.gifError ? "Something went wrong: " + root.gifError
-                        : root.gifMode === "recent" && root.query === "" ? "GIFs you pick show up here"
-                        : "No GIFs found"
-                    font.family: Atelier.fontUi
-                    font.pixelSize: Atelier.fsMd
-                    color: Atelier.subtext
-                }
+                gifProc: _gifProc
+                root: _root
             }
 
             // GIF setup: provider + key (first use, or the key button)
-            ColumnLayout {
-                visible: root.tab === "gifs" && (!root.hasKey || root.editingKey)
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                spacing: Atelier.space3
-                Item { Layout.fillHeight: true }
-                Text {
-                    Layout.alignment: Qt.AlignHCenter
-                    text: "󰵸"
-                    font.family: Atelier.font; font.pixelSize: 30; color: Atelier.pink
-                }
-                Text {
-                    Layout.alignment: Qt.AlignHCenter
-                    Layout.maximumWidth: 440
-                    horizontalAlignment: Text.AlignHCenter
-                    wrapMode: Text.WordWrap
-                    text: "GIF search needs a free API key from GIPHY or Tenor. Get one, paste it here, and it stays on this computer (in ~/.config/atelier/settings.json)."
-                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
-                }
-                RowLayout {
-                    Layout.alignment: Qt.AlignHCenter
-                    spacing: 6
-                    Repeater {
-                        model: [{ id: "giphy", label: "GIPHY" }, { id: "tenor", label: "Tenor" }]
-                        Chip {
-                            required property var modelData
-                            text: modelData.label
-                            tint: Settings.emoji.gifProvider === modelData.id ? Atelier.pink : Atelier.overlay1
-                            interactive: true
-                            implicitHeight: 30
-                            onClicked: Settings.emoji.gifProvider = modelData.id
-                        }
-                    }
-                    Chip { icon: "󰖟"; text: "Get a free key"; tint: Atelier.blue; interactive: true; implicitHeight: 30; onClicked: root.openUrl(root.keyUrl) }
-                }
-                Rectangle {
-                    Layout.alignment: Qt.AlignHCenter
-                    implicitWidth: 440
-                    implicitHeight: 34
-                    radius: Atelier.radiusLg
-                    color: Atelier.container
-                    border.width: 1
-                    border.color: keyIn.activeFocus ? Qt.alpha(Atelier.pink, 0.6) : Atelier.outline
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: Atelier.space3
-                        anchors.rightMargin: Atelier.space1
-                        spacing: Atelier.space2
-                        Text { text: "󰌆"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
-                        TextInput {
-                            id: keyIn
-                            Layout.fillWidth: true
-                            text: Settings.emoji.gifKey
-                            font.family: Atelier.font; font.pixelSize: Atelier.fsSm
-                            color: Atelier.text
-                            clip: true
-                            selectByMouse: true
-                            echoMode: activeFocus ? TextInput.Normal : TextInput.Password
-                            Keys.onReturnPressed: saveKey.clicked()
-                            Keys.onEscapePressed: { root.editingKey = false; search.forceActiveFocus(); }
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                visible: !keyIn.text
-                                text: "Paste your API key"
-                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext; opacity: 0.6
-                            }
-                        }
-                        Chip {
-                            id: saveKey
-                            text: "Save"; icon: "󰄬"; tint: Atelier.pink; interactive: true; implicitHeight: 26
-                            onClicked: {
-                                Settings.emoji.gifKey = keyIn.text.trim();
-                                root.editingKey = false;
-                                root.gifError = "";
-                                root.gifs = [];
-                                Qt.callLater(root.loadGifs);
-                                search.forceActiveFocus();
-                            }
-                        }
-                    }
-                }
-                Item { Layout.fillHeight: true }
+            GifSetup {
+                root: _root
+                search: _search
             }
 
             // footer: the emoji under the cursor, and the keys
