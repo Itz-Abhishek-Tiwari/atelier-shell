@@ -127,13 +127,56 @@ Item {
                     implicitHeight: contentHeight
                     interactive: false
                     spacing: 14            // room for a stack's peeking layers
-                    model: root.showAll ? Notifs.groups : Notifs.groups.slice(0, root.limit)
+                    model: root.showAll ? Notifs.byApp : Notifs.byApp.slice(0, root.limit)
                     boundsBehavior: Flickable.StopAtBounds
 
-                    delegate: NotificationCard {
+                    // the app's name over the first of its cards, when it has two or more
+                    delegate: Column {
+                        id: slot
                         required property var modelData
+                        required property int index
                         width: notifList.width
-                        notif: modelData
+                        spacing: Atelier.space2
+                        readonly property string app: Notifs.appKey(modelData)
+                        readonly property bool grouped: Settings.notifications.groupByApp && Notifs.appCount(modelData) > 1
+                        readonly property bool head: grouped && (index === 0 || Notifs.appKey(notifList.model[index - 1]) !== app)
+
+                        RowLayout {
+                            visible: slot.head
+                            width: parent.width
+                            spacing: Atelier.space2
+                            Text {
+                                Layout.leftMargin: 4
+                                text: slot.app || "Other"
+                                font.family: Atelier.fontUi
+                                font.pixelSize: Atelier.fsSm
+                                font.weight: Font.DemiBold
+                                color: Atelier.subtext
+                            }
+                            Text {
+                                text: Notifs.appCount(slot.modelData)
+                                font.family: Atelier.font
+                                font.pixelSize: Atelier.fsMicro
+                                color: Atelier.inkDim
+                            }
+                            Item { Layout.fillWidth: true }
+                            Text {
+                                Layout.rightMargin: 4
+                                text: "Clear"
+                                font.family: Atelier.fontUi
+                                font.pixelSize: Atelier.fsSm
+                                font.weight: Font.Medium
+                                color: appClearMa.containsMouse ? Atelier.text : Atelier.subtext
+                                Behavior on color { CAnim {} }
+                                MouseArea { id: appClearMa; anchors.fill: parent; anchors.margins: -6; hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor; onClicked: Notifs.dismissApp(slot.modelData) }
+                            }
+                        }
+                        NotificationCard {
+                            width: parent.width
+                            notif: slot.modelData
+                            showApp: !slot.grouped
+                        }
                     }
 
                     add: Transition { NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Atelier.durFast } }

@@ -231,6 +231,7 @@ Singleton {
                 property string position: "top-right"   // top-right | top-left | top-center | bottom-right | bottom-left
                 property int popupWidth: 360
                 property bool stack: true               // same app + title → one card with +N
+                property bool groupByApp: true          // notification center: an app's cards sit together under its name
                 property bool showBody: true            // off: titles only (screen sharing, privacy)
                 property bool showSource: true          // the "WhatsApp · iPhone" line
                 property bool lockShowCount: true       // show notifications on the lock screen

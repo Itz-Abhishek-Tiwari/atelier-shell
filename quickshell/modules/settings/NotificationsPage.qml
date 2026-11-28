@@ -35,6 +35,8 @@ ColumnLayout {
             value: Settings.notifications.popupWidth; onMoved: (v) => Settings.notifications.popupWidth = Math.round(v) }
         SettingSwitch { label: "Group by chat"; description: "Messages from the same app and sender become one card with +N; click it to see them all"; tint: Atelier.yellow
             checked: Settings.notifications.stack; onToggled: (v) => Settings.notifications.stack = v }
+        SettingSwitch { label: "Group by app"; description: "In the notification center, an app's messages sit together under its name, with Clear for that app"; tint: Atelier.yellow
+            checked: Settings.notifications.groupByApp; onToggled: (v) => Settings.notifications.groupByApp = v }
         SettingSwitch { label: "Show message text"; description: "Off: only who it's from (handy when sharing your screen)"; tint: Atelier.yellow
             checked: Settings.notifications.showBody; onToggled: (v) => Settings.notifications.showBody = v }
         SettingSwitch { label: "Show the app line"; description: "\"WhatsApp · iPhone\" under each message"; tint: Atelier.yellow

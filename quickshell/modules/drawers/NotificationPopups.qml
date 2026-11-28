@@ -44,8 +44,8 @@ Item {
     readonly property bool atLeft: pos.endsWith("left")
     readonly property bool atCenter: pos === "top-center"
     // which way cards slide in: from the nearest side (from above when centred)
-    readonly property real slideX: atCenter ? 0 : atLeft ? -48 : 48
-    readonly property real slideY: atCenter ? -24 : 0
+    readonly property real slideX: atCenter ? 0 : atLeft ? -28 : 28
+    readonly property real slideY: atCenter ? -16 : 0
 
     Item {
         id: column
@@ -113,6 +113,8 @@ Item {
 
                 RectangularShadow {
                     anchors.fill: card
+                    transform: Translate { x: card.swipe }      // follows a swipe (anchors don't see transforms)
+                    opacity: card.opacity
                     radius: card.radius
                     blur: 18
                     spread: 0
@@ -128,13 +130,13 @@ Item {
                 }
             }
 
-            // arrive: slide in from the right edge and fade in
+            // arrive: a short, quiet slide from the nearest edge and a fade
             add: Transition {
                 ParallelAnimation {
-                    NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Atelier.ms(220); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel }
-                    NumberAnimation { property: "x"; from: root.slideX; to: 0; duration: Atelier.ms(420)
+                    NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Atelier.ms(180); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel }
+                    NumberAnimation { property: "x"; from: root.slideX; to: 0; duration: Atelier.ms(340)
                         easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveSmooth }
-                    NumberAnimation { property: "y"; from: ViewTransition.destination.y + root.slideY; to: ViewTransition.destination.y; duration: Atelier.ms(420)
+                    NumberAnimation { property: "y"; from: ViewTransition.destination.y + root.slideY; to: ViewTransition.destination.y; duration: Atelier.ms(340)
                         easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveSmooth }
                 }
             }

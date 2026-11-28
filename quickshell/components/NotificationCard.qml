@@ -25,6 +25,8 @@ Rectangle {
     property bool popup: false
     // the pop-up column is hovered: every card waits, not just the one under the cursor
     property bool paused: false
+    // the app line under the message (off when a header above already names the app)
+    property bool showApp: true
 
     readonly property bool critical: notif && notif.urgency === NotificationUrgency.Critical
     readonly property var hints: notif && notif.hints ? notif.hints : ({})
@@ -35,6 +37,7 @@ Rectangle {
     // a real picture (contact photo, screenshot…) shown on the right; Tether's image is an app icon
     readonly property string picture: notif && notif.image && !fromPhone && notif.image !== icon ? notif.image : ""
     readonly property var extraActions: notif ? notif.actions.filter(a => a.identifier !== "default" && a.identifier !== "inline-reply" && a.text) : []
+    readonly property bool showMsg: !!notif && !!notif.body && Settings.notifications.showBody
     readonly property bool canReply: !!notif && notif.hasInlineReply
 
     readonly property int stackCount: notif ? Notifs.groupOf(notif).length : 1
@@ -50,6 +53,42 @@ Rectangle {
     Component.onDestruction: if (replyOpen) Notifs.replying = false
 
     readonly property bool hovered: hover.hovered
+
+    // ── swipe to dismiss ──
+    // Drag sideways: past a third of the width (or a quick flick) the card flies off. A pop-up
+    // only leaves the screen (it stays in the notification center); in the center the whole
+    // stack is cleared. The card moves by a Translate, so the list's own x/opacity transitions
+    // (on the delegate around it) are left alone.
+    property real swipe: 0
+    readonly property bool swiping: swipeDrag.active || fling.running || settle.running
+    transform: Translate { x: root.swipe }
+    opacity: 1 - Math.min(1, Math.abs(swipe) / Math.max(1, width)) * 0.85
+    DragHandler {
+        id: swipeDrag
+        target: null
+        yAxis.enabled: false
+        enabled: !root.replyOpen
+        cursorShape: Qt.ClosedHandCursor
+        onActiveTranslationChanged: if (active) root.swipe = activeTranslation.x
+        onActiveChanged: if (!active) {
+            const v = centroid.velocity.x;
+            if (Math.abs(root.swipe) > root.width / 3 || (Math.abs(v) > 800 && Math.sign(v) === Math.sign(root.swipe))) {
+                fling.to = (root.swipe >= 0 ? 1 : -1) * (root.width + 40);
+                fling.start();
+            } else settle.start();
+        }
+    }
+    NumberAnimation {
+        id: fling
+        target: root; property: "swipe"
+        duration: Atelier.durFast; easing.type: Easing.OutCubic
+        onFinished: { const n = root.notif; if (root.popup) Notifs.hidePopup(n); else Notifs.dismissGroup(n); }
+    }
+    NumberAnimation {
+        id: settle
+        target: root; property: "swipe"; to: 0
+        duration: Atelier.durMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveOpen
+    }
 
     implicitHeight: body.implicitHeight + 28
     radius: Atelier.radiusLg
@@ -92,7 +131,7 @@ Rectangle {
         function onClosed() { Notifs.hidePopup(root.notif); }
     }
     Timer {
-        running: root.popup && Notifs.timeoutFor(root.notif) > 0 && !hover.hovered && !root.paused && !root.replyOpen && !root.expanded
+        running: root.popup && Notifs.timeoutFor(root.notif) > 0 && !hover.hovered && !root.paused && !root.replyOpen && !root.expanded && !root.swiping
         interval: Notifs.timeoutFor(root.notif)
         onTriggered: Notifs.hidePopup(root.notif)
     }
@@ -103,7 +142,7 @@ Rectangle {
         cursorShape: Qt.PointingHandCursor
         acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
         onClicked: (m) => {
-            if (root.replyOpen) return;
+            if (root.replyOpen || root.swiping) return;
             if (m.button === Qt.LeftButton) {
                 if (root.stacked && !root.expanded) { root.expanded = true; return; }
                 const n = root.notif; Notifs.activate(n); Notifs.dismissGroup(n);
@@ -201,12 +240,13 @@ Rectangle {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 10
-                visible: msg.visible || root.picture !== ""
+                // (not msg.visible: that is false while the drawer is hidden, and would stick)
+                visible: root.showMsg || root.picture !== ""
                 Text {
                     id: msg
                     Layout.fillWidth: true
                     Layout.alignment: Qt.AlignTop
-                    visible: text.length > 0 && Settings.notifications.showBody
+                    visible: root.showMsg
                     text: root.notif ? root.notif.body : ""
                     textFormat: Text.StyledText
                     font.family: Atelier.fontUi
@@ -365,7 +405,7 @@ Rectangle {
                     spacing: Atelier.space1
                     clip: true
                     Text {
-                        visible: Settings.notifications.showSource
+                        visible: Settings.notifications.showSource && root.showApp
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.appLabel
                         font.family: Atelier.fontUi

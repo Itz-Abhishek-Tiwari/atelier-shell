@@ -26,6 +26,27 @@ Singleton {
         const h = n.hints || {};
         return (h["x-kde-display-appname"] || n.appName || "") + "\u0001" + (n.summary || "");
     }
+    // the app a notification belongs to (Tether: the phone's app, not "Tether")
+    function appKey(n): string {
+        if (!n) return "";
+        const h = n.hints || {};
+        return String(h["x-kde-display-appname"] || n.appName || "");
+    }
+    // the notification center's order: `groups`, but each app's cards together, apps ordered by
+    // their newest message (Settings → Notifications → Group by app)
+    readonly property var byApp: {
+        if (!Settings.notifications.groupByApp) return groups;
+        const order = [], buckets = {};
+        for (const n of groups) {
+            const k = appKey(n);
+            if (!buckets[k]) { buckets[k] = []; order.push(k); }
+            buckets[k].push(n);
+        }
+        return [].concat(...order.map(k => buckets[k]));
+    }
+    // how many cards (stacks) n's app has
+    function appCount(n): int { const k = appKey(n); return groups.filter(x => appKey(x) === k).length; }
+    function dismissApp(n): void { const k = appKey(n); for (const g of groups.filter(x => appKey(x) === k)) dismissGroup(g); }
     // every notification in n's stack, newest first
     function groupOf(n): var { const k = groupKey(n); return list.filter(x => groupKey(x) === k); }
     function dismissGroup(n): void { for (const x of groupOf(n)) { hidePopup(x); x.dismiss(); } }
