@@ -108,6 +108,7 @@ Item {
         { key: "colors",    title: "Colour picker",   subtitle: "Pick a colour from the screen",       glyph: "󰈈", color: Atelier.pink, words: "color colour picker eyedropper hex rgb pipette", overlay: "colors" },
         { key: "calendar",  title: "Calendar",        subtitle: "Month view",                           glyph: "󰃭", color: Atelier.green, words: "calendar date month day", overlay: "calendar" },
         { key: "session",   title: "Session",         subtitle: "Lock, sleep, log out, restart, power", glyph: "󰐥", color: Atelier.red, words: "session power menu logout shutdown", overlay: "power" },
+        { key: "android-stop", title: "Stop Android", subtitle: "End the Waydroid session and free its memory", glyph: "󰀲", color: Atelier.green, words: "android waydroid stop quit close kill session", cmd: "waydroid session stop && notify-send -a Waydroid -i waydroid 'Android stopped'" },
         { key: "lock",      title: "Lock Screen",     subtitle: "hyprlock",                             glyph: "󰌾", color: Atelier.blue, words: "lock screen", cmd: "qs ipc call lock lock || hyprlock" },
         { key: "sleep",     title: "Sleep",           subtitle: "Suspend to RAM",                       glyph: "󰤄", color: Atelier.lavender, words: "sleep suspend", cmd: "systemctl suspend" },
         { key: "logout",    title: "Log Out",         subtitle: "Exit Hyprland",                        glyph: "󰍃", color: Atelier.yellow, words: "log out logout exit quit hyprland", cmd: "hyprctl dispatch 'hl.dsp.exit()' 2>/dev/null || hyprctl dispatch exit" },

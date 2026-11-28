@@ -15,6 +15,7 @@ atelier_solid.apps = hl.window_rule({
         "mpv", "vlc", "com.github.rafostar.Clapper", "io.github.celluloid_player.Celluloid",
         "imv", "org.gnome.Loupe", "eog", "feh", "steam", "steam_app_.*", "gamescope",
         "com.obsproject.Studio", "gimp", "krita", "org.inkscape.Inkscape", "Blender",
+        "Waydroid", "waydroid\\..*",   -- Android (setup/waydroid.sh): its UI expects an opaque window
     }) },
     opaque = true,
 })

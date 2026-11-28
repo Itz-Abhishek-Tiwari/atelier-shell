@@ -239,6 +239,15 @@ Reload. A plugin is a `plugin.json` plus QML files that follow the theme; `examp
 [docs/plugins.md](docs/plugins.md) is the guide. From scripts: `qs ipc call plugins list|reload|enable|disable|install|remove`.
 Plugins are code that runs inside your shell: only install ones you trust.
 
+## Android apps (optional)
+
+`setup/waydroid.sh` sets up [Waydroid](https://waydro.id): Android in a container on your own kernel, not a VM, so apps
+start in seconds and use far less memory than the SDK emulator. It installs Waydroid, downloads LineageOS with Google
+Play, lets its network through `ufw` and enables the container service. Android draws on the AMD/Intel GPU (Waydroid
+can't use NVIDIA's driver), runs as one opaque window that tiles like any other, and only starts when you open
+**Waydroid** from the launcher. **Stop Android** in the launcher ends it. For the Play Store, open it once, then run
+`setup/waydroid.sh --play-id` and register the ID with Google. `--remove` takes it all out again.
+
 ## Notes
 - **Icons:** [Colloid](https://github.com/vinceliuice/Colloid-icon-theme) everywhere (GTK, Qt/qt6ct, KDE, the shell). `install.sh` fetches the variants your themes use, and `atelier-theme apply <id>` switches to the matching one (e.g. Catppuccin → `Colloid-Purple-Catppuccin-Dark`).
 - **Wallpapers** live in `hypr/wall/` and are git-ignored (large). Drop your own images there.
