@@ -75,7 +75,7 @@ ShellRoot {
         launcher: launcherOverlay, apps: appsOverlay, camera: cameraOverlay, clipboard: clipboardOverlay,
         media: mediaOverlay, keybinds: keybindsOverlay, sysmon: sysMonOverlay, timers: timerOverlay, scratchpad: scratchpadOverlay,
         colors: colorPickerOverlay, switcher: windowSwitcher, calendar: calendarOverlay,
-        wallpaper: wallpaperOverlay, emoji: emojiOverlay, ports: portsOverlay, software: softwareOverlay, settings: settingsApp, privacy: privacyOverlay })
+        wallpaper: wallpaperOverlay, git: gitOverlay, emoji: emojiOverlay, ports: portsOverlay, software: softwareOverlay, settings: settingsApp, privacy: privacyOverlay })
 
     // Drawers are built on demand (components/LazyDrawer.qml). The bar's hover icons prefetch
     // theirs as soon as the pointer reaches them, so the hover-open itself never waits.
@@ -137,7 +137,7 @@ ShellRoot {
         shellRoot.lastCenterY = centerY || 0;
         activeOverlay = name;
         if (name === "emoji" || name === "gifs") emojiOverlay.open(name);        // two tabs of one drawer
-        else if (name === "wifi" || name === "bluetooth" || name === "calendar" || name === "privacy")  // placed by their bar icon
+        else if (name === "wifi" || name === "bluetooth" || name === "calendar" || name === "privacy" || name === "git")  // placed by their bar icon
             lazyDrawers[name].open(shellRoot.lastCenterY);
         else if (lazyDrawers[name]) lazyDrawers[name].open();
         else console.warn("openOverlay: no drawer", name);
@@ -184,6 +184,7 @@ ShellRoot {
                 onOpenLauncher: shellRoot.toggleOverlay("apps", 0, frame.screen)   // bar logo → app grid (Super+Space is search)
                 onOpenCalendar: (centerY) => shellRoot.toggleOverlay("calendar", centerY, frame.screen)
                 onOpenPrivacy: (centerY) => shellRoot.toggleOverlay("privacy", centerY, frame.screen)
+                onOpenGit: (centerY) => shellRoot.toggleOverlay("git", centerY, frame.screen)
                 onOpenWallpaper: shellRoot.toggleOverlay("wallpaper", 0, frame.screen)
                 onOpenControlCenter: shellRoot.toggleOverlay("controlcenter", 0, frame.screen)
                 onOpenNotifications: shellRoot.toggleOverlay("notifications", 0, frame.screen)
@@ -509,6 +510,15 @@ ShellRoot {
                 WindowSwitcher {
                     isLight: shellRoot.isLight
                     onClosedSignal: { if (shellRoot.activeOverlay === "switcher") shellRoot.activeOverlay = ""; }
+                }
+            }
+        }
+        LazyDrawer {
+            id: gitOverlay
+            sourceComponent: Component {
+                GitOverlay {
+                    isLight: shellRoot.isLight
+                    onClosedSignal: { if (shellRoot.activeOverlay === "git") shellRoot.activeOverlay = ""; }
                 }
             }
         }

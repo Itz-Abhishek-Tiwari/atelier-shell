@@ -30,6 +30,7 @@ Item {
     signal openLauncher()
     signal openCalendar(real centerY)
     signal openPrivacy(real centerY)
+    signal openGit(real centerY)
     signal openWallpaper()
     signal openControlCenter()
     signal openNotifications()
@@ -445,7 +446,7 @@ Item {
         }
 
         // Git: focused project's state. A dot (green clean / peach changed), the branch (horizontal bar
-        // only), then changes and unpushed / unpulled counts stacked in the vertical bar. Click copies the branch.
+        // only), then changes and unpushed / unpulled counts stacked in the vertical bar. Click opens the Git drawer.
         Pill { bar: _waybarP;
             id: gitPill
             Layout.alignment: bar.crossAlign
@@ -453,7 +454,7 @@ Item {
             clickable: true
             pad: 8
             gap: bar.vertical ? 4 : 7
-            onClicked: Quickshell.execDetached(["wl-copy", GitStatus.branch])
+            onClicked: bar.openGit(bar.centerOf(gitPill))      // the Git drawer
             readonly property color tint: GitStatus.dirty > 0 ? Atelier.peach : Atelier.green
             readonly property int fs: bar.vertical ? 11 : Atelier.fsSm
             color: Qt.alpha(tint, 0.16)

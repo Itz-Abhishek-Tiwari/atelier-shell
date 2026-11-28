@@ -197,11 +197,12 @@ Item {
 
         // git: dot-free, the branch icon tinted by state, the change count as a badge
         Cell {
+            id: gitCell
             visible: Settings.bar.showGit && GitStatus.active
             icon: "󰊢"
             badge: GitStatus.dirty > 0 ? (GitStatus.dirty > 99 ? "99+" : String(GitStatus.dirty)) : ""
             tint: GitStatus.dirty > 0 ? Atelier.peach : Atelier.green
-            onClicked: Quickshell.execDetached(["wl-copy", GitStatus.branch])
+            onClicked: bar.openGit(bar.centerOf(gitCell))      // the Git drawer
         }
 
         // recording: red dot + time, click to stop

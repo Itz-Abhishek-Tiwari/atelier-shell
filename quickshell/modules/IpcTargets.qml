@@ -175,6 +175,13 @@ Scope {
         function cancel(): void { windowSwitcher.call("cancel"); }
     }
     IpcHandler {
+        target: "git"
+        function toggle() { shellRoot.toggleOverlay("git"); }
+        function open() { if (shellRoot.activeOverlay !== "git") shellRoot.toggleOverlay("git"); }
+        function close() { if (shellRoot.activeOverlay === "git") shellRoot.closeAllOverlays(); }
+    }
+
+    IpcHandler {
         target: "calendar"
         function toggle() { shellRoot.toggleOverlay("calendar"); }
         function open() { if (shellRoot.activeOverlay !== "calendar") shellRoot.toggleOverlay("calendar"); }
