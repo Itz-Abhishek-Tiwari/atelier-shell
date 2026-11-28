@@ -90,7 +90,16 @@ alias agy='antigravity'
 # ── Tools ────────────────────────────────────────────────────────────────────
 alias zj='zellij'
 alias y='yazi'
-alias fetch='fastfetch'
+# fetch: fastfetch, with an animated GIF logo in kitty (~/.local/share/atelier/fetch.gif; any
+# GIF works, it isn't kept in the repo). Elsewhere (VS Code, SSH, other terminals): the plain logo.
+fetch() {
+    local gif=~/.local/share/atelier/fetch.gif
+    if [[ $TERM == xterm-kitty && -z $SSH_CONNECTION && -r $gif ]] && (( $+commands[kitten] )); then
+        fastfetch --kitty-icat "$gif" --logo-width 36 --logo-height 11 --logo-padding-top 1 "$@"
+    else
+        fastfetch "$@"
+    fi
+}
 alias theme='atelier-theme'                      # theme list · theme apply tokyo-night · theme toggle-mode
 
 # ── Desktop (Quickshell / Hyprland) ──────────────────────────────────────────
