@@ -287,13 +287,12 @@ Item {
                 }
             }
 
-            Text {
+            EmptyState {
                 visible: root.shown.length === 0 && root.sections.length > 0
                 Layout.alignment: Qt.AlignHCenter
+                icon: "󰌌"
                 text: "No shortcut matches “" + search.text + "”"
-                font.family: Atelier.fontUi
-                font.pixelSize: Atelier.fsMd
-                color: Atelier.subtext
+                hint: "Search by what it does (\"screenshot\") or by key (\"Super+T\")"
             }
         }
     }

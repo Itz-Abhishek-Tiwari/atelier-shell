@@ -457,9 +457,10 @@ Item {
                     anchors.fill: parent
                     visible: root.tab === "lyrics"
 
-                    Placeholder { root: _mediaOverlayP;
+                    EmptyState { anchors.centerIn: parent;
                         visible: root.lyricsState !== "synced" && root.lyricsState !== "plain"
-                        icon: root.lyricsState === "loading" ? "󰑐" : root.lyricsState === "instrumental" ? "󰝚" : "󰍡"
+                        busy: root.lyricsState === "loading"
+                        icon: root.lyricsState === "instrumental" ? "󰝚" : "󰍡"
                         text: !root.hasPlayer ? "Play a song to see its lyrics"
                             : root.lyricsState === "loading" ? "Looking for lyrics…"
                             : root.lyricsState === "instrumental" ? "Instrumental"
@@ -601,7 +602,7 @@ Item {
                             onClicked: AtelierMusic.jump(AtelierMusic.index + 1 + ud.index)
                         }
                     }
-                    Placeholder { root: _mediaOverlayP;
+                    EmptyState { anchors.centerIn: parent;
                         visible: upView.count === 0
                         icon: AtelierMusic.connected ? "󰲸" : "󰑐"
                         text: AtelierMusic.connected ? "Nothing queued after this song" : "Connecting to Atelier Music…"
@@ -654,7 +655,7 @@ Item {
                         }
                         MouseArea { id: odMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Pipewire.preferredDefaultAudioSink = od.modelData }
                     }
-                    Placeholder { root: _mediaOverlayP; visible: root.sinks.length === 0; icon: "󰓄"; text: "No audio outputs found" }
+                    EmptyState { anchors.centerIn: parent; visible: root.sinks.length === 0; icon: "󰓄"; text: "No audio outputs found" }
                 }
 
                 // ── Recent ──
@@ -705,7 +706,7 @@ Item {
                         }
                         MouseArea { id: rdMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.searchTrack(rd.modelData) }
                     }
-                    Placeholder { root: _mediaOverlayP; visible: root.history.length === 0; icon: "󰋚"; text: "Songs you play will show up here" }
+                    EmptyState { anchors.centerIn: parent; visible: root.history.length === 0; icon: "󰋚"; text: "Songs you play will show up here" }
                 }
 
                 // ── Timer ──

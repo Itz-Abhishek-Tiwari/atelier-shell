@@ -218,7 +218,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
 
-                EmptyState { anchors.centerIn: parent; visible: !SysMon.ready && root.tab !== "screentime"; icon: "󰍛"; text: "Reading sensors…" }
+                EmptyState { anchors.centerIn: parent; visible: !SysMon.ready && root.tab !== "screentime"; busy: true; icon: "󰍛"; text: "Reading sensors…" }
 
                 // ── Overview ─────────────────────────────────────────────────────
                 RowLayout {

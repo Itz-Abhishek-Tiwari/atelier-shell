@@ -446,7 +446,9 @@ Item {
                 Layout.topMargin: Atelier.space3
                 Layout.bottomMargin: Atelier.space3
                 icon: "󰊢"
-                text: root.repo ? "Reading the repository…" : "Focus a terminal or editor inside a repository"
+                busy: !!root.repo
+                text: root.repo ? "Reading the repository…" : "No repository here"
+                hint: root.repo ? "" : "Focus a terminal or editor inside a git project, then open this again"
             }
 
             HintLine {

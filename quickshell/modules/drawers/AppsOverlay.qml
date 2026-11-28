@@ -300,13 +300,12 @@ Item {
                 }
                 onCurrentIndexChanged: positionViewAtIndex(currentIndex, GridView.Contain)
 
-                Text {
+                EmptyState {
                     anchors.centerIn: parent
                     visible: root.shown.length === 0
+                    icon: "󰍉"
                     text: "Nothing matches “" + filter.text + "”"
-                    font.family: Atelier.fontUi
-                    font.pixelSize: Atelier.fsLg
-                    color: Atelier.subtext
+                    hint: "Space opens the launcher: it also searches the web and runs commands"
                 }
             }
         }

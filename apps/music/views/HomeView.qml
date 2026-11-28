@@ -139,7 +139,8 @@ Item {
                 visible: Music.shelves.length === 0
                 EmptyState {
                     anchors.centerIn: parent
-                    icon: Music.homeLoading || !Music.online ? "󰑐" : "󰝚"
+                    busy: Music.homeLoading || !Music.online
+                    icon: "󰝚"
                     text: !Music.online ? "Starting…" : Music.homeLoading ? "Loading your home…" : "Nothing here yet. Try Search"
                 }
             }
