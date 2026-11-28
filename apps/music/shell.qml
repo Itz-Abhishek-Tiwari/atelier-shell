@@ -165,7 +165,7 @@ ShellRoot {
                             Layout.fillWidth: true
                             Layout.topMargin: 8
                             implicitHeight: 34
-                            radius: 17
+                            radius: Math.min(height / 2, Atelier.radiusSm)
                             color: Qt.alpha(Atelier.peach, 0.14)
                             Text {
                                 anchors.centerIn: parent
@@ -277,10 +277,10 @@ ShellRoot {
         Rectangle {
             anchors.fill: parent
             visible: !nav.rail
-            radius: 9
+            radius: Atelier.radiusSm
             color: nav.on ? Qt.alpha(Atelier.accent, 0.16) : "transparent"
             Behavior on color { CAnim {} }
-            StateLayer { mouseArea: navMa; radius: 9 }
+            StateLayer { mouseArea: navMa; radius: Atelier.radiusSm }
             SvgIcon {
                 x: 12
                 anchors.verticalCenter: parent.verticalCenter
@@ -319,7 +319,7 @@ ShellRoot {
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: 6
                 height: 32
-                radius: 16
+                radius: Math.min(height / 2, Atelier.radiusSm)
                 width: nav.on ? 54 : (navMa.containsMouse ? 54 : 36)
                 color: nav.on ? Qt.alpha(Atelier.accent, 0.2) : (navMa.containsMouse ? Atelier.containerHigh : "transparent")
                 Behavior on width { Anim { type: "fastSpatial" } }

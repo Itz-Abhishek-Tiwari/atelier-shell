@@ -11,7 +11,7 @@ Rectangle {
     signal clicked()
     implicitWidth: compact ? 36 : pr.implicitWidth + 26
     implicitHeight: compact ? 36 : 32
-    radius: height / 2
+    radius: compact ? height / 2 : Math.min(height / 2, Atelier.radiusSm)
     Behavior on implicitWidth { Anim { type: "fastSpatial" } }
     color: on ? Qt.alpha(Atelier.accent, 0.16) : Atelier.container
     StateLayer { mouseArea: pma }

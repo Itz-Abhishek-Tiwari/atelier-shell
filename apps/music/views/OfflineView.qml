@@ -75,7 +75,7 @@ Item {
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 10
-                    Text { text: "󰋊"; font.family: Atelier.font; font.pixelSize: 16; color: Atelier.accent }
+                    Text { text: "󰋊"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.accent }
                     Text {
                         Layout.fillWidth: true
                         elide: Text.ElideMiddle
@@ -133,7 +133,7 @@ Item {
                     readonly property bool on: root.filter === modelData.id
                     implicitWidth: fl.implicitWidth + 28
                     implicitHeight: 32
-                    radius: 16
+                    radius: Math.min(height / 2, Atelier.radiusSm)
                     color: on ? Atelier.accentFill : Atelier.container
                     Behavior on color { CAnim {} }
                     StateLayer { mouseArea: fma }

@@ -21,9 +21,16 @@ Singleton {
     readonly property int fsMd: 12
     readonly property int fsLg: 13
     readonly property int fsXl: 15
-    readonly property int radiusSm: 10
-    readonly property int radiusMd: 14
-    readonly property int radiusLg: 18
+    // glyph (icon-font) sizes and the heading step (mirrors quickshell/config/Atelier.qml)
+    readonly property int iconSm: 14
+    readonly property int iconMd: 18
+    readonly property int iconLg: 24
+    readonly property int fsHead: 17
+    // follow Corner roundness like the desktop shell (24 px = 10 / 14 / 18, square = 3 / 4 / 5)
+    readonly property real _rk: Math.max(0, Math.min(1, rounding / 24))
+    readonly property int radiusSm: Math.round(3 + 7 * _rk)
+    readonly property int radiusMd: Math.round(4 + 10 * _rk)
+    readonly property int radiusLg: Math.round(5 + 13 * _rk)
 
     // the lock's own clock setting (12 / 24 / follow the system)
     readonly property bool clock24: !!Settings.general.clock24

@@ -199,7 +199,7 @@ Item {
                                 id: rename
                                 anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12
                                 verticalAlignment: TextInput.AlignVCenter
-                                font.family: Atelier.fontUi; font.pixelSize: 16; font.weight: Font.DemiBold
+                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsHead; font.weight: Font.DemiBold
                                 color: Atelier.text
                                 onAccepted: { Music.renamePlaylist(root.openPl.pid, text); root.renaming = false; }
                                 Keys.onEscapePressed: root.renaming = false

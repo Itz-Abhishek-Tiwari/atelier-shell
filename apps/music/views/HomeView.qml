@@ -95,7 +95,7 @@ Item {
                     anchors.fill: parent
                     anchors.leftMargin: 16; anchors.rightMargin: 16
                     spacing: 12
-                    Text { text: "󰖪"; font.family: Atelier.font; font.pixelSize: 18; color: Atelier.peach }
+                    Text { text: "󰖪"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.peach }
                     Text {
                         Layout.fillWidth: true
                         text: "You're offline. Songs saved on this computer still play."
