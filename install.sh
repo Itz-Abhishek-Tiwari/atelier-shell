@@ -483,6 +483,7 @@ install_vscode_extensions() {
         n=$((n + 1))
     done < "$list"
     log_success "VS Code extensions: $n installed."
+    bash "$SCRIPT_DIR/setup/vscode-qml-icon/apply.sh" >/dev/null 2>&1 || true   # the icon theme has no .qml icon
 }
 
 apply_theme() {
