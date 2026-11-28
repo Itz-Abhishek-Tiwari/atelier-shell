@@ -33,7 +33,6 @@ Item {
         const q = search.text.toLowerCase().trim();
         return entries.filter(e => (filter === "all" || e.kind === filter) && (!q || e.text.toLowerCase().includes(q)));
     }
-    readonly property int imageCount: entries.filter(e => e.kind === "image").length
 
     // ── Data ────────────────────────────────────────────────────────────────
     function parse(line) {

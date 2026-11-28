@@ -185,11 +185,6 @@ PanelWindow {
         return out;
     }
     readonly property int tasksDone: tasks.filter(t => t.done).length
-    function toggleTask(t) {
-        const lines = planFile.text().split("\n");
-        lines[t.line] = lines[t.line].replace(/- \[([ xX])\]/, t.done ? "- [ ]" : "- [x]");
-        planFile.setText(lines.join("\n"));
-    }
 
     // ═════════════════════════════════════════════════════════════════════════
     // UI: one column of text in Inter. A large light clock (Inter Display, tabular figures),

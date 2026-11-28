@@ -14,11 +14,9 @@ Rectangle {
     readonly property bool has: Music.current !== null
 
     implicitHeight: 80
-    // a floating inset panel, like the sidebar
-    color: Atelier.panel
-    radius: Atelier.panelRadius
-    border.width: 1
-    border.color: Atelier.outline
+    // the same faint tint as the sidebar: part of the window, not a floating card
+    color: Qt.alpha(Atelier.crust, 0.22)
+    radius: Atelier.radiusMd
 
     // Three anchored zones: the transport is pinned to the bar's centre, whatever the
     // track title or the shortcut buttons on either side need.

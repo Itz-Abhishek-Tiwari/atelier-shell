@@ -199,7 +199,6 @@ Item {
             for (let i = 0; i < slotCount; i++) g.push(root.size * (scaleAt(i) - 1));
             return g;
         }
-        readonly property real growthTotal: growth.reduce((a, b) => a + b, 0)
         readonly property real growthLeft: {   // the part of the growth that lies left of the pointer
             let d = 0;
             for (let i = 0; i < slotCount; i++) {

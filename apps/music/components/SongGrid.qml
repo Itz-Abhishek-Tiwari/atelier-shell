@@ -27,7 +27,7 @@ ColumnLayout {
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 0
-            Text { text: grid.title; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.text }
+            SmallCaps { text: grid.title }
             Text {
                 visible: grid.subtitle !== ""
                 text: grid.subtitle

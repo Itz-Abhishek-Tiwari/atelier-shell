@@ -21,7 +21,6 @@ Item {
 
     // Space Mono Typography & Catppuccin Mocha colors
     readonly property string fontMono: Atelier.font
-    readonly property color colBase: Atelier.surface
     readonly property color colBorder: Atelier.outline
     readonly property color colMauve:   Atelier.accent
     readonly property color colLavend:  Atelier.lavender

@@ -355,7 +355,7 @@ get_devices()
                                     width: actLabel.implicitWidth + 18; height: 26
                                     radius: Atelier.radiusSm
                                     color: modelData.connected
-                                        ? btOverlayRoot.colPrimary
+                                        ? Atelier.fill(btOverlayRoot.colPrimary)   // fill + onFill ink: readable in every theme
                                         : (actionBtnMa.containsMouse ? Qt.alpha(Atelier.text, 0.12) : "transparent")
                                     border.color: modelData.connected ? "transparent" : Qt.alpha(Atelier.text, 0.12)
                                     border.width: 1

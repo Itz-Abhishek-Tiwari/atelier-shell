@@ -33,11 +33,6 @@ ColumnLayout {
         slides: "PowerPoint and OpenDocument slides (PPTX, PPT, ODP)",
         terminal: "Super+T, the launcher's $ command, and apps that run in a terminal"
     })
-    readonly property var glyphs: ({
-        browser: "󰖟", mail: "󰇮", files: "󰉋", text: "󰈙", image: "󰋩", video: "󰕧",
-        audio: "󰝚", pdf: "󰈦", archive: "󰗄", terminal: "󰆍",
-        document: "󰈬", sheet: "󰈛", slides: "󰈧"
-    })
 
     function cat(id) { return cats.find(c => c.id === id) || null; }
     function iconUrl(icon) {

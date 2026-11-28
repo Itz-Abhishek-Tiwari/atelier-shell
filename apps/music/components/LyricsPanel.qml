@@ -3,18 +3,18 @@ import QtQuick.Layouts
 import qs.config
 import qs.services
 
-Rectangle {
-    radius: Atelier.radiusLg
-    color: Atelier.container
-    border.width: 1
-    border.color: Atelier.outline
+// Lyrics straight on the window's glass (no grey box around them), with the visualizer in its
+// own strip along the bottom: the lines stop above it instead of being drawn through it.
+Item {
+    id: panel
     clip: true
+    readonly property real vizHeight: Math.min(72, height * 0.16)
 
-    // visualizer along the bottom, behind the lyrics
     Visualizer {
+        id: viz
         anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
         anchors.margins: 18
-        height: Math.min(90, parent.height * 0.22)
+        height: panel.vizHeight
         color: Atelier.accent
         opacity: 0.22
         barWidth: 5; gap: 4
@@ -52,6 +52,7 @@ Rectangle {
         id: lyricView
         anchors.fill: parent
         anchors.margins: Atelier.space2
+        anchors.bottomMargin: panel.vizHeight + 18 + Atelier.space3
         visible: Music.lyricsState === "synced"
         clip: true
         model: Music.lyricsState === "synced" ? Music.lyrics : []
@@ -127,6 +128,7 @@ Rectangle {
         id: plainView
         anchors.fill: parent
         anchors.margins: 28
+        anchors.bottomMargin: panel.vizHeight + 18 + Atelier.space3
         visible: Music.lyricsState === "plain"
         clip: true
         contentHeight: plainText.implicitHeight

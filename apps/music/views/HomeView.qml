@@ -38,15 +38,15 @@ Item {
                 ColumnLayout {
                     spacing: 2
                     Text {
-                        text: {
-                            const h = new Date().getHours();
-                            return h < 5 ? "Late night listening" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
-                        }
-                        font.family: Atelier.fontUi; font.pixelSize: 24; font.weight: Font.Bold
+                        text: "Home"
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsTitle; font.weight: Font.DemiBold
                         color: Atelier.text
                     }
                     Text {
-                        text: Music.forYou.length ? "Your mix is ready" : "What are we listening to?"
+                        text: Music.current ? "Playing " + Music.current.title + " · " + (Music.current.artist || "")
+                            : Music.forYou.length ? "Your mix is ready" : "Search for something to play"
+                        elide: Text.ElideRight
+                        Layout.maximumWidth: col.width * 0.5
                         font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg
                         color: Atelier.subtext
                     }
@@ -76,6 +76,8 @@ Item {
 
             // ══ hero: Your Mix (what's playing lives in the bar below, not here) ══
             MixCard {
+                // only once there is a mix: an empty promo card was most of the first screen
+                visible: Music.forYou.length > 0
                 Layout.fillWidth: true
                 Layout.preferredHeight: 200
                 tracks: Music.forYou
@@ -133,7 +135,7 @@ Item {
             // loading / empty
             Item {
                 Layout.fillWidth: true
-                implicitHeight: 220
+                implicitHeight: 120
                 visible: Music.shelves.length === 0
                 EmptyState {
                     anchors.centerIn: parent
@@ -165,11 +167,7 @@ Item {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 0
-                Text {
-                    text: shelf.title
-                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold
-                    color: Atelier.text
-                }
+                SmallCaps { text: shelf.title }   // section label, as in the shell's drawers
                 Text {
                     visible: shelf.subtitle !== ""
                     text: shelf.subtitle
@@ -240,10 +238,9 @@ Item {
                     radius: Atelier.radiusLg
                     decode: 328
                     source: card.modelData.art || card.modelData.thumb || ""
-                    scale: cardMa.pressed ? 0.97 : cardMa.containsMouse ? 1.04 : 1
-                    y: cardMa.containsMouse ? -4 : 0
-                    Behavior on scale { Anim { type: "spatial" } }
-                    Behavior on y { Anim { type: "spatial" } }
+                    // a quiet press, no lift-and-grow (that read as a web page)
+                    scale: cardMa.pressed ? 0.97 : 1
+                    Behavior on scale { Anim { type: "fastSpatial" } }
                 }
                 // saved for offline: a small badge on the art
                 Rectangle {

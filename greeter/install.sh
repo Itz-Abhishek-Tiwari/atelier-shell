@@ -47,7 +47,6 @@ die()  { echo -e "\033[31m[ERROR]\033[0m $*" >&2; exit 1; }
 
 # The person whose theme/wallpaper the greeter should copy (works under sudo)
 OWNER="${SUDO_USER:-$USER}"
-OWNER_HOME="$(getent passwd "$OWNER" | cut -d: -f6)"
 
 if [ "$MODE" = demo ]; then
     exec quickshell -p "$REPO/greeter/shell.qml"

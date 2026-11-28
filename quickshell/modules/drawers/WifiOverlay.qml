@@ -467,7 +467,7 @@ Item {
                             Layout.fillWidth: true
                             height: 34
                             radius: Atelier.radiusMd
-                            color: wifiOverlayRoot.colPrimary
+                            color: Atelier.fill(wifiOverlayRoot.colPrimary)
 
                             Text {
                                 anchors.centerIn: parent
@@ -605,7 +605,7 @@ Item {
                                     width: actLabel.implicitWidth + 18; height: 26
                                     radius: Atelier.radiusSm
                                     color: modelData.inUse
-                                        ? wifiOverlayRoot.colPrimary
+                                        ? Atelier.fill(wifiOverlayRoot.colPrimary)   // fill + onFill ink: readable in every theme
                                         : (actionMa.containsMouse ? Qt.alpha(Atelier.text, 0.12) : "transparent")
                                     border.color: modelData.inUse ? "transparent" : Qt.alpha(Atelier.text, 0.12)
                                     border.width: 1

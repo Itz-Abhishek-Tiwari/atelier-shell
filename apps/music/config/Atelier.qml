@@ -73,7 +73,7 @@ Singleton {
     readonly property color surface: Qt.alpha(isLight || appearance.glassTone === "base" ? c.base : c.crust, opaque ? 1 : glass)
     // inset panels inside it (sidebar, player bar): Settings' sidebar tint + hairline
     readonly property color panel: Qt.alpha(c.crust, isLight ? 0.10 : 0.32)
-    readonly property int panelRadius: Math.max(8, rounding - 8)
+    readonly property int panelRadius: radiusMd          // follows Corner roundness like everything else
 
     // ── Type ──
     readonly property string font: "SpaceMono Nerd Font Propo"

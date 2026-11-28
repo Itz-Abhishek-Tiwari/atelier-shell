@@ -160,6 +160,7 @@ Item {
         asynchronous: true
     }
     MultiEffect {
+        id: coverFx
         anchors.fill: parent
         source: coverBg
         autoPaddingEnabled: false
@@ -168,7 +169,9 @@ Item {
         brightness: -0.18
         scale: (p.leaving ? 1.08 : 1) * 1.3          // past the edges: the blur's soft border never shows
         Behavior on scale { Anim { type: "spatial" } }
-        opacity: coverBg.status === Image.Ready && coverBg.source != "" ? 1 : 0
+        // a tint over the wallpaper, not a replacement: a grey or busy cover used to wash the
+        // whole screen out. The frosted cards sample this same mix (see Frost), so they match.
+        opacity: coverBg.status === Image.Ready && coverBg.source != "" ? 0.55 : 0
         Behavior on opacity { Anim { type: "slowEffects"; duration: 900 } }
     }
     // the wallpaper blurred once (static: costs nothing per frame); every Frost card shows its
@@ -1216,6 +1219,14 @@ Item {
             ShaderEffectSource {
                 anchors.fill: parent
                 sourceItem: frostSrc
+                sourceRect: Qt.rect(fr.at.x, fr.at.y, fr.width, fr.height)
+            }
+            // the song cover's tint, when it shows behind the cards (same strength as the backdrop)
+            ShaderEffectSource {
+                anchors.fill: parent
+                visible: coverFx.opacity > 0
+                opacity: coverFx.opacity
+                sourceItem: coverFx
                 sourceRect: Qt.rect(fr.at.x, fr.at.y, fr.width, fr.height)
             }
             Rectangle { anchors.fill: parent; color: Qt.rgba(0, 0, 0, fr.wash) }

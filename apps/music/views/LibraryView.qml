@@ -46,7 +46,7 @@ Item {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
-                Text { text: "Library"; font.family: Atelier.fontUi; font.pixelSize: 24; font.weight: Font.Bold; color: Atelier.text }
+                Text { text: "Library"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsTitle; font.weight: Font.DemiBold; color: Atelier.text }
                 Text {
                     text: Music.liked.length + " liked  ·  " + Music.playlists.length + (Music.playlists.length === 1 ? " playlist" : " playlists")
                     font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext

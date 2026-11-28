@@ -24,7 +24,7 @@ Item {
 
         Text {
             text: "Search"
-            font.family: Atelier.fontUi; font.pixelSize: 24; font.weight: Font.Bold
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsTitle; font.weight: Font.DemiBold
             color: Atelier.text
         }
 

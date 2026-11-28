@@ -2,12 +2,10 @@
 import os
 import sys
 import json
-import glob
 import time
 import urllib.request
 import urllib.parse
 import urllib.error
-import subprocess
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 

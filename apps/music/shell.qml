@@ -106,11 +106,9 @@ ShellRoot {
                     readonly property bool rail: app.collapsed
                     Layout.preferredWidth: rail ? 80 : 224
                     Layout.fillHeight: true
-                    // an inset panel, like Settings' sidebar
-                    color: Atelier.panel
-                    radius: Atelier.panelRadius
-                    border.width: 1
-                    border.color: Atelier.outline
+                    // one surface with the pages, like Settings' sidebar: a faint tint, no box
+                    color: Qt.alpha(Atelier.crust, 0.22)
+                    radius: Atelier.radiusMd
                     z: 2                                  // the rail's tooltips draw over the pages
                     Behavior on Layout.preferredWidth { Anim { type: "spatial" } }
 
@@ -224,7 +222,7 @@ ShellRoot {
             visible: Music.notice !== "" && !app.fullscreen
             width: Math.min(parent.width - 80, noticeText.implicitWidth + 40)
             height: 40
-            radius: 20
+            radius: Atelier.radiusSm
             color: Atelier.surface0
             border.width: 1
             border.color: Atelier.outline
