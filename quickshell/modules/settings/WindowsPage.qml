@@ -28,10 +28,5 @@ ColumnLayout {
             value: Settings.windows.rounding; onMoved: (v) => Settings.windows.rounding = v }
     }
 
-    SettingCard {
-        title: "Animations"; icon: "󰓅"; tint: Atelier.green
-        SettingSwitch { label: "Window animations"; description: "Opening, closing, moving and workspace switches"; tint: Atelier.green
-            checked: Settings.windows.animations; onToggled: (v) => Settings.windows.animations = v }
-    }
 
 }

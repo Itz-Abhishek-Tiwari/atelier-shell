@@ -612,7 +612,7 @@ Item {
                     columns: 4
                     property real pulse: 0.6
                     SequentialAnimation on pulse {
-                        running: parent.visible && wallRoot.visible && !Perf.saver
+                        running: parent.visible && wallRoot.visible && !Atelier.still
                         loops: Animation.Infinite
                         NumberAnimation { to: 1; duration: 700; easing.type: Easing.InOutSine }
                         NumberAnimation { to: 0.6; duration: 700; easing.type: Easing.InOutSine }

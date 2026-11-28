@@ -20,6 +20,7 @@ Singleton {
     readonly property var widgets: adapter.widgets
     readonly property var notifications: adapter.notifications
     readonly property var windows: adapter.windows
+    readonly property var motion: adapter.motion
     readonly property var behavior: adapter.behavior
     readonly property var lock: adapter.lock
     readonly property var greeter: adapter.greeter
@@ -238,6 +239,13 @@ Singleton {
                 property int historyHours: 0            // forget notifications older than this many hours (0 = keep until dismissed)
             }
 
+            property JsonObject motion: JsonObject {    // Settings → Animations (shell side)
+                property bool shell: true               // off: drawers, pop-ups and the bar change instantly
+                property string feel: "bouncy"          // bouncy (M3 expressive, one soft overshoot) | smooth (no overshoot)
+                property string notifications: "slide"  // pop-ups arrive: slide | fade | none
+                property bool loginIntro: true          // the desktop fades in out of black after you sign in
+            }
+
             property JsonObject windows: JsonObject {   // Hyprland
                 property int gapsIn: 5
                 property int gapsOut: 10
@@ -259,6 +267,10 @@ Singleton {
                 property bool solidFullscreen: true     // fullscreen windows stay opaque
                 property bool shadow: true
                 property bool animations: true
+                // Settings → Animations (Normal mode; Programming / Game use their own profile)
+                property real animSpeed: 1.0            // window + workspace animations: 2 = twice as fast
+                property string animWindows: "popin"    // popin | slide | gnomed | fade
+                property string animWorkspaces: "slide" // slide | slidevert | slidefade | fade | none
 
                 property string layout: "dwindle"       // dwindle | master | scrolling | monocle
                 property bool dwindlePreserveSplit: true
@@ -553,6 +565,8 @@ Singleton {
             + "    solid_apps = " + w.solidApps + ", solid_fullscreen = " + w.solidFullscreen
             + ", shell_blur = " + adapter.appearance.shellBlur + ",\n"
             + "    shadow = " + w.shadow + ", animations = " + w.animations + ",\n"
+            + "    anim = { speed = " + Math.max(0.25, w.animSpeed).toFixed(2) + ", windows = \"" + w.animWindows
+            + "\", workspaces = \"" + w.animWorkspaces + "\" },\n"
             + "    layout = \"" + w.layout + "\",\n"
             + "    dwindle_preserve_split = " + w.dwindlePreserveSplit + ", dwindle_smart_split = " + w.dwindleSmartSplit + ",\n"
             + "    master_orientation = \"" + w.masterOrientation + "\", master_mfact = " + w.masterFactor.toFixed(2)
@@ -656,7 +670,7 @@ Singleton {
                 + 'if atelier_apply_solid then atelier_apply_solid(t) end; '
                 + 'if atelier_apply_shell_blur then atelier_apply_shell_blur(t) end; '
                 + 'if atelier_apply_traditional then atelier_apply_traditional(t) end; '
-                + 'if atelier_mode and atelier_mode ~= "normal" then m.apply(atelier_mode) end'];
+                + 'if atelier_mode and atelier_mode ~= "normal" then m.apply(atelier_mode) else m.animations("normal", 1) end'];
             hyprEval.running = true;
         }
     }

@@ -551,7 +551,7 @@ Item {
                 color: Atelier.red
                 // gentle pulse, only while recording (the pill is hidden otherwise)
                 SequentialAnimation on opacity {
-                    running: recPill.visible && !Perf.saver
+                    running: recPill.visible && !Atelier.still
                     loops: Animation.Infinite
                     NumberAnimation { to: 0.35; duration: 900; easing.type: Easing.InOutSine }
                     NumberAnimation { to: 1; duration: 900; easing.type: Easing.InOutSine }

@@ -242,16 +242,21 @@ Singleton {
     // where segments meet). The 1.21 sets the bounce: higher = springier.
     readonly property var curveElastic: [0.38, 1.21, 0.22, 1, 1, 1]
     readonly property var curveSmooth: [0.05, 0.7, 0.1, 1, 1, 1]      // M3 emphasizedDecel, no overshoot
-    readonly property var curveOpen: Perf.mode === "normal" ? curveElastic : curveSmooth   // drawers, popups, indicators
+    readonly property var curveOpen: bouncy ? curveElastic : curveSmooth   // drawers, popups, indicators
     readonly property var curveClose: [0.3, 0, 0.8, 0.15, 1, 1]       // emphasizedAccel
     readonly property var curveStandard: [0.2, 0, 0, 1, 1, 1]         // standard (hovers, colours)
+    // Settings → Animations: "Shell animations" off, or Battery saver = nothing animates
+    readonly property bool still: Perf.saver || !Settings.motion.shell
+    // Settings → Animations → Feel: bouncy = the one soft M3 overshoot, smooth = none (Normal mode;
+    // Programming and Game are always smooth)
+    readonly property bool bouncy: Perf.mode === "normal" && Settings.motion.feel !== "smooth"
     readonly property real modeSpeed: Perf.game || Perf.saver ? 1.9 : Perf.dev ? 1.3 : 1
     readonly property real speed: Math.max(0.25, Settings.general.animSpeed) * modeSpeed    // 2 = twice as fast
     // Battery saver: nothing animates (every duration is 0, so state changes are instant)
-    readonly property int durOpen: Perf.saver ? 0 : Math.round(500 / speed)             // Caelestia's expressiveDefaultSpatial
-    readonly property int durClose: Perf.saver ? 0 : Math.round(200 / speed)
-    readonly property int durFast: Perf.saver ? 0 : Math.round(180 / speed)       // hovers, colour changes
-    readonly property int durMedium: Perf.saver ? 0 : Math.round(300 / speed)     // small moves (indicators, toggles)
+    readonly property int durOpen: still ? 0 : Math.round(500 / speed)             // Caelestia's expressiveDefaultSpatial
+    readonly property int durClose: still ? 0 : Math.round(200 / speed)
+    readonly property int durFast: still ? 0 : Math.round(180 / speed)       // hovers, colour changes
+    readonly property int durMedium: still ? 0 : Math.round(300 / speed)     // small moves (indicators, toggles)
 
     // ── Motion tokens: Caelestia's full Material 3 set (components/Anim.qml, CAnim.qml) ──
     // Every animation picks one of these instead of its own easing + duration, so the whole
@@ -262,7 +267,7 @@ Singleton {
     //   standard / emphasized = plain M3 curves for everything else.
     // Durations follow `speed` (Settings → animation speed × the performance mode) and are 0
     // in battery saver.
-    readonly property bool expressive: Perf.mode === "normal"
+    readonly property bool expressive: bouncy
     readonly property var m3: ({
         standard:        [0.2, 0, 0, 1, 1, 1],
         standardAccel:   [0.3, 0, 1, 1, 1, 1],
@@ -277,7 +282,7 @@ Singleton {
         effects:         [0.34, 0.8, 0.34, 1, 1, 1],
         slowEffects:     [0.34, 0.88, 0.34, 1, 1, 1]
     })
-    function ms(base) { return Perf.saver ? 0 : Math.round(base / speed); }
+    function ms(base) { return still ? 0 : Math.round(base / speed); }
     readonly property var m3dur: ({
         small: ms(200), normal: ms(400), large: ms(600), extraLarge: ms(1000),
         standard: ms(400), standardAccel: ms(200), standardDecel: ms(400),
@@ -294,6 +299,7 @@ Singleton {
     // is "<commit>_<start time>_<random>", so a shell restart or hot reload later never
     // blacks the screen out.
     readonly property bool sessionStart: {
+        if (!Settings.motion.loginIntro || Perf.saver) return false;      // Settings → Animations
         const t = Number(String(Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") || "").split("_")[1]);
         return t > 0 && Date.now() / 1000 - t < 25;
     }

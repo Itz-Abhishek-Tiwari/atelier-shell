@@ -43,9 +43,13 @@ Item {
     readonly property bool atBottom: pos.startsWith("bottom")
     readonly property bool atLeft: pos.endsWith("left")
     readonly property bool atCenter: pos === "top-center"
+    // Settings → Animations → Notification pop-ups: slide | fade | none
+    readonly property string arrive: Atelier.still ? "none" : Settings.motion.notifications
+    readonly property bool slides: arrive === "slide"
+    readonly property int arriveMs: arrive === "none" ? 0 : Atelier.ms(340)
     // which way cards slide in: from the nearest side (from above when centred)
-    readonly property real slideX: atCenter ? 0 : atLeft ? -28 : 28
-    readonly property real slideY: atCenter ? -16 : 0
+    readonly property real slideX: !slides ? 0 : atCenter ? 0 : atLeft ? -28 : 28
+    readonly property real slideY: !slides ? 0 : atCenter ? -16 : 0
 
     Item {
         id: column
@@ -133,18 +137,18 @@ Item {
             // arrive: a short, quiet slide from the nearest edge and a fade
             add: Transition {
                 ParallelAnimation {
-                    NumberAnimation { property: "opacity"; from: 0; to: 1; duration: Atelier.ms(180); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel }
-                    NumberAnimation { property: "x"; from: root.slideX; to: 0; duration: Atelier.ms(340)
+                    NumberAnimation { property: "opacity"; from: 0; to: 1; duration: root.arrive === "none" ? 0 : Atelier.ms(180); easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.m3.emphasizedDecel }
+                    NumberAnimation { property: "x"; from: root.slideX; to: 0; duration: root.arriveMs
                         easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveSmooth }
-                    NumberAnimation { property: "y"; from: ViewTransition.destination.y + root.slideY; to: ViewTransition.destination.y; duration: Atelier.ms(340)
+                    NumberAnimation { property: "y"; from: ViewTransition.destination.y + root.slideY; to: ViewTransition.destination.y; duration: root.arriveMs
                         easing.type: Easing.BezierSpline; easing.bezierCurve: Atelier.curveSmooth }
                 }
             }
             // leave (or replaced by a newer message of its stack): slide back out to the right
             remove: Transition {
                 ParallelAnimation {
-                    NumberAnimation { property: "opacity"; to: 0; duration: Atelier.durFast; easing.type: Easing.InCubic }
-                    NumberAnimation { property: "x"; to: root.slideX * 1.25; duration: Atelier.durFast; easing.type: Easing.InCubic }
+                    NumberAnimation { property: "opacity"; to: 0; duration: root.arrive === "none" ? 0 : Atelier.durFast; easing.type: Easing.InCubic }
+                    NumberAnimation { property: "x"; to: root.slideX * 1.25; duration: root.arrive === "none" ? 0 : Atelier.durFast; easing.type: Easing.InCubic }
                 }
             }
             displaced: Transition {

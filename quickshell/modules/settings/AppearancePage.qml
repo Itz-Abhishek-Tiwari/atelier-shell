@@ -129,25 +129,6 @@ ColumnLayout {
     }
 
     SettingCard {
-        title: "Wallpaper transition"; icon: "󰸉"; tint: Atelier.blue
-        SettingChoice { label: "Style"; description: "How a new wallpaper appears"; tint: Atelier.blue
-            options: [{ id: "none", label: "None" }, { id: "fade", label: "Fade" }, { id: "wipe", label: "Wipe" },
-                      { id: "slide", label: "Slide" }, { id: "grow", label: "Grow" }, { id: "zoom", label: "Zoom" }, { id: "spread", label: "Spread" }]
-            value: Settings.appearance.wallTransition; onPicked: (id) => Settings.appearance.wallTransition = id }
-        SettingSwitch { label: "Surprise me"; description: "Pick a different style each time"; tint: Atelier.blue
-            checked: Settings.appearance.wallTransition === "random"
-            onToggled: (v) => Settings.appearance.wallTransition = v ? "random" : "fade" }
-        SettingChoice { label: "Direction"; description: "Where wipe and slide come from"; tint: Atelier.blue
-            visible: ["wipe", "slide", "random"].includes(Settings.appearance.wallTransition)
-            options: [{ id: "left", label: "Left" }, { id: "right", label: "Right" }, { id: "top", label: "Top" }, { id: "bottom", label: "Bottom" }]
-            value: Settings.appearance.wallDirection; onPicked: (id) => Settings.appearance.wallDirection = id }
-        SettingSlider { label: "Duration"; tint: Atelier.blue
-            visible: Settings.appearance.wallTransition !== "none"
-            from: 200; to: 2000; step: 50; suffix: " ms"
-            value: Settings.appearance.wallDuration; onMoved: (v) => Settings.appearance.wallDuration = v }
-    }
-
-    SettingCard {
         title: "Corners"; icon: "󰝤"; tint: Atelier.accent
         SettingSlider { label: "Corner roundness"; description: "The frame, bar pop-ups and drawers"; from: 0; to: 36; step: 2; suffix: " px"
             value: Settings.appearance.rounding; onMoved: (v) => Settings.appearance.rounding = v }
@@ -163,8 +144,6 @@ ColumnLayout {
         title: "Shell"; icon: "󰹑"; tint: Atelier.blue
         SettingSlider { label: "Border thickness"; description: "The frame around the screen"; from: 4; to: 20; step: 1; suffix: " px"; tint: Atelier.blue
             value: Settings.appearance.frame; onMoved: (v) => Settings.appearance.frame = v }
-        SettingSlider { label: "Shell animation speed"; description: "Drawers, pop-ups and the bar. 1.0 is the default; higher is faster"; from: 0.5; to: 2; step: 0.1; decimals: 1; suffix: "×"
-            value: Settings.general.animSpeed; onMoved: (v) => Settings.general.animSpeed = v }
         SettingSwitch { label: "24-hour clock"; description: "Bar, widgets, control center and lock screen"
             checked: Settings.general.clock24; onToggled: (v) => Settings.general.clock24 = v }
     }

@@ -24,6 +24,8 @@ local M = {}
 M.defaults = {
     gaps_in = 5, gaps_out = 10, rounding = 14, active_opacity = 0.95, inactive_opacity = 0.90,
     blur = true, blur_passes = 2, shadow = true, animations = true,
+    -- Settings → Animations (Normal mode only): speed multiplier, window and workspace styles
+    anim = { speed = 1, windows = "popin", workspaces = "slide" },
     -- blur look (Settings → Appearance → Windows)
     blur_size = 9, blur_vibrancy = 0.17, blur_noise = 0.012, blur_contrast = 0.95, blur_brightness = 0.90,
     blur_xray = true,            -- true: windows blur only the wallpaper (cheap); false: whatever is behind them
@@ -166,11 +168,39 @@ M.motion = {
     },
 }
 
+-- Normal mode with the user's choices from Settings → Animations laid over it
+local WINDOW_STYLES = {
+    popin  = { "popin 92%", "popin 94%" },
+    slide  = { "slide", "slide" },
+    gnomed = { "gnomed", "gnomed" },
+    fade   = false,                      -- no movement: windows only fade (fadeIn / fadeOut)
+}
+local WORKSPACE_STYLES = { slide = "slide", slidevert = "slidevert", slidefade = "slidefade 20%", fade = "fade", none = false }
+function M.normal_motion(set, k)
+    local a = (M.settings().anim) or M.defaults.anim
+    local out = {}
+    for leaf, v in pairs(set) do out[leaf] = v end
+    local w = WINDOW_STYLES[a.windows]
+    if w == false then
+        out.windowsIn, out.windowsOut = false, false
+    elseif w then
+        out.windowsIn  = { set.windowsIn[1],  set.windowsIn[2],  w[1] }
+        out.windowsOut = { set.windowsOut[1], set.windowsOut[2], w[2] }
+    end
+    local ws = WORKSPACE_STYLES[a.workspaces]
+    if ws == false then out.workspaces = false
+    elseif ws then out.workspaces = { set.workspaces[1], set.workspaces[2], ws } end
+    local speed = tonumber(a.speed) or 1
+    if speed < 0.25 then speed = 0.25 end
+    return out, k / speed
+end
+
 -- Apply a mode's motion profile; `k` scales every duration (Programming mode's slider).
 function M.animations(mode, k)
     if type(mode) == "number" then mode, k = "normal", mode end   -- old call style: M.animations(k)
     local set = M.motion[mode] or M.motion.normal
     k = k or 1
+    if mode == "normal" then set, k = M.normal_motion(set, k) end
     for leaf, a in pairs(set) do
         if a == false then
             hl.animation({ leaf = leaf, enabled = false })

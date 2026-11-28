@@ -36,7 +36,9 @@ Item {
         { id: "profile",       group: "Personalise", icon: "󰀄", label: "Profile",           sub: "Picture, name and greetings",
           keys: "profile picture photo avatar face image name display greeting account user login full computer hostname" },
         { id: "appearance",    group: "Personalise", icon: "󰏘", label: "Appearance",        sub: "Theme, wallpaper, glass, blur and shadows",
-          keys: "theme colour color wallpaper transition fade wipe slide roundness corners frame border glass opacity blur transparency translucent vibrancy dim solid shadows windows control center layout tiles icons cards list header shortcuts 24-hour clock time animation speed shell" },
+          keys: "theme colour color wallpaper roundness corners frame border glass opacity blur transparency translucent vibrancy dim solid shadows windows control center layout tiles icons cards list header shortcuts 24-hour clock time shell" },
+        { id: "animations",    group: "Personalise", icon: "󰓅", label: "Animations",        sub: "Shell, windows, workspaces, pop-ups and wallpaper",
+          keys: "animations animation motion speed bouncy smooth overshoot reduce motion still windows open close pop in slide genie gnomed fade workspaces switch notifications pop-ups wallpaper transition wipe grow zoom spread login intro sign in" },
         { id: "bar",           group: "Personalise", icon: "󰍜", label: "Bar",               sub: "Position, sections and pinned apps",
           keys: "bar panel position workspaces tray clock pinned apps hover logo power title" },
         { id: "widgets",       group: "Personalise", icon: "󰕮", label: "Desktop",           sub: "The clock and text on your wallpaper",
@@ -53,8 +55,8 @@ Item {
           keys: "atelier layout tiling tile dwindle master scrolling monocle split bar position file manager dolphin" },
         { id: "classic",       group: "Layouts",     icon: "󰖯", label: "Traditional",       sub: "Floating windows, menu bar and dock",
           keys: "traditional classic layout floating title bar buttons menu bar global menu dock shelf magnify trash downloads file manager nautilus" },
-        { id: "windows",       group: "Workspace",   icon: "󰖲", label: "Windows",           sub: "Tiling, gaps, corners and animations",
-          keys: "windows tiling layout dwindle master scrolling monocle gaps rounding corners animations hyprland" },
+        { id: "windows",       group: "Workspace",   icon: "󰖲", label: "Windows",           sub: "Tiling, gaps and corners",
+          keys: "windows tiling layout dwindle master scrolling monocle gaps rounding corners hyprland" },
         { id: "modes",         group: "Workspace",   icon: "󰊗", label: "Modes",             sub: "Normal, Programming, Game and Battery saver",
           keys: "modes performance game programming dev developer blur opacity opaque shadows animations tearing power profile do not disturb dnd caffeine awake widgets auto detect steam games mode" },
         { id: "shortcuts",     group: "Workspace",   icon: "󰘳", label: "Shortcuts",         sub: "Change keys and add your own",
@@ -417,6 +419,8 @@ Item {
 
 
                         AppearancePage { win: win; visible: win.page === "appearance" }
+
+                        AnimationsPage { win: win; visible: win.page === "animations" }
 
                         BarPage { win: win; visible: win.page === "bar" }
 
