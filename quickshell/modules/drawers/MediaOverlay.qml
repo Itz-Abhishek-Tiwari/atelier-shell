@@ -433,44 +433,13 @@ Item {
             }
 
             // ══ Tabs ═════════════════════════════════════════════════════════
-            Rectangle {
+            Segmented {
                 Layout.fillWidth: true
-                implicitHeight: 36
-                radius: Atelier.radiusLg
-                color: Atelier.container
-                Row {
-                    id: tabsRow
-                    anchors.fill: parent
-                    anchors.margins: 3
-                    spacing: 2
-                    Repeater {
-                        model: root.tabs
-                        Rectangle {
-                            required property var modelData
-                            readonly property bool on: root.tab === modelData.id
-                            width: (tabsRow.width - (root.tabs.length - 1) * tabsRow.spacing) / root.tabs.length
-                            height: tabsRow.height
-                            radius: Math.min(height / 2, Atelier.radiusSm)
-                            color: on ? Atelier.selected : "transparent"
-                            Behavior on color { CAnim {} }
-                            StateLayer { mouseArea: tabMa }
-                            Row {
-                                anchors.centerIn: parent
-                                spacing: 6
-                                Text { text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: parent.parent.on ? Atelier.onSelected : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
-                                Text {
-                                    text: modelData.id === "timer" && root.sleepAt > 0 ? Fmt.clock(root.sleepLeft) : modelData.label
-                                    font.family: modelData.id === "timer" && root.sleepAt > 0 ? Atelier.font : Atelier.fontUi
-                                    font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
-                                    color: parent.parent.on ? Atelier.onSelected : Atelier.text
-                                    Behavior on color { CAnim {} }
-                                    anchors.verticalCenter: parent.verticalCenter
-                                }
-                            }
-                            MouseArea { id: tabMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.tab = modelData.id }
-                        }
-                    }
-                }
+                stretch: true
+                // the Timer tab shows the countdown while a sleep timer runs
+                model: root.tabs.map(t => t.id === "timer" && root.sleepAt > 0 ? Object.assign({}, t, { label: Fmt.clock(root.sleepLeft) }) : t)
+                current: root.tab
+                onPicked: (id) => root.tab = id
             }
 
             // ══ Tab panel ════════════════════════════════════════════════════

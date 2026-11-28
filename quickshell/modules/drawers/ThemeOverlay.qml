@@ -207,51 +207,13 @@ Item {
                 }
 
                 // filter (segmented, sliding pill)
-                Rectangle {
-                    id: seg
+                Segmented {
                     Layout.fillWidth: true
-                    implicitHeight: 32
-                    radius: Atelier.radiusMd
-                    color: Atelier.container
-                    border.width: 1
-                    border.color: Atelier.outline
-                    readonly property var opts: ["all", "dark", "light"]
-                    readonly property real cell: (width - 6) / 3
-                    Rectangle {
-                        x: 3 + seg.opts.indexOf(root.filter) * seg.cell
-                        y: 3
-                        width: seg.cell
-                        height: parent.height - 6
-                        radius: Math.min(height / 2, Atelier.radiusSm)
-                        color: Atelier.selected
-                        Behavior on x { Anim { type: "spatial" } }
-                    }
-                    Row {
-                        anchors.fill: parent
-                        anchors.margins: 3
-                        Repeater {
-                            model: [{ id: "all", label: "All", icon: "󰏘" }, { id: "dark", label: "Dark", icon: "󰖔" }, { id: "light", label: "Light", icon: "󰖙" }]
-                            Item {
-                                required property var modelData
-                                width: seg.cell
-                                height: parent.height
-                                readonly property bool on: root.filter === modelData.id
-                                Row {
-                                    anchors.centerIn: parent
-                                    spacing: 5
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsSm; color: parent.parent.on ? Atelier.onSelected : Atelier.subtext }
-                                    Text {
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        text: modelData.label
-                                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.DemiBold
-                                        color: parent.parent.on ? Atelier.onSelected : Atelier.text
-                                        Behavior on color { CAnim {} }
-                                    }
-                                }
-                                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.setFilter(modelData.id) }
-                            }
-                        }
-                    }
+                    stretch: true
+                    barHeight: 32
+                    model: [{ id: "all", label: "All", icon: "󰏘" }, { id: "dark", label: "Dark", icon: "󰖔" }, { id: "light", label: "Light", icon: "󰖙" }]
+                    current: root.filter
+                    onPicked: (id) => root.setFilter(id)
                 }
 
                 ListView {

@@ -295,37 +295,12 @@ Item {
                 spacing: 10
 
                 // Local / Wallhaven
-                Rectangle {
+                Segmented {
                     implicitWidth: 230
-                    implicitHeight: 36
-                    radius: Atelier.radiusLg
-                    color: Atelier.container
-                    Row {
-                        id: tabRow
-                        anchors.fill: parent
-                        anchors.margins: 3
-                        spacing: 2
-                        Repeater {
-                            model: [{ id: "local", icon: "󰉋", label: "Local" }, { id: "wallhaven", icon: "󰖟", label: "Wallhaven" }]
-                            Rectangle {
-                                required property var modelData
-                                readonly property bool on: wallRoot.activeTab === modelData.id
-                                width: (tabRow.width - tabRow.spacing) / 2
-                                height: tabRow.height
-                                radius: Math.min(height / 2, Atelier.radiusSm)
-                                color: on ? Atelier.selected : "transparent"
-                                Behavior on color { CAnim {} }
-                                StateLayer { mouseArea: tabMa }
-                                Row {
-                                    anchors.centerIn: parent
-                                    spacing: 6
-                                    Text { text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: parent.parent.on ? Atelier.onSelected : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
-                                    Text { text: modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: parent.parent.on ? Atelier.onSelected : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
-                                }
-                                MouseArea { id: tabMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: wallRoot.setTab(modelData.id) }
-                            }
-                        }
-                    }
+                    stretch: true
+                    model: [{ id: "local", icon: "󰉋", label: "Local" }, { id: "wallhaven", icon: "󰖟", label: "Wallhaven" }]
+                    current: wallRoot.activeTab
+                    onPicked: (id) => wallRoot.setTab(id)
                 }
 
                 // search

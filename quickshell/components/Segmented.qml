@@ -1,17 +1,20 @@
 import QtQuick
 import qs.config
 
-// A segmented tab bar (the music drawer's tabs): equal segments in a rounded container,
-// the current one filled. model: [{ id, icon, label }]
+// A segmented tab bar: equal segments in a rounded container, the current one filled.
+// model: [{ id, icon, label, badge? }]. Fixed segments (segmentWidth), or `stretch: true` to
+// share whatever width the bar is given (Layout.fillWidth) — every drawer's tabs use this.
 Rectangle {
     id: sg
     property var model: []
     property string current: ""
     property int segmentWidth: 104
+    property bool stretch: false
+    property int barHeight: 36
     signal picked(string id)
 
     implicitWidth: model.length * segmentWidth + 6 + (model.length - 1) * 2
-    implicitHeight: 36
+    implicitHeight: barHeight
     radius: Atelier.radiusLg
     color: Atelier.container
 
@@ -30,7 +33,7 @@ Rectangle {
                 checkable: true
                 checked: on
                 onActivated: sg.picked(modelData.id)
-                width: sg.segmentWidth
+                width: sg.stretch ? (segRow.width - segRow.spacing * (sg.model.length - 1)) / Math.max(1, sg.model.length) : sg.segmentWidth
                 height: segRow.height
                 radius: Math.max(2, Atelier.radiusSm - 2)
                 color: on ? Atelier.selected : "transparent"
@@ -45,6 +48,9 @@ Rectangle {
                     Text { anchors.verticalCenter: parent.verticalCenter
                            text: seg.modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
                            color: seg.on ? Atelier.onSelected : Atelier.text }
+                    Text { anchors.verticalCenter: parent.verticalCenter; visible: (seg.modelData.badge || "") !== ""
+                           text: seg.modelData.badge || ""; font.family: Atelier.font; font.pixelSize: Atelier.fsSm
+                           color: seg.on ? Qt.alpha(Atelier.onSelected, 0.7) : Atelier.subtext }
                 }
                 MouseArea { id: segMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: seg.activated() }
             }

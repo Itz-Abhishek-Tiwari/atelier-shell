@@ -100,46 +100,15 @@ Item {
                     tint: Atelier.peach; interactive: true; implicitHeight: 32
                     onClicked: Updates.run()
                 }
-                // tabs: a pill track with a sliding highlight
-                Rectangle {
-                    id: tabs
-                    implicitWidth: 2 * 124 + 8; implicitHeight: 38; radius: Math.min(height / 2, Atelier.radiusSm)
-                    color: Atelier.container
-                    border.width: 1; border.color: Atelier.outline
-                    Rectangle {
-                        y: 4; height: parent.height - 8; width: 124; radius: Math.max(2, Atelier.radiusSm - 2)
-                        x: 4 + (root.tab === "find" ? 0 : 124)
-                        color: Atelier.selected
-                        Behavior on x { Anim { type: "spatial" } }
-                    }
-                    Row {
-                        x: 4; y: 4
-                        Repeater {
-                            model: [{ id: "find", label: "Discover", icon: "󰍉" }, { id: "installed", label: "Installed", icon: "󰄬" }]
-                            Item {
-                                id: tb
-                                required property var modelData
-                                readonly property bool on: root.tab === modelData.id
-                                width: 124; height: tabs.height - 8
-                                Row {
-                                    anchors.centerIn: parent; spacing: 7
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: tb.modelData.icon
-                                           font.family: Atelier.font; font.pixelSize: Atelier.fsLg
-                                           color: tb.on ? Atelier.onSelected : Atelier.subtext
-                                           Behavior on color { CAnim {} } }
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: tb.modelData.label
-                                           font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
-                                           color: tb.on ? Atelier.onSelected : Atelier.text
-                                           Behavior on color { CAnim {} } }
-                                    Text { visible: tb.modelData.id === "installed" && Packages.installed.length > 0
-                                           anchors.verticalCenter: parent.verticalCenter; text: Packages.installed.length
-                                           font.family: Atelier.font; font.pixelSize: Atelier.fsMicro
-                                           color: tb.on ? Qt.alpha(Atelier.onSelected, 0.7) : Atelier.subtext }
-                                }
-                                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.setTab(tb.modelData.id) }
-                            }
-                        }
-                    }
+                // tabs (the shared Segmented bar)
+                Segmented {
+                    implicitWidth: 260
+                    stretch: true
+                    barHeight: 38
+                    model: [{ id: "find", label: "Discover", icon: "󰍉" },
+                            { id: "installed", label: "Installed", icon: "󰄬", badge: Packages.installed.length > 0 ? String(Packages.installed.length) : "" }]
+                    current: root.tab
+                    onPicked: (id) => root.setTab(id)
                 }
                 IconButton { accessibleLabel: "Refresh packages"; icon: "󰑐"; size: 36; glyphSize: 15; onClicked: Packages.refresh() }
             }
