@@ -76,9 +76,12 @@ case "$drv" in
     *) echo "Warning: $drv is not a Mesa driver; Android will render on the CPU (slow)." ;;
 esac
 
-if [ ! -f /var/lib/waydroid/waydroid.cfg ]; then
+if ! sudo test -f /var/lib/waydroid/images/system.img; then
     say "Downloading Android (LineageOS with Google Play, about 1 GB)"
-    sudo waydroid init -s GAPPS
+    # If this sits at 0 KB/s for minutes, IPv6 on your network is probably broken: Python tries
+    # it first and waits ~60 s per connection. Prefer IPv4 system-wide, then run this again:
+    #   echo 'precedence ::ffff:0:0/96 100' | sudo tee -a /etc/gai.conf
+    sudo waydroid init -f -s GAPPS
 else
     echo "Android is already downloaded (/var/lib/waydroid)."
 fi
