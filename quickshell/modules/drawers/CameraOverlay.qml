@@ -8,6 +8,7 @@ import Quickshell.Widgets
 import qs.components
 import qs.config
 import qs.services
+import "camera"
 
 // Camera drawer (Super+Shift+C, IPC `camera`): grows out of the top edge, under the webcam.
 // Phone-camera layout: the picture fills the drawer, controls float over it on soft fades.
@@ -23,6 +24,9 @@ import qs.services
 // Photos/videos go to ~/Pictures/Camera; a photo is also copied to the clipboard.
 Item {
     id: camRoot
+    readonly property var _cameraOverlayP: camRoot    // handed to the files in camera/
+    // reached by the files in camera/
+    readonly property var camWin: win
     visible: false
     anchors.fill: parent    // fills the shared DrawerHost window
 
@@ -603,8 +607,8 @@ Item {
                                     Row {
                                         id: segRow
                                         x: 4; y: 4
-                                        SegBtn { id: lapSeg; key: "laptop"; glyph: "󰌢"; label: "Laptop" }
-                                        SegBtn { id: iphSeg; key: "iphone"; glyph: "󰄜"; label: PhoneCam.live && win.source === "iphone" ? "iPhone · " + PhoneCam.linkLabel : "iPhone" }
+                                        SegBtn { camRoot: _cameraOverlayP; id: lapSeg; key: "laptop"; glyph: "󰌢"; label: "Laptop" }
+                                        SegBtn { camRoot: _cameraOverlayP; id: iphSeg; key: "iphone"; glyph: "󰄜"; label: PhoneCam.live && win.source === "iphone" ? "iPhone · " + PhoneCam.linkLabel : "iPhone" }
                                     }
                                 }
 
@@ -656,12 +660,12 @@ Item {
                                 Row {
                                     anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                                     spacing: Atelier.space2
-                                    ToolBtn { glyph: "\u{F00DF}"; on: win.showAdjust; tip: "Adjust (B)"; onClicked: win.showAdjust = !win.showAdjust }
-                                    ToolBtn { glyph: "󰔛"; on: win.timer > 0; badge: win.timer ? win.timer + "s" : ""
+                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "\u{F00DF}"; on: win.showAdjust; tip: "Adjust (B)"; onClicked: win.showAdjust = !win.showAdjust }
+                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "󰔛"; on: win.timer > 0; badge: win.timer ? win.timer + "s" : ""
                                         tip: "Timer (T)"; onClicked: win.timer = win.timer === 0 ? 3 : (win.timer === 3 ? 10 : 0) }
-                                    ToolBtn { glyph: "󰋁"; on: camRoot.grid; tip: "Grid (G)"; onClicked: camRoot.grid = !camRoot.grid }
-                                    ToolBtn { glyph: "󰯎"; on: win.mirror; tip: "Mirror (M)"; onClicked: win.mirror = !win.mirror }
-                                    ToolBtn { glyph: "\u{F02D7}"; on: win.showHelp; tip: "Shortcuts (?)"; onClicked: win.showHelp = !win.showHelp }
+                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "󰋁"; on: camRoot.grid; tip: "Grid (G)"; onClicked: camRoot.grid = !camRoot.grid }
+                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "󰯎"; on: win.mirror; tip: "Mirror (M)"; onClicked: win.mirror = !win.mirror }
+                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "\u{F02D7}"; on: win.showHelp; tip: "Shortcuts (?)"; onClicked: win.showHelp = !win.showHelp }
                                 }
                             }
 
@@ -1008,56 +1012,8 @@ Item {
                                 active: camRoot.gallery && !!win.shot
                                 sourceComponent: win.shot && win.shot.type === "video" ? videoView : photoView
                             }
-                            Component {
-                                id: photoView
-                                Image {
-                                    source: win.shot ? "file://" + win.shot.path + "?t=" + camRoot.shotStamp : ""
-                                    fillMode: Image.PreserveAspectFit
-                                    asynchronous: true
-                                    sourceSize.width: 1920; sourceSize.height: 1920
-                                    opacity: status === Image.Ready ? 1 : 0
-                                    Behavior on opacity { Anim { type: "effects" } }
-                                    MouseArea { anchors.fill: parent; onDoubleClicked: Quickshell.execDetached(["xdg-open", win.shot.path]) }
-                                }
-                            }
-                            Component {
-                                id: videoView
-                                Item {
-                                    function toggle() { vid.playbackState === MediaPlayer.PlayingState ? vid.pause() : vid.play(); }
-                                    Video {
-                                        id: vid
-                                        anchors.fill: parent
-                                        source: win.shot ? "file://" + win.shot.path : ""
-                                        fillMode: VideoOutput.PreserveAspectFit
-                                    }
-                                    Image {      // poster until it plays
-                                        anchors.fill: parent
-                                        visible: vid.playbackState === MediaPlayer.StoppedState && win.shot && win.shot.thumb !== ""
-                                        source: visible ? "file://" + win.shot.thumb : ""
-                                        sourceSize.width: 640; sourceSize.height: 640
-                                        asynchronous: true
-                                        fillMode: Image.PreserveAspectFit
-                                    }
-                                    Rectangle {
-                                        anchors.centerIn: parent
-                                        width: 64; height: 64; radius: 32
-                                        color: Qt.rgba(0, 0, 0, 0.5); border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.25)
-                                        visible: vid.playbackState !== MediaPlayer.PlayingState
-                                        Text { anchors.centerIn: parent; anchors.horizontalCenterOffset: 2; text: "\u{F040A}"
-                                            font.family: Atelier.font; font.pixelSize: 30; color: "white" }
-                                    }
-                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: parent.toggle() }
-                                    // progress
-                                    Rectangle {
-                                        anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
-                                        anchors.margins: 18
-                                        height: 4; radius: 2; color: Qt.rgba(1, 1, 1, 0.18)
-                                        visible: vid.duration > 0 && vid.playbackState !== MediaPlayer.StoppedState
-                                        Rectangle { height: parent.height; radius: 2; color: "white"
-                                            width: parent.width * (vid.duration > 0 ? vid.position / vid.duration : 0) }
-                                    }
-                                }
-                            }
+                            Component { id: photoView; PhotoView { camRoot: _cameraOverlayP } }
+                            Component { id: videoView; VideoView { camRoot: _cameraOverlayP } }
 
                             // prev / next
                             Repeater {
@@ -1126,11 +1082,11 @@ Item {
                                     anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                                     spacing: Atelier.space2
                                     visible: !!win.shot
-                                    ToolBtn { glyph: "\u{F0003}"; tip: "AirDrop to iPhone"; visible: AirDrop.available; onClicked: AirDrop.send([win.shot.path]) }
-                                    ToolBtn { glyph: "\u{F018F}"; tip: "Copy (C)"; onClicked: win.copyShot() }
-                                    ToolBtn { glyph: "\u{F03CC}"; tip: "Open (O)"; onClicked: Quickshell.execDetached(["xdg-open", win.shot.path]) }
-                                    ToolBtn { glyph: "󰉋"; tip: "Folder"; onClicked: Quickshell.execDetached(["xdg-open", camRoot.dir]) }
-                                    ToolBtn { glyph: "\u{F0A7A}"; tip: "Delete (Del)"; danger: true; onClicked: win.trashShot() }
+                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "\u{F0003}"; tip: "AirDrop to iPhone"; visible: AirDrop.available; onClicked: AirDrop.send([win.shot.path]) }
+                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "\u{F018F}"; tip: "Copy (C)"; onClicked: win.copyShot() }
+                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "\u{F03CC}"; tip: "Open (O)"; onClicked: Quickshell.execDetached(["xdg-open", win.shot.path]) }
+                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "󰉋"; tip: "Folder"; onClicked: Quickshell.execDetached(["xdg-open", camRoot.dir]) }
+                                    ToolBtn { camRoot: _cameraOverlayP; glyph: "\u{F0A7A}"; tip: "Delete (Del)"; danger: true; onClicked: win.trashShot() }
                                 }
                             }
 
@@ -1188,67 +1144,6 @@ Item {
                                 Text { id: gsText; anchors.centerIn: parent; text: win.status; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: "white" }
                             }
                         }
-                    }
-
-                    // ── pieces ──
-                    component SegBtn: Item {
-                        id: sb
-                        property string key
-                        property string glyph
-                        property string label
-                        readonly property bool on: win.source === key
-                        width: sbRow.implicitWidth + 26; height: 28
-                        Row {
-                            id: sbRow
-                            anchors.centerIn: parent
-                            spacing: 7
-                            Text { anchors.verticalCenter: parent.verticalCenter; text: sb.glyph; font.family: Atelier.font; font.pixelSize: Atelier.iconSm
-                                color: sb.on ? win.inkOnLight : "white" }
-                            Text { anchors.verticalCenter: parent.verticalCenter; text: sb.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd
-                                font.weight: Font.DemiBold; color: sb.on ? win.inkOnLight : "white" }
-                        }
-                        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: win.pickSource(sb.key) }
-                    }
-                    component ToolBtn: Rectangle {
-                        id: tb
-                        property string glyph
-                        property bool on: false
-                        property bool danger: false
-                        property string badge: ""
-                        property string tip: ""
-                        signal clicked()
-                        width: badge ? tbRow.implicitWidth + 24 : 36; height: 36; radius: Atelier.radiusLg
-                        color: on ? Qt.rgba(1, 1, 1, 0.9)
-                             : tbMa.containsMouse ? (danger ? Qt.alpha(Atelier.red, 0.55) : Qt.rgba(0, 0, 0, 0.6))
-                             : Qt.rgba(0, 0, 0, 0.42)
-                        border.width: on ? 0 : 1; border.color: Qt.rgba(1, 1, 1, 0.12)
-                        scale: tbMa.pressed ? 0.9 : 1
-                        Behavior on color { CAnim {} }
-                        Behavior on scale { Anim { type: "fastSpatial" } }
-                        Row {
-                            id: tbRow
-                            anchors.centerIn: parent
-                            spacing: 5
-                            Text { anchors.verticalCenter: parent.verticalCenter; text: tb.glyph; font.family: Atelier.font; font.pixelSize: Atelier.fsXl
-                                color: tb.on ? win.inkOnLight : "white" }
-                            Text { anchors.verticalCenter: parent.verticalCenter; visible: tb.badge !== ""; text: tb.badge
-                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: tb.on ? win.inkOnLight : "white" }
-                        }
-                        // tooltip under the button
-                        Rectangle {
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            anchors.top: parent.bottom; anchors.topMargin: 6
-                            visible: tb.tip !== "" && tipDelay.shown
-                            width: tipText.implicitWidth + 14; height: 22; radius: Math.min(height / 2, Atelier.radiusSm)
-                            color: Qt.rgba(0, 0, 0, 0.75)
-                            z: 10
-                            Text { id: tipText; anchors.centerIn: parent; text: tb.tip; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: "white" }
-                        }
-                        Timer { id: tipDelay; property bool shown: false; interval: 550; running: tbMa.containsMouse && !shown
-                            onTriggered: shown = true }
-                        MouseArea { id: tbMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                            onExited: tipDelay.shown = false
-                            onClicked: { tipDelay.shown = false; tb.clicked(); } }
                     }
                 }
             }

@@ -11,6 +11,7 @@ import Quickshell.Bluetooth
 import qs.components
 import qs.config
 import qs.services
+import "waybar"
 
 // The bar, Caelestia layout in the atelier palette. Lives inside Frame.qml's bar strip
 // (the frame draws the surface). It sits on any screen edge (Settings → Bar → Position):
@@ -19,6 +20,7 @@ import qs.services
 //   logo · workspaces · pinned apps · active window · tray · clock · status · power
 Item {
     id: bar
+    readonly property var _waybarP: bar    // handed to the files in waybar/
     anchors.fill: parent
 
     // the value is the position of the clicked item ALONG the bar (y for left/right, x for top/bottom)
@@ -181,7 +183,7 @@ Item {
         columnSpacing: bar.groupGap
 
         // Logo → app grid
-        BarIcon {
+        BarIcon { bar: _waybarP;
             Layout.alignment: bar.crossAlign
             visible: Settings.bar.showLogo
             icon: "󰣇"
@@ -346,14 +348,14 @@ Item {
         }
 
         // Pinned apps
-        Pill {
+        Pill { bar: _waybarP;
             Layout.alignment: bar.crossAlign
             visible: Settings.bar.showApps && Settings.bar.pinned.length > 0 && !Atelier.dockOn   // the dock has them
             pad: 4
             gap: 2
             Repeater {
                 model: Settings.bar.pinned
-                BarIcon {
+                BarIcon { bar: _waybarP;
                     required property var modelData
                     icon: modelData.icon
                     iconColor: Atelier[modelData.color] !== undefined ? Atelier[modelData.color] : Atelier.text
@@ -444,7 +446,7 @@ Item {
 
         // Git: focused project's state. A dot (green clean / peach changed), the branch (horizontal bar
         // only), then changes and unpushed / unpulled counts stacked in the vertical bar. Click copies the branch.
-        Pill {
+        Pill { bar: _waybarP;
             id: gitPill
             Layout.alignment: bar.crossAlign
             visible: Settings.bar.showGit && GitStatus.active
@@ -483,7 +485,7 @@ Item {
         }
 
         // System tray
-        Pill {
+        Pill { bar: _waybarP;
             Layout.alignment: bar.crossAlign
             visible: Settings.bar.showTray && trayRepeater.count > 0
             pad: 5
@@ -533,7 +535,7 @@ Item {
         }
 
         // Recording → red dot + timer; click to stop
-        Pill {
+        Pill { bar: _waybarP;
             id: recPill
             Layout.alignment: bar.crossAlign
             visible: Recorder.recording
@@ -563,7 +565,7 @@ Item {
         }
 
         // Privacy: mic / camera / screen share in use (services/Privacy.qml)
-        Pill {
+        Pill { bar: _waybarP;
             id: privacyPill
             clickable: true
             highlighted: bar.activeOverlay === "privacy"
@@ -621,7 +623,7 @@ Item {
         }
 
         // Clock → calendar
-        Pill {
+        Pill { bar: _waybarP;
             id: clockPill
             hoverName: "calendar"
             Layout.alignment: bar.crossAlign
@@ -715,7 +717,7 @@ Item {
         }
 
         // Status → each icon opens its drawer, the bell opens the control center
-        Pill {
+        Pill { bar: _waybarP;
             id: statusPill
             Layout.alignment: bar.crossAlign
             visible: Settings.bar.showStatus
@@ -723,7 +725,7 @@ Item {
             gap: 2
             highlighted: bar.activeOverlay === "controlcenter"
 
-            BarIcon {
+            BarIcon { bar: _waybarP;
                 id: wifiIcon
                 hoverName: "wifi"
                 icon: SysState.wifiIcon
@@ -732,7 +734,7 @@ Item {
                 active: bar.activeOverlay === "wifi"
                 onClicked: bar.openWifi(bar.centerOf(wifiIcon))
             }
-            BarIcon {
+            BarIcon { bar: _waybarP;
                 id: btIcon
                 hoverName: "bluetooth"
                 icon: !bar.btOn ? "󰂲" : bar.btConnected ? "󰂱" : "󰂯"
@@ -741,7 +743,7 @@ Item {
                 active: bar.activeOverlay === "bluetooth"
                 onClicked: bar.openBluetooth(bar.centerOf(btIcon))
             }
-            BarIcon {
+            BarIcon { bar: _waybarP;
                 accessibleLabel: bar.muted ? "Unmute audio" : "Mute audio"
                 icon: bar.muted ? "󰝟" : bar.volume > 0.6 ? "󰕾" : bar.volume > 0.25 ? "󰖀" : "󰕿"
                 iconColor: bar.muted ? Atelier.red : Atelier.text
@@ -785,7 +787,7 @@ Item {
                     }
                 }
             }
-            BarIcon {
+            BarIcon { bar: _waybarP;
                 accessibleLabel: "Notifications"
                 icon: Notifs.dnd ? "󰂛" : (Notifs.count > 0 ? "󰂚" : "󰂜")
                 iconColor: Notifs.count > 0 && !Notifs.dnd ? Atelier.accent : Atelier.text
@@ -808,7 +810,7 @@ Item {
         PluginBarItems {}
 
         // Power → session
-        BarIcon {
+        BarIcon { bar: _waybarP;
             Layout.alignment: bar.crossAlign
             visible: Settings.bar.showPower
             accessibleLabel: "Power menu"
@@ -817,89 +819,6 @@ Item {
             iconColor: Atelier.red
             active: bar.activeOverlay === "power"
             onClicked: bar.openPower()
-        }
-    }
-
-    // ── Building blocks ──────────────────────────────────────────────────────
-    // A rounded group of items; its content flows along the bar's direction.
-    component Pill: Rectangle {
-        id: pill
-        property bool highlighted: false
-        property bool clickable: false
-        readonly property bool hovered: pillHover.hovered
-        HoverHandler { id: pillHover }
-        property string hoverName: ""       // opens its drawer on hover (see setHover)
-        property int pad: 5
-        property int gap: 2
-        default property alias content: grid.data
-        signal clicked()
-
-        implicitWidth: bar.vertical ? bar.pillWidth : grid.implicitWidth + 2 * pad + 6
-        implicitHeight: bar.vertical ? grid.implicitHeight + 2 * pad : bar.pillWidth
-        radius: bar.pillRadius
-        color: highlighted ? Qt.alpha(Atelier.accent, 0.18) : bar.pillFill
-        border.width: bar.pillEdge.a > 0 ? bar.pillBorder : 0
-        border.color: bar.pillEdge
-        Behavior on color { CAnim {} }
-
-        MouseArea {
-            anchors.fill: parent
-            enabled: pill.clickable
-            hoverEnabled: pill.hoverName !== ""
-            cursorShape: Qt.PointingHandCursor
-            onClicked: pill.clicked()
-            onContainsMouseChanged: if (pill.hoverName !== "") bar.setHover(pill.hoverName, pill, containsMouse)
-        }
-        Grid {
-            id: grid
-            anchors.centerIn: parent
-            columns: bar.vertical ? 1 : 100
-            spacing: pill.gap
-            horizontalItemAlignment: Grid.AlignHCenter
-            verticalItemAlignment: Grid.AlignVCenter
-        }
-    }
-
-    component BarIcon: ActionSurface {
-        id: bi
-        property string icon
-        property color iconColor: Atelier.text
-        property int size: 16
-        property bool active: false
-        property string hoverName: ""       // opens its drawer on hover (see setHover)
-        signal clicked()
-        color: "transparent"
-        radius: Atelier.radiusSm
-        accessibleLabel: hoverName === "wifi" ? "Wi-Fi" : hoverName === "bluetooth" ? "Bluetooth" : ""
-        actionable: accessibleLabel !== ""
-        onActivated: clicked()
-
-        implicitWidth: 28
-        implicitHeight: 28
-
-        Rectangle {
-            anchors.fill: parent
-            radius: width / 2
-            color: bi.active ? Qt.alpha(Atelier.accent, 0.25) : "transparent"
-            Behavior on color { CAnim {} }
-            StateLayer { mouseArea: biMa }
-        }
-        Text {
-            anchors.centerIn: parent
-            text: bi.icon
-            font.family: Atelier.font
-            font.pixelSize: bi.size
-            color: bi.iconColor
-            scale: biMa.pressed ? 0.85 : (biMa.containsMouse ? 1.15 : 1)
-            Behavior on scale { Anim { type: "fastSpatial" } }
-        }
-        MouseArea {
-            id: biMa
-            anchors.fill: parent
-            hoverEnabled: true
-            cursorShape: Qt.PointingHandCursor
-            onClicked: bi.activated()
-            onContainsMouseChanged: if (bi.hoverName !== "") bar.setHover(bi.hoverName, bi, containsMouse)
         }
     }
 }

@@ -9,6 +9,7 @@ import Quickshell.Services.Pipewire
 import qs.components
 import qs.config
 import qs.services
+import "media"
 
 // Music drawer: grows out of the top frame edge. Opens when the pointer rests on the middle of
 // the top edge (Frame.qml sensor, "Open on hover", only while something can play), with
@@ -26,6 +27,7 @@ import qs.services
 //                 speed when the player supports it
 Item {
     id: root
+    readonly property var _mediaOverlayP: root    // handed to the files in media/
     visible: false
     anchors.fill: parent
     readonly property Item bodyItem: drawer      // input area when opened by hover (DrawerHost mask)
@@ -239,7 +241,7 @@ Item {
                 Layout.fillWidth: true
                 spacing: Atelier.space4
 
-                RoundImage {
+                RoundImage { root: _mediaOverlayP;
                     id: cover
                     implicitWidth: 84; implicitHeight: 84
                     radius: Atelier.radiusMd
@@ -283,7 +285,7 @@ Item {
                 }
 
                 // open the player's window
-                RoundBtn {
+                RoundBtn { root: _mediaOverlayP;
                     Layout.alignment: Qt.AlignTop
                     visible: root.hasPlayer && root.player.canRaise
                     icon: "󰏌"; size: 30; glyphSize: 14
@@ -350,13 +352,13 @@ Item {
                 visible: root.hasPlayer
                 Layout.alignment: Qt.AlignHCenter
                 spacing: 14
-                RoundBtn {
+                RoundBtn { root: _mediaOverlayP;
                     visible: root.hasPlayer && root.player.shuffleSupported
                     icon: "󰒟"; size: 34; glyphSize: 15
                     on: root.hasPlayer && root.player.shuffle
                     onClicked: root.player.shuffle = !root.player.shuffle
                 }
-                RoundBtn {
+                RoundBtn { root: _mediaOverlayP;
                     icon: "󰒮"; size: 40; glyphSize: 18
                     enabled: root.hasPlayer && root.player.canGoPrevious
                     onClicked: root.player.previous()
@@ -375,12 +377,12 @@ Item {
                     }
                     MouseArea { id: playMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: if (root.hasPlayer) root.player.togglePlaying() }
                 }
-                RoundBtn {
+                RoundBtn { root: _mediaOverlayP;
                     icon: "󰒭"; size: 40; glyphSize: 18
                     enabled: root.hasPlayer && root.player.canGoNext
                     onClicked: root.player.next()
                 }
-                RoundBtn {
+                RoundBtn { root: _mediaOverlayP;
                     visible: root.hasPlayer && root.player.loopSupported
                     readonly property int loop: root.hasPlayer ? root.player.loopState : MprisLoopState.None
                     icon: loop === MprisLoopState.Track ? "󰑘" : "󰑖"; size: 34; glyphSize: 15
@@ -486,7 +488,7 @@ Item {
                     anchors.fill: parent
                     visible: root.tab === "lyrics"
 
-                    Placeholder {
+                    Placeholder { root: _mediaOverlayP;
                         visible: root.lyricsState !== "synced" && root.lyricsState !== "plain"
                         icon: root.lyricsState === "loading" ? "󰑐" : root.lyricsState === "instrumental" ? "󰝚" : "󰍡"
                         text: !root.hasPlayer ? "Play a song to see its lyrics"
@@ -594,7 +596,7 @@ Item {
                             anchors.leftMargin: Atelier.space2
                             anchors.rightMargin: Atelier.space3
                             spacing: Atelier.space3
-                            RoundImage {
+                            RoundImage { root: _mediaOverlayP;
                                 implicitWidth: 36; implicitHeight: 36
                                 radius: Atelier.radiusSm
                                 decode: 72
@@ -630,7 +632,7 @@ Item {
                             onClicked: AtelierMusic.jump(AtelierMusic.index + 1 + ud.index)
                         }
                     }
-                    Placeholder {
+                    Placeholder { root: _mediaOverlayP;
                         visible: upView.count === 0
                         icon: AtelierMusic.connected ? "󰲸" : "󰑐"
                         text: AtelierMusic.connected ? "Nothing queued after this song" : "Connecting to Atelier Music…"
@@ -683,7 +685,7 @@ Item {
                         }
                         MouseArea { id: odMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Pipewire.preferredDefaultAudioSink = od.modelData }
                     }
-                    Placeholder { visible: root.sinks.length === 0; icon: "󰓄"; text: "No audio outputs found" }
+                    Placeholder { root: _mediaOverlayP; visible: root.sinks.length === 0; icon: "󰓄"; text: "No audio outputs found" }
                 }
 
                 // ── Recent ──
@@ -710,7 +712,7 @@ Item {
                             anchors.leftMargin: Atelier.space2
                             anchors.rightMargin: Atelier.space3
                             spacing: Atelier.space3
-                            RoundImage {
+                            RoundImage { root: _mediaOverlayP;
                                 implicitWidth: 38; implicitHeight: 38
                                 radius: Atelier.radiusSm
                                 decode: 76
@@ -734,7 +736,7 @@ Item {
                         }
                         MouseArea { id: rdMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.searchTrack(rd.modelData) }
                     }
-                    Placeholder { visible: root.history.length === 0; icon: "󰋚"; text: "Songs you play will show up here" }
+                    Placeholder { root: _mediaOverlayP; visible: root.history.length === 0; icon: "󰋚"; text: "Songs you play will show up here" }
                 }
 
                 // ── Timer ──
@@ -759,7 +761,7 @@ Item {
                         spacing: 6
                         Repeater {
                             model: [{ m: 0, l: "Off" }, { m: 15, l: "15 min" }, { m: 30, l: "30 min" }, { m: 45, l: "45 min" }, { m: 60, l: "1 hour" }, { m: -1, l: "End of track" }]
-                            Chip2 {
+                            Chip2 { root: _mediaOverlayP;
                                 required property var modelData
                                 label: modelData.l
                                 on: modelData.m === -1 ? root.sleepEndOfTrack
@@ -788,7 +790,7 @@ Item {
                         spacing: 6
                         Repeater {
                             model: root.speeds
-                            Chip2 {
+                            Chip2 { root: _mediaOverlayP;
                                 required property var modelData
                                 label: modelData + "×"
                                 mono: true
@@ -801,113 +803,5 @@ Item {
                 }
             }
         }
-    }
-
-    // ── pieces ──────────────────────────────────────────────────────────────
-    component RoundBtn: Rectangle {
-        id: rb
-        property string icon
-        property int size: 34
-        property int glyphSize: 15
-        property bool on: false
-        signal clicked()
-        implicitWidth: size; implicitHeight: size; radius: size / 2
-        opacity: enabled ? 1 : 0.35
-        color: on ? Qt.alpha(Atelier.accent, 0.16) : "transparent"
-        Behavior on color { CAnim {} }
-        StateLayer { mouseArea: rbMa }
-        Text {
-            anchors.centerIn: parent
-            text: rb.icon
-            font.family: Atelier.font; font.pixelSize: rb.glyphSize
-            color: rb.on ? Atelier.accent : (rbMa.containsMouse ? Atelier.text : Atelier.subtext1)
-            Behavior on color { CAnim {} }
-        }
-        MouseArea { id: rbMa; anchors.fill: parent; enabled: rb.enabled; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: rb.clicked() }
-    }
-    component Chip2: Rectangle {
-        id: c2
-        property string label
-        property bool on: false
-        property bool mono: false
-        signal clicked()
-        implicitWidth: c2t.implicitWidth + 24
-        implicitHeight: 30
-        radius: Atelier.radiusMd
-        color: on ? Atelier.accentFill : Atelier.container
-        StateLayer { mouseArea: c2Ma }
-        border.width: on ? 0 : 1
-        border.color: Atelier.outline
-        Behavior on color { CAnim {} }
-        Text {
-            id: c2t
-            anchors.centerIn: parent
-            text: c2.label
-            font.family: c2.mono ? Atelier.font : Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
-            color: c2.on ? Atelier.onFill : Atelier.text
-            Behavior on color { CAnim {} }
-        }
-        MouseArea { id: c2Ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: c2.clicked() }
-    }
-    // A cover with smooth rounded corners: the image is masked by an anti-aliased rounded
-    // rectangle through MultiEffect (feathered edge). ClippingRectangle cut it with hard, stepped
-    // corners. Static content, so the effect renders once per image. A tile + glyph shows until
-    // the image has loaded.
-    component RoundImage: Item {
-        id: ri
-        property alias source: riImg.source
-        property real radius: Atelier.radiusMd
-        property int decode: 128
-        property string placeholder: "󰎆"
-        property color tile: Atelier.container
-        readonly property bool ready: riImg.status === Image.Ready
-        signal failed()
-        Rectangle {
-            anchors.fill: parent
-            radius: ri.radius
-            color: ri.tile
-            visible: !ri.ready
-            Text { anchors.centerIn: parent; text: ri.placeholder; font.family: Atelier.font; font.pixelSize: Math.round(ri.height * 0.36); color: Atelier.subtext }
-        }
-        Image {
-            id: riImg
-            anchors.fill: parent
-            visible: false
-            fillMode: Image.PreserveAspectCrop
-            asynchronous: true
-            smooth: true
-            mipmap: true
-            sourceSize.width: ri.decode
-            sourceSize.height: ri.decode
-            onStatusChanged: if (status === Image.Error) ri.failed()
-        }
-        Item {
-            id: riMask
-            anchors.fill: parent
-            visible: false
-            layer.enabled: true
-            layer.smooth: true
-            layer.textureSize: Qt.size(Math.ceil(width * 2), Math.ceil(height * 2))   // 2× for a finer edge
-            Rectangle { anchors.fill: parent; radius: ri.radius; color: "black"; antialiasing: true }
-        }
-        MultiEffect {
-            anchors.fill: parent
-            source: riImg
-            maskEnabled: true
-            maskSource: riMask
-            maskThresholdMin: 0.5
-            maskSpreadAtMin: 1.0
-            opacity: ri.ready ? 1 : 0
-            Behavior on opacity { Anim { type: "slowEffects" } }
-        }
-    }
-    component Placeholder: ColumnLayout {
-        id: ph
-        property string icon
-        property string text
-        anchors.centerIn: parent
-        spacing: Atelier.space2
-        Text { Layout.alignment: Qt.AlignHCenter; text: ph.icon; font.family: Atelier.font; font.pixelSize: 26; color: Atelier.overlay1 }
-        Text { Layout.alignment: Qt.AlignHCenter; text: ph.text; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
     }
 }
