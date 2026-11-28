@@ -28,7 +28,7 @@ Item {
             Layout.maximumWidth: w
             Layout.minimumWidth: w
             Layout.alignment: Qt.AlignVCenter
-            spacing: 16
+            spacing: Atelier.space4
 
             CrossfadeCover {
                 Layout.preferredWidth: side.w
@@ -47,7 +47,7 @@ Item {
     // ══ compact: header (small cover + track + controls) above the lyrics ══
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 24
+        anchors.margins: Atelier.space5
         spacing: 18
         visible: root.compact
 

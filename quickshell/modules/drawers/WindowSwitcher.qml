@@ -224,7 +224,7 @@ Item {
 
                         ColumnLayout {
                             anchors.fill: parent
-                            anchors.margins: 8
+                            anchors.margins: Atelier.space2
                             spacing: 7
                             // the preview, letterboxed into the tile
                             ClippingRectangle {

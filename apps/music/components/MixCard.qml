@@ -64,9 +64,9 @@ Item {
         anchors.left: parent.left
         anchors.leftMargin: 30
         anchors.right: stack.visible ? stack.left : parent.right
-        anchors.rightMargin: 24
+        anchors.rightMargin: Atelier.space5
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 4
+        spacing: Atelier.space1
         Text {
             text: "YOUR MIX"
             font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Font.Bold

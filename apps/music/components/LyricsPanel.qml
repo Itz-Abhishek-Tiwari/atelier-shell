@@ -51,7 +51,7 @@ Rectangle {
     ListView {
         id: lyricView
         anchors.fill: parent
-        anchors.margins: 8
+        anchors.margins: Atelier.space2
         visible: Music.lyricsState === "synced"
         clip: true
         model: Music.lyricsState === "synced" ? Music.lyrics : []

@@ -81,7 +81,7 @@ ColumnLayout {
                             border.width: 1
                             border.color: index === 0 ? Qt.alpha(Atelier.accent, 0.7) : Atelier.outline
                             Column {
-                                x: 8; y: 9; spacing: 4
+                                x: 8; y: 9; spacing: Atelier.space1
                                 Repeater {
                                     model: 4
                                     Rectangle { required property int index; width: [44, 30, 52, 24][index]; height: 3; radius: 1.5; color: Qt.alpha(Atelier.text, 0.25) }
@@ -118,7 +118,7 @@ ColumnLayout {
                     Item { Layout.fillHeight: true }
                     Flow {
                         Layout.fillWidth: true
-                        spacing: 8
+                        spacing: Atelier.space2
                         Chip { icon: "󰏘"; text: "Change theme"; tint: Atelier.accent; interactive: true; implicitHeight: 32; onClicked: win.requestOverlay("theme") }
                         Chip { icon: "󰸉"; text: "Wallpaper"; tint: Atelier.accent; interactive: true; implicitHeight: 32; onClicked: win.requestOverlay("wallpaper") }
                         Chip { icon: Atelier.isLight ? "󰖔" : "󰖨"; text: Atelier.isLight ? "Dark" : "Light"; tint: Atelier.accent; interactive: true; implicitHeight: 32; onClicked: SysState.toggleTheme() }

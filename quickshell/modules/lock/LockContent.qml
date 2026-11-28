@@ -231,7 +231,7 @@ Item {
                     ColumnLayout {
                         anchors.fill: parent
                         anchors.margins: 18
-                        spacing: 8
+                        spacing: Atelier.space2
                         Chip { icon: "󰸗"; text: Qt.formatDate(c.now, "MMMM yyyy"); tint: Atelier.peach }
                         Item { Layout.fillHeight: true }
                         Grid {
@@ -302,7 +302,7 @@ Item {
                     }
                     RowLayout {
                         Layout.alignment: Qt.AlignHCenter
-                        spacing: 8
+                        spacing: Atelier.space2
                         Text { text: "󰸗"; font.family: Atelier.font; font.pixelSize: Atelier.iconSm; color: Atelier.peach }
                         Text { text: Qt.formatDate(c.now, "dddd, d MMMM"); font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; color: Atelier.subtext1 }
                     }
@@ -485,7 +485,7 @@ Item {
                         visible: !c.player && c.notifs.length === 0
                         anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
                         anchors.margins: 18
-                        spacing: 8
+                        spacing: Atelier.space2
                         Text { text: "󰂜"; font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: Atelier.lavender }
                         Text { Layout.fillWidth: true; text: "No notifications"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
                     }
@@ -502,11 +502,11 @@ Item {
                         id: mediaCol
                         anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
                         anchors.margins: 18
-                        spacing: 12
+                        spacing: Atelier.space3
                         Chip { icon: "󰎆"; text: "Now playing"; tint: Atelier.pink }
                         RowLayout {
                             Layout.fillWidth: true
-                            spacing: 12
+                            spacing: Atelier.space3
                             ClippingRectangle {
                                 implicitWidth: 56; implicitHeight: 56
                                 radius: Atelier.radiusSm
@@ -573,7 +573,7 @@ Item {
                                 border.color: Atelier.outline
                                 RowLayout {
                                     anchors.fill: parent
-                                    anchors.leftMargin: 10; anchors.rightMargin: 12
+                                    anchors.leftMargin: 10; anchors.rightMargin: Atelier.space3
                                     spacing: 10
                                     Item {
                                         implicitWidth: 28; implicitHeight: 28

@@ -49,7 +49,8 @@ ActionSurface {
             text: chip.text
             font.family: chip.mono ? Atelier.font : Atelier.fontUi
             font.pixelSize: chip.variant === "tinted" ? Atelier.fsSm : Atelier.fsMd
-            font.weight: Font.DemiBold
+            // SpaceMono has only Regular and Bold; DemiBold would fall back to its Italic face
+            font.weight: chip.mono ? Font.Bold : Font.DemiBold
             color: chip.ink
         }
     }

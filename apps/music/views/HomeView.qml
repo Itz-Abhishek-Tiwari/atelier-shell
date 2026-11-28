@@ -93,8 +93,8 @@ Item {
                 border.color: Qt.alpha(Atelier.peach, 0.35)
                 RowLayout {
                     anchors.fill: parent
-                    anchors.leftMargin: 16; anchors.rightMargin: 16
-                    spacing: 12
+                    anchors.leftMargin: Atelier.space4; anchors.rightMargin: Atelier.space4
+                    spacing: Atelier.space3
                     Text { text: "󰖪"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.peach }
                     Text {
                         Layout.fillWidth: true
@@ -152,7 +152,7 @@ Item {
         property bool playAll: false       // "Play" + "Shuffle" for the whole shelf, in order
         property bool asList: false        // clicking a card plays the shelf from there (not the song's radio)
         Layout.fillWidth: true
-        spacing: 12
+        spacing: Atelier.space3
 
         function playFrom(i) {
             if (shelf.asList) Music.playList(shelf.items, i, false);
@@ -203,7 +203,7 @@ Item {
             Layout.fillWidth: true
             implicitHeight: 222
             orientation: ListView.Horizontal
-            spacing: 16
+            spacing: Atelier.space4
             clip: true
             interactive: false             // the vertical wheel goes to the page, not the shelf
             boundsBehavior: Flickable.StopAtBounds
@@ -250,7 +250,7 @@ Item {
                     readonly property string st: Music.fileState(card.modelData.id || "")
                     visible: st !== ""
                     anchors.left: art.left; anchors.top: art.top
-                    anchors.margins: 8
+                    anchors.margins: Atelier.space2
                     width: 24; height: 24; radius: 12
                     color: Qt.alpha(Atelier.base, 0.8)
                     Text {

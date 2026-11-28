@@ -42,7 +42,7 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        anchors.topMargin: 12
+        anchors.topMargin: Atelier.space3
         spacing: 2
         Text { text: root.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.Medium; color: Atelier.text }
         Text {
@@ -58,8 +58,8 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 12
-        spacing: 12
+        anchors.bottomMargin: Atelier.space3
+        spacing: Atelier.space3
 
         Repeater {
             model: root.options
@@ -93,7 +93,7 @@ Item {
                 }
                 Text {
                     anchors.top: frame.bottom
-                    anchors.topMargin: 8
+                    anchors.topMargin: Atelier.space2
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: tile.modelData.label
                     font.family: Atelier.fontUi

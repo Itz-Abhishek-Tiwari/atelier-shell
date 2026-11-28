@@ -29,7 +29,7 @@ ColumnLayout {
         title: "Plugins"; icon: "󰐱"; tint: Atelier.mauve
         SettingRow {
             label: "Your plugins folder"
-            description: Plugins.dir + " — one folder per plugin, each with a plugin.json"
+            description: Atelier.tildify(Plugins.dir) + " — one folder per plugin, each with a plugin.json"
             RowLayout {
                 spacing: 6
                 Chip { icon: "󰉋"; text: "Open"; tint: Atelier.mauve; interactive: true; implicitHeight: 30; onClicked: Plugins.openFolder() }
@@ -134,7 +134,7 @@ ColumnLayout {
                 description: problem ? "Problem: " + problem
                     : (modelData.description || page.summary(modelData)) + (modelData.author ? " · " + modelData.author : "")
                 RowLayout {
-                    spacing: 8
+                    spacing: Atelier.space2
                     Chip { icon: "󰆴"; text: "Remove"; tint: Atelier.red; interactive: true; implicitHeight: 30
                            onClicked: Plugins.remove(modelData.id) }
                     ToggleSwitch { implicitWidth: 44; implicitHeight: 26; on: modelData.enabled

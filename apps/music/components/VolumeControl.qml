@@ -5,7 +5,7 @@ import qs.services
 // Volume: the speaker toggles mute (and back to the last level), drag or scroll the slider.
 Row {
     id: vc
-    spacing: 4
+    spacing: Atelier.space1
     property int lastLevel: 70
     property bool compact: false          // just the mute button (narrow bars)
     readonly property int level: Music.volume

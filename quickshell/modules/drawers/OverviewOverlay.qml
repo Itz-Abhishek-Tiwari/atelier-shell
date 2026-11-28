@@ -135,7 +135,7 @@ Item {
             Rectangle {
                 id: panel
                 anchors.fill: parent
-                radius: Math.max(26, Atelier.rounding + 12)
+                radius: Atelier.radiusLg
                 color: Atelier.surface
                 border.width: 1
                 border.color: Atelier.outline
@@ -150,7 +150,7 @@ Item {
                 anchors.leftMargin: 22
                 anchors.right: parent.right
                 anchors.rightMargin: 22
-                spacing: 8
+                spacing: Atelier.space2
                 Chip { icon: "󱂬"; text: "Overview"; tint: Atelier.accent }
                 Chip {
                     icon: "󰕰"
@@ -169,7 +169,7 @@ Item {
             Grid {
                 id: grid
                 anchors.top: header.bottom
-                anchors.topMargin: 16
+                anchors.topMargin: Atelier.space4
                 anchors.horizontalCenter: parent.horizontalCenter
                 columns: ov.cols
                 spacing: ov.gap
@@ -265,7 +265,7 @@ Item {
 
                     ClippingRectangle {
                         anchors.fill: parent
-                        radius: 6
+                        radius: Math.min(6, Atelier.radiusSm)
                         color: Atelier.base
                         border.width: winMa.containsMouse ? 2 : 1
                         border.color: winMa.containsMouse ? Atelier.accent : Atelier.outline

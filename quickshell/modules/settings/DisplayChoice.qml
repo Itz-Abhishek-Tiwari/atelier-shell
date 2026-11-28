@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls.Basic as Controls
+import qs.components
 import qs.config
 
 SettingRow {
@@ -8,8 +9,20 @@ SettingRow {
     property string value: ""
     signal picked(string id)
 
+    // a few short options: a segmented control, like the rest of Settings; long lists (resolutions,
+    // refresh rates) keep the drop-down
+    readonly property bool compact: options.length > 0 && options.length <= 4
+    Segmented {
+        visible: choice.compact
+        model: choice.compact ? choice.options : []
+        current: choice.value
+        segmentWidth: 76
+        onPicked: (id) => choice.picked(id)
+    }
+
     Controls.ComboBox {
         id: picker
+        visible: !choice.compact
         implicitWidth: Math.min(168, Math.max(104, choice.width * 0.36))
         implicitHeight: 36
         leftPadding: 12

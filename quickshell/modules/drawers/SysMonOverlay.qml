@@ -99,7 +99,7 @@ Item {
             spacing: 10
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: Atelier.space2
                 Rectangle {
                     implicitWidth: 26; implicitHeight: 26; radius: Atelier.radiusSm
                     color: Qt.alpha(st.tint, 0.14)
@@ -111,7 +111,7 @@ Item {
             }
             Row {
                 visible: st.big !== ""
-                spacing: 4
+                spacing: Atelier.space1
                 Text { id: bigT; text: st.big; font.family: Atelier.font; font.pixelSize: 28; font.weight: Font.Bold; color: Atelier.text }
                 Text { anchors.baseline: bigT.baseline; text: st.unit; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
             }
@@ -129,7 +129,7 @@ Item {
         property string value: ""
         property color tint: Atelier.subtext1
         Layout.fillWidth: true
-        spacing: 8
+        spacing: Atelier.space2
         Text { Layout.fillWidth: true; text: label; elide: Text.ElideRight; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
         Text { text: value; font.family: Atelier.font; font.pixelSize: Atelier.fsSm; color: tint }
     }
@@ -204,7 +204,7 @@ Item {
             // ── header: title · tabs ───────────────────────────────────────────
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 12
+                spacing: Atelier.space3
                 DrawerTitle {
                     Layout.fillWidth: true
                     icon: "󰍛"; tint: Atelier.accent; title: "System"
@@ -232,6 +232,8 @@ Item {
                         side: root.temps.cpu ? Math.round(root.temps.cpu) + "°C" : ""; sideTint: root.heat(root.temps.cpu || 0)
                         Spark { values: SysMon.cpuHist; maxValue: 100; tint: Atelier.accent }
                         Line { label: "Busiest thread"; value: root.pct(root.d.cores ? Math.max.apply(null, root.d.cores) : 0) }
+                        // the SSD's temperature sits with the other temperatures, not under Network
+                        Line { visible: !!root.temps.nvme; label: "Disk temperature"; value: Math.round(root.temps.nvme || 0) + "°C"; tint: root.heat(root.temps.nvme || 0) }
                     }
                     Stat {
                         icon: "󰘚"; name: "Memory"; tint: Atelier.blue
@@ -273,7 +275,6 @@ Item {
                         Spark { values: SysMon.netHist; tint: Atelier.teal
                                 maxValue: Math.max(65536, SysMon.netHist.reduce((a, b) => Math.max(a, b), 0)) }
                         Line { label: "Upload"; value: SysMon.fmtRate(root.d.up || 0) }
-                        Line { visible: !!root.temps.nvme; label: "Disk temperature"; value: Math.round(root.temps.nvme || 0) + "°C"; tint: root.heat(root.temps.nvme || 0) }
                     }
                 }
 
@@ -301,7 +302,7 @@ Item {
                                     ColumnLayout {
                                         Layout.fillWidth: true
                                         Layout.minimumWidth: 0
-                                        spacing: 4
+                                        spacing: Atelier.space1
                                         RowLayout {
                                             Layout.fillWidth: true
                                             spacing: 6
@@ -474,7 +475,7 @@ Item {
                             }
                             RowLayout {
                                 Layout.fillWidth: true
-                                spacing: 8
+                                spacing: Atelier.space2
                                 Text { Layout.fillWidth: true; text: "7 days  " + ScreenTime.fmt(root.stWeekTotal)
                                        font.family: Atelier.font; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
                                 Chip { icon: "󰸗"; text: "Whole week"; implicitHeight: 24; interactive: true
@@ -508,7 +509,7 @@ Item {
                                     ColumnLayout {
                                         Layout.fillWidth: true
                                         Layout.minimumWidth: 0
-                                        spacing: 4
+                                        spacing: Atelier.space1
                                         RowLayout {
                                             Layout.fillWidth: true
                                             Text { Layout.fillWidth: true; text: ScreenTime.appName(use.modelData.id); elide: Text.ElideRight

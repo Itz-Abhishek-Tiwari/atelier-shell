@@ -60,7 +60,8 @@ ColumnLayout {
             icon: page.sink ? page.deviceIcon(page.sink, false) : "󰝟"
         }
         Repeater {
-            model: page.sinks.length > 1 ? page.sinks : []
+            // the device in use is the volume row above; list only the others to switch to
+            model: page.sinks.length > 1 ? page.sinks.filter(n => !page.sink || n.id !== page.sink.id) : []
             DeviceRow {
                 // modelData via context, not `required`: Qt's required-property path reads the node object
                 node: modelData
@@ -88,7 +89,7 @@ ColumnLayout {
             input: true
         }
         Repeater {
-            model: page.sources.length > 1 ? page.sources : []
+            model: page.sources.length > 1 ? page.sources.filter(n => !page.source || n.id !== page.source.id) : []
             DeviceRow {
                 // modelData via context, not `required`: Qt's required-property path reads the node object
                 node: modelData
@@ -221,7 +222,7 @@ ColumnLayout {
         signal chosen()
         label: page.nodeName(node)
         RowLayout {
-            spacing: 8
+            spacing: Atelier.space2
             Text { text: page.deviceIcon(dr.node, dr.input); font.family: Atelier.font; font.pixelSize: Atelier.iconSm; color: Atelier.subtext }
             Chip {
                 icon: dr.current ? "󰄬" : ""

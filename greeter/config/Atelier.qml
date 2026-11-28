@@ -21,6 +21,12 @@ Singleton {
     readonly property int fsMd: 12
     readonly property int fsLg: 13
     readonly property int fsXl: 15
+    // spacing scale: gaps between items and padding inside surfaces
+    readonly property int space1: 4
+    readonly property int space2: 8
+    readonly property int space3: 12
+    readonly property int space4: 16
+    readonly property int space5: 24
     // glyph (icon-font) sizes and the heading step (mirrors quickshell/config/Atelier.qml)
     readonly property int iconSm: 14
     readonly property int iconMd: 18

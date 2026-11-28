@@ -195,7 +195,7 @@ Item {
                         implicitWidth: 72
                         implicitHeight: 72
                         // M3-expressive shape morph: rounded square -> squircle when selected
-                        radius: isActive ? 26 : 36
+                        radius: isActive ? Atelier.radiusMd : Atelier.radiusLg   // follows Corner roundness
                         color: isActive
                             ? Qt.rgba(modelData.accent.r, modelData.accent.g, modelData.accent.b, 0.22)
                             : powerRoot.colSurf0
@@ -247,7 +247,7 @@ Item {
                 Text {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.topMargin: 4
-                    text: powerRoot.uptimeStr
+                    text: "Up " + powerRoot.uptimeStr
                     font.family: powerRoot.fontMono
                     font.pixelSize: Atelier.fsMicro
                     color: powerRoot.colSubtext

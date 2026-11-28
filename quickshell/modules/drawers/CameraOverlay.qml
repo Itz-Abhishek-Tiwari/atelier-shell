@@ -87,7 +87,7 @@ Item {
         Loader {
             id: cam
             anchors.fill: parent
-            anchors.margins: 8
+            anchors.margins: Atelier.space2
             active: camRoot.visible && !camRoot.rebuilding
             focus: true
             sourceComponent: Component {
@@ -531,7 +531,7 @@ Item {
                                     Row {
                                         id: cbRow
                                         anchors.centerIn: parent
-                                        spacing: 8
+                                        spacing: Atelier.space2
                                         Text { anchors.verticalCenter: parent.verticalCenter; text: waitBox.failed ? "\u{F0450}" : "󰄜"
                                             font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: Atelier.onFill }
                                         Text { anchors.verticalCenter: parent.verticalCenter
@@ -634,7 +634,7 @@ Item {
                                     Row {
                                         id: recRow
                                         anchors.centerIn: parent
-                                        spacing: 8
+                                        spacing: Atelier.space2
                                         Rectangle {
                                             anchors.verticalCenter: parent.verticalCenter
                                             width: 8; height: 8; radius: 4; color: "white"
@@ -655,7 +655,7 @@ Item {
                                 // tools
                                 Row {
                                     anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                                    spacing: 8
+                                    spacing: Atelier.space2
                                     ToolBtn { glyph: "\u{F00DF}"; on: win.showAdjust; tip: "Adjust (B)"; onClicked: win.showAdjust = !win.showAdjust }
                                     ToolBtn { glyph: "󰔛"; on: win.timer > 0; badge: win.timer ? win.timer + "s" : ""
                                         tip: "Timer (T)"; onClicked: win.timer = win.timer === 0 ? 3 : (win.timer === 3 ? 10 : 0) }
@@ -687,7 +687,7 @@ Item {
                                     id: adjCol
                                     x: 14; y: 14
                                     width: parent.width - 28
-                                    spacing: 12
+                                    spacing: Atelier.space3
 
                                     Text {
                                         text: win.source === "iphone" ? "iPhone camera" : "Laptop camera"
@@ -697,7 +697,7 @@ Item {
                                     // brightness
                                     Column {
                                         width: parent.width
-                                        spacing: 8
+                                        spacing: Atelier.space2
                                         visible: win.source === "laptop" && win.brVal >= 0
                                         RowLayout {
                                             width: parent.width
@@ -750,7 +750,7 @@ Item {
                                     // resolution
                                     Column {
                                         width: parent.width
-                                        spacing: 8
+                                        spacing: Atelier.space2
                                         visible: win.source === "laptop" && win.sizes.length > 1
                                         Text { text: "Resolution"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Qt.rgba(1, 1, 1, 0.85) }
                                         Flow {
@@ -802,7 +802,7 @@ Item {
                                 Row {
                                     id: stRow
                                     anchors.centerIn: parent
-                                    spacing: 8
+                                    spacing: Atelier.space2
                                     Text { anchors.verticalCenter: parent.verticalCenter; text: win.statusBad ? "󰀦" : "󰄬"; font.family: Atelier.font; font.pixelSize: Atelier.iconSm
                                         color: win.statusBad ? Atelier.red : Atelier.green }
                                     Text { anchors.verticalCenter: parent.verticalCenter; text: win.status; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: "white" }
@@ -813,13 +813,13 @@ Item {
                             Item {
                                 id: bottomBar
                                 anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
-                                anchors.leftMargin: 22; anchors.rightMargin: 22; anchors.bottomMargin: 16
+                                anchors.leftMargin: 22; anchors.rightMargin: 22; anchors.bottomMargin: Atelier.space4
                                 height: 118
 
                                 // zoom pills (iPhone-camera style), photo mode only
                                 Rectangle {
                                     anchors.horizontalCenter: parent.horizontalCenter
-                                    anchors.bottom: parent.top; anchors.bottomMargin: 4
+                                    anchors.bottom: parent.top; anchors.bottomMargin: Atelier.space1
                                     visible: opacity > 0
                                     opacity: win.canZoom && win.showing ? 1 : 0
                                     Behavior on opacity { Anim { type: "effects" } }
@@ -873,7 +873,7 @@ Item {
                                 // last shot → gallery
                                 Item {
                                     id: thumb
-                                    anchors.left: parent.left; anchors.bottom: parent.bottom; anchors.bottomMargin: 8
+                                    anchors.left: parent.left; anchors.bottom: parent.bottom; anchors.bottomMargin: Atelier.space2
                                     width: 54; height: 54
                                     visible: camRoot.lastShot !== ""
                                     opacity: win.recording ? 0.4 : 1
@@ -931,7 +931,7 @@ Item {
 
                                 // switch camera
                                 Rectangle {
-                                    anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.bottomMargin: 8
+                                    anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.bottomMargin: Atelier.space2
                                     width: 54; height: 54; radius: 27
                                     color: swMa.containsMouse ? Qt.rgba(0, 0, 0, 0.6) : Qt.rgba(0, 0, 0, 0.42)
                                     border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.22)
@@ -962,11 +962,11 @@ Item {
                                     id: helpCol
                                     x: 22; y: 18
                                     width: parent.width - 44
-                                    spacing: 12
+                                    spacing: Atelier.space3
                                     Text { text: "Keyboard shortcuts"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: "white" }
                                     Grid {
                                         columns: 2
-                                        columnSpacing: 24; rowSpacing: 8
+                                        columnSpacing: Atelier.space5; rowSpacing: Atelier.space2
                                         Repeater {
                                             model: [
                                                 ["Space", "Take photo / record"], ["Tab", "Photo ↔ video"],
@@ -1124,7 +1124,7 @@ Item {
 
                                 Row {
                                     anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
-                                    spacing: 8
+                                    spacing: Atelier.space2
                                     visible: !!win.shot
                                     ToolBtn { glyph: "\u{F0003}"; tip: "AirDrop to iPhone"; visible: AirDrop.available; onClicked: AirDrop.send([win.shot.path]) }
                                     ToolBtn { glyph: "\u{F018F}"; tip: "Copy (C)"; onClicked: win.copyShot() }
@@ -1138,10 +1138,10 @@ Item {
                             ListView {
                                 id: strip
                                 anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
-                                anchors.leftMargin: 14; anchors.rightMargin: 14; anchors.bottomMargin: 16
+                                anchors.leftMargin: 14; anchors.rightMargin: 14; anchors.bottomMargin: Atelier.space4
                                 height: 64
                                 orientation: ListView.Horizontal
-                                spacing: 8
+                                spacing: Atelier.space2
                                 clip: true
                                 model: win.shots
                                 currentIndex: win.shotIndex

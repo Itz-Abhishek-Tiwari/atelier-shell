@@ -7,7 +7,7 @@ import qs.services
 ColumnLayout {
     id: sb
     property bool showTimes: true
-    spacing: 4
+    spacing: Atelier.space1
 
     Item {
         id: seek

@@ -44,7 +44,7 @@ ColumnLayout {
         SettingChoice { label: "GIF service"; description: "Both are free with a key; safe search is always on"
             options: [{ id: "giphy", label: "GIPHY" }, { id: "tenor", label: "Tenor" }]
             value: Settings.emoji.gifProvider; onPicked: (id) => Settings.emoji.gifProvider = id }
-        SettingField { label: "API key"; fieldWidth: 280
+        SettingField { label: "API key"; fieldWidth: 280; secret: true
             description: Settings.emoji.gifProvider === "tenor" ? "console.cloud.google.com → enable the Tenor API → create a key"
                                                                : "developers.giphy.com → Create an app → API key"
             placeholder: "Paste your key"

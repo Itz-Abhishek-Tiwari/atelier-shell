@@ -80,8 +80,8 @@ Item {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
-            anchors.margins: 16
-            spacing: 12
+            anchors.margins: Atelier.space4
+            spacing: Atelier.space3
 
             DrawerTitle {
                 Layout.fillWidth: true
@@ -95,7 +95,7 @@ Item {
                 implicitHeight: 52
                 RowLayout {
                     anchors.fill: parent
-                    anchors.leftMargin: 14; anchors.rightMargin: 12
+                    anchors.leftMargin: 14; anchors.rightMargin: Atelier.space3
                     spacing: 10
                     Text { text: Privacy.micMuted ? "󰍭" : "󰍬"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd
                            color: Privacy.micMuted ? Atelier.red : Atelier.peach }
@@ -103,7 +103,7 @@ Item {
                         Layout.fillWidth: true
                         spacing: 0
                         Text { text: "Microphone"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.text }
-                        Text { text: Privacy.source ? (Privacy.micMuted ? "Muted for every app" : "Live") : "No microphone found"
+                        Text { text: Privacy.source ? (Privacy.micMuted ? "Muted for every app" : (Privacy.entries.some(e => e.kind === "mic") ? "Live · in use" : "Unmuted · nothing is using it")) : "No microphone found"
                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
                     }
                     ToggleSwitch {
@@ -155,8 +155,8 @@ Item {
                                                 anchors.leftMargin: 14; anchors.rightMargin: 14; height: 1; color: Atelier.outline }
                                     RowLayout {
                                         anchors.fill: parent
-                                        anchors.leftMargin: 14; anchors.rightMargin: 8
-                                        spacing: 8
+                                        anchors.leftMargin: 14; anchors.rightMargin: Atelier.space2
+                                        spacing: Atelier.space2
                                         Rectangle {
                                             implicitWidth: 8; implicitHeight: 8; radius: 4
                                             color: block.modelData.tint

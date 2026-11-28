@@ -15,6 +15,7 @@ Games from .desktop files (Categories=Game) are added in QML from DesktopEntries
 import glob
 import json
 import os
+import time
 import re
 import sqlite3
 import sys
@@ -196,7 +197,10 @@ for g in games:
             g[kind] = path
         else:
             g[kind] = ""
-            if not os.path.exists(path + ".miss"):
+            # a failed download is retried after a day (it used to block that art forever,
+            # e.g. when the first try ran while offline)
+            miss = path + ".miss"
+            if not os.path.exists(miss) or time.time() - os.path.getmtime(miss) > 86400:
                 pending.append((url, path))
 
 if "--fetch" in sys.argv:

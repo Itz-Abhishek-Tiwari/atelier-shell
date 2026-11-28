@@ -378,7 +378,7 @@ Scope {
             RowLayout {
                 id: toolRow
                 anchors.centerIn: parent
-                spacing: 8
+                spacing: Atelier.space2
 
                 Repeater {
                     model: [

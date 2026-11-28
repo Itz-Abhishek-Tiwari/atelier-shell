@@ -20,7 +20,7 @@ Rectangle {
 
     Grid {
         anchors.fill: parent; anchors.margins: 6
-        columns: 3; spacing: 4
+        columns: 3; spacing: Atelier.space1
         Repeater {
             model: 9
             Rectangle {

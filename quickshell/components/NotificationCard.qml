@@ -121,7 +121,7 @@ Rectangle {
         anchors.leftMargin: 14
         anchors.rightMargin: 14
         anchors.topMargin: 14
-        spacing: 12
+        spacing: Atelier.space3
 
         // ── app icon ──
         Item {
@@ -259,7 +259,7 @@ Rectangle {
                             anchors.left: parent.left; anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             anchors.leftMargin: 6; anchors.rightMargin: 6
-                            spacing: 8
+                            spacing: Atelier.space2
                             Text {
                                 Layout.fillWidth: true
                                 text: Settings.notifications.showBody ? (modelData.body || modelData.summary) : modelData.summary
@@ -303,7 +303,7 @@ Rectangle {
                 RowLayout {
                     anchors.fill: parent
                     anchors.leftMargin: 14
-                    anchors.rightMargin: 4
+                    anchors.rightMargin: Atelier.space1
                     spacing: 6
                     TextInput {
                         id: replyField
@@ -357,12 +357,12 @@ Rectangle {
                 Layout.preferredHeight: 22
                 Layout.minimumHeight: 22
                 Layout.maximumHeight: 22
-                spacing: 4
+                spacing: Atelier.space1
 
                 Row {
                     Layout.fillWidth: true
                     Layout.minimumWidth: 0
-                    spacing: 4
+                    spacing: Atelier.space1
                     clip: true
                     Text {
                         visible: Settings.notifications.showSource
@@ -437,7 +437,7 @@ Rectangle {
         Row {
             id: tbRow
             anchors.centerIn: parent
-            spacing: 4
+            spacing: Atelier.space1
             Text {
                 visible: tb.glyph !== ""
                 anchors.verticalCenter: parent.verticalCenter

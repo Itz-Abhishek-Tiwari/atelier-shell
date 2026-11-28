@@ -127,7 +127,7 @@ Item {
                 color: Qt.rgba(1, 1, 1, 0.75)
             }
             Row {
-                spacing: 16 * root.u
+                spacing: Atelier.space4 * root.u
                 Text {
                     text: ph.h1 + ":" + ph.mm
                     font.family: ph.display; font.pixelSize: 300 * root.u; font.weight: Font.ExtraLight; font.letterSpacing: -6 * root.u
@@ -219,7 +219,7 @@ Item {
                 }
                 Row {
                     anchors.left: parent.left; anchors.leftMargin: 32 * root.u; anchors.verticalCenter: parent.verticalCenter
-                    spacing: 12 * root.u
+                    spacing: Atelier.space3 * root.u
                     Repeater {
                         model: Math.min(root.lr.buffer.length, 18)
                         Rectangle {

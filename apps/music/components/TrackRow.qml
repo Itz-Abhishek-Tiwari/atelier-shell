@@ -46,9 +46,9 @@ Rectangle {
 
     RowLayout {
         anchors.fill: parent
-        anchors.leftMargin: 8
+        anchors.leftMargin: Atelier.space2
         anchors.rightMargin: 10
-        spacing: 12
+        spacing: Atelier.space3
 
         Text {
             visible: row.number >= 0

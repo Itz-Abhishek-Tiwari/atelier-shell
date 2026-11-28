@@ -14,7 +14,7 @@ ColumnLayout {
     property int rows: 4
     property bool asList: false
     property bool playAll: false
-    spacing: 12
+    spacing: Atelier.space3
 
     function playAt(i) {
         if (asList) Music.playList(items, i, false);
@@ -93,8 +93,8 @@ ColumnLayout {
                     }
                     RowLayout {
                         anchors.fill: parent
-                        anchors.leftMargin: 6; anchors.rightMargin: 8
-                        spacing: 12
+                        anchors.leftMargin: 6; anchors.rightMargin: Atelier.space2
+                        spacing: Atelier.space3
                         Item {
                             implicitWidth: 46; implicitHeight: 46
                             Cover { anchors.fill: parent; radius: 8; source: tile.t.thumb || tile.t.art || "" }

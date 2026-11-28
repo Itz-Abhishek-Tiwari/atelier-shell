@@ -39,7 +39,7 @@ ColumnLayout {
         highlighted: page.inUse
         RowLayout {
             Layout.fillWidth: true
-            spacing: 16
+            spacing: Atelier.space4
             Item {   // a picture of the layout
                 Layout.preferredWidth: 150
                 Layout.preferredHeight: 92
@@ -52,7 +52,7 @@ ColumnLayout {
             }
             ColumnLayout {
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: Atelier.space2
                 Text {
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap

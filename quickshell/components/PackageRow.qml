@@ -31,7 +31,7 @@ Item {
 
     RowLayout {
         anchors.fill: parent
-        spacing: 12
+        spacing: Atelier.space3
         Item {
             implicitWidth: 36; implicitHeight: 36
             IconImage {
@@ -55,7 +55,7 @@ Item {
             spacing: 2
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: Atelier.space2
                 Text { text: row.title; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold
                     color: Atelier.text; elide: Text.ElideRight; Layout.maximumWidth: 260 }
                 Chip { visible: row.sourceLabel !== ""; text: row.sourceLabel; tint: row.sourceTint; implicitHeight: 20; pad: 7 }

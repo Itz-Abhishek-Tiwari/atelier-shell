@@ -38,13 +38,13 @@ ColumnLayout {
     }
 
     SettingCard {
-        title: "Shortcut buttons · " + ccCard.picked.length + " of 5"; icon: "󰒓"; tint: Atelier.lavender
+        title: "Shortcut buttons · " + ccCard.picked.length + " of 5" + (ccCard.picked.length >= 5 ? " · turn one off to pick another" : ""); icon: "󰒓"; tint: Atelier.lavender
         Repeater {
             model: ccCard.all
             SettingSwitch {
                 required property var modelData
                 label: modelData.label
-                description: !checked && ccCard.picked.length >= 5 ? "Five already; turn one off first" : ""
+                enabled: checked || ccCard.picked.length < 5   // full: the rest dim instead of repeating a hint
                 tint: Atelier.lavender
                 checked: ccCard.picked.indexOf(modelData.id) >= 0
                 onToggled: (v) => { if (!v || ccCard.picked.length < 5) ccCard.setShortcut(modelData.id, v); }

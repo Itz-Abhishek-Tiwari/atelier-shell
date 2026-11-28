@@ -130,7 +130,7 @@ ColumnLayout {
         }
 
         SettingRow {
-            label: (page.glyphs[cr.cid] || "") + "  " + (cr.c ? cr.c.label : "")
+            label: cr.c ? cr.c.label : ""   // no glyph in the title: no other Settings page has one
             description: cr.c && cr.c.mixed ? "Some of these types open in another app. Pick one to use it for all."
                                              : (page.hints[cr.cid] || "")
 
@@ -146,7 +146,7 @@ ColumnLayout {
                 RowLayout {
                     id: pill
                     anchors.centerIn: parent
-                    spacing: 8
+                    spacing: Atelier.space2
                     Image {
                         visible: !!cr.current
                         Layout.preferredWidth: 18; Layout.preferredHeight: 18
@@ -184,7 +184,7 @@ ColumnLayout {
             visible: cr.open
             Layout.fillWidth: true
             Layout.bottomMargin: 14
-            spacing: 8
+            spacing: Atelier.space2
 
             Text {
                 visible: cr.c && cr.c.apps.length === 0
@@ -211,7 +211,7 @@ ColumnLayout {
                     RowLayout {
                         id: optRow
                         anchors.centerIn: parent
-                        spacing: 8
+                        spacing: Atelier.space2
                         Image {
                             Layout.preferredWidth: 18; Layout.preferredHeight: 18
                             sourceSize: Qt.size(36, 36)

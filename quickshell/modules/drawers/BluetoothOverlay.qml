@@ -229,7 +229,7 @@ get_devices()
 
                 ColumnLayout {
                     anchors.fill: parent
-                    anchors.margins: 16
+                    anchors.margins: Atelier.space4
                     spacing: 10
 
                     // Title: Bluetooth
@@ -244,7 +244,7 @@ get_devices()
                     // Toggle 1: Enabled
                     RowLayout {
                         Layout.fillWidth: true
-                        spacing: 8
+                        spacing: Atelier.space2
 
                         Text {
                             text: "Enabled"
@@ -260,10 +260,10 @@ get_devices()
                     // Toggle 2: Discovering
                     RowLayout {
                         Layout.fillWidth: true
-                        spacing: 8
+                        spacing: Atelier.space2
 
                         Text {
-                            text: "Discovering"
+                            text: "Scan for devices"
                             font.family: Atelier.fontUi
                             font.pixelSize: Atelier.fsLg
                             color: btOverlayRoot.colText
@@ -283,8 +283,8 @@ get_devices()
                             return c;
                         }
                         text: connCount > 0
-                            ? btOverlayRoot.deviceList.length + " devices (" + connCount + " connected)"
-                            : btOverlayRoot.deviceList.length + " devices available"
+                            ? btOverlayRoot.deviceList.length + (btOverlayRoot.deviceList.length === 1 ? " device (" : " devices (") + connCount + " connected)"
+                            : btOverlayRoot.deviceList.length + (btOverlayRoot.deviceList.length === 1 ? " device available" : " devices available")
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsMd
                         color: btOverlayRoot.colSubtext
@@ -303,7 +303,7 @@ get_devices()
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         clip: true
-                        spacing: 4
+                        spacing: Atelier.space1
                         boundsBehavior: Flickable.StopAtBounds
 
                         model: btOverlayRoot.deviceList.slice(0, 6)
@@ -325,9 +325,9 @@ get_devices()
 
                             RowLayout {
                                 anchors.fill: parent
-                                anchors.leftMargin: 8
-                                anchors.rightMargin: 8
-                                spacing: 8
+                                anchors.leftMargin: Atelier.space2
+                                anchors.rightMargin: Atelier.space2
+                                spacing: Atelier.space2
 
                                 // Device Type Icon
                                 Text {
@@ -350,10 +350,10 @@ get_devices()
                                     elide: Text.ElideRight
                                 }
 
-                                // Action Button (link / link_off pill button)
+                                // Action button: says what it does (Connect / Disconnect) instead of a link icon
                                 Rectangle {
-                                    width: 28; height: 28
-                                    radius: Atelier.radiusMd
+                                    width: actLabel.implicitWidth + 18; height: 26
+                                    radius: Atelier.radiusSm
                                     color: modelData.connected
                                         ? btOverlayRoot.colPrimary
                                         : (actionBtnMa.containsMouse ? Qt.alpha(Atelier.text, 0.12) : "transparent")
@@ -362,9 +362,10 @@ get_devices()
 
                                     Text {
                                         anchors.centerIn: parent
-                                        text: modelData.connected ? "󰌺" : "󰌹"
-                                        font.family: btOverlayRoot.fontMono
-                                        font.pixelSize: Atelier.fsMd
+                                        id: actLabel
+                                        text: modelData.connected ? "Disconnect" : "Connect"
+                                        font.family: Atelier.fontUi
+                                        font.pixelSize: Atelier.fsSm; font.weight: Font.DemiBold
                                         color: modelData.connected ? btOverlayRoot.colOnPrimary : btOverlayRoot.colText
                                         Behavior on color { CAnim {} }
                                     }
@@ -402,7 +403,7 @@ get_devices()
 
                         Row {
                             anchors.centerIn: parent
-                            spacing: 8
+                            spacing: Atelier.space2
 
                             Text {
                                 text: "󰒓"

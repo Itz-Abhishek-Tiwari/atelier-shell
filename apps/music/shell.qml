@@ -92,13 +92,13 @@ ShellRoot {
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 8
-            spacing: 8
+            anchors.margins: Atelier.space2
+            spacing: Atelier.space2
 
             RowLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                spacing: 8
+                spacing: Atelier.space2
 
                 // ══ Sidebar (collapses to an icon rail; automatic below 1000 px, the toggle overrides) ══
                 Rectangle {
@@ -341,7 +341,7 @@ ShellRoot {
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                anchors.top: pill.bottom; anchors.topMargin: 4
+                anchors.top: pill.bottom; anchors.topMargin: Atelier.space1
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideRight

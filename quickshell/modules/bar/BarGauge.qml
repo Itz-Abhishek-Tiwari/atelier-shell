@@ -124,8 +124,8 @@ Item {
         flow: root.v ? GridLayout.TopToBottom : GridLayout.LeftToRight
         rows: root.v ? 40 : 1
         columns: root.v ? 1 : 40
-        rowSpacing: 4
-        columnSpacing: 4
+        rowSpacing: Atelier.space1
+        columnSpacing: Atelier.space1
 
         // logo: a filled accent tile → app grid
         Item {

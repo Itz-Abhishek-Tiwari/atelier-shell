@@ -48,7 +48,7 @@ Item {
         ColumnLayout {
             anchors.fill: parent
             anchors.margins: 18
-            spacing: 12
+            spacing: Atelier.space3
 
             RowLayout {
                 Layout.fillWidth: true
@@ -74,7 +74,7 @@ Item {
                 Flickable {
                     id: flick
                     anchors.fill: parent
-                    anchors.margins: 12
+                    anchors.margins: Atelier.space3
                     clip: true
                     contentWidth: width
                     contentHeight: pad.implicitHeight

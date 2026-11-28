@@ -76,7 +76,7 @@ Item {
                 // ── Header ───────────────────────────────────────────────
                 RowLayout {
                     Layout.fillWidth: true
-                    spacing: 8
+                    spacing: Atelier.space2
                     Text {
                         text: "Notifications"
                         font.family: Atelier.fontUi
@@ -108,7 +108,7 @@ Item {
                 RowLayout {
                     Layout.fillWidth: true
                     visible: Notifs.count === 0
-                    spacing: 8
+                    spacing: Atelier.space2
                     Text { text: Notifs.dnd ? "󰂛" : "󰄬"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Notifs.dnd ? Atelier.peach : Atelier.green }
                     Text {
                         Layout.fillWidth: true

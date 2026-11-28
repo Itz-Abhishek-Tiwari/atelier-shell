@@ -433,7 +433,7 @@ Item {
         ColumnLayout {
             anchors.fill: parent
             anchors.margins: 14
-            spacing: 8
+            spacing: Atelier.space2
 
             RowLayout {
                 visible: launchRoot.questionMode
@@ -511,8 +511,8 @@ Item {
                     RowLayout {
                         anchors.fill: parent
                         anchors.leftMargin: 10
-                        anchors.rightMargin: 12
-                        spacing: 12
+                        anchors.rightMargin: Atelier.space3
+                        spacing: Atelier.space3
 
                         // Icon: app icon, or a tinted glyph tile for actions/calc/web
                         Item {
@@ -572,7 +572,7 @@ Item {
 
                         Text {
                             Layout.alignment: Qt.AlignVCenter
-                            text: row.isCurrent ? row.modelData.tag + "  ↵" : row.modelData.tag
+                            text: row.isCurrent ? row.modelData.tag + "  ↵" : ""   // only the selected row says what Enter does
                             font.family: Atelier.fontUi
                             font.pixelSize: Atelier.fsMicro
                             color: row.isCurrent ? launchRoot.colMauve : launchRoot.colSubtext
@@ -647,7 +647,7 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 44
-                spacing: 12
+                spacing: Atelier.space3
 
                 Text {
                     text: {
@@ -695,7 +695,7 @@ Item {
                 Text {
                     visible: !searchInput.text
                     Layout.alignment: Qt.AlignVCenter
-                    text: "= calc   ? web   ?? ask AI   > actions   $ run"
+                    text: "= calc   ? web   ?? / ??? / ???? Codex · Claude · Gemini   > actions   $ run"
                     font.family: Atelier.fontUi
                     font.pixelSize: Atelier.fsMicro
                     color: launchRoot.colSubtext

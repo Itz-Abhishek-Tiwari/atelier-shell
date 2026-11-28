@@ -287,7 +287,7 @@ Item {
             y: at.y - (win.hoveredSlot ? win.hoveredSlot.artItem.height - root.size : 0) - height - 10
             width: tip.implicitWidth + 20
             height: tip.implicitHeight + 10
-            radius: height / 2
+            radius: Math.min(height / 2, Atelier.radiusSm)
             color: Atelier.surface
             border.width: 1
             border.color: Atelier.outline

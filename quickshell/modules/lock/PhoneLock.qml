@@ -400,9 +400,9 @@ Item {
                 }
             }
             Column {
-                anchors.left: hClock.left; anchors.leftMargin: 16 * p.u
+                anchors.left: hClock.left; anchors.leftMargin: Atelier.space4 * p.u
                 anchors.top: hClock.bottom; anchors.topMargin: 6 * p.u
-                spacing: 4 * p.u
+                spacing: Atelier.space1 * p.u
                 Text { text: Qt.formatDate(p.now, "dddd"); font.family: p.display; font.pixelSize: 38 * p.u; font.weight: Font.DemiBold; color: "white" }
                 Text { text: Qt.formatDate(p.now, "d MMMM yyyy"); font.family: p.display; font.pixelSize: 26 * p.u; color: Qt.rgba(1, 1, 1, 0.8) }
             }
@@ -412,7 +412,7 @@ Item {
                 anchors.right: parent.right; anchors.rightMargin: 0.06 * p.width
                 anchors.verticalCenter: parent.verticalCenter
                 width: Math.min(480 * p.u, p.width * 0.32)
-                spacing: 16 * p.u
+                spacing: Atelier.space4 * p.u
                 FrostCard {
                     width: parent.width; height: 150 * p.u
                     visible: p.temp !== ""
@@ -420,7 +420,7 @@ Item {
                         font.family: p.display; font.pixelSize: 78 * p.u; font.weight: Font.Light; color: "white" }
                     Column {
                         anchors.right: parent.right; anchors.rightMargin: 30 * p.u; anchors.verticalCenter: parent.verticalCenter
-                        spacing: 4 * p.u
+                        spacing: Atelier.space1 * p.u
                         Text { anchors.right: parent.right; text: "󰖐"; font.family: Atelier.font; font.pixelSize: 40 * p.u; color: "white" }
                         Text { anchors.right: parent.right; text: p.condition || "Weather"; font.family: p.display; font.pixelSize: 22 * p.u; color: Qt.rgba(1, 1, 1, 0.8) }
                     }
@@ -431,7 +431,7 @@ Item {
                     Column {
                         x: 30 * p.u; width: parent.width - 60 * p.u
                         anchors.verticalCenter: parent.verticalCenter
-                        spacing: 12 * p.u
+                        spacing: Atelier.space3 * p.u
                         Item {
                             width: parent.width; height: batT.height
                             Text { id: batT; text: p.batPct + "%"; font.family: p.display; font.pixelSize: 44 * p.u; font.weight: Font.DemiBold; color: "white" }
@@ -458,7 +458,7 @@ Item {
                         Repeater {
                             model: p.notifs.slice(0, 3)
                             Row {
-                                spacing: 12 * p.u
+                                spacing: Atelier.space3 * p.u
                                 width: parent.width
                                 AppIcon { n: modelData; size: 34 * p.u }
                                 Text { width: parent.width - 50 * p.u; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight
@@ -495,7 +495,7 @@ Item {
                 }
                 Column {
                     anchors.top: parent.top; anchors.topMargin: 90 * p.u
-                    spacing: 8 * p.u
+                    spacing: Atelier.space2 * p.u
                     Text { text: Qt.formatDate(p.now, "MMMM"); font.family: p.display; font.pixelSize: 56 * p.u; font.weight: Font.DemiBold; color: "white" }
                     Text { text: Qt.formatDate(p.now, "dddd"); font.family: p.display; font.pixelSize: 36 * p.u; color: Qt.rgba(1, 1, 1, 0.85) }
                     Text { text: Qt.formatDate(p.now, "yyyy"); font.family: p.display; font.pixelSize: 28 * p.u; color: Qt.rgba(1, 1, 1, 0.6) }
@@ -516,7 +516,7 @@ Item {
                 anchors.right: parent.right; anchors.rightMargin: 0.06 * p.width
                 anchors.verticalCenter: parent.verticalCenter
                 width: Math.min(500 * p.u, p.width * 0.3)
-                spacing: 16 * p.u
+                spacing: Atelier.space4 * p.u
                 MiniMonth { visible: parent.parent.o.harmonyCalendar; width: parent.width; mondayFirst: parent.parent.o.harmonyWeekStart !== "sun" }
                 Notes { width: parent.width; max: 2; visible: p.notifs.length > 0 }
             }
@@ -593,7 +593,7 @@ Item {
                     Rectangle { anchors.verticalCenter: parent.verticalCenter; width: 2 * p.u; height: 120 * p.u; color: Qt.rgba(1, 1, 1, 0.2) }
                     Column {
                         anchors.verticalCenter: parent.verticalCenter
-                        spacing: 8 * p.u
+                        spacing: Atelier.space2 * p.u
                         Text { text: Qt.formatDate(p.now, "dddd").toUpperCase(); font.family: p.display; font.pixelSize: Atelier.iconLg * p.u
                             font.weight: Font.DemiBold; font.letterSpacing: 6 * p.u; color: shelf.parent.hot }
                         Text { text: Qt.formatDate(p.now, "d MMMM"); font.family: p.display; font.pixelSize: 44 * p.u; font.weight: Font.Medium; color: "white" }
@@ -716,7 +716,7 @@ Item {
             Column {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom; anchors.bottomMargin: 44 * p.u
-                spacing: 12 * p.u
+                spacing: Atelier.space3 * p.u
                 Rectangle {
                     anchors.horizontalCenter: parent.horizontalCenter
                     width: 84 * p.u; height: 84 * p.u; radius: 28 * p.u
@@ -772,7 +772,7 @@ Item {
                     Row {
                         visible: p.hasBattery
                         anchors.verticalCenter: parent.verticalCenter
-                        spacing: 12 * p.u
+                        spacing: Atelier.space3 * p.u
                         Text { anchors.verticalCenter: parent.verticalCenter; text: "BAT"; font.family: parent.parent.parent.parent.mono
                             font.pixelSize: Atelier.iconLg * p.u; font.letterSpacing: 4 * p.u; color: "white" }
                         Row {
@@ -883,7 +883,7 @@ Item {
                     }
                 }
                 Rectangle {
-                    anchors.right: parent.right; anchors.rightMargin: 8 * p.u
+                    anchors.right: parent.right; anchors.rightMargin: Atelier.space2 * p.u
                     anchors.verticalCenter: parent.verticalCenter
                     width: 48 * p.u; height: 48 * p.u
                     radius: authView.dotLook ? 0 : p.variant === "material" ? 16 * p.u : width / 2
@@ -999,7 +999,7 @@ Item {
         property int max: 3
         property bool dark: false
         property bool showMore: true
-        spacing: 8 * p.u
+        spacing: Atelier.space2 * p.u
         Repeater {
             model: p.notifs.slice(0, ns.max)
             Frost {
@@ -1071,8 +1071,8 @@ Item {
                 sourceSize.width: 160; sourceSize.height: 160 }
         }
         Column {
-            anchors.left: art.right; anchors.leftMargin: 16 * p.u
-            anchors.right: ppBtn.left; anchors.rightMargin: 12 * p.u
+            anchors.left: art.right; anchors.leftMargin: Atelier.space4 * p.u
+            anchors.right: ppBtn.left; anchors.rightMargin: Atelier.space3 * p.u
             anchors.verticalCenter: head.verticalCenter
             spacing: 2 * p.u
             Text { width: parent.width; text: p.player ? (p.player.trackTitle || p.player.identity) : ""; elide: Text.ElideRight

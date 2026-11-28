@@ -79,11 +79,11 @@ ColumnLayout {
             Layout.fillWidth: true
             Layout.topMargin: 12
             Layout.bottomMargin: 14
-            spacing: 12
+            spacing: Atelier.space3
 
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: Atelier.space2
                 Text { text: storage.d.used ? Fmt.bytes(storage.used) : "…"; font.family: Atelier.font; font.pixelSize: 26; font.bold: true; color: Atelier.text }
                 Text {
                     Layout.alignment: Qt.AlignBottom
@@ -186,7 +186,7 @@ ColumnLayout {
             implicitHeight: 92
             RowLayout {
                 anchors.fill: parent
-                spacing: 16
+                spacing: Atelier.space4
                 Rectangle {
                     implicitWidth: 52; implicitHeight: 52; radius: Atelier.radiusMd
                     color: Qt.alpha(Atelier.accent, 0.16)
@@ -370,7 +370,7 @@ ColumnLayout {
             Layout.fillWidth: true
             Layout.topMargin: 10
             Layout.bottomMargin: 12
-            spacing: 8
+            spacing: Atelier.space2
             Repeater {
                 model: storage.folders
                 Chip {

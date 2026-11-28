@@ -237,7 +237,7 @@ Item {
             // ══ Now playing ══════════════════════════════════════════════════
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 16
+                spacing: Atelier.space4
 
                 RoundImage {
                     id: cover
@@ -295,7 +295,7 @@ Item {
             ColumnLayout {
                 visible: root.hasPlayer && root.player.lengthSupported && root.player.length > 0
                 Layout.fillWidth: true
-                spacing: 4
+                spacing: Atelier.space1
                 Item {
                     id: seek
                     Layout.fillWidth: true
@@ -448,7 +448,7 @@ Item {
                             readonly property bool on: root.tab === modelData.id
                             width: (tabsRow.width - (root.tabs.length - 1) * tabsRow.spacing) / root.tabs.length
                             height: tabsRow.height
-                            radius: height / 2
+                            radius: Math.min(height / 2, Atelier.radiusSm)
                             color: on ? Atelier.accentFill : "transparent"
                             Behavior on color { CAnim {} }
                             StateLayer { mouseArea: tabMa }
@@ -550,7 +550,7 @@ Item {
                     Flickable {
                         id: plainView
                         anchors.fill: parent
-                        anchors.margins: 16
+                        anchors.margins: Atelier.space4
                         visible: root.lyricsState === "plain"
                         clip: true
                         contentHeight: plainText.implicitHeight
@@ -591,9 +591,9 @@ Item {
                         StateLayer { mouseArea: udMa }
                         RowLayout {
                             anchors.fill: parent
-                            anchors.leftMargin: 8
-                            anchors.rightMargin: 12
-                            spacing: 12
+                            anchors.leftMargin: Atelier.space2
+                            anchors.rightMargin: Atelier.space3
+                            spacing: Atelier.space3
                             RoundImage {
                                 implicitWidth: 36; implicitHeight: 36
                                 radius: Atelier.radiusSm
@@ -659,9 +659,9 @@ Item {
                         StateLayer { mouseArea: odMa }
                         RowLayout {
                             anchors.fill: parent
-                            anchors.leftMargin: 12
+                            anchors.leftMargin: Atelier.space3
                             anchors.rightMargin: 14
-                            spacing: 12
+                            spacing: Atelier.space3
                             Rectangle {
                                 implicitWidth: 32; implicitHeight: 32; radius: Atelier.radiusLg
                                 color: od.on ? Atelier.accentFill : Atelier.containerHigh
@@ -707,9 +707,9 @@ Item {
                         StateLayer { mouseArea: rdMa }
                         RowLayout {
                             anchors.fill: parent
-                            anchors.leftMargin: 8
-                            anchors.rightMargin: 12
-                            spacing: 12
+                            anchors.leftMargin: Atelier.space2
+                            anchors.rightMargin: Atelier.space3
+                            spacing: Atelier.space3
                             RoundImage {
                                 implicitWidth: 38; implicitHeight: 38
                                 radius: Atelier.radiusSm
@@ -740,7 +740,7 @@ Item {
                 // ── Timer ──
                 ColumnLayout {
                     anchors.fill: parent
-                    anchors.margins: 16
+                    anchors.margins: Atelier.space4
                     visible: root.tab === "timer"
                     spacing: 10
 
@@ -906,7 +906,7 @@ Item {
         property string icon
         property string text
         anchors.centerIn: parent
-        spacing: 8
+        spacing: Atelier.space2
         Text { Layout.alignment: Qt.AlignHCenter; text: ph.icon; font.family: Atelier.font; font.pixelSize: 26; color: Atelier.overlay1 }
         Text { Layout.alignment: Qt.AlignHCenter; text: ph.text; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
     }

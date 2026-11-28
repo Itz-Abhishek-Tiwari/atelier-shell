@@ -86,7 +86,7 @@ ColumnLayout {
             label: "Full name"
             description: Profile.realName ? "Stored in your account (GECOS); other apps show it" : "Not set. Other apps show your login name"
             RowLayout {
-                spacing: 8
+                spacing: Atelier.space2
                 Text { visible: Profile.realName !== ""; text: Profile.realName; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext1 }
                 Chip { icon: "󰏫"; text: "Edit"; tint: Atelier.subtext; interactive: true; implicitHeight: 28
                     onClicked: Quickshell.execDetached([Settings.behavior.terminal, "-e", "sh", "-c",
@@ -97,7 +97,7 @@ ColumnLayout {
             label: "Computer name"
             description: "How this PC shows up on the network and in Bluetooth"
             RowLayout {
-                spacing: 8
+                spacing: Atelier.space2
                 Text { text: Profile.host; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext1 }
                 Chip { icon: "󰏫"; text: "Rename"; tint: Atelier.subtext; interactive: true; implicitHeight: 28
                     onClicked: Quickshell.execDetached([Settings.behavior.terminal, "-e", "sh", "-c",

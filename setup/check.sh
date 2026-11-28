@@ -31,6 +31,8 @@ done
 [ $pyfail -eq 0 ] && ok "syntax: ${#py[@]} files"
 python3 -I quickshell/scripts/plugins-scan.py examples/plugins 2>/dev/null | python3 -I -c "import json,sys; json.load(sys.stdin)" \
     && ok "plugin scanner outputs valid JSON" || fail "quickshell/scripts/plugins-scan.py does not output JSON"
+out=$(python3 -I setup/check-standins.py 2>&1) && ok "greeter + music stand-ins match the shell's tokens and components" \
+    || fail "stand-ins out of step with the shell (missing tokens or component links):"$'\n'"$out"
 
 echo "Lua (Hyprland config)"
 luafail=0

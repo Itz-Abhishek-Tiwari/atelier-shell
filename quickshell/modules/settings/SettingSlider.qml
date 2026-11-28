@@ -24,7 +24,7 @@ SettingRow {
     }
 
     RowLayout {
-        spacing: 12
+        spacing: Atelier.space3
         Item {
             id: area
             implicitWidth: 190

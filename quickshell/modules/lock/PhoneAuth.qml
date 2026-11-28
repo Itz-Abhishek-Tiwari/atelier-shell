@@ -52,7 +52,7 @@ Item {
                     }
                     Row {
                         anchors.left: parent.left; anchors.leftMargin: 32 * root.u; anchors.verticalCenter: parent.verticalCenter
-                        spacing: 12 * root.u
+                        spacing: Atelier.space3 * root.u
                         Repeater {
                             model: Math.min(root.lr.buffer.length, 20)
                             Rectangle { width: 14 * root.u; height: width; radius: width / 2; color: "white"
@@ -60,7 +60,7 @@ Item {
                         }
                     }
                     Rectangle {
-                        anchors.right: parent.right; anchors.rightMargin: 12 * root.u; anchors.verticalCenter: parent.verticalCenter
+                        anchors.right: parent.right; anchors.rightMargin: Atelier.space3 * root.u; anchors.verticalCenter: parent.verticalCenter
                         width: 68 * root.u; height: width; radius: 20 * root.u
                         visible: root.lr.buffer.length > 0 || root.lr.checking
                         color: Atelier.accent
@@ -100,7 +100,7 @@ Item {
                         font.family: ph.display; font.pixelSize: Atelier.fsXl * ph.ts * 1.4; font.weight: Font.Light; color: Qt.rgba(1, 1, 1, 0.55)
                     }
                     Row {
-                        anchors.centerIn: parent; spacing: 16 * root.u
+                        anchors.centerIn: parent; spacing: Atelier.space4 * root.u
                         Repeater {
                             model: Math.min(root.lr.buffer.length, 16)
                             Rectangle { width: 10 * root.u; height: width; radius: width / 2; color: "white"
@@ -158,7 +158,7 @@ Item {
                             font.family: Atelier.font; font.pixelSize: Atelier.fsXl * ph.ts * 1.3; font.letterSpacing: 6 * root.u; color: Qt.rgba(1, 1, 1, 0.5)
                         }
                         Row {
-                            x: 30 * root.u; anchors.verticalCenter: parent.verticalCenter; spacing: 12 * root.u
+                            x: 30 * root.u; anchors.verticalCenter: parent.verticalCenter; spacing: Atelier.space3 * root.u
                             Repeater {
                                 model: Math.min(root.lr.buffer.length, 24)
                                 Rectangle { width: 14 * root.u; height: width; radius: 3 * root.u; color: "white"
@@ -166,7 +166,7 @@ Item {
                             }
                         }
                         Rectangle {
-                            anchors.right: parent.right; anchors.rightMargin: 8 * root.u; anchors.verticalCenter: parent.verticalCenter
+                            anchors.right: parent.right; anchors.rightMargin: Atelier.space2 * root.u; anchors.verticalCenter: parent.verticalCenter
                             width: 58 * root.u; height: width; radius: 14 * root.u; color: hot
                             visible: root.lr.buffer.length > 0 || root.lr.checking
                             Text { anchors.centerIn: parent; text: root.lr.checking ? "󰑐" : "󰁔"; font.family: Atelier.font; font.pixelSize: Atelier.fsXl * ph.ts * 1.6; color: "white"
@@ -189,7 +189,7 @@ Item {
             readonly property color tone: Qt.alpha(Atelier.accent, 0.3)
             Column {
                 anchors.centerIn: parent; anchors.verticalCenterOffset: -30 * root.u
-                spacing: 24 * root.u
+                spacing: Atelier.space5 * root.u
                 Rectangle {
                     anchors.horizontalCenter: parent.horizontalCenter
                     width: 190 * root.u; height: width; radius: width / 2; color: tone
@@ -212,7 +212,7 @@ Item {
                         font.family: ph.display; font.pixelSize: Atelier.fsXl * ph.ts * 1.5; color: Qt.rgba(1, 1, 1, 0.7)
                     }
                     Row {
-                        anchors.left: parent.left; anchors.leftMargin: 38 * root.u; anchors.verticalCenter: parent.verticalCenter; spacing: 12 * root.u
+                        anchors.left: parent.left; anchors.leftMargin: 38 * root.u; anchors.verticalCenter: parent.verticalCenter; spacing: Atelier.space3 * root.u
                         Repeater {
                             model: Math.min(root.lr.buffer.length, 18)
                             Rectangle { width: 20 * root.u; height: width; radius: width / 2; color: "white"
@@ -220,7 +220,7 @@ Item {
                         }
                     }
                     Rectangle {
-                        anchors.right: parent.right; anchors.rightMargin: 12 * root.u; anchors.verticalCenter: parent.verticalCenter
+                        anchors.right: parent.right; anchors.rightMargin: Atelier.space3 * root.u; anchors.verticalCenter: parent.verticalCenter
                         width: 68 * root.u; height: width; radius: width / 2; color: Atelier.accent
                         visible: root.lr.buffer.length > 0 || root.lr.checking
                         Text { anchors.centerIn: parent; text: root.lr.checking ? "󰑐" : "󰁔"; font.family: Atelier.font; font.pixelSize: Atelier.fsXl * ph.ts * 1.8

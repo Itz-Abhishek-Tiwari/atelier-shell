@@ -384,10 +384,10 @@ Item {
             Row {
                 visible: Atelier.flatBar
                 anchors.left: parent.left
-                anchors.leftMargin: 4
+                anchors.leftMargin: Atelier.space1
                 anchors.verticalCenter: parent.verticalCenter
                 width: titleSlot.width - 8
-                spacing: 8
+                spacing: Atelier.space2
                 IconImage {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: !!(titleSlot.app && titleSlot.app.icon)
@@ -461,13 +461,13 @@ Item {
                 width: Math.min(implicitWidth, 120)
                 elide: Text.ElideRight
                 text: GitStatus.branch
-                font.family: Atelier.font; font.pixelSize: gitPill.fs; font.weight: Font.DemiBold
+                font.family: Atelier.font; font.pixelSize: gitPill.fs; font.weight: Font.Bold
                 color: Atelier.text
             }
             Text {
                 visible: GitStatus.dirty > 0
                 text: (bar.vertical ? "" : "±") + (GitStatus.dirty > 99 ? "99+" : GitStatus.dirty)
-                font.family: Atelier.font; font.pixelSize: gitPill.fs; font.weight: Font.DemiBold
+                font.family: Atelier.font; font.pixelSize: gitPill.fs; font.weight: Font.Bold
                 color: gitPill.tint
             }
             Text {

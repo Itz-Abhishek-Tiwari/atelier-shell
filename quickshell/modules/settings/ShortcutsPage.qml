@@ -147,7 +147,7 @@ ColumnLayout {
             label: "Find a shortcut"
             description: Object.keys(page.overrides).length ? Object.keys(page.overrides).length + " changed from the defaults" : "All built-in shortcuts are at their defaults"
             RowLayout {
-                spacing: 8
+                spacing: Atelier.space2
                 Rectangle {
                     implicitWidth: 200; implicitHeight: 34; radius: Atelier.radiusLg
                     color: Atelier.containerHigh
@@ -230,7 +230,7 @@ ColumnLayout {
                     label: modelData.name
                     description: changed ? (off ? "Turned off · " : "Changed · ") + "default " + page.caps(modelData.default).join(" + ") : ""
                     RowLayout {
-                        spacing: 8
+                        spacing: Atelier.space2
                         KeyButton {
                             combo: br.modelData.keys
                             active: page.capturing === br.modelData.id
@@ -239,7 +239,7 @@ ColumnLayout {
                         }
                         Chip { visible: br.changed; icon: "󰦛"; tint: Atelier.lavender; interactive: true; implicitHeight: 30
                             onClicked: page.resetOne(br.modelData.id) }
-                        Chip { visible: !br.off; icon: "󰐥"; tint: Atelier.subtext; interactive: true; implicitHeight: 30
+                        Chip { visible: !br.off; icon: "󰜺"; tint: Atelier.subtext; interactive: true; implicitHeight: 30
                             onClicked: page.setOverride(br.modelData.id, "") }
                     }
                 }
@@ -276,17 +276,14 @@ ColumnLayout {
         Row {
             id: capsRow
             anchors.centerIn: parent
-            spacing: 4
+            spacing: Atelier.space1
             Text { visible: kb.active; text: "Press keys…"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.accent }
             Text { visible: !kb.active && kb.combo === ""; text: "Off"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
             Repeater {
                 model: kb.active ? [] : page.caps(kb.combo)
-                Rectangle {
+                Keycap {
                     required property var modelData
-                    implicitWidth: Math.max(22, t.implicitWidth + 12); implicitHeight: 22; radius: 6
-                    color: Atelier.containerHigh
-                    border.width: 1; border.color: Atelier.outline
-                    Text { id: t; anchors.centerIn: parent; text: modelData; font.family: Atelier.font; font.pixelSize: Atelier.fsMicro; color: Atelier.text }
+                    text: modelData
                 }
             }
         }
@@ -308,7 +305,7 @@ ColumnLayout {
         border.color: fin.activeFocus ? Qt.alpha(Atelier.accent, 0.6) : Atelier.outline
         TextInput {
             id: fin
-            anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12
+            anchors.fill: parent; anchors.leftMargin: Atelier.space3; anchors.rightMargin: Atelier.space3
             verticalAlignment: Text.AlignVCenter
             font.family: f.mono ? Atelier.font : Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.text
             clip: true; selectByMouse: true

@@ -62,7 +62,8 @@ Item {
         edge: "bottom"
         open: root.animActive
         bodyWidth: 560
-        bodyHeight: 372
+        // header 44 + values 132 + "Recent" 18 + swatches + hint 18, gaps and margins
+        bodyHeight: 300 + recentPanel.implicitHeight
 
         MouseArea { anchors.fill: parent }
 
@@ -88,7 +89,7 @@ Item {
             // ── header: title · pick ───────────────────────────────────────────
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 12
+                spacing: Atelier.space3
                 DrawerTitle {
                     Layout.fillWidth: true
                     icon: "󰈊"; tint: Atelier.pink; title: "Colour picker"
@@ -104,7 +105,7 @@ Item {
                 RowLayout {
                     anchors.fill: parent
                     anchors.margins: 10
-                    spacing: 12
+                    spacing: Atelier.space3
                     Rectangle {
                         Layout.preferredWidth: 150
                         Layout.fillHeight: true
@@ -141,7 +142,7 @@ Item {
                                             opacity: frMa.containsMouse ? 0.6 : 0; Behavior on opacity { Anim { type: "effects" } } }
                                 RowLayout {
                                     anchors.fill: parent
-                                    anchors.leftMargin: 10; anchors.rightMargin: 8
+                                    anchors.leftMargin: 10; anchors.rightMargin: Atelier.space2
                                     spacing: 10
                                     SmallCaps { Layout.preferredWidth: 34; text: fr.modelData[0] }
                                     Text { Layout.fillWidth: true; text: fr.modelData[1]; elide: Text.ElideRight
@@ -175,8 +176,9 @@ Item {
                 }
             }
             Panel {
+                id: recentPanel
                 Layout.fillWidth: true
-                Layout.fillHeight: true
+                implicitHeight: ColorPicker.history.length === 0 ? 44 : recentFlow.implicitHeight + 24
                 Text {
                     visible: ColorPicker.history.length === 0
                     anchors.centerIn: parent
@@ -184,9 +186,10 @@ Item {
                     font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
                 }
                 Flow {
+                    id: recentFlow
                     anchors.fill: parent
-                    anchors.margins: 12
-                    spacing: 8
+                    anchors.margins: Atelier.space3
+                    spacing: Atelier.space2
                     Repeater {
                         model: ColorPicker.history
                         Rectangle {

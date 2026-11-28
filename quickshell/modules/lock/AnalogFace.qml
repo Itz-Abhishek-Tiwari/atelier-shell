@@ -103,7 +103,7 @@ Item {
         Column {
             anchors.left: parent.left; anchors.leftMargin: 0.05 * root.width
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 4 * root.u
+            spacing: Atelier.space1 * root.u
             Text { text: Qt.formatDate(ph.now, "dddd"); font.family: ph.display; font.pixelSize: 64 * root.u; font.weight: Font.DemiBold; color: root.ink }
             Text { text: Qt.formatDate(ph.now, "d MMMM"); font.family: ph.display; font.pixelSize: 40 * root.u; color: root.mute }
             Text { text: Qt.formatDate(ph.now, "yyyy"); font.family: ph.display; font.pixelSize: Atelier.fsXl * ph.ts * 1.7; color: root.mute }
@@ -111,7 +111,7 @@ Item {
         Column {
             anchors.right: parent.right; anchors.rightMargin: 0.05 * root.width
             anchors.verticalCenter: parent.verticalCenter
-            spacing: 8 * root.u
+            spacing: Atelier.space2 * root.u
             Text { anchors.right: parent.right; visible: ph.temp !== ""; text: ph.temp; font.family: ph.display; font.pixelSize: 64 * root.u; font.weight: Font.DemiBold; color: root.ink }
             Text { anchors.right: parent.right; visible: ph.condition !== ""; text: ph.condition; font.family: ph.display; font.pixelSize: 36 * root.u; color: root.mute }
             Text { anchors.right: parent.right; visible: ph.hasBattery; text: ph.batPct + "% " + (ph.charging ? "charging" : "battery"); font.family: ph.display; font.pixelSize: Atelier.fsXl * ph.ts * 1.7; color: root.mute }
@@ -135,7 +135,7 @@ Item {
             x: 0.6 * root.width
             anchors.verticalCenter: parent.verticalCenter
             width: 0.3 * root.width
-            spacing: 24 * root.u
+            spacing: Atelier.space5 * root.u
             ClippingRectangle {
                 width: 130 * root.u; height: width
                 radius: Atelier.rounding > 0 ? width / 2 : 0
@@ -157,7 +157,7 @@ Item {
                 }
                 Row {
                     anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                    spacing: 12 * root.u
+                    spacing: Atelier.space3 * root.u
                     Repeater {
                         model: Math.min(root.lr.buffer.length, 16)
                         Rectangle {

@@ -52,7 +52,7 @@ ColumnLayout {
             label: "New profile"
             description: "All settings, the theme and the wallpaper, as they are now"
             RowLayout {
-                spacing: 8
+                spacing: Atelier.space2
                 Rectangle {
                     implicitWidth: 180; implicitHeight: 34; radius: Atelier.radiusLg
                     color: Atelier.containerHigh
@@ -117,7 +117,7 @@ ColumnLayout {
                     spacing: 10
                     RowLayout {
                         Layout.fillWidth: true
-                        spacing: 12
+                        spacing: Atelier.space3
                         Rectangle {
                             implicitWidth: 34; implicitHeight: 34; radius: Atelier.radiusSm
                             color: pr.isActive ? Atelier.accentFill : Qt.alpha(Atelier.accent, 0.14)
@@ -196,7 +196,7 @@ ColumnLayout {
         }
         SettingRow {
             label: "Profiles folder"
-            description: Profiles.dir
+            description: Atelier.tildify(Profiles.dir)
             Chip { icon: "󰉋"; text: "Open"; tint: Atelier.lavender; interactive: true; implicitHeight: 32
                 onClicked: Quickshell.execDetached(["sh", "-c", 'mkdir -p "$1" && xdg-open "$1"', "sh", Profiles.dir]) }
         }

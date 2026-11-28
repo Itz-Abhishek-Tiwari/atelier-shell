@@ -89,7 +89,7 @@ Item {
         Rectangle { anchors.fill: parent; anchors.margins: 3; radius: Atelier.radiusMd; color: Atelier.containerHigh
                     opacity: r2Ma.containsMouse ? 0.6 : 0; Behavior on opacity { Anim { type: "effects" } } }
         MouseArea { id: r2Ma; anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.NoButton }
-        RowLayout { id: r2Box; anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 8; spacing: 10 }
+        RowLayout { id: r2Box; anchors.fill: parent; anchors.leftMargin: Atelier.space3; anchors.rightMargin: Atelier.space2; spacing: 10 }
     }
 
     EdgeDrawer {
@@ -126,7 +126,7 @@ Item {
             // ── header: title · tabs ───────────────────────────────────────────
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 12
+                spacing: Atelier.space3
                 DrawerTitle {
                     Layout.fillWidth: true
                     icon: "󱎫"; tint: Atelier.peach; title: "Timers"
@@ -161,8 +161,8 @@ Item {
                             Behavior on border.color { CAnim {} }
                             RowLayout {
                                 anchors.fill: parent
-                                anchors.leftMargin: 14; anchors.rightMargin: 4
-                                spacing: 8
+                                anchors.leftMargin: 14; anchors.rightMargin: Atelier.space1
+                                spacing: Atelier.space2
                                 Text { text: "󰥔"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
                                 TextInput {
                                     id: entry
@@ -206,7 +206,7 @@ Item {
                         spacing: 10
                         RowLayout {
                             Layout.fillWidth: true
-                            SmallCaps { text: "Running"; Layout.leftMargin: 4 }
+                            SmallCaps { text: Timers.runningCount > 0 ? "Running" : "Recent"; Layout.leftMargin: 4 }
                             Item { Layout.fillWidth: true }
                             Text {
                                 visible: Timers.timers.some(t => t.done)
@@ -361,7 +361,7 @@ Item {
                                   fraction: Timers.phaseMs > 0 ? Timers.pomoLeft / Timers.phaseMs : 0 }
                             Column {
                                 anchors.centerIn: parent
-                                spacing: 4
+                                spacing: Atelier.space1
                                 Text { anchors.horizontalCenter: parent.horizontalCenter
                                        text: Timers.fmt(Timers.pomoLeft + (Timers.pomoRunning ? 900 : 0), false)
                                        font.family: Atelier.font; font.pixelSize: 40; font.weight: Font.Bold; color: Atelier.text }

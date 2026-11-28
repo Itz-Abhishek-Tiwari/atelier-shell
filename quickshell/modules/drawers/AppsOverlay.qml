@@ -152,13 +152,13 @@ Item {
             anchors.fill: parent
             anchors.margins: 18
             anchors.bottomMargin: 14
-            spacing: 12
+            spacing: Atelier.space3
 
             // header: title + filter field
             RowLayout {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 36
-                spacing: 12
+                spacing: Atelier.space3
                 Text {
                     text: "Applications"
                     font.family: Atelier.fontUi
@@ -192,7 +192,7 @@ Item {
                         id: filter
                         anchors.fill: parent
                         anchors.leftMargin: 34
-                        anchors.rightMargin: 12
+                        anchors.rightMargin: Atelier.space3
                         background: null
                         placeholderText: "Filter"
                         placeholderTextColor: Qt.alpha(Atelier.subtext, 0.6)
@@ -266,6 +266,7 @@ Item {
                 cellWidth: root.cellW
                 cellHeight: root.cellH
                 boundsBehavior: Flickable.StopAtBounds
+                ScrollFade { parent: grid; flickable: grid }
                 highlightMoveDuration: 0
                 model: root.shown
                 // "Frequent" strip on top of All (not while filtering)
@@ -289,7 +290,7 @@ Item {
                             AppCell { required property var modelData; app: modelData; current: false }
                         }
                     }
-                    Rectangle { anchors.bottom: parent.bottom; anchors.bottomMargin: 4; width: parent.width; height: 1; color: Atelier.container }
+                    Rectangle { anchors.bottom: parent.bottom; anchors.bottomMargin: Atelier.space1; width: parent.width; height: 1; color: Atelier.container }
                 }
                 delegate: AppCell {
                     required property var modelData

@@ -287,7 +287,7 @@ Item {
             id: content
             anchors.fill: parent
             anchors.margins: 18
-            spacing: 12
+            spacing: Atelier.space3
 
             // ── header: tabs · search · actions ─────────────────────────────
             RowLayout {
@@ -312,7 +312,7 @@ Item {
                                 readonly property bool on: wallRoot.activeTab === modelData.id
                                 width: (tabRow.width - tabRow.spacing) / 2
                                 height: tabRow.height
-                                radius: height / 2
+                                radius: Math.min(height / 2, Atelier.radiusSm)
                                 color: on ? Atelier.accentFill : "transparent"
                                 Behavior on color { CAnim {} }
                                 StateLayer { mouseArea: tabMa }
@@ -339,8 +339,8 @@ Item {
                     RowLayout {
                         anchors.fill: parent
                         anchors.leftMargin: 14
-                        anchors.rightMargin: 12
-                        spacing: 8
+                        anchors.rightMargin: Atelier.space3
+                        spacing: Atelier.space2
                         Text { text: "󰍉"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
                         TextInput {
                             id: searchField
@@ -557,7 +557,7 @@ Item {
                             Rectangle {
                                 visible: tile.active
                                 anchors.top: parent.top; anchors.right: parent.right
-                                anchors.margins: 8
+                                anchors.margins: Atelier.space2
                                 width: 24; height: 24; radius: Atelier.radiusMd
                                 color: Atelier.accentFill
                                 Text { anchors.centerIn: parent; text: "󰄬"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.onFill }
@@ -567,7 +567,7 @@ Item {
                             Rectangle {
                                 visible: tile.wh && !!tile.modelData.owned && !tile.busy
                                 anchors.top: parent.top; anchors.right: parent.right
-                                anchors.margins: 8
+                                anchors.margins: Atelier.space2
                                 width: 24; height: 24; radius: Atelier.radiusMd
                                 color: Qt.rgba(0, 0, 0, 0.5)
                                 Text { anchors.centerIn: parent; text: "󰄬"; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: "white" }
@@ -577,7 +577,7 @@ Item {
                             Rectangle {
                                 visible: tile.wh && tileMa.containsMouse && !tile.busy
                                 anchors.left: parent.left; anchors.bottom: parent.bottom
-                                anchors.margins: 8
+                                anchors.margins: Atelier.space2
                                 height: 22
                                 width: infoT.implicitWidth + 16
                                 radius: Math.min(height / 2, Atelier.radiusSm)

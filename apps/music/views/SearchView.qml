@@ -40,8 +40,8 @@ Item {
             RowLayout {
                 anchors.fill: parent
                 anchors.leftMargin: 18
-                anchors.rightMargin: 8
-                spacing: 12
+                anchors.rightMargin: Atelier.space2
+                spacing: Atelier.space3
                 SvgIcon {
                     id: searchIcon
                     name: "search"; size: 20

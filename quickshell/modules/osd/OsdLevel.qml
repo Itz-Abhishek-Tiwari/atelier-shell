@@ -51,7 +51,7 @@ Item {
     Text {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
-        anchors.topMargin: 12
+        anchors.topMargin: Atelier.space3
         text: lvl.dimmed ? "off" : lvl.valueText
         font.family: Atelier.font
         font.pixelSize: Atelier.fsSm
@@ -65,7 +65,7 @@ Item {
         id: iconText
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 12
+        anchors.bottomMargin: Atelier.space3
         text: lvl.icon
         font.family: Atelier.font
         font.pixelSize: Atelier.iconMd

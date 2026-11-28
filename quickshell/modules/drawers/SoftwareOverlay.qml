@@ -83,11 +83,11 @@ Item {
         ColumnLayout {
             anchors.fill: parent
             anchors.margins: 18
-            spacing: 12
+            spacing: Atelier.space3
 
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 12
+                spacing: Atelier.space3
                 DrawerTitle {
                     Layout.fillWidth: true
                     icon: "󰏖"; tint: Atelier.green; title: "Software"
@@ -103,11 +103,11 @@ Item {
                 // tabs: a pill track with a sliding highlight
                 Rectangle {
                     id: tabs
-                    implicitWidth: 2 * 124 + 8; implicitHeight: 38; radius: height / 2
+                    implicitWidth: 2 * 124 + 8; implicitHeight: 38; radius: Math.min(height / 2, Atelier.radiusSm)
                     color: Atelier.container
                     border.width: 1; border.color: Atelier.outline
                     Rectangle {
-                        y: 4; height: parent.height - 8; width: 124; radius: height / 2
+                        y: 4; height: parent.height - 8; width: 124; radius: Math.max(2, Atelier.radiusSm - 2)
                         x: 4 + (root.tab === "find" ? 0 : 124)
                         color: Atelier.accentFill
                         Behavior on x { Anim { type: "spatial" } }
@@ -148,7 +148,7 @@ Item {
             Rectangle {
                 visible: root.tab === "find"
                 Layout.fillWidth: true
-                implicitHeight: 44; radius: height / 2
+                implicitHeight: 44; radius: Math.min(height / 2, Atelier.radiusSm)
                 color: Atelier.containerHigh
                 border.width: 1
                 border.color: findIn.activeFocus ? Qt.alpha(Atelier.accent, 0.6) : Atelier.outline
@@ -172,7 +172,7 @@ Item {
                 }
                 IconButton {
                     id: clearBtn
-                    anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
+                    anchors.right: parent.right; anchors.rightMargin: Atelier.space2; anchors.verticalCenter: parent.verticalCenter
                     visible: findIn.text !== ""
                     icon: "󰅖"; size: 28; glyphSize: 13
                     onClicked: { findIn.text = ""; findIn.forceActiveFocus(); }
@@ -195,7 +195,7 @@ Item {
                 }
                 Item { Layout.fillWidth: true }
                 Rectangle {
-                    implicitWidth: 200; implicitHeight: 30; radius: height / 2
+                    implicitWidth: 200; implicitHeight: 30; radius: Math.min(height / 2, Atelier.radiusSm)
                     color: Atelier.containerHigh
                     border.width: 1
                     border.color: fIn.activeFocus ? Qt.alpha(Atelier.accent, 0.6) : Atelier.outline
@@ -240,11 +240,11 @@ Item {
                         id: dcol
                         x: 16; y: 14
                         width: disc.width - 32
-                        spacing: 12
+                        spacing: Atelier.space3
                         SmallCaps { text: "Browse" }
                         Grid {
                             Layout.fillWidth: true
-                            columns: 4; spacing: 8
+                            columns: 4; spacing: Atelier.space2
                             readonly property real tileW: (width - 3 * spacing) / 4
                             Repeater {
                                 model: Packages.categories
@@ -262,7 +262,7 @@ Item {
                                     Behavior on scale { Anim { type: "fastSpatial" } }
                                     Row {
                                         anchors.verticalCenter: parent.verticalCenter
-                                        anchors.left: parent.left; anchors.leftMargin: 12
+                                        anchors.left: parent.left; anchors.leftMargin: Atelier.space3
                                         spacing: 10
                                         Rectangle {
                                             width: 34; height: 34; radius: Atelier.radiusSm
@@ -304,7 +304,7 @@ Item {
                     visible: !parent.discover
                     anchors.fill: parent
                     anchors.margins: 3
-                    anchors.leftMargin: 12; anchors.rightMargin: 12
+                    anchors.leftMargin: Atelier.space3; anchors.rightMargin: Atelier.space3
                     contentHeight: col.implicitHeight
                     clip: true
                     boundsBehavior: Flickable.StopAtBounds

@@ -56,7 +56,7 @@ ColumnLayout {
 
                 Column {
                     anchors.fill: parent
-                    anchors.margins: 12
+                    anchors.margins: Atelier.space3
                     spacing: 6
                     Rectangle {
                         width: 38; height: 38; radius: Atelier.radiusMd
@@ -71,7 +71,7 @@ ColumnLayout {
                 // GPU cost: five small pips along the bottom edge
                 Row {
                     anchors.right: parent.right; anchors.top: parent.top
-                    anchors.margins: 12
+                    anchors.margins: Atelier.space3
                     spacing: 2
                     Repeater {
                         model: 5

@@ -94,7 +94,7 @@ Item {
     // visualizer across the bottom of the screen
     Visualizer {
         anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
-        anchors.leftMargin: 24; anchors.rightMargin: 24; anchors.bottomMargin: 18
+        anchors.leftMargin: Atelier.space5; anchors.rightMargin: Atelier.space5; anchors.bottomMargin: 18
         height: root.height * 0.16
         color: "white"
         opacity: 0.16

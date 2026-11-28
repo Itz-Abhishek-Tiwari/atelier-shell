@@ -157,7 +157,7 @@ Item {
                 }
                 Row {
                     anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
-                    spacing: 12 * root.u
+                    spacing: Atelier.space3 * root.u
                     Repeater {
                         model: Math.min(root.lr.buffer.length, 16)
                         Rectangle {

@@ -166,7 +166,7 @@ Item {
             id: content
             anchors.fill: parent
             anchors.margins: 18
-            spacing: 12
+            spacing: Atelier.space3
 
             // ── header: title · search · sources · Game mode ────────────────
             RowLayout {
@@ -204,8 +204,8 @@ Item {
                     RowLayout {
                         anchors.fill: parent
                         anchors.leftMargin: 14
-                        anchors.rightMargin: 12
-                        spacing: 8
+                        anchors.rightMargin: Atelier.space3
+                        spacing: Atelier.space2
                         Text { text: "󰍉"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
                         TextInput {
                             id: searchField
@@ -281,7 +281,7 @@ Item {
                     ColumnLayout {
                         Layout.fillWidth: true
                         Layout.alignment: Qt.AlignVCenter
-                        spacing: 8
+                        spacing: Atelier.space2
                         Text {
                             Layout.fillWidth: true
                             text: gv.current ? gv.current.title : ""
@@ -311,7 +311,7 @@ Item {
                         Layout.alignment: Qt.AlignVCenter
                         implicitWidth: playRow.implicitWidth + 40
                         implicitHeight: 44
-                        radius: height / 2
+                        radius: Math.min(height / 2, Atelier.radiusSm)
                         color: playMa.containsMouse ? Qt.lighter(Atelier.accentFill, 1.08) : Atelier.accentFill
                         scale: playMa.pressed ? 0.94 : (playMa.containsMouse ? 1.04 : 1)
                         Behavior on scale { Anim { type: "fastSpatial" } }
@@ -319,7 +319,7 @@ Item {
                         RowLayout {
                             id: playRow
                             anchors.centerIn: parent
-                            spacing: 8
+                            spacing: Atelier.space2
                             Text { text: "󰐊"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.onFill }
                             Text { text: "Play"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.onFill }
                         }

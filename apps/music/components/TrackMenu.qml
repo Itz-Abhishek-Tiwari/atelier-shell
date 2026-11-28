@@ -130,8 +130,8 @@ Item {
                     border.color: newName.activeFocus ? Qt.alpha(Atelier.accent, 0.6) : Atelier.outline
                     RowLayout {
                         anchors.fill: parent
-                        anchors.leftMargin: 10; anchors.rightMargin: 4
-                        spacing: 8
+                        anchors.leftMargin: 10; anchors.rightMargin: Atelier.space1
+                        spacing: Atelier.space2
                         SvgIcon { name: "add"; size: 16; color: Atelier.accent }
                         TextInput {
                             id: newName
@@ -180,7 +180,7 @@ Item {
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 10; anchors.rightMargin: 10
-            spacing: 12
+            spacing: Atelier.space3
             SvgIcon { name: row.icon; size: 17; color: row.tint }
             Text { Layout.fillWidth: true; text: row.label; elide: Text.ElideRight; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.text }
             Text { visible: row.hint !== ""; text: row.hint; font.family: Atelier.font; font.pixelSize: Atelier.fsMicro; color: Atelier.subtext }

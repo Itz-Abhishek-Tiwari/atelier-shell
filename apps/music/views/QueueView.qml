@@ -14,7 +14,7 @@ Item {
         anchors.leftMargin: 32
         anchors.rightMargin: 32
         anchors.topMargin: 28
-        spacing: 16
+        spacing: Atelier.space4
 
         RowLayout {
             Layout.fillWidth: true

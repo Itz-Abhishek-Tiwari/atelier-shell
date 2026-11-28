@@ -69,7 +69,7 @@ Item {
         Row {
             anchors.centerIn: parent
             anchors.verticalCenterOffset: 12 * root.u
-            spacing: 12 * root.u
+            spacing: Atelier.space3 * root.u
             opacity: root.a ? 0 : 1
             Behavior on opacity { NumberAnimation { duration: root.dur } }
             Text {
@@ -185,7 +185,7 @@ Item {
                 font.family: root.mono; font.pixelSize: 96 * root.u; color: Atelier.text
             }
             Text {
-                anchors.right: parent.right; anchors.rightMargin: 24 * root.u; anchors.bottom: parent.bottom; anchors.bottomMargin: 16 * root.u
+                anchors.right: parent.right; anchors.rightMargin: Atelier.space5 * root.u; anchors.bottom: parent.bottom; anchors.bottomMargin: Atelier.space4 * root.u
                 text: ph.condition.toUpperCase(); font.family: root.mono; font.pixelSize: 22 * root.u; color: Qt.alpha(Atelier.text, 0.6)
             }
         }
@@ -216,7 +216,7 @@ Item {
             Column {
                 anchors.left: ring.right; anchors.leftMargin: 28 * root.u
                 anchors.verticalCenter: ring.verticalCenter
-                spacing: 4 * root.u
+                spacing: Atelier.space1 * root.u
                 Text { text: ph.hasBattery ? (ph.charging ? "CHARGING" : "ON BATTERY") : "MAINS"; font.family: root.mono; font.pixelSize: Atelier.iconLg * root.u; color: Atelier.text }
                 Text { visible: ph.hasBattery; text: ph.batPct + " PERCENT"; font.family: root.mono; font.pixelSize: 20 * root.u; color: Qt.alpha(Atelier.text, 0.55) }
             }
@@ -227,9 +227,9 @@ Item {
             color: Qt.alpha(Atelier.accent, 0.05); border.width: Math.max(1, 2 * root.u); border.color: root.line
             Text { x: 20 * root.u; y: 12 * root.u; text: "[ LINK ]"; font.family: root.mono; font.pixelSize: 20 * root.u; font.letterSpacing: 3 * root.u; color: Atelier.accent }
             Column {
-                anchors.left: parent.left; anchors.leftMargin: 24 * root.u
+                anchors.left: parent.left; anchors.leftMargin: Atelier.space5 * root.u
                 anchors.verticalCenter: parent.verticalCenter; anchors.verticalCenterOffset: 14 * root.u
-                spacing: 8 * root.u
+                spacing: Atelier.space2 * root.u
                 Text { text: SysState.wifiIcon + "  " + (SysState.wifiConnected ? SysState.ssid : "OFFLINE"); font.family: root.mono; font.pixelSize: Atelier.iconLg * root.u; color: Atelier.text }
                 Text { text: "󰂚  " + ph.notifs.length + " UNREAD"; font.family: root.mono; font.pixelSize: Atelier.iconLg * root.u; color: ph.notifs.length > 0 ? Atelier.accent : Qt.alpha(Atelier.text, 0.55) }
             }

@@ -166,9 +166,9 @@ PanelWindow {
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.leftMargin: 16
-            anchors.rightMargin: 16
-            anchors.topMargin: 12
+            anchors.leftMargin: Atelier.space4
+            anchors.rightMargin: Atelier.space4
+            anchors.topMargin: Atelier.space3
             anchors.bottomMargin: 14
             spacing: 10
 

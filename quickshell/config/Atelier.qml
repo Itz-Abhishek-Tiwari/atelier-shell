@@ -89,6 +89,12 @@ Singleton {
     readonly property int fsXl: 15      // card and drawer titles
     readonly property int fsHead: 17    // drawer / section headings
     readonly property int fsTitle: 22   // page titles
+    // spacing scale: gaps between items and padding inside surfaces
+    readonly property int space1: 4
+    readonly property int space2: 8
+    readonly property int space3: 12
+    readonly property int space4: 16
+    readonly property int space5: 24
     // glyph (icon-font) sizes: small inline / standard / large
     readonly property int iconSm: 14
     readonly property int iconMd: 18
@@ -111,6 +117,10 @@ Singleton {
     readonly property bool lockClock24: Settings.lock.clock === "24" ? true : Settings.lock.clock === "12" ? false : clock24
     function lockHour(d) { const h = lockClock24 ? d.getHours() : (d.getHours() % 12 || 12); return (h < 10 ? "0" : "") + h; }
     function lockAmpm(d) { return lockClock24 ? "" : (d.getHours() < 12 ? "AM" : "PM"); }
+
+    // "/home/me/x" → "~/x": paths are shown the short way everywhere
+    readonly property string home: Quickshell.env("HOME") || ""
+    function tildify(path) { return home && path && path.startsWith(home) ? "~" + path.slice(home.length) : path; }
 
     readonly property string userName: {
         const n = Settings.general.userName;

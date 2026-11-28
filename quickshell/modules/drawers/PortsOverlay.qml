@@ -76,7 +76,8 @@ Item {
         edge: "bottom"
         open: root.animActive
         bodyWidth: Math.min(root.width - 160, 640)
-        bodyHeight: Math.min(root.height - 160, 460)
+        // as tall as the list needs (a few ports no longer leave a big empty card), capped
+        bodyHeight: Math.min(root.height - 160, 460, Math.max(200, 18 * 2 + 34 + 14 + flick.contentHeight + 6))
 
         MouseArea { anchors.fill: parent }   // clicks inside don't close
 
@@ -100,7 +101,7 @@ Item {
 
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 12
+                spacing: Atelier.space3
                 DrawerTitle {
                     Layout.fillWidth: true
                     icon: "󰛳"; tint: Atelier.teal; title: "Ports"
@@ -147,10 +148,10 @@ Item {
                                 MouseArea { id: rowMa; anchors.fill: parent; hoverEnabled: true; acceptedButtons: Qt.NoButton }
                                 RowLayout {
                                     anchors.fill: parent
-                                    anchors.leftMargin: 14; anchors.rightMargin: 8
+                                    anchors.leftMargin: 14; anchors.rightMargin: Atelier.space2
                                     spacing: 10
                                     Text { Layout.preferredWidth: 64; text: row.modelData.port
-                                           font.family: Atelier.font; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold; color: Atelier.accent }
+                                           font.family: Atelier.font; font.pixelSize: Atelier.fsMd; font.weight: Font.Bold; color: Atelier.accent }
                                     Text { Layout.fillWidth: true; elide: Text.ElideRight
                                            text: (row.modelData.proc || "unknown process") + (row.modelData.pid ? "  ·  " + row.modelData.pid : "")
                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.text }

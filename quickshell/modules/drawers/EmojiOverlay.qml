@@ -237,13 +237,13 @@ Item {
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 16
-            spacing: 12
+            anchors.margins: Atelier.space4
+            spacing: Atelier.space3
 
             // header: tabs · search · tone / key
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: Atelier.space2
 
                 Rectangle {           // segmented tabs
                     implicitWidth: tabRow.implicitWidth + 8
@@ -290,9 +290,9 @@ Item {
                     border.color: search.activeFocus ? Qt.alpha(Atelier.accent, 0.5) : Atelier.outline
                     RowLayout {
                         anchors.fill: parent
-                        anchors.leftMargin: 12
+                        anchors.leftMargin: Atelier.space3
                         anchors.rightMargin: 10
-                        spacing: 8
+                        spacing: Atelier.space2
                         Text { text: "󰍉"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
                         TextInput {
                             id: search
@@ -364,7 +364,7 @@ Item {
             RowLayout {           // categories
                 visible: root.tab === "emoji" && root.query === ""
                 Layout.fillWidth: true
-                spacing: 4
+                spacing: Atelier.space1
                 Repeater {
                     model: [{ g: -1, icon: "󰄉" }].concat(root.groups.map((name, i) => ({ g: i, name: name })))
                     Rectangle {
@@ -375,14 +375,12 @@ Item {
                         radius: Atelier.radiusSm
                         color: on ? Qt.alpha(Atelier.yellow, 0.16) : "transparent"
                         StateLayer { mouseArea: cMa }
-                        border.width: on ? 1 : 0
-                        border.color: Qt.alpha(Atelier.yellow, 0.4)
                         Behavior on color { CAnim {} }
                         Text {
                             anchors.centerIn: parent
                             text: modelData.g < 0 ? modelData.icon : (root.groupIcons[modelData.name] || "•")
-                            font.family: modelData.g < 0 ? Atelier.font : "Noto Color Emoji"
-                            font.pixelSize: modelData.g < 0 ? 15 : 17
+                            font.family: modelData.g < 0 ? Atelier.font : Atelier.fontEmoji
+                            font.pixelSize: modelData.g < 0 ? Atelier.fsXl : Atelier.iconMd
                             color: parent.on ? Atelier.yellow : Atelier.subtext
                             Behavior on color { CAnim {} }
                             opacity: parent.on || cMa.containsMouse ? 1 : 0.7
@@ -565,7 +563,7 @@ Item {
                 visible: root.tab === "gifs" && (!root.hasKey || root.editingKey)
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                spacing: 12
+                spacing: Atelier.space3
                 Item { Layout.fillHeight: true }
                 Text {
                     Layout.alignment: Qt.AlignHCenter
@@ -606,9 +604,9 @@ Item {
                     border.color: keyIn.activeFocus ? Qt.alpha(Atelier.pink, 0.6) : Atelier.outline
                     RowLayout {
                         anchors.fill: parent
-                        anchors.leftMargin: 12
-                        anchors.rightMargin: 4
-                        spacing: 8
+                        anchors.leftMargin: Atelier.space3
+                        anchors.rightMargin: Atelier.space1
+                        spacing: Atelier.space2
                         Text { text: "󰌆"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
                         TextInput {
                             id: keyIn

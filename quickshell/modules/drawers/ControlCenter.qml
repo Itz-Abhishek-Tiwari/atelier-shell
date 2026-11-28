@@ -219,7 +219,7 @@ Item {
                     Row {
                         visible: parent.parent.compact
                         Layout.fillWidth: true
-                        spacing: 8
+                        spacing: Atelier.space2
                         Text { anchors.baseline: dateC.baseline; text: Atelier.hour12(root.now) + ":" + Qt.formatTime(root.now, "mm")
                             font.family: Atelier.font; font.pixelSize: 22; font.weight: Font.Bold; color: Atelier.text }
                         Text { anchors.baseline: dateC.baseline; visible: !Atelier.clock24; text: Atelier.ampm(root.now)
@@ -315,7 +315,7 @@ Item {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             anchors.top: head.bottom
-            anchors.topMargin: 8
+            anchors.topMargin: Atelier.space2
             contentWidth: width
             contentHeight: content.implicitHeight + 34
             clip: true
@@ -347,11 +347,11 @@ Item {
                 ColumnLayout {
                     id: wxCol
                     anchors.fill: parent
-                    anchors.margins: 12
+                    anchors.margins: Atelier.space3
                     spacing: 10
                     RowLayout {
                         Layout.fillWidth: true
-                        spacing: 12
+                        spacing: Atelier.space3
                         Text { text: Weather.glyph(wxCard.w.code || 0); font.family: Atelier.font; font.pixelSize: 34; color: Atelier.sapphire }
                         ColumnLayout {
                             Layout.fillWidth: true
@@ -373,7 +373,7 @@ Item {
                     }
                     RowLayout {
                         Layout.fillWidth: true
-                        spacing: 8
+                        spacing: Atelier.space2
                         Repeater {
                             model: (wxCard.w.days || []).slice(0, 3)
                             Rectangle {
@@ -386,7 +386,7 @@ Item {
                                 color: Atelier.containerHigh
                                 Row {
                                     anchors.centerIn: parent
-                                    spacing: 8
+                                    spacing: Atelier.space2
                                     Text { anchors.verticalCenter: parent.verticalCenter; text: Weather.glyph(modelData.code); font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.sapphire }
                                     Column {
                                         anchors.verticalCenter: parent.verticalCenter
@@ -437,7 +437,7 @@ Item {
                     // battery: slim bar + number (only while it's known)
                     ColumnLayout {
                         visible: parent.parent.pct >= 0
-                        spacing: 4
+                        spacing: Atelier.space1
                         Text {
                             Layout.alignment: Qt.AlignRight
                             text: Math.round(parent.parent.parent.pct * 100) + "%"
@@ -563,7 +563,10 @@ Item {
             Text {
                 visible: root.layoutName === "tiles" || root.layoutName === "icons"
                 Layout.fillWidth: true
-                Layout.topMargin: -12
+                // takes no space: it draws into the normal gap under the switches, so the gap above
+                // "Mode" matches every other section instead of being twice as tall
+                Layout.preferredHeight: 0
+                Layout.topMargin: -17
                 Layout.leftMargin: 4
                 text: root.hint
                 opacity: root.hint !== "" ? 1 : 0
@@ -575,7 +578,7 @@ Item {
             // ── Mode: a segmented control with a sliding highlight ──────────────
             ColumnLayout {
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: Atelier.space2
                 RowLayout {
                     Layout.fillWidth: true
                     SectionLabel { text: "Mode" }
@@ -608,10 +611,11 @@ Item {
                             readonly property bool on: Perf.mode === modelData.id
                             width: seg.cell; height: 60
                             radius: Atelier.radiusMd
-                            color: on ? Qt.alpha(modelData.tint, Atelier.isLight ? 0.18 : 0.24) : Atelier.container
+                            // the same "on" look as every other tile (accent tone), not the mode's own colour
+                            color: on ? root.tone(false, tileMa.containsMouse) : Atelier.container
                             StateLayer { mouseArea: tileMa }
                             border.width: 1
-                            border.color: on ? Qt.alpha(modelData.tint, 0.6) : Atelier.outline
+                            border.color: on ? root.toneEdge(false) : Atelier.outline
                             scale: tileMa.pressed ? 0.95 : 1
                             Behavior on color { CAnim {} }
                             Behavior on scale { Anim { type: "fastSpatial" } }
@@ -620,7 +624,7 @@ Item {
                                 spacing: 3
                                 Text { anchors.horizontalCenter: parent.horizontalCenter; text: tile.modelData.icon
                                     font.family: Atelier.font; font.pixelSize: Atelier.iconMd
-                                    color: tile.on ? tile.modelData.tint : Atelier.subtext
+                                    color: tile.on ? root.toneInk(false) : Atelier.subtext
                                     Behavior on color { CAnim {} } }
                                 Text { anchors.horizontalCenter: parent.horizontalCenter; text: tile.modelData.short
                                     font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
@@ -681,7 +685,7 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 Layout.topMargin: 2
-                spacing: 8
+                spacing: Atelier.space2
                 SectionLabel { text: "Notifications" }
                 Rectangle {
                     visible: Notifs.count > 0
@@ -800,18 +804,18 @@ Item {
     Component {
         id: tilesLayout
         ColumnLayout {
-            spacing: 8
+            spacing: Atelier.space2
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: Atelier.space2
                 WideTile { tid: "wifi" }
                 WideTile { tid: "bluetooth" }
             }
             GridLayout {
                 Layout.fillWidth: true
                 columns: 4
-                rowSpacing: 8
-                columnSpacing: 8
+                rowSpacing: Atelier.space2
+                columnSpacing: Atelier.space2
                 Repeater {
                     model: ["adguard", "dnd", "night", "awake", "record", "airdrop", "phonecam", "mic"]
                     QuickTile { required property var modelData; tid: modelData }
@@ -843,7 +847,7 @@ Item {
         MouseArea { id: wtMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: wt.activated() }
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 12
+            anchors.leftMargin: Atelier.space3
             anchors.rightMargin: 6
             spacing: 10
             Rectangle {
@@ -894,7 +898,7 @@ Item {
         radius: Atelier.radiusMd
         color: on ? root.tone(d.red, qtMa.containsMouse) : (qtMa.containsMouse ? Atelier.containerHigh : Atelier.container)
         border.width: d.warn ? 1.5 : 1
-        border.color: d.warn ? Atelier.peach : on ? root.toneEdge(d.red) : Atelier.outline
+        border.color: on ? root.toneEdge(d.red) : Atelier.outline   // "needs attention" is the WarnDot only
         scale: qtMa.pressed ? 0.94 : 1
         Behavior on color { CAnim {} }
         Behavior on scale { Anim { type: "fastSpatial" } }
@@ -973,7 +977,7 @@ Item {
         Rectangle {   // hairline between rows
             visible: !lr.first
             anchors.top: parent.top; anchors.left: parent.left; anchors.right: parent.right
-            anchors.leftMargin: 44; anchors.rightMargin: 12
+            anchors.leftMargin: 44; anchors.rightMargin: Atelier.space3
             height: 1; color: Atelier.outline
         }
         Rectangle {   // hover wash
@@ -987,8 +991,8 @@ Item {
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 14
-            anchors.rightMargin: 12
-            spacing: 12
+            anchors.rightMargin: Atelier.space3
+            spacing: Atelier.space3
             Text {
                 Layout.preferredWidth: 18
                 horizontalAlignment: Text.AlignHCenter
@@ -1030,7 +1034,7 @@ Item {
             spacing: 10
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: Atelier.space2
                 Repeater {
                     model: ["wifi", "bluetooth"]
                     Rectangle {
@@ -1049,8 +1053,8 @@ Item {
                             onClicked: (m) => { if (m.button === Qt.RightButton) root.act(parent.modelData); else root.details(parent.modelData); } }
                         RowLayout {
                             anchors.fill: parent
-                            anchors.leftMargin: 6; anchors.rightMargin: 12
-                            spacing: 8
+                            anchors.leftMargin: 6; anchors.rightMargin: Atelier.space3
+                            spacing: Atelier.space2
                             Rectangle {     // the round part toggles; the rest opens the menu
                                 implicitWidth: 28; implicitHeight: 28; radius: Atelier.radiusMd
                                 color: parent.parent.d.on ? root.tone(false, true) : Atelier.containerHigh
@@ -1081,7 +1085,7 @@ Item {
                         width: 40; height: 40; radius: 20
                         color: d.on ? root.tone(d.red, icMa.containsMouse) : (icMa.containsMouse ? Atelier.containerHigh : Atelier.container)
                         border.width: d.warn ? 1.5 : 1
-                        border.color: d.warn ? Atelier.peach : d.on ? root.toneEdge(d.red) : Atelier.outline
+                        border.color: d.on ? root.toneEdge(d.red) : Atelier.outline
                         scale: icMa.pressed ? 0.9 : (icMa.containsMouse ? 1.06 : 1)
                         Behavior on color { CAnim {} }
                         Behavior on scale { Anim { type: "fastSpatial" } }
@@ -1109,7 +1113,7 @@ Item {
     Component {
         id: cardsLayout
         RowLayout {
-            spacing: 8
+            spacing: Atelier.space2
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredWidth: 3
@@ -1178,14 +1182,14 @@ Item {
                         radius: Atelier.radiusMd
                         color: d.on ? root.tone(d.red, chMa2.containsMouse) : (chMa2.containsMouse ? Atelier.containerHigh : Atelier.container)
                         border.width: d.warn ? 1.5 : 1
-                        border.color: d.warn ? Atelier.peach : d.on ? root.toneEdge(d.red) : Atelier.outline
+                        border.color: d.on ? root.toneEdge(d.red) : Atelier.outline
                         Behavior on color { CAnim {} }
                         scale: chMa2.pressed ? 0.96 : 1
                         Behavior on scale { Anim { type: "fastSpatial" } }
                         Row {
                             anchors.verticalCenter: parent.verticalCenter
                             x: 12
-                            spacing: 8
+                            spacing: Atelier.space2
                             Text { anchors.verticalCenter: parent.verticalCenter; text: parent.parent.d.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg
                                 color: parent.parent.d.on ? root.toneInk(parent.parent.d.red) : parent.parent.d.warn ? Atelier.peach : Atelier.subtext }
                             Text { anchors.verticalCenter: parent.verticalCenter; text: parent.parent.d.short; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.Medium

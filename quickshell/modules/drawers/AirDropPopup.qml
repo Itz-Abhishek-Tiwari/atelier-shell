@@ -207,7 +207,7 @@ Item {
             ColumnLayout {
                 Layout.fillWidth: true
                 visible: root.sendView && AirDrop.sendPhase === "choose"
-                spacing: 4
+                spacing: Atelier.space1
 
                 Repeater {
                     model: AirDrop.devices
@@ -225,7 +225,7 @@ Item {
                         RowLayout {
                             anchors.fill: parent
                             anchors.leftMargin: 10; anchors.rightMargin: 14
-                            spacing: 12
+                            spacing: Atelier.space3
                             Rectangle {
                                 implicitWidth: 34; implicitHeight: 34; radius: Atelier.radiusLg
                                 color: Qt.alpha(Atelier.blue, 0.14)
@@ -269,7 +269,7 @@ Item {
                 RowLayout {
                     Layout.fillWidth: true
                     Layout.topMargin: 6
-                    spacing: 8
+                    spacing: Atelier.space2
                     Text {
                         visible: AirDrop.browsing && AirDrop.devices.length > 0
                         text: "Searching…"
@@ -285,14 +285,14 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 visible: AirDrop.phase === "asking"
-                spacing: 8
+                spacing: Atelier.space2
 
                 Item {
                     Layout.fillWidth: true
                     implicitHeight: 34
                     Row {
                         anchors.verticalCenter: parent.verticalCenter
-                        spacing: 8
+                        spacing: Atelier.space2
                         Rectangle {
                             anchors.verticalCenter: parent.verticalCenter
                             width: 18; height: 18; radius: 6
@@ -317,7 +317,7 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 visible: AirDrop.phase === "done"
-                spacing: 8
+                spacing: Atelier.space2
                 Item { Layout.fillWidth: true }
                 Btn { label: "Show in folder"; onClicked: AirDrop.showSaved() }
                 Btn { label: "Open"; primary: true; onClicked: AirDrop.openSaved() }

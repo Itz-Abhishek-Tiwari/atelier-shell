@@ -343,8 +343,8 @@ Item {
                 // View 1: Password Dialog
                 ColumnLayout {
                     anchors.fill: parent
-                    anchors.margins: 16
-                    spacing: 12
+                    anchors.margins: Atelier.space4
+                    spacing: Atelier.space3
                     visible: wifiOverlayRoot.promptPassword
 
                     Text {
@@ -377,7 +377,7 @@ Item {
                         TextInput {
                             id: passInput
                             anchors.fill: parent
-                            anchors.leftMargin: 12
+                            anchors.leftMargin: Atelier.space3
                             anchors.rightMargin: 40
                             verticalAlignment: TextInput.AlignVCenter
                             font.family: Atelier.fontUi
@@ -437,7 +437,7 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        spacing: 8
+                        spacing: Atelier.space2
 
                         Rectangle {
                             Layout.fillWidth: true
@@ -490,13 +490,13 @@ Item {
                 // View 2: Caelestia Wireless List
                 ColumnLayout {
                     anchors.fill: parent
-                    anchors.margins: 16
+                    anchors.margins: Atelier.space4
                     spacing: 10
                     visible: !wifiOverlayRoot.promptPassword
 
                     // Title: Wireless
                     Text {
-                        text: "Wireless"
+                        text: "Wi-Fi"
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsXl
                         font.bold: true
@@ -506,7 +506,7 @@ Item {
                     // Toggle Row: Enabled
                     RowLayout {
                         Layout.fillWidth: true
-                        spacing: 8
+                        spacing: Atelier.space2
 
                         Text {
                             text: "Enabled"
@@ -525,7 +525,7 @@ Item {
                         text: !wifiOverlayRoot.wifiEnabled ? "Wi-Fi is off"
                             : (wifiOverlayRoot.scannedNetworks.length === 0 || wifiOverlayRoot.scanRetries > 0)
                                 ? (wifiOverlayRoot.scanRetries >= 8 ? "No networks found" : "Scanning…")
-                                : wifiOverlayRoot.scannedNetworks.length + " networks available"
+                                : wifiOverlayRoot.scannedNetworks.length + (wifiOverlayRoot.scannedNetworks.length === 1 ? " network available" : " networks available")
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsMd
                         color: wifiOverlayRoot.colSubtext
@@ -544,7 +544,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         clip: true
-                        spacing: 4
+                        spacing: Atelier.space1
                         boundsBehavior: Flickable.StopAtBounds
 
                         model: wifiOverlayRoot.scannedNetworks.slice(0, 8)
@@ -566,9 +566,9 @@ Item {
 
                             RowLayout {
                                 anchors.fill: parent
-                                anchors.leftMargin: 8
-                                anchors.rightMargin: 8
-                                spacing: 8
+                                anchors.leftMargin: Atelier.space2
+                                anchors.rightMargin: Atelier.space2
+                                spacing: Atelier.space2
 
                                 // Signal Strength Icon
                                 Text {
@@ -600,10 +600,10 @@ Item {
                                     elide: Text.ElideRight
                                 }
 
-                                // Action Button (link / link_off pill button)
+                                // Action button: says what it does (Connect / Disconnect) instead of a link icon
                                 Rectangle {
-                                    width: 28; height: 28
-                                    radius: Atelier.radiusMd
+                                    width: actLabel.implicitWidth + 18; height: 26
+                                    radius: Atelier.radiusSm
                                     color: modelData.inUse
                                         ? wifiOverlayRoot.colPrimary
                                         : (actionMa.containsMouse ? Qt.alpha(Atelier.text, 0.12) : "transparent")
@@ -612,9 +612,10 @@ Item {
 
                                     Text {
                                         anchors.centerIn: parent
-                                        text: modelData.inUse ? "󰌺" : "󰌹"
-                                        font.family: wifiOverlayRoot.fontMono
-                                        font.pixelSize: Atelier.fsMd
+                                        id: actLabel
+                                        text: modelData.inUse ? "Disconnect" : "Connect"
+                                        font.family: Atelier.fontUi
+                                        font.pixelSize: Atelier.fsSm; font.weight: Font.DemiBold
                                         color: modelData.inUse ? wifiOverlayRoot.colOnPrimary : wifiOverlayRoot.colText
                                         Behavior on color { CAnim {} }
                                     }
@@ -664,7 +665,7 @@ Item {
 
                         Row {
                             anchors.centerIn: parent
-                            spacing: 8
+                            spacing: Atelier.space2
 
                             Text {
                                 text: "󰒓"

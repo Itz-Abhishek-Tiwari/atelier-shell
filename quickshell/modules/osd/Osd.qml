@@ -114,11 +114,11 @@ Item {
         Column {
             anchors.centerIn: parent
             visible: !root.choosingOutput
-            spacing: 8
+            spacing: Atelier.space2
 
             Row {
                 anchors.horizontalCenter: parent.horizontalCenter
-                spacing: 12
+                spacing: Atelier.space3
 
                 OsdLevel {
                     focused: root.focusKind === "volume"
@@ -158,7 +158,7 @@ Item {
             anchors.fill: parent
             anchors.margins: 14
             visible: root.choosingOutput
-            spacing: 8
+            spacing: Atelier.space2
 
             RowLayout {
                 Layout.fillWidth: true

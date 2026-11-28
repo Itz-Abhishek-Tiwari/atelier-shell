@@ -152,7 +152,7 @@ ColumnLayout {
             border.color: Atelier.accent
         }
         contentItem: ColumnLayout {
-            spacing: 8
+            spacing: Atelier.space2
             SettingRow {
                 label: "Keep these display settings?"
                 description: "Reverting in " + page.countdown + " s"
@@ -346,7 +346,7 @@ ColumnLayout {
     Flow {
         Layout.fillWidth: true
         visible: page.mons.length > 1
-        spacing: 8
+        spacing: Atelier.space2
         Repeater {
             model: page.mons
             Chip {
@@ -393,7 +393,7 @@ ColumnLayout {
                     Column {
                         id: idCol
                         anchors.centerIn: parent
-                        spacing: 4
+                        spacing: Atelier.space1
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: idWin.modelData.name

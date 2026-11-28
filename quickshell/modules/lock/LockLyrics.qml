@@ -20,7 +20,7 @@ ColumnLayout {
     property string fontFamily: Atelier.fontUi
     property real fontSize: 17
     property bool divider: true
-    spacing: 4
+    spacing: Atelier.space1
     visible: lines.length > 0 && index >= -1
 
     property var lines: []                 // [[seconds, "text"], …]

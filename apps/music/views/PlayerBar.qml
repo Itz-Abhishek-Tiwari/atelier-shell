@@ -27,13 +27,13 @@ Rectangle {
 
     // ── track ──
     Item {
-        anchors.left: parent.left; anchors.leftMargin: 16
+        anchors.left: parent.left; anchors.leftMargin: Atelier.space4
         anchors.verticalCenter: parent.verticalCenter
         width: bar.sideW
         height: 60
         RowLayout {
             anchors.fill: parent
-            spacing: 12
+            spacing: Atelier.space3
             Cover {
                 implicitWidth: 56; implicitHeight: 56
                 radius: Atelier.radiusMd
@@ -94,7 +94,7 @@ Rectangle {
         spacing: 2
         RowLayout {
             Layout.alignment: Qt.AlignHCenter
-            spacing: 12
+            spacing: Atelier.space3
             IconBtn { icon: "shuffle"; size: 34; iconSize: 15; dot: true; active: Music.shuffle; onClicked: Music.setShuffle(!Music.shuffle) }
             IconBtn { icon: "prev"; size: 40; iconSize: 18; enabled: bar.has; onClicked: Music.prev() }
             PlayButton {
@@ -125,7 +125,7 @@ Rectangle {
         id: shortcuts
         anchors.right: parent.right; anchors.rightMargin: 20
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 4
+        spacing: Atelier.space1
         VolumeControl { anchors.verticalCenter: parent.verticalCenter; compact: bar.width < 1100 }
         Item { width: 6; height: 1 }
         // save the current song: ✓ when downloaded, a ring while saving

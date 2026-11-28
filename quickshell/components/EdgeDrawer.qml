@@ -16,7 +16,7 @@ import qs.services
 //
 //   EdgeDrawer { edge: Atelier.barEdge; anchorPos: centerAlongBar
 //            open: root.animActive; bodyWidth: 320; bodyHeight: 400
-//            ColumnLayout { anchors.fill: parent; anchors.margins: 16 ... } }
+//            ColumnLayout { anchors.fill: parent; anchors.margins: Atelier.space4 ... } }
 Item {
     id: root
 

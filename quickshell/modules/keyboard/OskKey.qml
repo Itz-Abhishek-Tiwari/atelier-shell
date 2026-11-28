@@ -31,7 +31,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.top: parent.top
         anchors.leftMargin: 7
-        anchors.topMargin: 4
+        anchors.topMargin: Atelier.space1
         text: key.sub
         font.family: Atelier.font
         font.pixelSize: Atelier.fsMicro

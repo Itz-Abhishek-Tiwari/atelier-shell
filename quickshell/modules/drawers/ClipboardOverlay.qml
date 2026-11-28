@@ -116,13 +116,13 @@ Item {
         ColumnLayout {
             id: content
             anchors.fill: parent
-            anchors.margins: 16
-            spacing: 12
+            anchors.margins: Atelier.space4
+            spacing: Atelier.space3
 
             // header
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: Atelier.space2
                 Text { text: "󰅌"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.yellow }
                 Text { text: "Clipboard"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.text }
                 Chip { text: clipRoot.entries.length; mono: true; tint: Atelier.yellow; implicitHeight: 20; pad: 7 }
@@ -138,9 +138,9 @@ Item {
                     border.color: search.activeFocus ? Qt.alpha(Atelier.accent, 0.5) : Atelier.outline
                     RowLayout {
                         anchors.fill: parent
-                        anchors.leftMargin: 12
+                        anchors.leftMargin: Atelier.space3
                         anchors.rightMargin: 10
-                        spacing: 8
+                        spacing: Atelier.space2
                         Text { text: "󰍉"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
                         TextInput {
                             id: search
@@ -254,7 +254,7 @@ Item {
                         anchors.fill: parent
                         anchors.leftMargin: 10
                         anchors.rightMargin: 10
-                        spacing: 12
+                        spacing: Atelier.space3
 
                         // type chip, or the image itself
                         Rectangle {

@@ -20,7 +20,7 @@ Item {
         anchors.leftMargin: 32
         anchors.rightMargin: 32
         anchors.topMargin: 28
-        spacing: 16
+        spacing: Atelier.space4
 
         RowLayout {
             Layout.fillWidth: true
@@ -69,9 +69,9 @@ Item {
             ColumnLayout {
                 id: storageCol
                 anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
-                anchors.margins: 12
-                anchors.leftMargin: 16; anchors.rightMargin: 16
-                spacing: 8
+                anchors.margins: Atelier.space3
+                anchors.leftMargin: Atelier.space4; anchors.rightMargin: Atelier.space4
+                spacing: Atelier.space2
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 10

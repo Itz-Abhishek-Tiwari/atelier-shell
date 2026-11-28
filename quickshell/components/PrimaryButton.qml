@@ -3,7 +3,7 @@ import QtQuick.Controls.Basic as Controls
 import qs.config
 
 // The one filled action of a view (the music drawer's play button). Round with only an icon,
-// a pill when it has a label.
+// a soft rectangle (follows Corner roundness) when it has a label.
 ActionSurface {
     id: pb
     property string icon: ""
@@ -20,7 +20,7 @@ ActionSurface {
 
     implicitWidth: label ? pbRow.implicitWidth + 32 : size
     implicitHeight: size
-    radius: size / 2
+    radius: label ? Math.min(size / 2, Atelier.radiusSm) : size / 2
     color: pb.fill
     opacity: enabled ? 1 : 0.4
     scale: pbMa.pressed ? 0.94 : (pbMa.containsMouse ? 1.03 : 1)
@@ -31,7 +31,7 @@ ActionSurface {
         anchors.centerIn: parent
         spacing: 7
         Text { anchors.verticalCenter: parent.verticalCenter; visible: pb.icon !== ""; text: pb.icon
-               font.family: Atelier.font; font.pixelSize: pb.label ? 14 : Math.round(pb.size * 0.44); color: Atelier.onFill }
+               font.family: Atelier.font; font.pixelSize: pb.label ? Atelier.iconSm : Math.round(pb.size * 0.44); color: Atelier.onFill }
         Text { anchors.verticalCenter: parent.verticalCenter; visible: pb.label !== ""; text: pb.label
                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Font.DemiBold; color: Atelier.onFill }
     }

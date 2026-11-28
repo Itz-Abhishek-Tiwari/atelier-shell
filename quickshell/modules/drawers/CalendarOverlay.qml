@@ -150,7 +150,7 @@ Item {
             // Header Bar
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: Atelier.space2
 
                 // Circular Month Prev Halo
                 Rectangle {
@@ -187,7 +187,7 @@ Item {
                     Text {
                         anchors.centerIn: parent
                         text: calOverlayRoot.monthNames[calOverlayRoot.viewMonth] + " " + calOverlayRoot.viewYear
-                        font.family: calOverlayRoot.fontMono
+                        font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsLg
                         font.bold: true
                         color: Atelier.peach
@@ -240,7 +240,7 @@ Item {
                         Text {
                             anchors.centerIn: parent
                             text: modelData
-                            font.family: calOverlayRoot.fontMono
+                            font.family: Atelier.fontUi
                             font.pixelSize: Atelier.fsMicro
                             font.bold: true
                             color: calOverlayRoot.isLight ? Atelier.overlay1 : Atelier.subtext
@@ -306,12 +306,18 @@ Item {
                 }
             }
 
-            // Today Date Capsule
+            // "Back to today": only while another month is shown (today is already highlighted
+            // in the grid, so a permanent date line just repeated it)
             Rectangle {
+                readonly property bool away: calOverlayRoot.viewMonth !== calOverlayRoot.today.getMonth()
+                                             || calOverlayRoot.viewYear !== calOverlayRoot.today.getFullYear()
+                visible: away
                 Layout.fillWidth: true
                 height: 28
                 radius: Atelier.radiusMd
-                color: Atelier.container
+                color: todayMa.containsMouse ? Atelier.containerHigh : Atelier.container
+                MouseArea { id: todayMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                            onClicked: calOverlayRoot.resetToday() }
 
                 RowLayout {
                     anchors.centerIn: parent
@@ -326,10 +332,10 @@ Item {
                     }
 
                     Text {
-                        text: Qt.formatDateTime(calOverlayRoot.today, "dddd, MMMM d, yyyy")
-                        font.family: calOverlayRoot.fontMono
-                        font.pixelSize: Atelier.fsMicro
-                        font.bold: true
+                        text: "Back to today · " + Qt.formatDateTime(calOverlayRoot.today, "d MMMM")
+                        font.family: Atelier.fontUi
+                        font.pixelSize: Atelier.fsSm
+                        font.weight: Font.DemiBold
                         color: Atelier.text
                     }
                 }

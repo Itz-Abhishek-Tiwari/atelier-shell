@@ -184,17 +184,18 @@ Item {
             anchors.left: parent.left
             anchors.top: parent.top
             anchors.bottom: parent.bottom
-            anchors.margins: 8
+            anchors.margins: Atelier.space2
             width: 240
-            radius: Math.max(8, Atelier.rounding - 8)      // concentric with the drawer's corners
-            color: Qt.alpha(Atelier.crust, 0.32)
-            border.width: 1
-            border.color: Atelier.outline
+            radius: Atelier.radiusMd
+            // one surface with the page: a faint tint, no box of its own (the boxed sidebar
+            // inside a second panel was what made Settings read like a web dashboard)
+            color: Qt.alpha(Atelier.crust, 0.22)
+            border.width: 0
 
             ColumnLayout {
                 anchors.fill: parent
-                anchors.margins: 12
-                anchors.topMargin: 16
+                anchors.margins: Atelier.space3
+                anchors.topMargin: Atelier.space4
                 spacing: 2
 
                 // you: avatar-ish monogram + name, like the account row of a system app
@@ -380,11 +381,11 @@ Item {
                         x: Math.max(28, (parent.width - pageCol.width) / 2)
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 2
-                        Text { text: win.current.label; font.family: Atelier.fontUi; font.pixelSize: 24; font.weight: Font.Bold; color: Atelier.text }
+                        Text { text: win.current.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsTitle; font.weight: Font.DemiBold; color: Atelier.text }
                         Text { text: win.current.sub; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
                     }
                     Rectangle {
-                        anchors.right: parent.right; anchors.rightMargin: 16
+                        anchors.right: parent.right; anchors.rightMargin: Atelier.space4
                         anchors.top: parent.top
                         implicitWidth: 28; implicitHeight: 28; radius: Atelier.radiusMd
                         color: closeMa.containsMouse ? Qt.alpha(Atelier.red, 0.2) : Atelier.container

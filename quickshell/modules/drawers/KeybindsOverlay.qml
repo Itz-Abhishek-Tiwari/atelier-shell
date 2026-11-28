@@ -141,14 +141,14 @@ Item {
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 16
+            anchors.margins: Atelier.space4
             spacing: 14
 
             // header
             RowLayout {
                 id: header
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: Atelier.space2
                 Text { text: "󰌌"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.accent }
                 Text { text: "Keyboard shortcuts"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Font.DemiBold; color: Atelier.text }
                 Chip { text: root.total; mono: true; tint: Atelier.accent; implicitHeight: 20; pad: 7 }
@@ -163,9 +163,9 @@ Item {
                     border.color: search.activeFocus ? Qt.alpha(Atelier.accent, 0.5) : Atelier.outline
                     RowLayout {
                         anchors.fill: parent
-                        anchors.leftMargin: 12
+                        anchors.leftMargin: Atelier.space3
                         anchors.rightMargin: 10
-                        spacing: 8
+                        spacing: Atelier.space2
                         Text { text: "󰍉"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
                         TextInput {
                             id: search
@@ -204,6 +204,7 @@ Item {
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
                 SmoothWheel { flickable: flick }
+                ScrollFade { parent: flick; flickable: flick }
 
                 RowLayout {
                     id: grid
@@ -259,7 +260,7 @@ Item {
                                             }
                                             Column {
                                                 Layout.alignment: Qt.AlignTop
-                                                spacing: 4
+                                                spacing: Atelier.space1
                                                 Repeater {
                                                     model: row.modelData.combos
                                                     Row {
@@ -269,23 +270,9 @@ Item {
                                                         spacing: 3
                                                         Repeater {
                                                             model: comboRow.modelData
-                                                            Rectangle {
+                                                            Keycap {
                                                                 required property string modelData
-                                                                implicitWidth: Math.max(22, cap.implicitWidth + 12)
-                                                                implicitHeight: 22
-                                                                radius: 6
-                                                                color: Atelier.container
-                                                                border.width: 1
-                                                                border.color: Atelier.outline
-                                                                Text {
-                                                                    id: cap
-                                                                    anchors.centerIn: parent
-                                                                    text: parent.modelData
-                                                                    font.family: Atelier.fontUi
-                                                                    font.pixelSize: Atelier.fsSm
-                                                                    font.weight: Font.Medium
-                                                                    color: Atelier.text
-                                                                }
+                                                                text: modelData
                                                             }
                                                         }
                                                     }

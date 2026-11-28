@@ -189,7 +189,7 @@ Item {
                 Layout.minimumWidth: 310
                 Layout.maximumWidth: 310
                 Layout.fillHeight: true
-                spacing: 12
+                spacing: Atelier.space3
 
                 RowLayout {
                     Layout.fillWidth: true
@@ -199,7 +199,7 @@ Item {
                     Item { Layout.fillWidth: true }
                     Chip {
                         icon: Atelier.isLight ? "󰖔" : "󰖙"
-                        text: Atelier.isLight ? "Dark" : "Light"
+                        text: Atelier.isLight ? "Switch to dark" : "Switch to light"
                         tint: Atelier.yellow
                         interactive: root.applying === ""
                         onClicked: root.toggleMode()
@@ -222,7 +222,7 @@ Item {
                         y: 3
                         width: seg.cell
                         height: parent.height - 6
-                        radius: height / 2
+                        radius: Math.min(height / 2, Atelier.radiusSm)
                         color: Qt.alpha(Atelier.accent, 0.18)
                         border.width: 1
                         border.color: Qt.alpha(Atelier.accent, 0.4)
@@ -261,7 +261,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
-                    spacing: 4
+                    spacing: Atelier.space1
                     model: root.shown
                     boundsBehavior: Flickable.StopAtBounds
                     highlightFollowsCurrentItem: false
@@ -290,7 +290,7 @@ Item {
                         Rectangle {
                             id: tile
                             anchors.left: parent.left
-                            anchors.leftMargin: 8
+                            anchors.leftMargin: Atelier.space2
                             anchors.verticalCenter: parent.verticalCenter
                             width: 36; height: 36; radius: Atelier.radiusSm
                             color: row.s.base
@@ -307,9 +307,9 @@ Item {
                             anchors.left: tile.right
                             anchors.leftMargin: 11
                             anchors.right: tail.left
-                            anchors.rightMargin: 8
+                            anchors.rightMargin: Atelier.space2
                             anchors.verticalCenter: parent.verticalCenter
-                            spacing: 4
+                            spacing: Atelier.space1
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 6
@@ -323,7 +323,7 @@ Item {
                             }
                             // palette strip: same five roles, same size, for every theme
                             Row {
-                                spacing: 4
+                                spacing: Atelier.space1
                                 Repeater {
                                     model: [row.s.red, row.s.peach, row.s.yellow, row.s.green, row.s.blue, row.s.mauve || row.s.pink]
                                     Rectangle { required property var modelData; width: 14; height: 6; radius: 3; color: modelData }
@@ -404,7 +404,7 @@ Item {
                         Column {
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.bottom: parent.bottom
-                            anchors.bottomMargin: 12
+                            anchors.bottomMargin: Atelier.space3
                             spacing: 7
                             Text { anchors.horizontalCenter: parent.horizontalCenter; text: "12"; font.family: Atelier.font; font.pixelSize: Atelier.fsMicro; font.bold: true; color: pv.text }
                             Text { anchors.horizontalCenter: parent.horizontalCenter; text: "47"; font.family: Atelier.font; font.pixelSize: Atelier.fsMicro; font.bold: true; color: pv.text }
@@ -445,8 +445,8 @@ Item {
                             focused: true
                             Column {
                                 anchors.fill: parent
-                                anchors.margins: 12
-                                spacing: 8
+                                anchors.margins: Atelier.space3
+                                spacing: Atelier.space2
                                 Row {
                                     spacing: 6
                                     Text { text: "󰣇"; font.family: Atelier.font; font.pixelSize: Atelier.fsSm; color: pv.accent }
@@ -487,7 +487,7 @@ Item {
                                     model: [[0.3, pv.mauve, 0.5, pv.blue], [0.2, pv.peach, 0.45, pv.text], [0.25, pv.red, 0.3, pv.green], [0.15, pv.mauve, 0.55, pv.subtext]]
                                     Row {
                                         required property var modelData
-                                        spacing: 4
+                                        spacing: Atelier.space1
                                         Rectangle { width: (desk.rightW - 22) * modelData[0]; height: 5; radius: 2.5; color: modelData[1] }
                                         Rectangle { width: (desk.rightW - 22) * modelData[2]; height: 5; radius: 2.5; color: Qt.alpha(modelData[3], 0.8) }
                                     }
@@ -502,11 +502,11 @@ Item {
                             ColumnLayout {
                                 anchors.fill: parent
                                 anchors.margins: 11
-                                spacing: 4
+                                spacing: Atelier.space1
                                 Rectangle {
                                     implicitWidth: chipRow.implicitWidth + 14; implicitHeight: 16; radius: Atelier.radiusSm
                                     color: Qt.alpha(pv.mauve, 0.14); border.width: 1; border.color: Qt.alpha(pv.mauve, 0.35)
-                                    Row { id: chipRow; anchors.centerIn: parent; spacing: 4
+                                    Row { id: chipRow; anchors.centerIn: parent; spacing: Atelier.space1
                                         Text { text: "󰌾"; font.family: Atelier.font; font.pixelSize: 8; color: pv.mauve }
                                         Text { text: "Good evening"; font.family: Atelier.fontUi; font.pixelSize: 8; font.weight: Font.DemiBold; color: pv.mauve } }
                                 }
@@ -543,7 +543,7 @@ Item {
                         Row {
                             id: busyRow
                             anchors.centerIn: parent
-                            spacing: 8
+                            spacing: Atelier.space2
                             Text {
                                 text: "󰑐"; font.family: Atelier.font; font.pixelSize: Atelier.iconSm; color: Atelier.accent
                                 RotationAnimation on rotation { running: root.applying !== "" && root.visible; loops: Animation.Infinite; from: 0; to: 360; duration: 900 }
@@ -556,12 +556,12 @@ Item {
                 // footer: name + apply
                 RowLayout {
                     Layout.fillWidth: true
-                    spacing: 12
+                    spacing: Atelier.space3
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 2
                         RowLayout {
-                            spacing: 8
+                            spacing: Atelier.space2
                             Text {
                                 text: root.sel ? root.sel.name : ""
                                 font.family: Atelier.fontUi; font.pixelSize: Atelier.fsHead; font.weight: Font.DemiBold

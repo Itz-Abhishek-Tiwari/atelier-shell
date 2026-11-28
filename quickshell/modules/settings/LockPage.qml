@@ -47,9 +47,7 @@ ColumnLayout {
                 spacing: 6
                 Chip { icon: "󰈈"; text: "Preview"; tint: Atelier.mauve; interactive: true; implicitHeight: 30
                     onClicked: Quickshell.execDetached(["qs", "ipc", "call", "lock", "previewStyle", Settings.lock.theme]) }
-                Chip { icon: "󰌾"; text: "Lock now"; tint: Atelier.accent; interactive: true; implicitHeight: 30
-                    onClicked: Quickshell.execDetached(["qs", "ipc", "call", "lock", "lock"]) }
-            }
+            }   // "Lock now" lives once, in the row above
         }
         SettingSlider { label: "Size"; description: "The clock, text and widgets; smaller shows more of your wallpaper"
             from: 0.5; to: 1.1; step: 0.02; decimals: 2; suffix: "×"
@@ -145,7 +143,7 @@ ColumnLayout {
             }
             Flow {
                 width: parent.width
-                spacing: 12
+                spacing: Atelier.space3
                 Repeater { model: lockPage.ownStyles; delegate: LockThemeCard {} }
             }
 
@@ -157,7 +155,7 @@ ColumnLayout {
             property string title
             property string sub
             width: parent ? parent.width : 0
-            spacing: 12
+            spacing: Atelier.space3
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
@@ -221,7 +219,7 @@ ColumnLayout {
                             Rectangle { width: (parent.width - 10) * 0.25; height: parent.height; radius: 5; color: Atelier.container }
                             Column {
                                 width: (parent.width - 10) * 0.5; height: parent.height
-                                topPadding: height * 0.14; spacing: 4
+                                topPadding: height * 0.14; spacing: Atelier.space1
                                 Text {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     text: Atelier.lockHour(new Date()) + ":" + Qt.formatTime(new Date(), "mm")
@@ -247,7 +245,7 @@ ColumnLayout {
 
             RowLayout {
                 anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
-                anchors.leftMargin: 12; anchors.rightMargin: 10; anchors.bottomMargin: 11
+                anchors.leftMargin: Atelier.space3; anchors.rightMargin: 10; anchors.bottomMargin: 11
                 spacing: 6
                 ColumnLayout {
                     Layout.fillWidth: true

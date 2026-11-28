@@ -263,7 +263,7 @@ ShellRoot {
             id: picker
             visible: !greeterAuth.unlocking && (root.users.length > 1 || root.sessions.length > 1 || root.demo)
             x: 28; y: 24
-            spacing: 8
+            spacing: Atelier.space2
             opacity: greeterAuth.unlocking ? 0 : 1
             Behavior on opacity { NumberAnimation { duration: 250 } }
             PickChip {
@@ -304,7 +304,7 @@ ShellRoot {
         Row {
             id: pcRow
             anchors.centerIn: parent
-            spacing: 8
+            spacing: Atelier.space2
             Text { anchors.verticalCenter: parent.verticalCenter; text: pc.icon; font.family: Atelier.font; font.pixelSize: 14; color: "white" }
             Text { anchors.verticalCenter: parent.verticalCenter; text: pc.label; font.family: Atelier.fontUi; font.pixelSize: 13; font.weight: Font.Medium; color: "white" }
             Text { anchors.verticalCenter: parent.verticalCenter; visible: pc.more; text: "󰅀"; font.family: Atelier.font; font.pixelSize: 12; color: Qt.alpha("white", 0.7) }

@@ -89,7 +89,7 @@ Item {
         Column {
             anchors.right: parent.right; anchors.rightMargin: 0.05 * root.width
             anchors.top: parent.top; anchors.topMargin: 0.06 * root.height
-            spacing: 8 * root.u
+            spacing: Atelier.space2 * root.u
             Text {
                 anchors.right: parent.right
                 visible: ph.ampm !== ""
@@ -158,7 +158,7 @@ Item {
                 width: authBox.width; height: 120 * root.u
                 transform: Translate { x: shaker.dx }
                 Text {
-                    anchors.right: parent.right; anchors.rightMargin: 16 * root.u; anchors.verticalCenter: parent.verticalCenter
+                    anchors.right: parent.right; anchors.rightMargin: Atelier.space4 * root.u; anchors.verticalCenter: parent.verticalCenter
                     visible: root.lr.buffer.length === 0
                     text: root.lr.checking ? "CHECKING…" : "TYPE HERE"
                     font.family: ph.display; font.pixelSize: 56 * root.u; font.weight: Font.Black; font.letterSpacing: 2 * root.u
@@ -166,7 +166,7 @@ Item {
                 }
                 Row {
                     anchors.right: parent.right; anchors.rightMargin: 90 * root.u; anchors.verticalCenter: parent.verticalCenter
-                    spacing: 16 * root.u
+                    spacing: Atelier.space4 * root.u
                     Repeater {
                         model: Math.min(root.lr.buffer.length, 16)
                         Rectangle {

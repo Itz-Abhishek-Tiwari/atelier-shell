@@ -63,7 +63,7 @@ Item {
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: 12
+            spacing: Atelier.space3
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2

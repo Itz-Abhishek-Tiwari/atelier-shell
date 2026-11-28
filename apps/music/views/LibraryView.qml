@@ -37,12 +37,12 @@ Item {
         anchors.leftMargin: 32
         anchors.rightMargin: 32
         anchors.topMargin: 28
-        spacing: 16
+        spacing: Atelier.space4
 
         // header + tabs
         RowLayout {
             Layout.fillWidth: true
-            spacing: 12
+            spacing: Atelier.space3
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
@@ -68,7 +68,7 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 visible: Music.liked.length > 0
-                spacing: 8
+                spacing: Atelier.space2
                 Text { Layout.fillWidth: true; text: "Liked songs are saved offline automatically"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
                 Pill { icon: "shuffle"; label: "Shuffle"; onClicked: Music.playList(Music.liked, 0, true) }
                 Pill { icon: "play"; label: "Play"; on: true; onClicked: Music.playList(Music.liked, 0, false) }
@@ -151,7 +151,7 @@ Item {
                         }
                     }
                     Text {
-                        anchors.top: art.bottom; anchors.topMargin: 8
+                        anchors.top: art.bottom; anchors.topMargin: Atelier.space2
                         anchors.left: art.left; anchors.right: art.right
                         text: pc.modelData.name
                         elide: Text.ElideRight
@@ -173,7 +173,7 @@ Item {
             ColumnLayout {
                 anchors.fill: parent
                 visible: root.openPl !== null
-                spacing: 12
+                spacing: Atelier.space3
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 10
@@ -197,7 +197,7 @@ Item {
                             border.width: 1; border.color: Qt.alpha(Atelier.accent, 0.6)
                             TextInput {
                                 id: rename
-                                anchors.fill: parent; anchors.leftMargin: 12; anchors.rightMargin: 12
+                                anchors.fill: parent; anchors.leftMargin: Atelier.space3; anchors.rightMargin: Atelier.space3
                                 verticalAlignment: TextInput.AlignVCenter
                                 font.family: Atelier.fontUi; font.pixelSize: Atelier.fsHead; font.weight: Font.DemiBold
                                 color: Atelier.text

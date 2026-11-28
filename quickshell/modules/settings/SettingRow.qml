@@ -16,6 +16,7 @@ Item {
 
     Layout.fillWidth: true
     implicitHeight: Math.max(50, inner.implicitHeight + 22)
+    opacity: enabled ? 1 : 0.45                    // a row that can't be used right now
 
     // divider between rows (not above the first one in its group)
     Rectangle {
@@ -40,8 +41,8 @@ Item {
         id: inner
         readonly property bool stacked: slot.implicitWidth > 0 && width < slot.implicitWidth + 180
         columns: stacked ? 1 : 2
-        columnSpacing: 16
-        rowSpacing: 8
+        columnSpacing: Atelier.space4
+        rowSpacing: Atelier.space2
         anchors.leftMargin: row.indent
         anchors.left: parent.left
         anchors.right: parent.right

@@ -183,7 +183,7 @@ ColumnLayout {
                 required property var modelData
                 required property int index
                 Layout.fillWidth: true
-                spacing: 8
+                spacing: Atelier.space2
 
                 Rectangle {
                     implicitWidth: 52; implicitHeight: 34; radius: Atelier.radiusLg

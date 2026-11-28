@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import qs.config
+import qs.components
 
 // A titled group of settings, native style: a small label above, and the rows inside one
 // rounded group (SettingRow draws the hairline dividers between rows).
@@ -16,15 +17,12 @@ ColumnLayout {
     Layout.fillWidth: true
     spacing: 7
 
-    // plain group title, system-settings style (icon and tint are accepted but not drawn)
-    Text {
+    // group title: the small spaced caps label used across the shell (control center sections)
+    SmallCaps {
         visible: card.title !== ""
         Layout.leftMargin: 4
+        Layout.topMargin: 4
         text: card.title
-        font.family: Atelier.fontUi
-        font.pixelSize: Atelier.fsLg
-        font.weight: Font.DemiBold
-        color: Atelier.text
     }
 
     Rectangle {
@@ -40,9 +38,9 @@ ColumnLayout {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
-            anchors.leftMargin: 16
-            anchors.rightMargin: 16
-            anchors.topMargin: 4
+            anchors.leftMargin: Atelier.space4
+            anchors.rightMargin: Atelier.space4
+            anchors.topMargin: Atelier.space1
             spacing: 0
         }
     }
