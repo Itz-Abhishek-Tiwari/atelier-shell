@@ -143,11 +143,11 @@ Item {
         if (d === "sound") root.requestOverlay("settings:sound");
         else if (d) root.requestOverlay(d);
     }
-    readonly property string layoutName: ["list", "tiles", "icons", "cards"].indexOf(Settings.controlCenter.layout) >= 0
+    readonly property var layouts: ["list", "tiles", "icons", "cards", "bento", "chips", "sections"]
+    readonly property string layoutName: layouts.indexOf(Settings.controlCenter.layout) >= 0
         ? Settings.controlCenter.layout : "list"
     function cycleLayout() {
-        const all = ["list", "tiles", "icons", "cards"];
-        Settings.controlCenter.layout = all[(all.indexOf(layoutName) + 1) % all.length];
+        Settings.controlCenter.layout = layouts[(layouts.indexOf(layoutName) + 1) % layouts.length];
     }
     property string hint: ""                 // the hovered switch's status (icons / tiles)
     // "On" for tiles, icon buttons and chips: a soft tonal wash of the accent (or red for
@@ -557,11 +557,14 @@ Item {
                 Layout.fillWidth: true
                 sourceComponent: root.layoutName === "tiles" ? tilesLayout
                                : root.layoutName === "icons" ? iconsLayout
-                               : root.layoutName === "cards" ? cardsLayout : listLayout
+                               : root.layoutName === "cards" ? cardsLayout
+                               : root.layoutName === "bento" ? bentoLayout
+                               : root.layoutName === "chips" ? chipsLayout
+                               : root.layoutName === "sections" ? sectionsLayout : listLayout
             }
             // status of the hovered switch (tiles / icons: their labels are one word)
             Text {
-                visible: root.layoutName === "tiles" || root.layoutName === "icons"
+                visible: ["tiles", "icons", "bento", "chips", "sections"].indexOf(root.layoutName) >= 0
                 Layout.fillWidth: true
                 // takes no space: it draws into the normal gap under the switches, so the gap above
                 // "Mode" matches every other section instead of being twice as tall
@@ -728,4 +731,13 @@ Item {
 
     // ═══ Layout: CARDS — a connections card on the left, a column of chips on the right ═══
     Component { id: cardsLayout; CardsLayout { root: _controlCenterP } }
+
+    // ═══ Layout: BENTO — a big Wi-Fi tile, mixed sizes around it ═══
+    Component { id: bentoLayout; BentoLayout { root: _controlCenterP } }
+
+    // ═══ Layout: CHIPS — small icon + word chips that wrap: the most compact ═══
+    Component { id: chipsLayout; ChipsLayout { root: _controlCenterP } }
+
+    // ═══ Layout: SECTIONS — square tiles grouped under their category ═══
+    Component { id: sectionsLayout; SectionsLayout { root: _controlCenterP } }
 }
