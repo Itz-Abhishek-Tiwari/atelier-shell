@@ -42,13 +42,15 @@ Item {
     readonly property color colRowActive: Atelier.pressed
     readonly property color colRowHover: Atelier.hover
 
-    readonly property int rowHeight: 50
-    readonly property int rowSpacing: 3
+    readonly property int rowHeight: 56
+    readonly property int rowSpacing: 4
     readonly property int maxRows: 7
-    readonly property real cardWidth: Math.min(600, launchRoot.width - 48)
+    readonly property real cardWidth: Math.min(680, launchRoot.width - 48)
     readonly property real listHeight: Math.max(1, Math.min(results.length, maxRows)) * (rowHeight + rowSpacing) - rowSpacing
     readonly property real answerHeight: Math.min(Math.max(rowHeight, answerText.height), Math.max(rowHeight, Math.min(320, height - 115)))
-    readonly property real cardHeight: 14 * 2 + (questionMode ? 42 : 0) + (showAnswer ? answerHeight : listHeight) + 8 + 1 + 8 + 44
+    // margins + (AI chips) + list + search pill + (prefix hints, only while the field is empty)
+    readonly property real cardHeight: 16 * 2 + (questionMode ? 34 + 12 : 0) + (showAnswer ? answerHeight : listHeight)
+        + 12 + 50 + (query === "" ? 12 + 26 : 0)
     readonly property var questionPrefixes: ({ Codex: "??", Claude: "???", Gemini: "????" })
     readonly property bool questionMode: query.trim().startsWith("??")
     readonly property string questionCli: query.trim().startsWith("????") ? "Gemini" : query.trim().startsWith("???") ? "Claude" : "Codex"
@@ -442,8 +444,8 @@ Item {
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 14
-            spacing: Atelier.space2
+            anchors.margins: 16
+            spacing: 12
 
             RowLayout {
                 visible: launchRoot.questionMode
@@ -553,18 +555,75 @@ Item {
                 }
             }
 
-            Rectangle {
-                Layout.fillWidth: true
-                implicitHeight: 1
-                color: launchRoot.colDivider
-            }
-
             // ── Search field (bottom, next to the edge) ────────────────────
             LauncherSearch {
                 id: launcherSearch
                 chatProcess: _chatProcess
                 launchRoot: _launchRoot
                 resultsList: _resultsList
+            }
+
+            // ── Prefix hints, while the field is empty: click one to enter that mode ──
+            RowLayout {
+                visible: launchRoot.query === ""
+                Layout.fillWidth: true
+                Layout.preferredHeight: 26
+                Layout.leftMargin: 6
+                Layout.rightMargin: 6
+                spacing: 14
+
+                Repeater {
+                    model: [
+                        { key: "=",  label: "Calculate", text: "=" },
+                        { key: "?",  label: "Web",       text: "? " },
+                        { key: "??", label: "Ask AI",    text: "?? " },
+                        { key: ">",  label: "Actions",   text: ">" },
+                        { key: "$",  label: "Run",       text: "$ " }
+                    ]
+                    // an Item, not a Row: a Row can't hold an anchors.fill MouseArea, and the
+                    // hints piled up on top of each other
+                    Item {
+                        id: hint
+                        required property var modelData
+                        implicitWidth: hintRow.implicitWidth
+                        implicitHeight: 26
+                        opacity: hintMa.containsMouse ? 1 : 0.75
+                        Behavior on opacity { Anim { type: "effects" } }
+                        Row {
+                            id: hintRow
+                            anchors.verticalCenter: parent.verticalCenter
+                            spacing: 6
+                            Keycap { anchors.verticalCenter: parent.verticalCenter; text: hint.modelData.key }
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: hint.modelData.label
+                                font.family: Atelier.fontUi
+                                font.pixelSize: Atelier.fsSm
+                                color: launchRoot.colSubtext
+                            }
+                        }
+                        MouseArea {
+                            id: hintMa
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                launchRoot.openWith(hint.modelData.text);
+                                launcherSearch.searchInputItem.forceActiveFocus();
+                            }
+                        }
+                    }
+                }
+
+                Item { Layout.fillWidth: true }
+
+                Text {
+                    text: "↑↓ move   ↵ open   esc close"
+                    font.family: Atelier.fontUi
+                    font.pixelSize: Atelier.fsSm
+                    color: launchRoot.colSubtext
+                    opacity: 0.55
+                }
             }
         }
     }

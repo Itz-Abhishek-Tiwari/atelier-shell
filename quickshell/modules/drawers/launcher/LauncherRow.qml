@@ -10,7 +10,7 @@ import qs.config
 import qs.services
 import ".."
 
-// Moved out of LauncherOverlay.qml.
+// One launcher result: icon tile, title + subtitle, and (on the selected row) what Enter does.
 Item {
     id: row
     property var launchRoot: null    // passed in from LauncherOverlay.qml
@@ -18,27 +18,31 @@ Item {
     required property var modelData
     required property int index
     readonly property bool isCurrent: resultsList.currentIndex === index
+    readonly property color tint: modelData.kind === "app" || modelData.kind === "appGlyph" ? Atelier.accent : (modelData.color || Atelier.accent)
 
     width: resultsList.width
     height: launchRoot.rowHeight
 
     Rectangle {
         anchors.fill: parent
-        radius: Atelier.radiusMd
-        color: row.isCurrent ? launchRoot.colRowActive : (rowMa.containsMouse ? launchRoot.colRowHover : "transparent")
+        radius: Atelier.radiusLg
+        color: row.isCurrent ? Qt.alpha(row.tint, 0.13) : (rowMa.containsMouse ? launchRoot.colRowHover : "transparent")
+        border.width: 1
+        border.color: row.isCurrent ? Qt.alpha(row.tint, 0.35) : "transparent"
         Behavior on color { CAnim {} }
+        Behavior on border.color { CAnim {} }
     }
 
     RowLayout {
         anchors.fill: parent
         anchors.leftMargin: 10
-        anchors.rightMargin: Atelier.space3
-        spacing: Atelier.space3
+        anchors.rightMargin: 12
+        spacing: 14
 
         // Icon: app icon, or a tinted glyph tile for actions/calc/web
         Item {
-            implicitWidth: 34
-            implicitHeight: 34
+            implicitWidth: 38
+            implicitHeight: 38
             Layout.alignment: Qt.AlignVCenter
 
             IconImage {
@@ -51,8 +55,8 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 visible: row.modelData.kind !== "app"
-                radius: Atelier.radiusSm
-                color: row.modelData.color ? Qt.alpha(row.modelData.color, 0.16) : "transparent"
+                radius: Atelier.radiusMd
+                color: row.modelData.color ? Qt.alpha(row.modelData.color, 0.18) : "transparent"
 
                 Text {
                     anchors.centerIn: parent
@@ -67,13 +71,13 @@ Item {
         ColumnLayout {
             Layout.fillWidth: true
             Layout.alignment: Qt.AlignVCenter
-            spacing: 1
+            spacing: 2
 
             Text {
                 Layout.fillWidth: true
                 text: row.modelData.title
                 font.family: Atelier.fontUi
-                font.pixelSize: row.modelData.kind === "calc" ? 15 : 13
+                font.pixelSize: row.modelData.kind === "calc" ? Atelier.fsHead : Atelier.fsLg
                 font.weight: Atelier.wStrong
                 color: launchRoot.colText
                 elide: Text.ElideRight
@@ -84,21 +88,41 @@ Item {
                 visible: text.length > 0
                 text: row.modelData.subtitle || ""
                 font.family: Atelier.fontUi
-                font.pixelSize: Atelier.fsMicro
+                font.pixelSize: Atelier.fsSm
                 color: launchRoot.colSubtext
-                opacity: 0.8
+                opacity: 0.85
                 elide: Text.ElideRight
             }
         }
 
-        Text {
+        // only the selected row says what Enter does
+        Rectangle {
             Layout.alignment: Qt.AlignVCenter
-            text: row.isCurrent ? row.modelData.tag + "  ↵" : ""   // only the selected row says what Enter does
-            font.family: Atelier.fontUi
-            font.pixelSize: Atelier.fsMicro
-            color: row.isCurrent ? launchRoot.colMauve : launchRoot.colSubtext
-            Behavior on color { CAnim {} }
-            opacity: row.isCurrent ? 1 : 0.6
+            visible: row.isCurrent
+            implicitHeight: 24
+            implicitWidth: tagRow.implicitWidth + 18
+            radius: Math.min(height / 2, Atelier.radiusSm)
+            color: Qt.alpha(row.tint, 0.16)
+            Row {
+                id: tagRow
+                anchors.centerIn: parent
+                spacing: 6
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: row.modelData.tag || ""
+                    font.family: Atelier.fontUi
+                    font.pixelSize: Atelier.fsSm
+                    font.weight: Atelier.wStrong
+                    color: row.tint
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: "↵"
+                    font.family: Atelier.fontUi
+                    font.pixelSize: Atelier.fsSm
+                    color: row.tint
+                }
+            }
         }
     }
 
