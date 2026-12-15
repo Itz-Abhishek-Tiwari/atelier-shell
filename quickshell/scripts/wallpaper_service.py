@@ -211,26 +211,45 @@ def say(line):
     sys.stdout.flush()
 
 
+MAX_BYTES = 100 * 1024 * 1024      # far above any real wallpaper
+MAX_SECONDS = 600
+
+
 def fetch(url, dest, tag=""):
-    """Stream url to dest, printing 'P [tag ]<fraction>' progress lines; no overall time limit."""
+    """Stream url to dest, printing 'P [tag ]<fraction>' progress lines. Raises, leaving nothing
+    behind, if the download is cut short, larger than MAX_BYTES or slower than MAX_SECONDS."""
     tmp = dest.with_suffix(dest.suffix + ".part")
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        total = int(resp.headers.get("Content-Length") or 0)
-        got, last = 0, -1
-        with open(tmp, "wb") as f:
-            while True:
-                chunk = resp.read(65536)
-                if not chunk:
-                    break
-                f.write(chunk)
-                got += len(chunk)
-                if total:
-                    pct = int(got * 100 / total)
-                    if pct != last:
-                        last = pct
-                        say(f"P {tag}{pct / 100:.2f}")
-    tmp.replace(dest)
+    deadline = time.monotonic() + MAX_SECONDS
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            total = int(resp.headers.get("Content-Length") or 0)
+            if total > MAX_BYTES:
+                raise OSError("The file is too large")
+            got, last = 0, -1
+            with open(tmp, "wb") as f:
+                while True:
+                    chunk = resp.read1(65536)      # one network read at a time, so the deadline is checked
+                    if not chunk:
+                        break
+                    got += len(chunk)
+                    if got > MAX_BYTES:
+                        raise OSError("The file is too large")
+                    if time.monotonic() > deadline:
+                        raise OSError("The download took too long")
+                    f.write(chunk)
+                    if total:
+                        pct = int(got * 100 / total)
+                        if pct != last:
+                            last = pct
+                            say(f"P {tag}{pct / 100:.2f}")
+        # a dropped connection just looks like the end of the file
+        if got == 0 or (total and got != total):
+            raise OSError("The download was cut short")
+        tmp.replace(dest)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 def prefetch(wid, full_url):
