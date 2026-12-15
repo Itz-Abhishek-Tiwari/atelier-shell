@@ -8,6 +8,7 @@ return {
     blur_xray = true, blur_popups = true, dim_inactive = true, dim_strength = 0.06,
     solid_apps = true, solid_fullscreen = true, shell_blur = true,
     shadow = true, animations = true,
+    anim = { speed = 1.00, windows = "slide", workspaces = "slidefade" },
     layout = "dwindle",
     dwindle_preserve_split = true, dwindle_smart_split = true,
     master_orientation = "left", master_mfact = 0.55, master_new_on_top = false,
@@ -17,7 +18,7 @@ return {
     reserved = { top = 9, right = 9, bottom = 9, left = 42 },   -- shell frame: conf/monitors.lua
     -- Settings → Modes (atelier-mode.lua)
     modes = {
-        dev = { opaque = true, blur = "light", shadows = false, animations = true, dim = false, anim_speed = 0.50 },
+        dev = { opaque = true, blur = "light", shadows = false, animations = false, dim = false, anim_speed = 0.50 },
         game = { opaque = true, blur = "off", shadows = false, animations = false, tearing = true },
         saver = { opaque = true, blur = "off", shadows = false, animations = false, dim = false },
     },
@@ -26,7 +27,7 @@ return {
     mouse_curve = true,
     gestures = { workspace = true, workspace_fingers = 3, overview = true, launcher = true, pinch_fingers = 4, invert = true, create_new = true, distance = 300 },
     -- Settings → Displays (conf/monitors.lua)
-    monitors = { { ["output"] = "HDMI-A-1", ["mode"] = "1360x768@59.80Hz", ["position"] = "1920x1271", ["scale"] = 1, ["transform"] = 0 }, { ["output"] = "eDP-1", ["mode"] = "preferred", ["position"] = "0x1152", ["scale"] = 1, ["transform"] = 0 } },
+    monitors = { { ["output"] = "HDMI-A-1", ["mode"] = "preferred", ["position"] = "1920x1271", ["scale"] = 1, ["transform"] = 0 }, { ["output"] = "eDP-1", ["mode"] = "preferred", ["position"] = "0x1271", ["scale"] = 1, ["transform"] = 0 } },
     -- Settings → Shortcuts (conf/keybinds.lua)
     binds = { overrides = {}, custom = {  } },
 }

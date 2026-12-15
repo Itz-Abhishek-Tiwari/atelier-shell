@@ -34,7 +34,7 @@
             "enabled": false
         },
         "MessageEventsAPI": {
-            "enabled": false
+            "enabled": true
         },
         "MessagePopoverAPI": {
             "enabled": false
@@ -533,6 +533,12 @@
         },
         "BadgeAPI": {
             "enabled": true
+        },
+        "BetterYouTubeEmbeds": {
+            "enabled": false
+        },
+        "EditUsers": {
+            "enabled": false
         }
     },
     "uiElements": {
@@ -549,6 +555,7 @@
         "authenticated": false,
         "url": "https://api.vencord.dev/",
         "settingsSync": false,
-        "settingsSyncVersion": 1795108748900
-    }
+        "settingsSyncVersion": 1797017766969
+    },
+    "disableBackgroundOptimization": true
 }
