@@ -501,7 +501,8 @@ Scope {
         anchors { top: true; bottom: true; right: true }
         implicitWidth: 340 + Atelier.maxInset
         color: "transparent"
-        visible: card.visible || shown
+        // not card.visible: that is false while this window is hidden, a binding loop (it crashed the shell)
+        visible: shown || card.progress > 0.002
         mask: Region { item: card }
 
         WlrLayershell.layer: WlrLayer.Overlay
