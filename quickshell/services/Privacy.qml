@@ -109,7 +109,7 @@ Singleton {
         }
     }
     Timer {
-        interval: 2000
+        interval: 5000      // each pass reads all of /proc (~25 ms CPU)
         repeat: true
         running: Settings.bar.showPrivacy
         triggeredOnStart: true
