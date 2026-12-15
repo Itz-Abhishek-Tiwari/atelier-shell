@@ -17,6 +17,8 @@ import qs.services
 // Wallhaven: safe for work ONLY, enforced in scripts/wallpaper_service.py (SFW purity, no People
 // category, excluded tags). Top / Hot / Random / New, topics, colour dots, optional Anime;
 // searches are cached; downloads show progress on the tile; more results load as you scroll.
+// Several at once: tick tiles (their corner, Ctrl+click, right-click, Space, or the select button),
+// across searches too, then Download. They are only saved; the current wallpaper stays.
 Item {
     id: wallRoot
     visible: false
@@ -181,8 +183,95 @@ Item {
             }
         }
     }
-    function markOwned(id) {
-        wallhavenWallpapers = wallhavenWallpapers.map(w => w.id === id ? Object.assign({}, w, { owned: true }) : w);
+    // a map beside the results: replacing the model would throw the grid back to the top
+    property var ownedNow: ({})
+    function markOwned(id) { const o = Object.assign({}, ownedNow); o[id] = true; ownedNow = o; }
+    function isOwned(w) { return !!(w && (w.owned || ownedNow[w.id])); }
+
+    // ── several at once ─────────────────────────────────────────────────────
+    property bool selectOn: false                  // the select button: plain clicks tick tiles
+    property var selected: ({})                    // id → item, kept across searches
+    readonly property int selCount: Object.keys(selected).length
+    readonly property bool selecting: activeTab === "wallhaven" && (selectOn || selCount > 0)
+    property var batchIds: ({})                    // id → item, queued or downloading
+    property var batchQueue: []                    // items waiting for the running batch to end
+    property int batchTotal: 0
+    property int batchDone: 0
+    property int batchFailed: 0
+    readonly property bool batchRunning: batchTotal > 0
+
+    function canSelect(w) { return !!w && w.full_url !== undefined && !isOwned(w) && !batchIds[w.id] && downloading !== w.id; }
+    function toggleSelect(w) {
+        if (!w) return;
+        const s = Object.assign({}, selected);
+        if (s[w.id]) delete s[w.id];
+        else if (canSelect(w)) s[w.id] = w;
+        else return;
+        selected = s;
+    }
+    function selectAll() {
+        const s = Object.assign({}, selected);
+        for (const w of wallhavenWallpapers) if (canSelect(w)) s[w.id] = w;
+        selected = s;
+    }
+    function clearSelection() { selected = {}; selectOn = false; }
+
+    function downloadSelected() {
+        const list = Object.values(selected).filter(w => canSelect(w));
+        clearSelection();
+        if (list.length === 0) return;
+        const ids = Object.assign({}, batchIds);
+        for (const w of list) ids[w.id] = w;
+        batchIds = ids;
+        batchTotal += list.length;
+        batchQueue = batchQueue.concat(list);
+        if (!batchProc.running) startBatch();
+    }
+    function startBatch() {
+        const args = ["python3", script, "download_many"];
+        for (const w of batchQueue) args.push(w.id, w.full_url);
+        batchQueue = [];
+        batchProc.command = args;
+        batchProc.running = true;
+    }
+    function batchResult(id, ok) {
+        const w = batchIds[id];
+        if (!w) return;
+        const ids = Object.assign({}, batchIds); delete ids[id]; batchIds = ids;
+        const p = Object.assign({}, progress); delete p[id]; progress = p;
+        batchDone++;
+        if (ok) { markOwned(id); return; }
+        batchFailed++;
+        const s = Object.assign({}, selected); s[id] = w; selected = s;     // still ticked: Download retries it
+    }
+    Process {
+        id: batchProc
+        stdout: SplitParser {
+            onRead: (line) => {
+                if (line.startsWith("P ")) {
+                    const f = line.split(" ");
+                    const p = Object.assign({}, wallRoot.progress);
+                    p[f[1]] = Number(f[2]);
+                    wallRoot.progress = p;
+                    return;
+                }
+                let r = null;
+                try { r = JSON.parse(line); } catch (e) { return; }
+                wallRoot.batchResult(r.id, r.status === "success");
+            }
+        }
+        onExited: {
+            // anything that was running but never reported (the script died) has failed
+            const waiting = new Set(wallRoot.batchQueue.map(w => w.id));
+            for (const id of Object.keys(wallRoot.batchIds)) if (!waiting.has(id)) wallRoot.batchResult(id, false);
+            wallRoot.refreshLocal();
+            if (wallRoot.batchQueue.length > 0) { wallRoot.startBatch(); return; }
+            const bad = wallRoot.batchFailed, ok = wallRoot.batchDone - bad;
+            wallRoot.batchTotal = 0; wallRoot.batchDone = 0; wallRoot.batchFailed = 0;
+            const saved = ok + (ok === 1 ? " wallpaper" : " wallpapers") + " downloaded";
+            if (bad > 0) wallRoot.toastRequested(saved + ", " + bad + " failed", "󰀦", Atelier.red);
+            else wallRoot.toastRequested(saved, "󰇚", Atelier.accent);
+        }
     }
 
     function apply(item) {
@@ -190,13 +279,20 @@ Item {
         if (activeTab === "local") {
             Wallpaper.set(item.path);
             wallpaperApplied(item.name);
-        } else if (!downloading) {
+        } else if (!downloading && !batchIds[item.id]) {
             downloading = item.id;
             applyProc.itemId = item.id;
             applyProc.targetName = whLabel + " · " + item.id;
             applyProc.command = ["python3", script, "download", item.id, item.full_url];
             applyProc.running = true;
         }
+    }
+
+    // Enter: download what is ticked, else apply the current tile
+    function enter(item) {
+        if (selecting && selCount > 0) downloadSelected();
+        else if (selecting) toggleSelect(item);
+        else apply(item);
     }
 
     function shuffle() {
@@ -362,6 +458,15 @@ Item {
                     }
                 }
 
+                RoundBtn {   // tick several, then download them together
+                    icon: "󰄵"
+                    visible: wallRoot.activeTab === "wallhaven"
+                    on: wallRoot.selecting
+                    onClicked: {
+                        if (wallRoot.selecting) wallRoot.clearSelection(); else wallRoot.selectOn = true;
+                        grid.forceActiveFocus();
+                    }
+                }
                 RoundBtn { icon: "󰒝"; visible: wallRoot.activeTab === "local"; onClicked: wallRoot.shuffle() }
                 RoundBtn { icon: "󰉋"; onClicked: { Quickshell.execDetached(["xdg-open", Quickshell.env("HOME") + "/.config/hypr/wall"]); wallRoot.close(); } }
             }
@@ -442,6 +547,8 @@ Item {
             // ── the grid ────────────────────────────────────────────────────
             Item {
                 Layout.fillWidth: true
+                Layout.fillHeight: true          // shrinks on a short screen, so the line below stays visible
+                Layout.minimumHeight: 0
                 implicitHeight: grid.cellHeight * 3 + 4
 
                 GridView {
@@ -480,15 +587,17 @@ Item {
                         else if (e.key === Qt.Key_PageUp) { go(currentIndex - cols * 3); e.accepted = true; }
                         else if (e.key === Qt.Key_Home) { go(0); e.accepted = true; }
                         else if (e.key === Qt.Key_End) { go(count - 1); e.accepted = true; }
+                        else if (wallRoot.activeTab === "wallhaven" && e.key === Qt.Key_Space) { wallRoot.toggleSelect(wallRoot.items[currentIndex]); e.accepted = true; }
+                        else if (wallRoot.activeTab === "wallhaven" && e.key === Qt.Key_A && (e.modifiers & Qt.ControlModifier)) { wallRoot.selectAll(); e.accepted = true; }
                         else if (e.text && /^[\w\- ]$/.test(e.text) && !(e.modifiers & Qt.ControlModifier)) {   // type to search
                             searchField.forceActiveFocus();
                             searchField.text += e.text;
                             e.accepted = true;
                         }
                     }
-                    Keys.onReturnPressed: wallRoot.apply(wallRoot.items[currentIndex])
-                    Keys.onEnterPressed: wallRoot.apply(wallRoot.items[currentIndex])
-                    Keys.onEscapePressed: wallRoot.close()
+                    Keys.onReturnPressed: wallRoot.enter(wallRoot.items[currentIndex])
+                    Keys.onEnterPressed: wallRoot.enter(wallRoot.items[currentIndex])
+                    Keys.onEscapePressed: if (wallRoot.selecting) wallRoot.clearSelection(); else wallRoot.close()
                     Keys.onTabPressed: wallRoot.setTab(wallRoot.activeTab === "local" ? "wallhaven" : "local")
                     onCurrentIndexChanged: if (currentIndex >= count - 4) wallRoot.loadMore()
 
@@ -499,7 +608,8 @@ Item {
                         readonly property bool wh: modelData.full_url !== undefined
                         readonly property bool active: !wh && modelData.path === wallRoot.activeWallpaperPath
                         readonly property bool current: GridView.isCurrentItem && grid.activeFocus
-                        readonly property bool busy: wallRoot.downloading !== "" && wallRoot.downloading === modelData.id
+                        readonly property bool busy: wh && (wallRoot.downloading === modelData.id || wallRoot.batchIds[modelData.id] !== undefined)
+                        readonly property bool ticked: wh && wallRoot.selected[modelData.id] !== undefined
                         readonly property real prog: wallRoot.progress[modelData.id] !== undefined ? wallRoot.progress[modelData.id] : -1
                         width: grid.cellWidth
                         height: grid.cellHeight
@@ -540,7 +650,7 @@ Item {
 
                             // Wallhaven: already saved
                             Rectangle {
-                                visible: tile.wh && !!tile.modelData.owned && !tile.busy
+                                visible: tile.wh && wallRoot.isOwned(tile.modelData) && !tile.busy
                                 anchors.top: parent.top; anchors.right: parent.right
                                 anchors.margins: Atelier.space2
                                 width: 24; height: 24; radius: Atelier.radiusMd
@@ -600,7 +710,31 @@ Item {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: { grid.currentIndex = tile.index; wallRoot.apply(tile.modelData); }
+                            acceptedButtons: tile.wh ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
+                            onClicked: (m) => {
+                                grid.currentIndex = tile.index;
+                                if (tile.wh && (wallRoot.selecting || m.button === Qt.RightButton || (m.modifiers & Qt.ControlModifier)))
+                                    wallRoot.toggleSelect(tile.modelData);
+                                else wallRoot.apply(tile.modelData);
+                            }
+                        }
+                        HoverHandler { id: tileHover }
+
+                        // Wallhaven: the tick, in the corner (above tileMa, so it works without select mode)
+                        Rectangle {
+                            visible: tile.ticked || (wallRoot.canSelect(tile.modelData) && (wallRoot.selecting || tileHover.hovered))
+                            x: 6 + Atelier.space2; y: 6 + Atelier.space2
+                            width: 24; height: 24; radius: Atelier.radiusMd
+                            color: tile.ticked ? Atelier.selected : Qt.rgba(0, 0, 0, 0.5)
+                            border.width: tile.ticked ? 0 : 1.5
+                            border.color: "white"
+                            Text { anchors.centerIn: parent; visible: tile.ticked; text: "󰄬"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.onSelected }
+                            MouseArea {
+                                anchors.fill: parent
+                                anchors.margins: -6
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: { grid.currentIndex = tile.index; wallRoot.toggleSelect(tile.modelData); }
+                            }
                         }
                     }
                 }
@@ -657,17 +791,35 @@ Item {
                 }
             }
 
-            // ── status line ─────────────────────────────────────────────────
-            Text {
+            // ── status line; the actions for ticked wallpapers ──────────────
+            RowLayout {
                 Layout.fillWidth: true
-                text: wallRoot.activeTab === "local"
-                    ? wallRoot.items.length + " wallpapers" + (searchField.text ? " match" : "") + "  ·  Enter or click to apply"
-                    : wallRoot.whError && wallRoot.items.length > 0 ? wallRoot.whError + "  ·  showing saved results"
-                    : (wallRoot.whLoading ? "Searching Wallhaven… (it can take a few seconds)"
-                       : wallRoot.items.length + (wallRoot.whPage < wallRoot.whLastPage ? "+" : "") + " " + wallRoot.whLabel.toLowerCase() + " wallpapers"
-                         + (wallRoot.whMore ? "  ·  loading more…" : "  ·  click to download and apply"))
-                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
-                color: Atelier.subtext
+                Layout.preferredHeight: wallRoot.activeTab === "wallhaven" ? 30 : -1     // no jump when the buttons appear
+                spacing: 6
+                Text {
+                    Layout.fillWidth: true
+                    elide: Text.ElideRight
+                    text: wallRoot.selecting ? (wallRoot.selCount > 0 ? wallRoot.selCount + " selected" : "Click the wallpapers you want")
+                        : wallRoot.activeTab === "wallhaven" && wallRoot.batchRunning
+                            ? "Downloading  ·  " + wallRoot.batchDone + " of " + wallRoot.batchTotal + " done  ·  you can close this"
+                        : wallRoot.activeTab === "local"
+                        ? wallRoot.items.length + " wallpapers" + (searchField.text ? " match" : "") + "  ·  Enter or click to apply"
+                        : wallRoot.whError && wallRoot.items.length > 0 ? wallRoot.whError + "  ·  showing saved results"
+                        : (wallRoot.whLoading ? "Searching Wallhaven… (it can take a few seconds)"
+                           : wallRoot.items.length + (wallRoot.whPage < wallRoot.whLastPage ? "+" : "") + " " + wallRoot.whLabel.toLowerCase() + " wallpapers"
+                             + (wallRoot.whMore ? "  ·  loading more…" : "  ·  click to download and apply"))
+                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
+                    color: Atelier.subtext
+                }
+                Chip { visible: wallRoot.selecting; label: "Select all"; onClicked: { wallRoot.selectAll(); grid.forceActiveFocus(); } }
+                Chip { visible: wallRoot.selecting; label: "Cancel"; onClicked: { wallRoot.clearSelection(); grid.forceActiveFocus(); } }
+                Chip {
+                    visible: wallRoot.selecting && wallRoot.selCount > 0
+                    on: true
+                    icon: "󰇚"
+                    label: "Download " + wallRoot.selCount
+                    onClicked: { wallRoot.downloadSelected(); grid.forceActiveFocus(); }
+                }
             }
         }
     }
@@ -676,12 +828,13 @@ Item {
     component RoundBtn: Rectangle {
         id: rb
         property string icon
+        property bool on: false
         signal clicked()
         implicitWidth: 36; implicitHeight: 36; radius: Atelier.radiusLg
-        color: Atelier.container
+        color: on ? Atelier.selected : Atelier.container
         Behavior on color { CAnim {} }
         StateLayer { mouseArea: rbMa }
-        Text { anchors.centerIn: parent; text: rb.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: rbMa.containsMouse ? Atelier.text : Atelier.subtext1 }
+        Text { anchors.centerIn: parent; text: rb.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: rb.on ? Atelier.onSelected : rbMa.containsMouse ? Atelier.text : Atelier.subtext1 }
         MouseArea { id: rbMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: rb.clicked() }
     }
     component Chip: Rectangle {

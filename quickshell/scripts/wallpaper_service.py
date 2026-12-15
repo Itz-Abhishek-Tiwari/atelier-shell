@@ -205,8 +205,14 @@ def search_wallhaven(args):
     print(json.dumps(out))
 
 
-def fetch(url, dest):
-    """Stream url to dest, printing 'P <fraction>' progress lines; no overall time limit."""
+def say(line):
+    """One whole line in one write, so parallel downloads can't mix their output."""
+    sys.stdout.write(line + "\n")
+    sys.stdout.flush()
+
+
+def fetch(url, dest, tag=""):
+    """Stream url to dest, printing 'P [tag ]<fraction>' progress lines; no overall time limit."""
     tmp = dest.with_suffix(dest.suffix + ".part")
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=30) as resp:
@@ -223,7 +229,7 @@ def fetch(url, dest):
                     pct = int(got * 100 / total)
                     if pct != last:
                         last = pct
-                        print(f"P {pct / 100:.2f}", flush=True)
+                        say(f"P {tag}{pct / 100:.2f}")
     tmp.replace(dest)
 
 
@@ -242,8 +248,8 @@ def prefetch(wid, full_url):
         print(json.dumps({"status": "error", "id": wid, "message": str(e)[:120]}), flush=True)
 
 
-def download(wid, full_url):
-    """Keep it: move the cached full image (or download it) into the wallpaper folder."""
+def keep(wid, full_url, tag=""):
+    """Move the cached full image (or download it) into the wallpaper folder."""
     ext = Path(full_url).suffix or ".jpg"
     dest = WALL_DIR / f"wallhaven-{wid}{ext}"
     cached = FULL_DIR / f"{wid}{ext}"
@@ -252,17 +258,29 @@ def download(wid, full_url):
             if cached.exists():
                 cached.replace(dest)
             else:
-                fetch(full_url, dest)
-        print(json.dumps({"status": "success", "path": str(dest.resolve())}), flush=True)
+                fetch(full_url, dest, tag)
+        return {"status": "success", "id": wid, "path": str(dest.resolve())}
     except Exception as e:
-        print(json.dumps({"status": "error", "message": str(e)[:120]}), flush=True)
+        return {"status": "error", "id": wid, "message": str(e)[:120]}
+
+
+def download(wid, full_url):
+    say(json.dumps(keep(wid, full_url)))
+
+
+def download_many(args):
+    """download_many <id> <url> [<id> <url> ...]: 3 at a time. Prints 'P <id> <fraction>' while
+    they run and one JSON result per wallpaper as it finishes."""
+    pairs = list(dict(zip(args[::2], args[1::2])).items())
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        list(ex.map(lambda p: say(json.dumps(keep(p[0], p[1], p[0] + " "))), pairs))
 
 
 def main():
     if len(sys.argv) < 2:
         print("Usage: wallpaper_service.py list_local | set_wallpaper <path> | "
               "search_wallhaven [q=] [sorting=] [color=] [page=] [anime=0|1] [seed=] | "
-              "prefetch <id> <url> | download <id> <url>")
+              "prefetch <id> <url> | download <id> <url> | download_many <id> <url> [<id> <url> ...]")
         sys.exit(1)
 
     cmd = sys.argv[1]
@@ -276,6 +294,8 @@ def main():
         prefetch(sys.argv[2], sys.argv[3])
     elif cmd in ("download", "download_and_set") and len(sys.argv) > 3:
         download(sys.argv[2], sys.argv[3])
+    elif cmd == "download_many" and len(sys.argv) > 3:
+        download_many(sys.argv[2:])
 
 
 if __name__ == "__main__":

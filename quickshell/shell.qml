@@ -535,6 +535,7 @@ ShellRoot {
         }
         LazyDrawer {
             id: wallpaperOverlay
+            hold: item !== null && item.batchRunning === true     // a closed picker finishes its downloads
             sourceComponent: Component {
                 WallpaperOverlay {
                     isLight: shellRoot.isLight
