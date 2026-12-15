@@ -1,0 +1,17 @@
+// ── Your own clip, as PNG frames. Loops, or plays once and holds the last frame. ──
+clip = Sprite();
+shown = -1;
+tick = 0;
+fun refresh() {
+    local.n = Math.Int(tick * FPS / 50);
+    if (LOOP) n = n % FRAMES;
+    if (n > FRAMES - 1) n = FRAMES - 1;
+    if (n != shown) {
+        global.shown = n;
+        if (!frame[n]) frame[n] = load("frame" + n + ".png");      // read as needed: no wait at the start
+        clip.SetImage(frame[n]);
+        place(clip, frame[n], 0, 0, 10);
+    }
+    global.tick = tick + 1;
+}
+Plymouth.SetRefreshFunction(refresh);

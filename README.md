@@ -102,7 +102,7 @@ greeter/       the login screen (greetd) and its installer, install.sh
 theming/       atelier-theme, the theme engine, and its palettes          → ~/.local/bin/atelier-theme
 config/        app configs, one folder per app                            → ~/.config/<name>
 local/         bin/ and share/ (launchers, Dolphin menu)                  → ~/.local/<path>
-system/        etc/ (→ /etc), nvidia/, boot/grub, boot/refind             installed with sudo
+system/        etc/ (→ /etc), nvidia/, boot/grub, boot/refind, boot/plymouth (boot animation)   installed with sudo
 setup/         what the installer reads: packages/, seed/ (copied once),
                the GTK themes tarball, VS Code extensions
 docs/          screenshots and the preview page

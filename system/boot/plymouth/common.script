@@ -1,0 +1,72 @@
+// Shared by every Atelier boot animation; build.py puts it in front of the style's own script.
+// Plymouth calls the refresh function 50 times a second.
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+W = Window.GetWidth();
+H = Window.GetHeight();
+CX = Window.GetX() + W / 2;
+CY = Window.GetY() + H / 2;
+S = H / 1080;                       // the images are drawn for a 1080-line screen
+if (W / 1920 < S) S = W / 1920;
+MODE = Plymouth.GetMode();
+CLOSING = 0;
+if (MODE == "shutdown" || MODE == "reboot") CLOSING = 1;
+
+fun load(name) {
+    local.im = Image(name);
+    if (S > 0.99 && S < 1.01) return im;
+    return im.Scale(Math.Int(im.GetWidth() * S), Math.Int(im.GetHeight() * S));
+}
+// centre a sprite on (x, y), given in 1080-line pixels from the middle of the screen
+fun place(sprite, image, x, y, z) {
+    sprite.SetPosition(Math.Int(CX + x * S - image.GetWidth() / 2), Math.Int(CY + y * S - image.GetHeight() / 2), z);
+}
+fun clamp01(v) { if (v < 0) return 0; if (v > 1) return 1; return v; }
+fun ease(v) { local.u = 1 - clamp01(v); return 1 - u * u * u; }
+
+// ── boot progress, smoothed (Plymouth's own estimate from earlier boots) ──
+progress_target = 0;
+progress_now = 0;
+fun on_progress(time, progress) { if (progress > global.progress_target) global.progress_target = progress; }
+Plymouth.SetBootProgressFunction(on_progress);
+fun step_progress() {
+    global.progress_now = progress_now + (clamp01(progress_target) - progress_now) * 0.06;
+    return progress_now;
+}
+
+// ── messages (disk checks) and questions (a disk password, should you ever encrypt) ──
+msg.sprite = Sprite();
+fun on_message(text) {
+    msg.image = Image.Text(text, 0.7, 0.7, 0.7);
+    msg.sprite.SetImage(msg.image);
+    place(msg.sprite, msg.image, 0, 470, 1000);
+    msg.sprite.SetOpacity(1);
+}
+fun on_hide_message(text) { msg.sprite.SetOpacity(0); }
+Plymouth.SetDisplayMessageFunction(on_message);
+Plymouth.SetHideMessageFunction(on_hide_message);
+
+ask.sprite = Sprite();
+ask.dots = Sprite();
+fun show_ask(prompt, answer) {
+    ask.image = Image.Text(prompt, 0.8, 0.8, 0.8);
+    ask.sprite.SetImage(ask.image);
+    place(ask.sprite, ask.image, 0, 340, 1001);
+    ask.sprite.SetOpacity(1);
+    ask.answer = Image.Text(answer, 1, 1, 1);
+    ask.dots.SetImage(ask.answer);
+    place(ask.dots, ask.answer, 0, 385, 1001);
+    ask.dots.SetOpacity(1);
+}
+fun on_password(prompt, bullets) {
+    local.s = " ";
+    for (i = 0; i < bullets; i++) s = s + "• ";
+    show_ask(prompt, s);
+}
+fun on_question(prompt, entry) { show_ask(prompt, entry + "_"); }
+fun on_normal() { ask.sprite.SetOpacity(0); ask.dots.SetOpacity(0); }
+Plymouth.SetDisplayPasswordFunction(on_password);
+Plymouth.SetDisplayQuestionFunction(on_question);
+Plymouth.SetDisplayNormalFunction(on_normal);
+

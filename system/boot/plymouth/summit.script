@@ -1,0 +1,56 @@
+// ── Summit: night, stars and mist; first light reaches the peak as the boot moves on ──
+night.image = load("night.png");
+night.sprite = Sprite(night.image);
+night.sprite.SetOpacity(0);
+place(night.sprite, night.image, 0, ART_Y, 10);
+dawn.image = load("dawn.png");
+dawn.sprite = Sprite(dawn.image);
+dawn.sprite.SetOpacity(0);
+place(dawn.sprite, dawn.image, 0, ART_Y, 11);
+halo.image = load("halo.png");                     // behind the rock, in front of the stars
+halo.sprite = Sprite(halo.image);
+halo.sprite.SetOpacity(0);
+star_image[0] = load("star0.png");
+star_image[1] = load("star1.png");
+for (i = 0; i < STARS; i++) {
+    star[i] = Sprite(star_image[STAR_K[i]]);
+    star[i].SetOpacity(0);
+    place(star[i], star_image[STAR_K[i]], STAR_X[i], STAR_Y[i], 5);
+}
+for (i = 0; i < 2; i++) {
+    mist[i].image = load("mist" + i + ".png");
+    mist[i].sprite = Sprite(mist[i].image);
+    mist[i].sprite.SetOpacity(0);
+}
+tick = 0;
+light = 0;
+fun refresh() {
+    local.t = tick;
+    global.tick = t + 1;
+    local.in = ease(t / 60);
+    if (CLOSING) in = 1 - 0.7 * ease(t / 70);
+    if (t < 72) night.sprite.SetOpacity(in);
+
+    // first light: at least a little on a short boot, all of it by the end of a longer one
+    if (t % 2 == 0) {
+        local.want = clamp01((t - 40) / 110);
+        if (CLOSING) want = 1 - clamp01(t / 50);
+        if (want != light) {
+            global.light = want;
+            local.l = want * want * (3 - 2 * want);
+            dawn.sprite.SetOpacity(l);
+            halo.sprite.SetOpacity(l);
+            place(halo.sprite, halo.image, 0, 190 - 130 * l, 8);
+        }
+        // the mist drifts slowly, the two layers against each other
+        mist[0].sprite.SetOpacity(in * 0.75);
+        mist[1].sprite.SetOpacity(in * 0.6);
+        place(mist[0].sprite, mist[0].image, -90 + 130 * Math.Sin(t / 210), 345, 20);
+        place(mist[1].sprite, mist[1].image, 110 - 150 * Math.Sin(t / 170 + 0.6), 410, 21);
+    }
+    // a third of the stars each time: nobody sees it, and it is a third of the work
+    for (i = t % 3; i < STARS; i += 3)
+        star[i].SetOpacity(in * (0.55 + 0.45 * Math.Sin(t / STAR_S[i] + i * 1.7)) * (1 - 0.45 * light));
+    step_wordmark(t);
+}
+Plymouth.SetRefreshFunction(refresh);

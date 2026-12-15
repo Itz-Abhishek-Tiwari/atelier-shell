@@ -1,0 +1,35 @@
+// ── ATELIER, letter by letter, with the boot progress line under it ──
+// WORD_Y, LINE_Y and WORD_START are set by the style.
+for (i = 0; i < LETTERS; i++) {
+    letter[i].image = load("letter" + i + ".png");
+    letter[i].sprite = Sprite(letter[i].image);
+    letter[i].sprite.SetOpacity(0);
+}
+track.image = load("line.png");
+track.sprite = Sprite(track.image);
+track.sprite.SetOpacity(0);
+place(track.sprite, track.image, 0, LINE_Y, 50);
+fill.source = load("line.png");
+fill.full = fill.source.GetWidth();
+fill.width = 0;
+fill.sprite = Sprite();
+
+fun step_wordmark(t) {
+    if (CLOSING) return;
+    if (t < WORD_START + LETTERS * 4 + 32) {
+        for (i = 0; i < LETTERS; i++) {
+            local.p = ease((t - WORD_START - i * 4) / 30);
+            letter[i].sprite.SetOpacity(p);
+            place(letter[i].sprite, letter[i].image, LETTER_X[i], WORD_Y + (1 - p) * 16, 50);
+        }
+        track.sprite.SetOpacity(0.18 * ease((t - WORD_START) / 40));
+    }
+    local.w = Math.Int(fill.full * step_progress());
+    if (t > WORD_START && w > fill.width) {
+        fill.width = w;
+        fill.image = fill.source.Scale(w, fill.source.GetHeight());
+        fill.sprite.SetImage(fill.image);
+        fill.sprite.SetPosition(Math.Int(CX - fill.full / 2), Math.Int(CY + LINE_Y * S - fill.source.GetHeight() / 2), 51);
+    }
+}
+
