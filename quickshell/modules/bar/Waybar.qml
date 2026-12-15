@@ -157,6 +157,19 @@ Item {
         onTriggered: { bar.now = new Date(); restart(); }
     }
 
+    // A click on a tray icon, shared by every bar design: left = activate, middle = secondary, right = menu
+    function trayClick(it, cell, button) {
+        if (button === Qt.LeftButton && !it.onlyMenu) it.activate();
+        else if (button === Qt.MiddleButton) it.secondaryActivate();
+        else if (it.hasMenu) {
+            // open the menu toward the screen's inside
+            const dx = bar.vertical ? (Atelier.barEdge === "left" ? cell.width + 8 : -8) : 0;
+            const dy = bar.vertical ? 0 : (Atelier.barEdge === "top" ? cell.height + 8 : -8);
+            const p = cell.mapToItem(null, dx, dy);
+            it.display(bar.QsWindow.window, p.x, p.y);
+        }
+    }
+
     // ── Layout: a column on the left/right, a row on the top/bottom ──────────
     // alternative designs (Settings → Bar → Bar design) replace the whole pill layout
     Loader {
@@ -532,18 +545,7 @@ Item {
                         hoverEnabled: true
                         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: (m) => {
-                            const it = trayItem.modelData;
-                            if (m.button === Qt.LeftButton && !it.onlyMenu) it.activate();
-                            else if (m.button === Qt.MiddleButton) it.secondaryActivate();
-                            else if (it.hasMenu) {
-                                // open the menu toward the screen's inside
-                                const dx = bar.vertical ? (Atelier.barEdge === "left" ? trayItem.width + 8 : -8) : 0;
-                                const dy = bar.vertical ? 0 : (Atelier.barEdge === "top" ? trayItem.height + 8 : -8);
-                                const p = trayItem.mapToItem(null, dx, dy);
-                                it.display(QsWindow.window, p.x, p.y);
-                            }
-                        }
+                        onClicked: (m) => bar.trayClick(trayItem.modelData, trayItem, m.button)
                     }
                 }
             }

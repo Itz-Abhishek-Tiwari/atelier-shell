@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Widgets
+import Quickshell.Services.SystemTray
 import qs.components
 import qs.config
 import qs.services
@@ -193,6 +195,38 @@ Item {
                 font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
                 color: Atelier.subtext
                 opacity: text ? 0.85 : 0
+            }
+        }
+
+        // system tray (the live model, not `.values`: see Waybar.qml)
+        Repeater {
+            model: Settings.bar.showTray ? SystemTray.items : null
+            Item {
+                id: trayCell
+                required property SystemTrayItem modelData
+                Layout.alignment: Qt.AlignCenter
+                implicitWidth: root.cell
+                implicitHeight: root.cell
+                Rectangle {
+                    anchors.fill: parent
+                    radius: Atelier.radiusSm
+                    color: Atelier.containerHigh
+                    opacity: trayMa.containsMouse ? 1 : 0
+                    Behavior on opacity { Anim { type: "effects" } }
+                }
+                IconImage {
+                    anchors.centerIn: parent
+                    implicitSize: 18
+                    source: trayCell.modelData.icon
+                }
+                MouseArea {
+                    id: trayMa
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: (m) => bar.trayClick(trayCell.modelData, trayCell, m.button)
+                }
             }
         }
 
