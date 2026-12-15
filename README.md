@@ -78,7 +78,7 @@ Preview without changing anything: `./install.sh --dry-run`. Skip the login scre
 2. Copies `system/etc/*` into `/etc` (iPhone-webcam `v4l2loopback` devices, `ntsync`, zram) and,
    with an NVIDIA GPU, `system/nvidia/etc/*` (DRM modeset + early KMS; rebuilds the initramfs).
    Replaced files are backed up to `~/.config/atelier-backups/system_<timestamp>/`.
-3. Enables NetworkManager, bluetooth, power-profiles-daemon, sshd, timesyncd and ufw (deny incoming).
+3. Enables NetworkManager, bluetooth, power-profiles-daemon, timesyncd and ufw (deny incoming). The SSH server stays off unless you pass `--ssh`.
 4. Installs the Colloid icons and unpacks the bundled GTK themes (`setup/gtk-themes.tar.xz` → `~/.themes`).
 5. Backs up anything it would replace to `~/.config/atelier-backups/backup_<timestamp>/` (nothing is
    deleted), then symlinks the repo into place (safe to re-run).

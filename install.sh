@@ -2,11 +2,13 @@
 # ==============================================================================
 #  Quickshell Atelier - Dotfiles Installer
 #
-#  Usage:  ./install.sh [--dotfiles-only] [--no-greeter] [--dry-run] [--help]
+#  Usage:  ./install.sh [--dotfiles-only] [--no-greeter] [--ssh] [--dry-run] [--help]
 #
 #    --dotfiles-only, -d, --skip-pkgs   only the user side: links, seeds, themes, plugins
 #                                       (no pacman/AUR, no /etc files, no services, no sudo)
 #    --no-greeter                       don't install/enable the Quickshell login screen
+#    --ssh                              also turn on the SSH server (off by default; the firewall
+#                                       still blocks it until you allow it: sudo ufw allow ssh)
 #    --dry-run, -n                      print what would happen, change nothing
 #
 #  This folder is the source of truth. Copy it anywhere (keep hypr/wall/ for the
@@ -37,12 +39,14 @@ APPS="$HOME/.local/share/applications"
 SKIP_PKGS=false
 DRY_RUN=false
 GREETER=true
+SSH=false
 for arg in "$@"; do
     case "$arg" in
         --skip-pkgs|--dotfiles-only|-d) SKIP_PKGS=true ;;
         --no-greeter) GREETER=false ;;
+        --ssh) SSH=true ;;
         --dry-run|-n) DRY_RUN=true ;;
-        -h|--help) sed -n '2,29p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h|--help) sed -n '2,31p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "Unknown option: $arg (try --help)"; exit 2 ;;
     esac
 done
@@ -132,7 +136,15 @@ enable_multilib() {
     fi
     log_info "Enabling [multilib] (Steam, 32-bit Vulkan/gamemode/mangohud)..."
     run sudo sed -i '/^#\[multilib\]/{s/^#//;n;s/^#//}' /etc/pacman.conf
-    run sudo pacman -Sy
+    # a full upgrade, not -Sy: new package lists with old packages is a partial upgrade, which breaks Arch
+    if ! run sudo pacman -Syu --noconfirm; then
+        log_error "The system upgrade failed. Run: sudo pacman -Syu   then start this installer again."
+        exit 1
+    fi
+    if ! $DRY_RUN && [ ! -d "/usr/lib/modules/$(uname -r)" ]; then
+        log_warn "The kernel was upgraded. Reboot, then run this installer again to finish."
+        exit 0
+    fi
 }
 
 setup_aur_helper() {
@@ -260,7 +272,7 @@ enable_services() {
     echo ""
     log_info "Enabling services..."
     local s
-    for s in NetworkManager bluetooth power-profiles-daemon sshd systemd-timesyncd ufw; do
+    for s in NetworkManager bluetooth power-profiles-daemon systemd-timesyncd ufw; do
         if systemctl list-unit-files "$s.service" >/dev/null 2>&1; then
             if systemctl is-enabled -q "$s.service" 2>/dev/null; then
                 log_success "$s already enabled"
@@ -274,6 +286,10 @@ enable_services() {
         run sudo ufw default allow outgoing
         run sudo ufw --force enable
         log_success "Firewall on (deny incoming)"
+    fi
+    # SSH only when asked for, and after the firewall
+    if $SSH; then
+        run sudo systemctl enable --now sshd.service && log_success "Enabled sshd (to let others connect: sudo ufw allow ssh)"
     fi
     # AirDrop (owly): the receiver listens on 8771 on awdl0, link-local only. ufw skips a rule it already has.
     if command -v ufw >/dev/null 2>&1 && command -v owly >/dev/null 2>&1; then
