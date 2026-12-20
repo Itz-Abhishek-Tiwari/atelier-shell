@@ -150,6 +150,12 @@ Singleton {
                 property string weatherLocation: ""     // "" = auto (by IP)
                 property string weatherUnits: "metric"  // metric | imperial
                 property string tasksFile: "~/day_plan.md"
+                // Independent card widgets, configured from Settings → Widget Studio.
+                property bool cardsEnabled: true
+                property bool cardsWeather: true
+                property bool cardsSystem: true
+                property bool cardsFocus: true
+                property real cardsScale: 1.0
             }
 
             property JsonObject phone: JsonObject {     // iPhone as a webcam (services/PhoneCam.qml)

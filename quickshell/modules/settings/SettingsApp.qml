@@ -43,6 +43,8 @@ Item {
           keys: "bar panel position workspaces tray clock pinned apps hover logo power title" },
         { id: "widgets",       group: "Personalise", icon: "󰕮", label: "Desktop",           sub: "The clock and text on your wallpaper",
           keys: "desktop widget clock date weather greeting tasks media music font shadow colour color accent icons glass frosted blur card" },
+        { id: "widgetstudio",  group: "Personalise", icon: "󰄄", label: "Widget Studio",     sub: "A separate set of desktop cards",
+          keys: "widgets cards desktop clock weather system pulse focus music size scale" },
         { id: "controlcenter", group: "Personalise", icon: "󰒓", label: "Control center",    sub: "Switches layout, header and shortcuts",
           keys: "control center quick settings toggles tiles icons cards list header shortcuts notifications" },
         { id: "notifications", group: "Personalise", icon: "󰂚", label: "Notifications",     sub: "Pop-ups and Do Not Disturb",
@@ -425,6 +427,8 @@ Item {
                         BarPage { win: win; visible: win.page === "bar" }
 
                         WidgetsPage { win: win; visible: win.page === "widgets" }
+
+                        WidgetStudioPage { visible: win.page === "widgetstudio" }
 
                         AccountPage { win: win; visible: win.page === "profile" }
 
