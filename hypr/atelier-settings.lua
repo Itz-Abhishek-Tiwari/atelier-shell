@@ -27,7 +27,7 @@ return {
     mouse_curve = true,
     gestures = { workspace = true, workspace_fingers = 3, overview = true, launcher = true, pinch_fingers = 4, invert = true, create_new = true, distance = 300 },
     -- Settings → Displays (conf/monitors.lua)
-    monitors = { { ["output"] = "HDMI-A-1", ["mode"] = "preferred", ["position"] = "1920x1271", ["scale"] = 1, ["transform"] = 0 }, { ["output"] = "eDP-1", ["mode"] = "preferred", ["position"] = "0x1271", ["scale"] = 1, ["transform"] = 0 } },
+    monitors = { { ["output"] = "HDMI-A-1", ["mode"] = "preferred", ["position"] = "1920x1271", ["scale"] = 1, ["transform"] = 0, ["disabled"] = true }, { ["output"] = "eDP-1", ["mode"] = "preferred", ["position"] = "0x1271", ["scale"] = 1, ["transform"] = 0 } },
     -- Settings → Shortcuts (conf/keybinds.lua)
     binds = { overrides = {}, custom = {  } },
 }
