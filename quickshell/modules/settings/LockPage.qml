@@ -113,7 +113,7 @@ ColumnLayout {
         id: lockPage
         Layout.fillWidth: true
         implicitHeight: gallery.implicitHeight
-        readonly property bool shown: win.visible && win.page === "lock"
+        readonly property bool shown: !!win && win.visible && win.page === "lock"
 
         readonly property var ownStyles: Settings.lockStyles.concat(Plugins.lockStyles)
         readonly property var phoneIds: ["cupertino", "hyper", "harmony", "oxygen", "material", "dot", "terminal", "analog", "aurora", "poster", "flip", "split", "hud"]

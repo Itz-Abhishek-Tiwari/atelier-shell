@@ -13,7 +13,7 @@ ColumnLayout {
     Layout.fillWidth: true
     spacing: 20
 
-    readonly property bool shown: win.visible && win.page === "installer"
+    readonly property bool shown: !!win && win.visible && win.page === "installer"
     onShownChanged: if (shown) Packages.ensureReady()
 
     SettingCard {

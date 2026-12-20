@@ -105,6 +105,7 @@ PanelWindow {
     // timers restart and refresh at once (triggeredOnStart), so nothing looks stale.
     readonly property var hyprMonitor: Hyprland.monitorFor(root.screen)
     readonly property bool exposed: {
+        if (!root.visible) return false;
         const ws = hyprMonitor ? hyprMonitor.activeWorkspace : null;
         return !ws || !ws.toplevels || ws.toplevels.values.length === 0;
     }

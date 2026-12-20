@@ -11,14 +11,14 @@ ColumnLayout {
     required property var win
     id: about
     property string version: ""
-    Process { running: win.visible; command: ["quickshell", "--version"]
+    Process { running: !!win && win.visible; command: ["quickshell", "--version"]
         stdout: StdioCollector { onStreamFinished: about.version = text.trim() } }
     Layout.fillWidth: true
     spacing: 20
 
     Process {
         id: sysProc
-        running: win.visible && win.page === "about"
+        running: !!win && win.visible && win.page === "about"
         command: ["sh", "-c", "cat /etc/hostname; . /etc/os-release; echo \"$PRETTY_NAME\"; uname -r; hyprctl version | head -1 | cut -d' ' -f2; grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ *//; s/ with .*//'; awk '/MemTotal/ {printf \"%.0f GB\", $2/1048576}' /proc/meminfo; uptime -p | sed 's/^up //'"]
         stdout: StdioCollector { onStreamFinished: about.sys = text.trim().split("\n") }
     }
@@ -27,7 +27,7 @@ ColumnLayout {
     property var hw: ({ device: {}, groups: [] })
     Process {
         id: hwProc
-        running: win.visible && win.page === "about"
+        running: !!win && win.visible && win.page === "about"
         command: ["python3", Quickshell.shellDir + "/scripts/hardware.py"]
         stdout: StdioCollector { onStreamFinished: { try { about.hw = JSON.parse(text); } catch (e) {} } }
     }
@@ -151,7 +151,7 @@ ColumnLayout {
             description: "Back to the defaults. Your theme, wallpaper and files are not touched."
             Chip {
                 icon: "󰦛"
-                text: win.confirmReset ? "Click again to confirm" : "Reset"
+                text: win && win.confirmReset ? "Click again to confirm" : "Reset"
                 tint: Atelier.red
                 interactive: true
                 implicitHeight: 32

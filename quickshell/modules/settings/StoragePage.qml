@@ -20,7 +20,7 @@ ColumnLayout {
     property bool scanning: false
     property var folders: []          // [{path, exists}]
     property string confirm: ""       // cleanup id waiting for a second click
-    readonly property bool shown: win.visible && win.page === "storage"
+    readonly property bool shown: !!win && win.visible && win.page === "storage"
     readonly property var cats: d.categories || []
     readonly property real used: d.used || 0
     readonly property real total: d.total || 1

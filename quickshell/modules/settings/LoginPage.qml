@@ -12,7 +12,7 @@ ColumnLayout {
     id: loginPage
     Layout.fillWidth: true
     spacing: 20
-    readonly property bool shown: win.visible && win.page === "login"
+    readonly property bool shown: !!win && win.visible && win.page === "login"
     onShownChanged: if (shown) Greeter.refresh()
     Timer { interval: 3000; repeat: true; running: loginPage.shown; onTriggered: Greeter.refresh() }
     readonly property bool on: Greeter.writable

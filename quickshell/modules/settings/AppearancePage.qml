@@ -43,7 +43,7 @@ ColumnLayout {
 
                     Image {
                         anchors.fill: parent
-                        source: win.visible && Wallpaper.current ? "file://" + Wallpaper.current : ""
+                        source: win && win.visible && Wallpaper.current ? "file://" + Wallpaper.current : ""
                         fillMode: Image.PreserveAspectCrop
                         asynchronous: true
                         sourceSize.width: 560

@@ -29,6 +29,21 @@ Item {
     property real openedAt: 0
 
     property string page: "appearance"
+
+    // A page is built the first time it is shown and then kept until Settings itself unloads,
+    // so pending writes, revert timers and drafts survive switching pages. Building all ~25
+    // pages on open made a cold open take ~450 ms (and started the Displays poll and the About
+    // version checks even when you only wanted Appearance).
+    component PageSlot: Loader {
+        required property string pid
+        required property string current      // win.page (an inline component cannot see win)
+        readonly property bool shown: current === pid
+        property bool seen: false
+        onShownChanged: if (shown) seen = true
+        Layout.fillWidth: true
+        visible: shown
+        active: shown || seen
+    }
     readonly property var pages: basePages.concat(pluginsPage, Plugins.settingsPages)
     readonly property var pluginsPage: ({ id: "plugins", group: "Plugins", icon: "󰐱", label: "Plugins", sub: "Load your own styles, widgets and pages",
           keys: "plugins extensions mods add-ons user custom load" })
@@ -420,44 +435,45 @@ Item {
                         spacing: 20
 
 
-                        AppearancePage { win: win; visible: win.page === "appearance" }
+                        PageSlot { current: win.page; pid: "appearance"; sourceComponent: Component { AppearancePage { win: win } } }
 
-                        AnimationsPage { win: win; visible: win.page === "animations" }
+                        PageSlot { current: win.page; pid: "animations"; sourceComponent: Component { AnimationsPage { win: win } } }
 
-                        BarPage { win: win; visible: win.page === "bar" }
+                        PageSlot { current: win.page; pid: "bar"; sourceComponent: Component { BarPage { win: win } } }
 
-                        WidgetsPage { win: win; visible: win.page === "widgets" }
+                        PageSlot { current: win.page; pid: "widgets"; sourceComponent: Component { WidgetsPage { win: win } } }
 
-                        WidgetStudioPage { visible: win.page === "widgetstudio" }
+                        PageSlot { current: win.page; pid: "widgetstudio"; sourceComponent: Component { WidgetStudioPage {} } }
 
-                        AccountPage { win: win; visible: win.page === "profile" }
+                        PageSlot { current: win.page; pid: "profile"; sourceComponent: Component { AccountPage { win: win } } }
 
-                        WindowsPage { win: win; visible: win.page === "windows" }
+                        PageSlot { current: win.page; pid: "windows"; sourceComponent: Component { WindowsPage { win: win } } }
 
-                        ControlCenterPage { win: win; visible: win.page === "controlcenter" }
+                        PageSlot { current: win.page; pid: "controlcenter"; sourceComponent: Component { ControlCenterPage { win: win } } }
 
-                        NotificationsPage { win: win; visible: win.page === "notifications" }
+                        PageSlot { current: win.page; pid: "notifications"; sourceComponent: Component { NotificationsPage { win: win } } }
 
-                        PowerPage { win: win; visible: win.page === "power" }
+                        PageSlot { current: win.page; pid: "power"; sourceComponent: Component { PowerPage { win: win } } }
 
-                        ModesPage { win: win; visible: win.page === "modes" }
+                        PageSlot { current: win.page; pid: "modes"; sourceComponent: Component { ModesPage { win: win } } }
 
-                        LockPage { win: win; visible: win.page === "lock" }
+                        PageSlot { current: win.page; pid: "lock"; sourceComponent: Component { LockPage { win: win } } }
 
-                        LoginPage { win: win; visible: win.page === "login" }
+                        PageSlot { current: win.page; pid: "login"; sourceComponent: Component { LoginPage { win: win } } }
 
-                        ToolsPage { win: win; visible: win.page === "tools" }
+                        PageSlot { current: win.page; pid: "tools"; sourceComponent: Component { ToolsPage { win: win } } }
 
-                        PhonePage { win: win; visible: win.page === "phone" }
+                        PageSlot { current: win.page; pid: "phone"; sourceComponent: Component { PhonePage { win: win } } }
 
-                        StoragePage { win: win; visible: win.page === "storage" }
+                        PageSlot { current: win.page; pid: "storage"; sourceComponent: Component { StoragePage { win: win } } }
 
-                        InstallerPage { win: win; visible: win.page === "installer" }
+                        PageSlot { current: win.page; pid: "installer"; sourceComponent: Component { InstallerPage { win: win } } }
 
                         // ═════════ Hardware + Profiles (own files) ═════════
-                        ColumnLayout {
-                            visible: win.page === "displays"
-                            Layout.fillWidth: true
+                        PageSlot {
+                            current: win.page
+                            pid: "displays"
+                            sourceComponent: Component { ColumnLayout {
                             spacing: 20
                             DisplaysPage { Layout.fillWidth: true }
                             SettingCard {
@@ -478,14 +494,16 @@ Item {
                                 SettingSlider { label: "Volume/brightness display time"; from: 0.5; to: 4; step: 0.1; decimals: 1; suffix: " s"; tint: Atelier.accent
                                     value: Settings.behavior.osdSeconds; onMoved: (v) => Settings.behavior.osdSeconds = v }
                             }
+                                                } }
                         }
-                        LayoutPage { which: "atelier"; visible: win.page === "atelier" }
-                        LayoutPage { which: "classic"; visible: win.page === "classic" }
-                        InputPage { visible: win.page === "input" }
-                        SoundPage { visible: win.page === "sound" }
-                        ColumnLayout {
-                            visible: win.page === "defaults"
-                            Layout.fillWidth: true
+                        PageSlot { current: win.page; pid: "atelier"; sourceComponent: Component { LayoutPage { which: "atelier" } } }
+                        PageSlot { current: win.page; pid: "classic"; sourceComponent: Component { LayoutPage { which: "classic" } } }
+                        PageSlot { current: win.page; pid: "input"; sourceComponent: Component { InputPage {} } }
+                        PageSlot { current: win.page; pid: "sound"; sourceComponent: Component { SoundPage {} } }
+                        PageSlot {
+                            current: win.page
+                            pid: "defaults"
+                            sourceComponent: Component { ColumnLayout {
                             spacing: 20
                             DefaultAppsPage { Layout.fillWidth: true }
                             SettingCard {
@@ -500,12 +518,13 @@ Item {
                                     placeholder: "https://example.com/search?q="
                                     text: Settings.behavior.searchUrl; onCommitted: (t) => Settings.behavior.searchUrl = t.trim() || "https://duckduckgo.com/?q=" }
                             }
+                                                } }
                         }
-                        ShortcutsPage { visible: win.page === "shortcuts" }
-                        ProfilesPage { visible: win.page === "profiles" }
+                        PageSlot { current: win.page; pid: "shortcuts"; sourceComponent: Component { ShortcutsPage {} } }
+                        PageSlot { current: win.page; pid: "profiles"; sourceComponent: Component { ProfilesPage {} } }
 
-                        AboutPage { win: win; visible: win.page === "about" }
-                        PluginsPage { win: win; visible: win.page === "plugins" }
+                        PageSlot { current: win.page; pid: "about"; sourceComponent: Component { AboutPage { win: win } } }
+                        PageSlot { current: win.page; pid: "plugins"; sourceComponent: Component { PluginsPage { win: win } } }
                         Repeater {
                             model: Plugins.settingsPages
                             delegate: Loader {

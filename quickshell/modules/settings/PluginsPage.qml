@@ -13,7 +13,7 @@ ColumnLayout {
     spacing: 20
 
     // look for new folders whenever the page is opened
-    readonly property bool shown: win.visible && win.page === "plugins"
+    readonly property bool shown: !!win && win.visible && win.page === "plugins"
     onShownChanged: if (shown) Plugins.reload()
 
     // "2 lock styles, a bar item …" from a plugin's manifest, so it is clear what switching it on adds

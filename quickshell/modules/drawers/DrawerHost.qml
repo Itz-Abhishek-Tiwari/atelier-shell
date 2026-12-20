@@ -45,19 +45,29 @@ PanelWindow {
     property bool remapping: false
     readonly property bool wantsMap: activeOverlay !== "" || popupRequested
     onWantsMapChanged: if (wantsMap) closeHold.stop(); else closeHold.restart()
-    visible: hostingContent && !remapping && (wantsMap || closeHold.running)
     Timer { id: closeHold; interval: Math.max(320, Atelier.durClose + 50) }
     Connections { target: Atelier; function onRemapTokenChanged() { host.remapping = true; hostRemap.restart(); } }
     Timer { id: hostRemap; interval: 60; onTriggered: host.remapping = false }
 
-    // Leave the surface unmapped when idle. Its first configure on every output
-    // requests the full monitor geometry, so the compositor never keeps an idle size.
+    // The host that holds the content stays MAPPED; idle, it shrinks to 1×1 px (top-left).
+    // Do not unmap it instead: Quickshell then destroys the window, and every drawer open paid
+    // for a new surface, render thread, GL context and a full scene-graph rebuild as its
+    // animation started (measured: 50–60 ms first frame, ~7 dropped frames at 120 Hz, on every
+    // open). Hyprland blurs this layer for real, and a full-screen transparent layer would be
+    // re-blurred on every app redraw, so idle it must be tiny, not just transparent.
+    // The content keeps its full-screen layout (holder is screen-sized), so nothing jumps.
+    readonly property bool expanded: wantsMap || drawerVisible || closeHold.running
+    visible: hostingContent && !remapping
     readonly property int scrW: screen ? screen.width : 1920
     readonly property int scrH: screen ? screen.height : 1080
+    margins.right: expanded ? 0 : scrW - 1
+    margins.bottom: expanded ? 0 : scrH - 1
 
     WlrLayershell.namespace: "quickshell-drawers"
     WlrLayershell.exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.layer: WlrLayer.Overlay
+    // Above fullscreen windows only while something shows; idle it sits in Top like the
+    // frame, so fullscreen games and video keep direct scanout.
+    WlrLayershell.layer: expanded ? WlrLayer.Overlay : WlrLayer.Top
     // Keyboard only while a drawer is open; the control center types only on demand.
     WlrLayershell.keyboardFocus: activeOverlay === "" ? (Notifs.replying ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None)
         : (hoverMode || panelOnly || activeOverlay === "controlcenter") ? WlrKeyboardFocus.OnDemand

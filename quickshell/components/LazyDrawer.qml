@@ -43,8 +43,10 @@ Loader {
         return item;
     }
     function prefetch() {
-        unload.stop();
-        if (!active) { asynchronous = true; active = true; }
+        if (!active) { unload.stop(); asynchronous = true; active = true; }
+        // already built: onLoaded won't fire again, so re-arm the unload here instead of
+        // stopping it (a hover that never opened used to keep the drawer forever)
+        else if (status === Loader.Ready) _scheduleUnload();
     }
     function call(fn) {
         const it = ensure();
