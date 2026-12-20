@@ -182,6 +182,9 @@ for _, m in ipairs(media_keys) do
         bind(key, hl.dsp.exec_cmd(m[2]), i == 2 and m[4] or nil, { locked = true, repeating = m[3] })
     end
 end
+-- Caps Lock / Num Lock still do their job (non_consuming); the shell shows a toast with the new state
+bind("Caps_Lock", hl.dsp.exec_cmd(qs .. "status lock caps"), nil, { locked = true, non_consuming = true, ignore_mods = true })
+bind("Num_Lock",  hl.dsp.exec_cmd(qs .. "status lock num"),  nil, { locked = true, non_consuming = true, ignore_mods = true })
 bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), "Media · Mute microphone", { locked = true })
 
 -- Wallpapers

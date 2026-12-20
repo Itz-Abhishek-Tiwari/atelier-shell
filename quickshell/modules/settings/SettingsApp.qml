@@ -63,7 +63,7 @@ Item {
         { id: "controlcenter", group: "Personalise", icon: "󰒓", label: "Control center",    sub: "Switches layout, header and shortcuts",
           keys: "control center quick settings toggles tiles icons cards list header shortcuts notifications" },
         { id: "notifications", group: "Personalise", icon: "󰂚", label: "Notifications",     sub: "Pop-ups and Do Not Disturb",
-          keys: "notifications pop-ups popups do not disturb dnd" },
+          keys: "notifications pop-ups popups do not disturb dnd toasts status caps lock num lock keyboard layout sound output headphones vpn wireguard charger" },
         { id: "lock",          group: "Personalise", icon: "󰌾", label: "Lock screen",       sub: "Fourteen built-in styles and their options",
           keys: "lock screen themes styles notifications privacy" },
         { id: "login",         group: "Personalise", icon: "󰍂", label: "Login screen",      sub: "Matches your lock screen; sync and boot options",

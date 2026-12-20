@@ -26,6 +26,20 @@ ColumnLayout {
     }
 
     SettingCard {
+        title: "Status toasts"; icon: "󰍢"; tint: Atelier.yellow
+        SettingSwitch { label: "Charger"; description: "\"Charging · 64%\" when you plug in or unplug"; tint: Atelier.yellow
+            checked: Settings.battery.chargerToast; onToggled: (v) => Settings.battery.chargerToast = v }
+        SettingSwitch { label: "Caps Lock and Num Lock"; description: "Shows whether the key turned it on or off"; tint: Atelier.yellow
+            checked: Settings.notifications.toastLocks; onToggled: (v) => Settings.notifications.toastLocks = v }
+        SettingSwitch { label: "Keyboard layout"; description: "When you switch layouts (only with more than one, see Input)"; tint: Atelier.yellow
+            checked: Settings.notifications.toastLayout; onToggled: (v) => Settings.notifications.toastLayout = v }
+        SettingSwitch { label: "Sound output"; description: "When sound moves to headphones, a Bluetooth headset or the speakers"; tint: Atelier.yellow
+            checked: Settings.notifications.toastAudio; onToggled: (v) => Settings.notifications.toastAudio = v }
+        SettingSwitch { label: "VPN"; description: "When a WireGuard or OpenVPN connection comes up or drops"; tint: Atelier.yellow
+            checked: Settings.notifications.toastVpn; onToggled: (v) => Settings.notifications.toastVpn = v }
+    }
+
+    SettingCard {
         title: "Pop-up look"; icon: "󰍡"; tint: Atelier.yellow
         SettingChoice { label: "Position"; description: "Where pop-ups appear; they slide in from that side"; tint: Atelier.yellow
             options: [{ id: "top-left", label: "Top left" }, { id: "top-center", label: "Top" }, { id: "top-right", label: "Top right" },

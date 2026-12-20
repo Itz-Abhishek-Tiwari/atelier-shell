@@ -597,7 +597,11 @@ ShellRoot {
 
     // Background services that must run from login (singletons only start when first used):
     // battery alerts, idle & sleep (writes hypridle's config), update checks, plugged-in drives
-    readonly property var _services: [Battery, Idle, Updates, Drives, Timers, ColorPicker]
+    readonly property var _services: [Battery, Idle, Updates, Drives, Timers, ColorPicker, StatusToasts]
+    Connections {
+        target: StatusToasts
+        function onToast(msg, icon, clr) { toastPopup.showToast(msg, icon, clr); }
+    }
     Connections {
         target: Battery
         function onToast(msg, icon, clr) { toastPopup.showToast(msg, icon, clr); }

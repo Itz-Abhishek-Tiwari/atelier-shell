@@ -243,6 +243,11 @@ Singleton {
                 property bool showSource: true          // the "WhatsApp · iPhone" line
                 property bool lockShowCount: true       // show notifications on the lock screen
                 property int historyHours: 0            // forget notifications older than this many hours (0 = keep until dismissed)
+                // status toasts (services/StatusToasts.qml); the charger one is battery.chargerToast
+                property bool toastLocks: true          // Caps Lock / Num Lock on and off
+                property bool toastLayout: true         // keyboard layout switched (with more than one layout)
+                property bool toastAudio: true          // sound output moved to another device
+                property bool toastVpn: true            // a WireGuard / tun VPN came up or went down
             }
 
             property JsonObject motion: JsonObject {    // Settings → Animations (shell side)
