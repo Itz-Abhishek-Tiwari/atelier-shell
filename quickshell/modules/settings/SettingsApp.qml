@@ -27,6 +27,9 @@ Item {
     property bool isLight: false
     property bool animActive: false
     property real openedAt: 0
+    // what the pages get as `win`: inside `AboutPage { win: win }` the right-hand `win` is the
+    // page's own (still unset) property, not this window, so the pages got nothing
+    readonly property Item pageHost: win
 
     property string page: "appearance"
 
@@ -435,39 +438,39 @@ Item {
                         spacing: 20
 
 
-                        PageSlot { current: win.page; pid: "appearance"; sourceComponent: Component { AppearancePage { win: win } } }
+                        PageSlot { current: win.page; pid: "appearance"; sourceComponent: Component { AppearancePage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "animations"; sourceComponent: Component { AnimationsPage { win: win } } }
+                        PageSlot { current: win.page; pid: "animations"; sourceComponent: Component { AnimationsPage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "bar"; sourceComponent: Component { BarPage { win: win } } }
+                        PageSlot { current: win.page; pid: "bar"; sourceComponent: Component { BarPage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "widgets"; sourceComponent: Component { WidgetsPage { win: win } } }
+                        PageSlot { current: win.page; pid: "widgets"; sourceComponent: Component { WidgetsPage { win: pageHost } } }
 
                         PageSlot { current: win.page; pid: "widgetstudio"; sourceComponent: Component { WidgetStudioPage {} } }
 
-                        PageSlot { current: win.page; pid: "profile"; sourceComponent: Component { AccountPage { win: win } } }
+                        PageSlot { current: win.page; pid: "profile"; sourceComponent: Component { AccountPage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "windows"; sourceComponent: Component { WindowsPage { win: win } } }
+                        PageSlot { current: win.page; pid: "windows"; sourceComponent: Component { WindowsPage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "controlcenter"; sourceComponent: Component { ControlCenterPage { win: win } } }
+                        PageSlot { current: win.page; pid: "controlcenter"; sourceComponent: Component { ControlCenterPage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "notifications"; sourceComponent: Component { NotificationsPage { win: win } } }
+                        PageSlot { current: win.page; pid: "notifications"; sourceComponent: Component { NotificationsPage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "power"; sourceComponent: Component { PowerPage { win: win } } }
+                        PageSlot { current: win.page; pid: "power"; sourceComponent: Component { PowerPage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "modes"; sourceComponent: Component { ModesPage { win: win } } }
+                        PageSlot { current: win.page; pid: "modes"; sourceComponent: Component { ModesPage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "lock"; sourceComponent: Component { LockPage { win: win } } }
+                        PageSlot { current: win.page; pid: "lock"; sourceComponent: Component { LockPage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "login"; sourceComponent: Component { LoginPage { win: win } } }
+                        PageSlot { current: win.page; pid: "login"; sourceComponent: Component { LoginPage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "tools"; sourceComponent: Component { ToolsPage { win: win } } }
+                        PageSlot { current: win.page; pid: "tools"; sourceComponent: Component { ToolsPage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "phone"; sourceComponent: Component { PhonePage { win: win } } }
+                        PageSlot { current: win.page; pid: "phone"; sourceComponent: Component { PhonePage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "storage"; sourceComponent: Component { StoragePage { win: win } } }
+                        PageSlot { current: win.page; pid: "storage"; sourceComponent: Component { StoragePage { win: pageHost } } }
 
-                        PageSlot { current: win.page; pid: "installer"; sourceComponent: Component { InstallerPage { win: win } } }
+                        PageSlot { current: win.page; pid: "installer"; sourceComponent: Component { InstallerPage { win: pageHost } } }
 
                         // ═════════ Hardware + Profiles (own files) ═════════
                         PageSlot {
@@ -523,8 +526,8 @@ Item {
                         PageSlot { current: win.page; pid: "shortcuts"; sourceComponent: Component { ShortcutsPage {} } }
                         PageSlot { current: win.page; pid: "profiles"; sourceComponent: Component { ProfilesPage {} } }
 
-                        PageSlot { current: win.page; pid: "about"; sourceComponent: Component { AboutPage { win: win } } }
-                        PageSlot { current: win.page; pid: "plugins"; sourceComponent: Component { PluginsPage { win: win } } }
+                        PageSlot { current: win.page; pid: "about"; sourceComponent: Component { AboutPage { win: pageHost } } }
+                        PageSlot { current: win.page; pid: "plugins"; sourceComponent: Component { PluginsPage { win: pageHost } } }
                         Repeater {
                             model: Plugins.settingsPages
                             delegate: Loader {

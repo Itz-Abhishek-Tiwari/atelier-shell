@@ -11,14 +11,23 @@ ColumnLayout {
     required property var win
     id: about
     property string version: ""
-    Process { running: !!win && win.visible; command: ["quickshell", "--version"]
+    // Started on every showing, not bound: a Process sets `running` back to false when it exits,
+    // which breaks a `running: <binding>`, so a bound process ran once and never again.
+    readonly property bool shown: !!win && win.visible && win.page === "about"
+    onShownChanged: if (shown) refresh()
+    Component.onCompleted: if (shown) refresh()
+    function refresh() {
+        if (!verProc.running) verProc.running = true;
+        if (!sysProc.running) sysProc.running = true;
+        if (!hwProc.running) hwProc.running = true;
+    }
+    Process { id: verProc; command: ["quickshell", "--version"]
         stdout: StdioCollector { onStreamFinished: about.version = text.trim() } }
     Layout.fillWidth: true
     spacing: 20
 
     Process {
         id: sysProc
-        running: !!win && win.visible && win.page === "about"
         command: ["sh", "-c", "cat /etc/hostname; . /etc/os-release; echo \"$PRETTY_NAME\"; uname -r; hyprctl version | head -1 | cut -d' ' -f2; grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ *//; s/ with .*//'; awk '/MemTotal/ {printf \"%.0f GB\", $2/1048576}' /proc/meminfo; uptime -p | sed 's/^up //'"]
         stdout: StdioCollector { onStreamFinished: about.sys = text.trim().split("\n") }
     }
@@ -27,7 +36,6 @@ ColumnLayout {
     property var hw: ({ device: {}, groups: [] })
     Process {
         id: hwProc
-        running: !!win && win.visible && win.page === "about"
         command: ["python3", Quickshell.shellDir + "/scripts/hardware.py"]
         stdout: StdioCollector { onStreamFinished: { try { about.hw = JSON.parse(text); } catch (e) {} } }
     }
