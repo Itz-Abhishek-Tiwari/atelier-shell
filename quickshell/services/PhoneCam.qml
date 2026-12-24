@@ -34,7 +34,7 @@ Singleton {
     property bool _wasLive: false
 
     function start(who: string): void {
-        if (proc.running) return;
+        if (proc.running || !Settings.phone.webcam) return;
         _begin(who);
     }
     function _begin(who: string): void {
@@ -93,7 +93,7 @@ Singleton {
         command: [Quickshell.shellDir + "/scripts/iphonecam.sh", "reap", "all"]
         onExited: {
             // start the stream before `ready`, so the placeholder never grabs /dev/video11 first
-            if (persist.wasRunning) root._begin(persist.wasOwner === "drawer" ? "user" : (persist.wasOwner || "user"));
+            if (persist.wasRunning && Settings.phone.webcam) root._begin(persist.wasOwner === "drawer" ? "user" : (persist.wasOwner || "user"));
             root.ready = true;
         }
     }

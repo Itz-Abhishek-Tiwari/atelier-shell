@@ -74,6 +74,21 @@ PanelWindow {
         return a;
     }
 
+    // a key with Ctrl / Alt / Super: Hyprland doesn't run its binds for keys from a virtual keyboard (wtype),
+    // so a combo that is a Hyprland shortcut (Super+Space, Super+3 …) is looked up in Atelier's keybinds
+    // (atelier_bind_action, hypr/conf/keybinds.lua) and dispatched; anything else (Ctrl+C …) goes to the
+    // focused app through wtype as before
+    function sendCombo(mods, sym) {
+        const a = withMods(mods, sym);
+        if (!mods.some(m => m !== "shift")) { wtype(a); return; }
+        const keys = mods.map(m => m === "logo" ? "SUPER" : m.toUpperCase()).concat([sym]).join(" + ");
+        console.info("osk: combo", keys);
+        const lua = `atelier_bind_action and atelier_bind_action(${JSON.stringify(keys)}) or hl.dsp.exec_cmd(${JSON.stringify("wtype " + a.join(" "))})`;
+        Quickshell.execDetached(["sh", "-c",
+            'hyprctl dispatch "$1" >/dev/null 2>&1 || { shift; w=$(command -v wtype || echo "$HOME/.local/bin/wtype"); exec "$w" "$@"; }',
+            "sh", lua].concat(a));
+    }
+
     function done() { shift = false; ctrl = false; alt = false; sup = false; }
 
     // a character key: { base, shifted, sym }
@@ -81,7 +96,7 @@ PanelWindow {
         const letter = /^[a-z]$/.test(k.base);
         const up = letter ? (shift !== caps) : shift;
         const mods = latched();
-        if (mods.length) wtype(withMods(up ? mods.concat(["shift"]) : mods, k.sym));
+        if (mods.length) sendCombo(up ? mods.concat(["shift"]) : mods, k.sym);
         else wtype(["--", up ? k.shifted : k.base]);
         done();
     }
@@ -89,13 +104,13 @@ PanelWindow {
     // a named key (Return, BackSpace, F5, Left, ...)
     function pressSym(sym, extraMods) {
         const mods = latched().concat(shift ? ["shift"] : []).concat(extraMods || []);
-        wtype(mods.length ? withMods(mods, sym) : ["-k", sym]);
+        if (mods.length) sendCombo(mods, sym); else wtype(["-k", sym]);
         done();
     }
 
     // a shortcut: modifiers + key, e.g. ctrl+c
     function combo(mods, sym) {
-        wtype(withMods(mods, sym));
+        sendCombo(mods, sym);
         done();
     }
 
@@ -155,13 +170,19 @@ PanelWindow {
     // ── Look ─────────────────────────────────────────────────────────────────
     readonly property real keyH: 46
     readonly property real gap: 6
-    readonly property real kbWidth: Math.min(1180, width - Atelier.insetLeft - Atelier.insetRight - 48)
+    // Settings.phone.keyboardFull: edge to edge, touching the frame/bar on both sides (no fillets, square
+    // top corners), so it reads as part of the frame
+    readonly property real kbWidth: Settings.phone.keyboardFull
+        ? width - Atelier.insetLeft - Atelier.insetRight
+        : Math.min(1180, width - Atelier.insetLeft - Atelier.insetRight - 48)
 
     EdgeDrawer {
         id: drawer
         edge: "bottom"
         open: root.shown
         bodyWidth: root.kbWidth
+        fillet: Settings.phone.keyboardFull ? 0 : Atelier.fillet
+        cornerRadius: Settings.phone.keyboardFull ? 0 : Atelier.rounding
         bodyHeight: 14 + 34 + 10 + 5 * root.keyH + 4 * root.gap + 16
 
         ColumnLayout {

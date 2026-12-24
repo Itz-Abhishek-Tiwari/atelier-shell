@@ -21,10 +21,14 @@ Column {
     spacing: 10
     visible: !win.showing
     readonly property bool iph: win.source === "iphone"
-    readonly property bool failed: iph ? (PhoneCam.state === "error" || win.stuck) : (win.camError !== "" || win.slow)
+    readonly property bool own: camRoot.ownCamera !== ""          // the phone's own camera, via its helper
+    readonly property bool failed: iph ? (PhoneCam.state === "error" || win.stuck)
+        : (win.camError !== "" || win.slow || (own && camRoot.ownError !== ""))
     readonly property bool idle: iph && PhoneCam.state === "off"
     readonly property string title: !iph
-        ? (devices.videoInputs.length === 0 ? "No camera found"
+        ? (own && camRoot.ownError !== "" ? "The camera couldn't start"
+           : own && !camRoot.ownReady ? "Starting the camera…"
+           : devices.videoInputs.length === 0 ? "No camera found"
            : win.camError !== "" ? "The camera couldn't start"
            : win.slow ? "The camera is taking a while"
            : "Starting the camera…")
@@ -35,7 +39,8 @@ Column {
         : PhoneCam.live ? "Starting the iPhone camera…"
         : "Use your iPhone as the camera"
     readonly property string hint: !iph
-        ? (win.camError !== "" || win.slow ? "Another app may be using it. Close it, then retry." : "")
+        ? (own && camRoot.ownError !== "" ? camRoot.ownError
+           : win.camError !== "" || win.slow ? "Another app may be using it. Close it, then retry." : "")
         : win.stuck ? "The stream is up but no video arrived. Retry, or reopen DroidCam."
         : PhoneCam.state === "error" || PhoneCam.state === "connecting" || idle
           ? "Open DroidCam on the iPhone and keep it unlocked · USB, hotspot or Wi-Fi"

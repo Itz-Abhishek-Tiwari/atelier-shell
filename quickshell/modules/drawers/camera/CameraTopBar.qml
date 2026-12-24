@@ -25,6 +25,7 @@ Item {
     // source switch (segmented)
     Rectangle {
         id: seg
+        visible: Settings.phone.webcam          // a phone has only its own camera: nothing to switch
         anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter
         width: segRow.implicitWidth + 8; height: 36; radius: Atelier.radiusLg
         color: Qt.rgba(0, 0, 0, 0.42)

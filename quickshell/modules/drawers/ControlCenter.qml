@@ -121,7 +121,7 @@ Item {
     readonly property var groups: ["Connections", "Focus & display", "Phone"]
     // static ids per group, so the list's rows aren't rebuilt each time a status changes
     readonly property var groupIds: ({ "Connections": ["wifi", "bluetooth", "adguard"],
-        "Focus & display": ["dnd", "night", "awake", "record"], "Phone": ["airdrop", "phonecam", "mic"] })
+        "Focus & display": ["dnd", "night", "awake", "record"], "Phone": Settings.phone.webcam ? ["airdrop", "phonecam", "mic"] : ["airdrop", "mic"] })
     readonly property var _none: ({ icon: "", label: "", short: "", sub: "", on: false, warn: false, details: "" })
     function t(id) { return toggles.find(x => x.id === id) || _none; }
     function act(id) {

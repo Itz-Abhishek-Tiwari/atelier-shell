@@ -171,6 +171,8 @@ Scope {
                     if (item.variant !== undefined) item.variant = Qt.binding(() => root.lockTheme);
                 }
             }
+            // touch keyboard (Settings → lock.touchKeys): layer-shell keyboards can't show over the lock
+            LockKeys { lockRoot: root }
         }
     }
 
@@ -193,5 +195,6 @@ Scope {
                 if (item.variant !== undefined) item.variant = Qt.binding(() => root.shownTheme);
             }
         }
+        LockKeys { lockRoot: root; enabled: root.previewing }
     }
 }

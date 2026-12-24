@@ -173,6 +173,7 @@ Scope {
         function prev(): void { _go(-1); }
         function commit(): void { windowSwitcher.call("commit"); }
         function cancel(): void { windowSwitcher.call("cancel"); }
+        function recents(): void { shellRoot.toggleOverlay("recents"); }   // touch: close buttons, swipe up to close
     }
     IpcHandler {
         target: "git"
@@ -236,6 +237,12 @@ Scope {
         function toggle(): void { osk.toggle(); }
         function open(): void { osk.open(); }
         function close(): void { osk.close(); }
+        // press a key as if tapped: shift | ctrl | alt | sup latch a modifier, anything else is a key name
+        // (space, Return, a, 3 …), e.g. `keyboard tap sup` then `keyboard tap space`
+        function tap(name: string): void {
+            if (["shift", "ctrl", "alt", "sup", "caps"].includes(name)) osk.toggleMod(name);
+            else osk.pressSym(name);
+        }
     }
 
     IpcHandler {

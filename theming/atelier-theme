@@ -5,6 +5,8 @@
     atelier-theme current         id of the active theme
     atelier-theme apply <id>      apply a theme system-wide
     atelier-theme toggle-mode     switch between the light and dark side of the theme
+    atelier-theme qt              re-apply only the Qt/KDE part (qt6ct + kdeglobals) of the current theme,
+                                  e.g. after a Plasma session reset kdeglobals to its own colours
     atelier-theme setup           one-time: install the VS Code theme extensions
     atelier-theme wallpaper [img] regenerate wallpaper-dark/-light from the wallpaper (re-applies if active)
 
@@ -1516,6 +1518,11 @@ def main():
         apply(sys.argv[2])
     elif cmd == "toggle-mode":
         toggle_mode()
+    elif cmd == "qt":
+        tid = state().get("current", "")
+        ts = themes()
+        if tid in ts:
+            t_qt(ts[tid], resolved(ts[tid]))
     elif cmd == "wallpaper":
         args = [a for a in sys.argv[2:] if a != "--force"]
         cmd_wallpaper(args[0] if args else None, "--force" in sys.argv)

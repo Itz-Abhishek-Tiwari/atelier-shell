@@ -66,6 +66,45 @@ Item {
         closedSignal();
     }
 
+    // the device's own camera through a helper (Settings.phone.ownCamera; the phone): runs while the drawer
+    // shows the camera, and the camera part is rebuilt once frames flow, so Qt sees the new device
+    readonly property string ownCamera: Settings.phone.ownCamera.replace(/^~\//, Quickshell.env("HOME") + "/")
+    property bool ownReady: false
+    // which of the device's cameras the helper feeds ("front" | "back", passed as its argument); kept
+    // across openings. Switching stops the helper for a moment and starts it again with the other one
+    property string ownFacing: "front"
+    property bool ownSwitching: false
+    Timer { id: ownSwitchTimer; interval: 300; onTriggered: camRoot.ownSwitching = false }
+    function switchOwn() {
+        if (ownCamera === "" || ownSwitching || (cam.item && cam.item.recording)) return;
+        ownFacing = ownFacing === "front" ? "back" : "front";
+        if (cam.item) cam.item.zoom = 1;
+        ownReady = false;
+        ownSwitching = true;
+        ownSwitchTimer.restart();
+    }
+    property string ownError: ""
+    Process {
+        id: ownCam
+        running: camRoot.ownCamera !== "" && camRoot.visible && !camRoot.gallery && camRoot.ownError === ""
+                 && !camRoot.ownSwitching
+        command: [camRoot.ownCamera, camRoot.ownFacing]
+        stderr: StdioCollector { id: ownErr }
+        onRunningChanged: if (running) camRoot.ownReady = false
+        onExited: (code) => {
+            camRoot.ownReady = false;
+            if (camRoot.visible && !camRoot.gallery && !camRoot.ownSwitching)
+                camRoot.ownError = (ownErr.text.trim().split("\n").pop() || "The camera stopped (" + code + ")");
+        }
+    }
+    Process {
+        id: ownCheck
+        command: [camRoot.ownCamera, "--ready"]
+        onExited: (code) => { if (code === 0 && ownCam.running) { camRoot.ownReady = true; camRoot.rebuild(); } }
+    }
+    Timer { interval: 400; repeat: true; running: ownCam.running && !camRoot.ownReady
+        onTriggered: if (!ownCheck.running) ownCheck.running = true }
+
     // rebuild the camera part when the iPhone goes live/stops, so the new device is picked up
     property bool rebuilding: false
     property int rebuildTries: 0
@@ -110,8 +149,9 @@ Item {
                     // ── state ──
                     property string mode: "photo"          // photo | video
                     property int timer: 0                  // 0 | 3 | 10 s
-                    property string source: PhoneCam.live ? "iphone" : "laptop"
-                    property bool mirror: source !== "iphone"   // selfie cam mirrored, the iPhone's back camera not
+                    property string source: Settings.phone.webcam && PhoneCam.live ? "iphone" : "laptop"
+                    // selfie cams mirrored; the iPhone's back camera and the phone's own back camera not
+                    property bool mirror: camRoot.ownCamera !== "" ? camRoot.ownFacing === "front" : source !== "iphone"
                     property int countdown: 0
                     property string status: ""
                     property bool statusBad: false
@@ -146,7 +186,7 @@ Item {
                     onModeChanged: if (mode === "video") zoom = 1
 
                     function pickSource(s) {
-                        if (recording || s === source) return;
+                        if (recording || s === source || (s === "iphone" && !Settings.phone.webcam)) return;
                         source = s;
                         mirror = s === "laptop";
                         zoom = 1;
@@ -156,7 +196,8 @@ Item {
                     function retry() {
                         camError = ""; slow = false;
                         camRoot.rebuildTries = 0;
-                        if (source === "iphone" && (!PhoneCam.live || stuck)) PhoneCam.retry("drawer");
+                        if (camRoot.ownError !== "") camRoot.ownError = "";     // restarts the helper
+                        else if (source === "iphone" && (!PhoneCam.live || stuck)) PhoneCam.retry("drawer");
                         else camRoot.rebuild();
                     }
                     function stamp() { return Qt.formatDateTime(new Date(), "yyyy-MM-dd_HH-mm-ss"); }
@@ -264,6 +305,7 @@ Item {
                     Timer {
                         interval: 7000
                         running: win.source === "laptop" && !win.showing && !camRoot.gallery && win.camError === "" && !win.slow
+                                 && (camRoot.ownCamera === "" || camRoot.ownReady)
                         onTriggered: win.slow = true
                     }
 
@@ -390,6 +432,7 @@ Item {
                         }
                         else if (k === Qt.Key_Space || k === Qt.Key_Return || k === Qt.Key_Enter) win.shutter();
                         else if (k === Qt.Key_Tab && !win.recording) win.mode = win.mode === "photo" ? "video" : "photo";
+                        else if (k === Qt.Key_I && camRoot.ownCamera !== "") camRoot.switchOwn();
                         else if (k === Qt.Key_I) win.pickSource(win.source === "iphone" ? "laptop" : "iphone");
                         else if (k === Qt.Key_A) win.openGallery(0);
                         else if (k === Qt.Key_Plus || k === Qt.Key_Equal) win.setZoom(win.zoom * 1.25);

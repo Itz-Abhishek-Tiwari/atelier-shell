@@ -136,15 +136,18 @@ Item {
 
     // switch camera
     Rectangle {
+        // laptop ↔ iPhone, or on a device with its own cameras (Settings.phone.ownCamera) front ↔ back
+        visible: Settings.phone.webcam || camRoot.ownCamera !== ""
         anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.bottomMargin: Atelier.space2
         width: 54; height: 54; radius: 27
         color: swMa.containsMouse ? Qt.rgba(0, 0, 0, 0.6) : Qt.rgba(0, 0, 0, 0.42)
         border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.22)
         opacity: win.recording ? 0.4 : 1
         Text { anchors.centerIn: parent; text: "󰓡"; font.family: Atelier.font; font.pixelSize: 22; color: "white"
-            rotation: win.source === "iphone" ? 180 : 0
+            rotation: (camRoot.ownCamera !== "" ? camRoot.ownFacing === "back" : win.source === "iphone") ? 180 : 0
             Behavior on rotation { Anim { type: "spatial" } } }
         MouseArea { id: swMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-            onClicked: win.pickSource(win.source === "iphone" ? "laptop" : "iphone") }
+            onClicked: camRoot.ownCamera !== "" ? camRoot.switchOwn()
+                                                : win.pickSource(win.source === "iphone" ? "laptop" : "iphone") }
     }
 }

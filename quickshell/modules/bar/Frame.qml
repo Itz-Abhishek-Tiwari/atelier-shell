@@ -20,6 +20,7 @@ Scope {
     signal topHovered()           // pointer rested on the middle of the top edge (music drawer)
     signal topClicked()
     signal openApps()             // the dock's app grid button (Traditional layout)
+    signal openOverlay(string name)   // a tap in the phone camera strip (CutoutStrip.qml)
     property bool topHover: topSensor.containsMouse   // DrawerHost keeps the music drawer open while true
 
     PanelWindow {
@@ -47,6 +48,8 @@ Scope {
             // the dock in the bottom bar (Traditional layout): sizes go to 0 when it's off
             Region { item: dock.hitZone }
             Region { item: dock.menuZone }
+            // the phone camera strip, only when appearance.cutout turns it on
+            Region { item: cutoutStrip.visible ? cutoutStrip : null }
         }
 
         // Open on hover: pointing at the right screen edge shows the volume/brightness OSD
@@ -93,7 +96,7 @@ Scope {
             // dock shelf (Traditional): the bottom edge stays thin, and the middle rises to the
             // dock's height between two concave fillets (sL..sR, top sT)
             readonly property bool shelf: Atelier.dockShelf && dock.shelfRight > dock.shelfLeft
-            readonly property real y1: height - (shelf ? Atelier.frame : Atelier.insetBottom)
+            readonly property real y1: height - (shelf ? Atelier.edgeFrame("bottom") : Atelier.insetBottom)
             readonly property real r: Atelier.rounding
             readonly property real sT: height - Atelier.dockHeight
             readonly property real sF: Math.min(12, (y1 - sT) / 2)                       // fillet
@@ -189,10 +192,20 @@ Scope {
         Item {
             id: barArea
             opacity: Atelier.introFrame
-            x: Atelier.barEdge === "right" ? parent.width - Atelier.barWidth : 0
-            y: Atelier.barEdge === "bottom" ? parent.height - Atelier.barWidth : 0
-            width: Atelier.barVertical ? Atelier.barWidth : parent.width
-            height: Atelier.barVertical ? parent.height : Atelier.barWidth
+            // barEndInset shortens the bar at both ends, so on a screen with rounded corners
+            // (phones) the first and last icons are not cut off
+            x: (Atelier.barEdge === "right" ? parent.width - Atelier.barWidth : 0) + (Atelier.barVertical ? 0 : Atelier.barEndInset)
+            y: (Atelier.barEdge === "bottom" ? parent.height - Atelier.barWidth : 0) + (Atelier.barVertical ? Atelier.barEndInset : 0)
+            width: Atelier.barVertical ? Atelier.barWidth : parent.width - 2 * Atelier.barEndInset
+            height: Atelier.barVertical ? parent.height - 2 * Atelier.barEndInset : Atelier.barWidth
+        }
+
+        // phone: a second rail (clock, weather, now playing or quick actions) in the frame edge that
+        // holds the camera hole (off unless Settings → appearance.cutout is set)
+        CutoutStrip {
+            id: cutoutStrip
+            screen: root.screen
+            onOpenOverlay: (name) => root.openOverlay(name)
         }
     }
 

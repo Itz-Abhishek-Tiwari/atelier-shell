@@ -64,7 +64,14 @@ Singleton {
 
             property JsonObject appearance: JsonObject {
                 property int barWidth: 44               // left bar
+                property int barEndInset: 0             // keep the bar's two ends this far from the screen corners (rounded phone screens)
                 property int frame: 10                  // screen border thickness
+                // per-edge border override, e.g. { "left": 80 } on a phone (the camera side); edges left out use `frame`
+                property var frameEdges: ({})
+                // phone camera punch-hole in a frame edge (modules/bar/CutoutStrip.qml): that edge becomes a second
+                // rail (clock, weather, now playing or quick actions) with a gap for the hole, e.g.
+                // { "edge": "left", "output": "DSI-1", "along": 0.5, "across": 41, "radius": 28 }; {} = off
+                property var cutout: ({})
                 property int rounding: 24               // frame inner corners + drawers
                 property real glass: 0.92               // opacity of bar/drawer surfaces (when not matching windows)
                 property bool glassMatchWindows: true   // the shell uses the focused window opacity, so both show the same blur
@@ -91,6 +98,7 @@ Singleton {
                 property bool showTitle: true           // vertical window title
                 property bool showApps: true            // pinned apps pill
                 property bool showLogo: true            // launcher button
+                property string logoOpens: "apps"       // what the logo opens: apps (the app grid) | launcher (search, as Super+Space)
                 property bool showWorkspaces: true
                 property bool showTray: true
                 property bool showGit: true             // branch + changes of the focused window's git project
@@ -161,6 +169,16 @@ Singleton {
             property JsonObject phone: JsonObject {     // iPhone as a webcam (services/PhoneCam.qml)
                 property string mode: "auto"            // auto (USB → hotspot → Wi-Fi) | usb | hotspot | wifi
                 property string wifiAddress: ""         // Wi-Fi mode: the iPhone's IP; empty = <name>.local
+                // false on a device with its own camera (a phone): no iPhone source in the camera drawer, no
+                // iPhone tile in the control center, and the stream never starts
+                property bool webcam: true
+                // a device whose own camera Qt can't open directly (the POCO phone: libcamera only): a command
+                // that feeds it into a v4l2loopback camera while the camera drawer is open. `cmd --ready`
+                // must exit 0 once frames flow. Empty (the PC) = nothing runs
+                property string ownCamera: ""
+                // on-screen keyboard as wide as the screen between the bars (a phone in landscape) instead of
+                // a centred panel at most 1180 px wide
+                property bool keyboardFull: false
             }
 
             // what Programming, Game and Battery saver mode change (services/Perf.qml + hypr/atelier-mode.lua;
@@ -386,6 +404,7 @@ Singleton {
                 property string theme: "atelier"
                 property string clock: "system"             // system (General → 24-hour clock) | 12 | 24, for every built-in style
                 property bool coverGlow: true               // the playing song's cover tints the background, every style
+                property bool touchKeys: false              // a touch keyboard on the lock screen (phones: no hardware keyboard)
             }
 
             // the phone-inspired lock styles (modules/lock/PhoneLock.qml), each one's own options
@@ -607,7 +626,8 @@ Singleton {
         if (edge === "bottom" && a.layout === "classic" && bar !== "bottom") return Math.round(adapter.dock.iconSize + 14);
         // Traditional with the bar on top: the slim flat bar (same rule as Atelier.barWidth)
         const barW = a.layout === "classic" && bar === "top" ? 32 : a.barWidth;
-        return Math.round(edge === bar ? barW : a.frame);
+        const fe = a.frameEdges || {};
+        return Math.round(edge === bar ? barW : typeof fe[edge] === "number" ? Math.max(0, fe[edge]) : a.frame);
     }
     property string _applied: ""
     // the parts last applied live, so only what changed is re-applied (a monitor re-apply can modeset)

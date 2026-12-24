@@ -52,6 +52,7 @@ Singleton {
     readonly property bool flatBar: Settings.appearance.layout === "classic" && Settings.appearance.barPosition === "top"
     readonly property int barWidth: flatBar ? 32 : Settings.appearance.barWidth   // bar thickness (part of the frame)
     readonly property int frame: Settings.appearance.frame          // border thickness on top/right/bottom
+    readonly property int barEndInset: Math.max(0, Settings.appearance.barEndInset || 0)   // bar ends clear of rounded corners
     readonly property int rounding: Settings.appearance.rounding    // inner frame corners + drawer corners
     // Traditional layout (Settings → Bar → Layout): floating windows with title bars, and the
     // bottom frame edge becomes a bar holding the dock (part of the frame, like the top bar).
@@ -68,10 +69,15 @@ Singleton {
     readonly property string barEdge: ["left", "right", "top", "bottom"].indexOf(Settings.appearance.barPosition) >= 0
         ? Settings.appearance.barPosition : "left"
     readonly property bool barVertical: barEdge === "left" || barEdge === "right"
-    readonly property int insetLeft: barEdge === "left" ? barWidth : frame
-    readonly property int insetRight: barEdge === "right" ? barWidth : frame
-    readonly property int insetTop: barEdge === "top" ? barWidth : frame
-    readonly property int insetBottom: barEdge === "bottom" ? barWidth : dockOn ? dockHeight : frame
+    // border thickness of one non-bar edge: Settings → frameEdges overrides `frame` per edge
+    function edgeFrame(edge) {
+        const fe = Settings.appearance.frameEdges || {};
+        return typeof fe[edge] === "number" ? Math.max(0, fe[edge]) : frame;
+    }
+    readonly property int insetLeft: barEdge === "left" ? barWidth : edgeFrame("left")
+    readonly property int insetRight: barEdge === "right" ? barWidth : edgeFrame("right")
+    readonly property int insetTop: barEdge === "top" ? barWidth : edgeFrame("top")
+    readonly property int insetBottom: barEdge === "bottom" ? barWidth : dockOn ? dockHeight : edgeFrame("bottom")
     readonly property int maxInset: Math.max(barWidth, frame, dockOn ? dockHeight : 0)
     function inset(edge) { return edge === "left" ? insetLeft : edge === "right" ? insetRight : edge === "top" ? insetTop : insetBottom; }
 

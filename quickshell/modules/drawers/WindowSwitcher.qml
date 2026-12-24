@@ -14,6 +14,9 @@ import qs.services
 // highlighted window. Esc cancels, Enter or a click picks. Hyprland binds Alt+Tab / Alt+Shift+Tab
 // to `switcher next|prev` and the Alt release to `switcher commit`.
 // IPC `switcher next|prev|commit|cancel`.
+// Recents (`switcher recents`, the phone's camera-strip button): the same drawer for touch. It stays open
+// until you pick, tap outside or close it; each window has a close button and closes when swiped up,
+// and "Close all" closes every window.
 Item {
     id: root
     visible: false
@@ -28,6 +31,7 @@ Item {
     property bool loaded: false
     property int pendingSteps: 0         // Tab taps that arrived before the list did
     property bool commitWhenLoaded: false
+    property bool touchMode: false       // opened as Recents: no Alt-release commit, close buttons
 
     signal closedSignal()
 
@@ -35,7 +39,11 @@ Item {
 
     function dispatchLua(lua, legacy) { Hyprland.dispatch(Hyprland.usingLua ? lua : legacy); }
     function entryFor(cls) { return cls ? DesktopEntries.heuristicLookup(cls) : null; }
-    function nameFor(w) { const e = entryFor(w.cls); return (e && e.name) || w.cls || w.title; }
+    function nameFor(w) {
+        // Quickshell apps (Atelier Music …) share one class: their title ends with the app's name
+        if (w.cls === "org.quickshell" && w.title) return w.title.split(" · ").pop();
+        const e = entryFor(w.cls); return (e && e.name) || w.cls || w.title;
+    }
     function iconFor(w) { const e = entryFor(w.cls); return Quickshell.iconPath(e && e.icon ? e.icon : (w.cls || "").toLowerCase(), "application-x-executable"); }
     function toplevelFor(addr) {
         const a = String(addr).replace(/^0x/, "");
@@ -55,7 +63,28 @@ Item {
         if (!loaded) { pendingSteps += dir; return; }
         if (wins.length) sel = (sel + dir + wins.length) % wins.length;
     }
+    function recents() {
+        if (visible && animActive) { cancel(); return; }
+        open();
+        touchMode = true;
+    }
+    function closeWindow(addr) {
+        root.dispatchLua(`hl.dsp.window.close({ window = "address:${addr}" })`, `closewindow address:${addr}`);
+        const i = wins.findIndex(w => w.addr === addr);
+        if (i >= 0) {
+            const l = wins.slice(); l.splice(i, 1); wins = l;
+            if (sel >= wins.length) sel = Math.max(0, wins.length - 1);
+        }
+        if (wins.length === 0) autoClose.restart();
+        else refresh.restart();          // an app that asks "save changes?" stays open: show it again
+    }
+    function closeAll() {
+        const l = wins.slice();
+        for (const w of l) closeWindow(w.addr);
+    }
+    Timer { id: refresh; interval: 700; onTriggered: if (root.visible && root.animActive) { clients.running = false; clients.running = true; } }
     function open() {
+        touchMode = false;
         wins = [];
         loaded = false;
         sel = 0;
@@ -112,7 +141,8 @@ Item {
                 root.loaded = true;
                 // the window you're in is entry 0, so the first Tab lands on entry 1
                 const n = root.wins.length;
-                root.sel = n === 0 ? 0 : ((root.pendingSteps % n) + n) % n;
+                root.sel = root.touchMode ? Math.min(root.sel, Math.max(0, n - 1))
+                                          : n === 0 ? 0 : ((root.pendingSteps % n) + n) % n;
                 root.pendingSteps = 0;
                 if (n === 0) autoClose.restart();
                 if (root.commitWhenLoaded) { root.commitWhenLoaded = false; root.commit(); }
@@ -159,7 +189,7 @@ Item {
             }
             // letting go of Alt picks the window
             Keys.onReleased: (e) => {
-                if (e.key === Qt.Key_Alt || e.key === Qt.Key_Meta) { root.commit(); e.accepted = true; }
+                if (!root.touchMode && (e.key === Qt.Key_Alt || e.key === Qt.Key_Meta)) { root.commit(); e.accepted = true; }
             }
         }
 
@@ -196,7 +226,23 @@ Item {
                            text: root.current ? root.nameFor(root.current) + "  ·  workspace " + root.current.ws : ""
                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
                 }
-                Chip { visible: root.wins.length > 0; text: (root.sel + 1) + " / " + root.wins.length; mono: true; tint: Atelier.accent; implicitHeight: 22; pad: 9 }
+                Chip { visible: !root.touchMode && root.wins.length > 0; text: (root.sel + 1) + " / " + root.wins.length; mono: true; tint: Atelier.accent; implicitHeight: 22; pad: 9 }
+                Rectangle {   // Recents: close every window
+                    visible: root.touchMode && root.wins.length > 0
+                    implicitWidth: caRow.implicitWidth + 28; implicitHeight: 38
+                    radius: height / 2
+                    color: Qt.alpha(Atelier.red, caMa.pressed ? 0.3 : 0.16)
+                    border.width: 1; border.color: Qt.alpha(Atelier.red, 0.4)
+                    Behavior on color { CAnim {} }
+                    Row {
+                        id: caRow
+                        anchors.centerIn: parent
+                        spacing: 8
+                        Text { text: "󰆴"; font.family: Atelier.font; font.pixelSize: Atelier.iconSm + 2; color: Atelier.red; anchors.verticalCenter: parent.verticalCenter }
+                        Text { text: "Close all"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: Atelier.red; anchors.verticalCenter: parent.verticalCenter }
+                    }
+                    MouseArea { id: caMa; anchors.fill: parent; onClicked: root.closeAll() }
+                }
             }
 
             // ── the windows ──────────────────────────────────────────────────
@@ -221,6 +267,11 @@ Item {
                         border.color: on ? Atelier.accent : Atelier.outline
                         Behavior on color { CAnim {} }
                         Behavior on border.color { CAnim {} }
+                        // Recents: swipe the tile up to close the window
+                        property real lift: 0
+                        transform: Translate { y: tile.lift }
+                        opacity: 1 - Math.min(0.7, Math.max(0, -tile.lift) / (root.tileH * 1.2))
+                        Behavior on lift { enabled: !tm.pressed; NumberAnimation { duration: Atelier.durMedium; easing.type: Easing.OutCubic } }
 
                         ColumnLayout {
                             anchors.fill: parent
@@ -264,13 +315,43 @@ Item {
                                 }
                             }
                         }
-                        MouseArea { id: tm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                                    onClicked: { root.sel = tile.index; root.commit(); } }
+                        MouseArea {
+                            id: tm
+                            anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
+                            property real y0: 0
+                            property bool swiping: false
+                            onPressed: (m) => { y0 = m.y; swiping = false; }
+                            onPositionChanged: (m) => {
+                                if (!root.touchMode || !pressed) return;
+                                const dy = m.y - y0;
+                                if (dy < -12) swiping = true;
+                                if (swiping) tile.lift = Math.min(0, dy);
+                            }
+                            onReleased: {
+                                if (swiping && tile.lift < -root.tileH * 0.35) { tile.lift = -root.tileH * 1.5; root.closeWindow(tile.modelData.addr); }
+                                else tile.lift = 0;
+                            }
+                            onClicked: { if (swiping) return; root.sel = tile.index; root.commit(); }
+                        }
+                        Rectangle {   // Recents: close button
+                            visible: root.touchMode
+                            anchors.top: parent.top; anchors.right: parent.right
+                            anchors.margins: 6
+                            width: 34; height: 34; radius: 17
+                            color: xMa.pressed ? Atelier.red : Qt.alpha(Atelier.crust, 0.82)
+                            border.width: 1; border.color: Qt.alpha(Atelier.red, 0.5)
+                            Behavior on color { CAnim {} }
+                            Text { anchors.centerIn: parent; text: "󰅖"; font.family: Atelier.font; font.pixelSize: Atelier.iconSm + 2
+                                   color: xMa.pressed ? Atelier.crust : Atelier.red }
+                            MouseArea { id: xMa; anchors.fill: parent; anchors.margins: -6; onClicked: root.closeWindow(tile.modelData.addr) }
+                        }
                     }
                 }
             }
 
-            HintLine { Layout.fillWidth: true; text: "Tab / Shift+Tab or arrows move  ·  let go of Alt, Enter or click to switch  ·  Esc cancels" }
+            HintLine { Layout.fillWidth: true
+                       text: root.touchMode ? "Tap to switch  ·  swipe up or tap  ✕  to close an app  ·  tap outside to go back"
+                                            : "Tab / Shift+Tab or arrows move  ·  let go of Alt, Enter or click to switch  ·  Esc cancels" }
         }
     }
 }

@@ -25,8 +25,11 @@ Item {
     signal closedSignal()
 
     readonly property var mon: Hyprland.focusedMonitor
-    readonly property real monW: mon ? mon.width / (mon.scale || 1) : 1920
-    readonly property real monH: mon ? mon.height / (mon.scale || 1) : 1080
+    // the monitor's size as the desktop sees it: Quickshell's screen is already scaled and rotated
+    // (Hyprland's width/height are the mode's pixels, swapped on a rotated phone panel)
+    readonly property var monScreen: mon ? Quickshell.screens.find(sc => sc.name === mon.name) || null : null
+    readonly property real monW: monScreen ? monScreen.width : mon ? mon.width / (mon.scale || 1) : 1920
+    readonly property real monH: monScreen ? monScreen.height : mon ? mon.height / (mon.scale || 1) : 1080
     property int selected: 1
 
     readonly property int cols: 5

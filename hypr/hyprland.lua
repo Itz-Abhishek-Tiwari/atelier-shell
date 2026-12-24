@@ -48,3 +48,20 @@ if mode then
         hl.notification.create({ text = "atelier-mode.lua: " .. tostring(err), timeout = 8000 })
     end
 end
+
+--------------------------------------------------------------------------------
+-- Machine-local overrides (optional, outside the repo): ~/.config/atelier/hyprland-local.lua
+-- Plain hl.* calls for one machine only, e.g. a phone's rotated touchscreen or a GPU that
+-- needs software cursors. Loaded last so it wins; a broken file is reported, not fatal.
+--------------------------------------------------------------------------------
+do
+    local path = os.getenv("HOME") .. "/.config/atelier/hyprland-local.lua"
+    local f = io.open(path, "r")
+    if f then
+        f:close()
+        local ok, err = pcall(dofile, path)
+        if not ok then
+            hl.notification.create({ text = "hyprland-local.lua: " .. tostring(err), timeout = 10000 })
+        end
+    end
+end

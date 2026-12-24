@@ -95,7 +95,20 @@ Item {
     }
 
     // ── layout ───────────────────────────────────────────────────────────────
+    // vertical bar: the gap between items shrinks (5 → 0 px) when everything wouldn't otherwise fit, e.g.
+    // a short rotated phone screen with many pins; a bar with room to spare is unchanged
+    readonly property real vGap: {
+        if (!v) return 5;
+        let used = 0, n = 0;
+        for (const c of grid.children) {
+            if (!c.visible || (c.implicitWidth === 0 && c.implicitHeight === 0)) continue;   // Repeaters
+            used += c.Layout.fillHeight ? 10 : c.implicitHeight;
+            n++;
+        }
+        return n > 1 ? Math.max(0, Math.min(5, (grid.height - used) / (n - 1))) : 5;
+    }
     GridLayout {
+        id: grid
         anchors.fill: parent
         anchors.topMargin: root.v ? root.pad + 2 : 0
         anchors.bottomMargin: root.v ? root.pad + 2 : 0
@@ -104,7 +117,7 @@ Item {
         flow: root.v ? GridLayout.TopToBottom : GridLayout.LeftToRight
         rows: root.v ? 40 : 1
         columns: root.v ? 1 : 40
-        rowSpacing: 5
+        rowSpacing: root.v ? root.vGap : 5
         columnSpacing: 5
 
         // logo → app grid

@@ -98,6 +98,15 @@ ShellRoot {
             settingsApp.open(name.slice(9));
             return;
         }
+        // Recents: the window switcher in touch mode (close buttons, swipe up to close)
+        if (name === "recents") {
+            if (activeOverlay === "switcher") { windowSwitcher.call("cancel"); return; }
+            closeAllOverlays();
+            if (osk.shown) osk.close();      // it would sit over the app list
+            activeOverlay = "switcher";
+            windowSwitcher.call("recents");
+            return;
+        }
         // screen recording: stop if running, otherwise pick what to record (same picker)
         if (name.startsWith("record")) {
             if (Recorder.recording) { Recorder.stop(); return; }
@@ -172,6 +181,7 @@ ShellRoot {
             // music drawer from the top edge: hover opens it (only while a player exists), click pins/toggles
             onTopHovered: if (Mpris.players.values.length > 0) shellRoot.hoverOverlay("media", 0, frame.screen)
             onTopClicked: shellRoot.toggleOverlay("media", 0, frame.screen)
+            onOpenOverlay: (name) => shellRoot.toggleOverlay(name, frame.screen.height / 2, frame.screen)
             onOpenApps: shellRoot.toggleOverlay("apps", 0, frame.screen)
             onTopHoverChanged: shellRoot.edgeHover = topHover ? "media" : ""
 
@@ -181,7 +191,8 @@ ShellRoot {
                 onOpenWifi: (centerY) => shellRoot.toggleOverlay("wifi", centerY, frame.screen)
                 onOpenBluetooth: (centerY) => shellRoot.toggleOverlay("bluetooth", centerY, frame.screen)
                 onOpenPower: shellRoot.toggleOverlay("power", 0, frame.screen)
-                onOpenLauncher: shellRoot.toggleOverlay("apps", 0, frame.screen)   // bar logo → app grid (Super+Space is search)
+                // bar logo → app grid (Super+Space is search), or the search launcher (Settings → bar.logoOpens)
+                onOpenLauncher: shellRoot.toggleOverlay(Settings.bar.logoOpens === "launcher" ? "launcher" : "apps", 0, frame.screen)
                 onOpenCalendar: (centerY) => shellRoot.toggleOverlay("calendar", centerY, frame.screen)
                 onOpenPrivacy: (centerY) => shellRoot.toggleOverlay("privacy", centerY, frame.screen)
                 onOpenGit: (centerY) => shellRoot.toggleOverlay("git", centerY, frame.screen)

@@ -22,7 +22,33 @@ local fileManager = defaults .. "files"
 local mainMod     = "SUPER"
 local qs          = "qs ipc call "
 
-atelier_binds = { list = {}, by_id = {}, custom = {} }
+atelier_binds = { list = {}, by_id = {}, custom = {}, custom_actions = {}, other = {} }
+
+-- "SUPER + Shift + 3" / "shift+super+3" -> "SHIFT + SUPER + 3": one spelling for comparing key combos
+local function norm_keys(s)
+    local parts = {}
+    for raw in tostring(s):gmatch("[^+]+") do
+        local p = (raw:gsub("^%s+", ""):gsub("%s+$", ""))
+        if p ~= "" then table.insert(parts, p:upper()) end
+    end
+    local key = table.remove(parts) or ""
+    local alias = { CONTROL = "CTRL", LOGO = "SUPER", WIN = "SUPER", MOD4 = "SUPER", MOD1 = "ALT" }
+    for i, m in ipairs(parts) do parts[i] = alias[m] or m end
+    table.sort(parts)
+    table.insert(parts, key)
+    return table.concat(parts, " + ")
+end
+
+-- The action bound to a key combo, or nil. Lets the shell's on-screen keyboard run a shortcut typed on
+-- it: Hyprland doesn't run binds for keys from a virtual keyboard (wtype), so the keyboard asks for the
+-- action and dispatches it (`hyprctl dispatch 'atelier_bind_action("SUPER + SPACE") or …'`).
+function atelier_bind_action(keys)
+    local k = norm_keys(keys)
+    for _, e in ipairs(atelier_binds.list) do
+        if e.keys ~= "" and norm_keys(e.keys) == k then return e.action end
+    end
+    return atelier_binds.custom_actions[k] or atelier_binds.other[k]
+end
 
 -- hl.bind with a description for the shortcut helper
 local function bind(keys, action, desc, opts)
@@ -46,6 +72,7 @@ local function bind(keys, action, desc, opts)
         end
         return
     end
+    atelier_binds.other[norm_keys(keys)] = action      -- undescribed / looped binds (workspaces …)
     hl.bind(keys, action, opts)
 end
 
@@ -54,8 +81,9 @@ bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal),    "Apps · Terminal")
 bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager), "Apps · File manager")
 bind(mainMod .. " + F", hl.dsp.exec_cmd("firefox"),   "Apps · Browser")
 bind(mainMod .. " + A", hl.dsp.exec_cmd("waypaper"),  "Apps · Waypaper")
-bind("mouse:275",       hl.dsp.exec_cmd("spotify-launcher"), "Apps · Spotify @ Mouse back button")
-bind("mouse:276",       hl.dsp.exec_cmd("vesktop"),          "Apps · Discord @ Mouse forward button")
+-- Mouse side buttons
+bind("mouse:275", hl.dsp.exec_cmd(qs .. "record toggle"), "Capture · Record an area / stop @ Mouse back button")
+bind("mouse:276", hl.dsp.exec_cmd(HOME .. "/.local/bin/atelier-music"),       "Apps · Atelier Music @ Mouse forward button")
 
 -- Shell
 bind(mainMod .. " + SPACE",         hl.dsp.exec_cmd(qs .. "launcher toggle"),      "Shell · Launcher")
@@ -76,7 +104,7 @@ bind(mainMod .. " + slash",         hl.dsp.exec_cmd(qs .. "keyboard toggle"),   
 bind(mainMod .. " + BackSpace",     hl.dsp.exec_cmd(qs .. "power toggle"),         "Shell · Power menu")
 bind(mainMod .. " + Shift + M",     hl.dsp.exec_cmd(qs .. "sysmon toggle"),        "Shell · System monitor")
 bind(mainMod .. " + Alt + N",       hl.dsp.exec_cmd(qs .. "scratchpad toggle"),    "Shell · Scratchpad")
-bind(mainMod .. " + Alt + Y",       hl.dsp.exec_cmd("atelier-music"),              "Apps · Atelier Music (YouTube Music)")
+bind(mainMod .. " + Alt + Y",       hl.dsp.exec_cmd(HOME .. "/.local/bin/atelier-music"),              "Apps · Atelier Music (YouTube Music)")
 bind(mainMod .. " + Alt + T",       hl.dsp.exec_cmd(qs .. "timers toggle"),        "Shell · Timers & pomodoro")
 bind(mainMod .. " + Alt + O",       hl.dsp.exec_cmd(qs .. "ports toggle"),         "Shell · Listening ports")
 bind(mainMod .. " + Shift + X",     hl.dsp.exec_cmd(qs .. "colorpicker pick"),     "Shell · Pick a colour")
@@ -216,11 +244,16 @@ end
 local function bind_custom(list)
     for _, h in ipairs(atelier_binds.custom) do pcall(function() h:remove() end) end
     atelier_binds.custom = {}
+    atelier_binds.custom_actions = {}
     for _, c in ipairs(list or {}) do
         if type(c) == "table" and (c.keys or "") ~= "" and (c.cmd or "") ~= "" then
             local label = (c.label or "") ~= "" and c.label or c.cmd
-            local ok, h = pcall(hl.bind, c.keys, hl.dsp.exec_cmd(c.cmd), { description = "Custom · " .. label })
-            if ok then table.insert(atelier_binds.custom, h) end
+            local action = hl.dsp.exec_cmd(c.cmd)
+            local ok, h = pcall(hl.bind, c.keys, action, { description = "Custom · " .. label })
+            if ok then
+                table.insert(atelier_binds.custom, h)
+                atelier_binds.custom_actions[norm_keys(c.keys)] = action
+            end
         end
     end
 end

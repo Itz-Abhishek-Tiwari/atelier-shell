@@ -76,6 +76,8 @@ class Daemon:
             with open(STATE_FILE) as f:
                 d = json.load(f)
             self.queue, self.index = d.get("queue", []), d.get("index", -1)
+            # older saves trimmed the queue but kept the index: past the end, "play" then silently did nothing
+            self.index = max(-1, min(self.index, len(self.queue) - 1))
             self.autoplay = d.get("autoplay", True)
             self.shuffle = d.get("shuffle", False)
             self.loop_mode = d.get("loop", "none")
@@ -90,7 +92,8 @@ class Daemon:
         try:
             os.makedirs(STATE_DIR, exist_ok=True)
             with open(STATE_FILE, "w") as f:
-                json.dump({"queue": self.queue[-300:], "index": self.index, "autoplay": self.autoplay,
+                cut = max(0, len(self.queue) - 300)       # keep the last 300 and move the index with them
+                json.dump({"queue": self.queue[cut:], "index": max(-1, self.index - cut), "autoplay": self.autoplay,
                            "shuffle": self.shuffle, "loop": self.loop_mode, "volume": self.volume}, f)
         except OSError:
             pass
@@ -267,6 +270,10 @@ class Daemon:
                 "--load-scripts=no",                     # no mpv-mpris: we are the MPRIS player
                 f"--input-ipc-server={MPV_SOCK}", "--ytdl-format=bestaudio/best", "--cache=yes",
                 "--demuxer-max-bytes=8MiB", "--volume-max=130", f"--volume={self.volume}"]
+        # googlevideo answers 403 to a request without a bounded Range (late 2026), and mpv's curl stream sends none
+        # unless its requests are capped: then every read is "Range: bytes=a-b"
+        if await self.mpv_has("--curl-max-request-size"):
+            args.append("--curl-max-request-size=4MiB")
         self.mpv = await asyncio.create_subprocess_exec(*args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(50):
             try:
@@ -331,6 +338,20 @@ class Daemon:
         finally:
             self.mw = None
             self.loaded = False
+
+    _mpv_opts = None
+
+    async def mpv_has(self, opt):
+        """Does this mpv know the option? (an unknown option stops mpv from starting)"""
+        if Daemon._mpv_opts is None:
+            try:
+                p = await asyncio.create_subprocess_exec("mpv", "--list-options", stdout=subprocess.PIPE,
+                                                         stderr=subprocess.DEVNULL)
+                out, _ = await p.communicate()
+                Daemon._mpv_opts = out.decode(errors="replace")
+            except OSError:
+                Daemon._mpv_opts = ""
+        return opt + " " in Daemon._mpv_opts
 
     seeking = False
 

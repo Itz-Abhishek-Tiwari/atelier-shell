@@ -207,10 +207,32 @@ def resolve(it, vid):
         audio = [f for f in sd.get("adaptiveFormats", []) if f.get("mimeType", "").startswith("audio") and f.get("url")]
         if audio:
             best = max(audio, key=lambda f: f.get("bitrate", 0))
+            if not stream_ok(best["url"], ua, best.get("contentLength")):
+                continue
             return best["url"], ua, time.time() + int(sd.get("expiresInSeconds", 18000)) - 120
     if not reached:
         raise ConnectionError("YouTube Music is unreachable")
     return None
+
+
+def stream_ok(url, ua, clen=None):
+    """Does the URL serve past its first MiB? Since late 2026 URLs from clients without a PO token answer the first
+    1 MiB and then 403 every later range (songs stop after a few seconds, seeking fails). Probe one byte at 2 MiB (or
+    the last byte of a shorter file); on False the caller tries the next client and finally yt-dlp."""
+    import urllib.request, urllib.error
+    try:
+        n = int(clen) if clen else 0
+    except ValueError:
+        n = 0
+    at = min(2 << 20, n - 1) if n > 1 else 2 << 20
+    req = urllib.request.Request(url, headers={"User-Agent": ua, "Range": f"bytes={at}-{at}"})
+    try:
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return r.status in (200, 206)
+    except urllib.error.HTTPError as e:
+        return e.code == 416                   # shorter than we guessed, but served
+    except (OSError, http.client.HTTPException):
+        return True                            # can't tell (network): don't drop a maybe-good URL
 
 
 # ═══════════════════════════════ downloading ═══════════════════════════════
