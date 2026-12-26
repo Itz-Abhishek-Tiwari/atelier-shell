@@ -96,10 +96,11 @@ Singleton {
 
             property JsonObject bar: JsonObject {
                 property string design: "pills"         // pills (the original) | dock (bare icon rail with dots)
-                property string style: "pills"          // pills (round, filled) | square (rounded-square tiles) | accent (accent-filled) | outline (accent line, no fill) | flat (no backgrounds, wider gaps)
+                property string style: "pills"          // Pills design: pills (filled, corners follow Corner roundness) | square (tighter corners) | accent (accent-filled) | outline (accent line, no fill) | flat (no backgrounds, wider gaps)
                 property int minWorkspaces: 5
                 property bool showTitle: true           // vertical window title
                 property bool showApps: true            // pinned apps pill
+                property bool appIcons: true            // pinned apps: their real icons (off: the glyph and colour picked in `pinned`)
                 property bool showLogo: true            // launcher button
                 property string logoOpens: "apps"       // what the logo opens: apps (the app grid) | launcher (search, as Super+Space)
                 property bool showWorkspaces: true

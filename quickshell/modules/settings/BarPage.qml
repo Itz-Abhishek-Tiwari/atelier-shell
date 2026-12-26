@@ -47,7 +47,7 @@ ColumnLayout {
         }
         SettingTiles {
             label: "Bar design"
-            description: "Pills groups everything into rounded blocks. Dock is a bare icon rail."
+            description: "Pills puts each group on its own surface and shows app icons for workspaces. Dock is bare icons, with dots for workspaces."
             options: [{ id: "pills", label: "Pills" }, { id: "dock", label: "Dock" }]
             value: Settings.bar.design
             onPicked: (id) => Settings.bar.design = id
@@ -58,18 +58,17 @@ ColumnLayout {
                     id: pv
                     readonly property string d: parent.option.id
                     readonly property bool sel: parent.selected
+                    readonly property real r: Math.min(7, Atelier.radiusSm * 0.7)     // the groups follow Corner roundness
                     // [width, height, radius, colour] per mark, [0, h] = a gap; a top group and a bottom group like the real bar
                     readonly property var shapes: ({
-                        pills: { top: [[7,7,3.5,"accent"], [0,4], [14,24,7,"pill"], [0,3], [14,16,7,"pill"]],
-                                 bottom: [[14,12,6,"pill"], [0,4], [6,6,3,"red"]] },
-                        dock:  { top: [[7,7,3.5,"accent"], [0,5], [3,9,1.5,"accent"], [0,2], [3,3,1.5,"text"], [0,2], [3,3,1.5,"faint"], [0,5], [7,7,3.5,"peach"], [0,3], [7,7,3.5,"green"]],
-                                 bottom: [[7,7,3.5,"sky"], [0,3], [7,7,3.5,"red"]] }
+                        pills: { top: [[7,7,3.5,"accent"], [0,4], [14,12,pv.r,"on"], [14,14,pv.r,"pill"], [0,3], [14,16,pv.r,"pill"]],
+                                 bottom: [[14,12,pv.r,"pill"], [0,3], [14,18,pv.r,"pill"], [0,4], [6,6,3,"text"]] },
+                        dock:  { top: [[7,7,3.5,"accent"], [0,5], [3,9,1.5,"accent"], [0,2], [3,3,1.5,"text"], [0,2], [3,3,1.5,"faint"], [0,4], [10,1,0,"faint"], [0,4], [7,7,2,"sub"], [0,3], [7,7,2,"sub"]],
+                                 bottom: [[10,1,0,"faint"], [0,4], [6,6,3,"text"], [0,3], [6,6,3,"text"], [0,3], [6,6,3,"text"]] }
                     })
                     function col(k) {
-                        return k === "accent" ? Atelier.accent : k === "pill" ? Atelier.containerHigh : k === "text" ? Atelier.text
-                             : k === "sub" ? Atelier.subtext : k === "faint" ? Atelier.overlay1 : k === "sky" ? Atelier.sky
-                             : k === "peach" ? Atelier.peach : k === "green" ? Atelier.green : k === "blue" ? Atelier.blue
-                             : k === "red" ? Atelier.red : k === "fill" ? Atelier.selected : "transparent";
+                        return k === "accent" ? Atelier.accent : k === "on" ? Atelier.selected : k === "pill" ? Atelier.containerHigh
+                             : k === "text" ? Atelier.text : k === "sub" ? Atelier.subtext : k === "faint" ? Atelier.overlay1 : "transparent";
                     }
                     Rectangle { anchors.fill: parent; radius: 6; color: Atelier.container }
                     Rectangle {   // the bar
@@ -164,11 +163,13 @@ ColumnLayout {
 
     SettingCard {
         title: "Pinned apps"; icon: "󰐃"; tint: Atelier.peach
+        SettingSwitch { label: "Real app icons"; description: "Off: the symbol and colour you pick below"; tint: Atelier.peach
+            checked: Settings.bar.appIcons; onToggled: (v) => Settings.bar.appIcons = v }
         Text {
             Layout.fillWidth: true
             Layout.topMargin: 12
             Layout.bottomMargin: 6
-            text: "Icon is any Nerd Font glyph (copy one from nerdfonts.com/cheat-sheet). The command runs in a shell, so \"firefox || chromium\" works."
+            text: "The symbol is any Nerd Font glyph (copy one from nerdfonts.com/cheat-sheet), used when an app has no icon. The command runs in a shell, so \"firefox || chromium\" works."
             font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext; wrapMode: Text.Wrap
         }
         Repeater {
