@@ -70,3 +70,16 @@ an optional `property var win` (the Settings window). It is built the first time
 | `setup/check-standins.py` | login screen / music app using a token or component the shared base lacks |
 | `theming/tests/test_golden.py` | any change in what the theme engine writes |
 | `setup/check.sh` | all of the above, plus shellcheck, Python/Lua syntax, tracked files that should be ignored, and `/home/<you>` paths in tracked files |
+
+## Measuring smoothness
+
+`setup/bench/motion.py` switches workspaces back and forth and reports late and dropped frames, GPU
+load and GPU work (load × clock). `--windows` opens and closes a terminal instead. Pass Lua to try
+something for one run, then switch mode to undo it:
+
+```bash
+setup/bench/motion.py "no shadow" 'hl.config({ decoration = { shadow = { enabled = false } } })'
+```
+
+Run it before and after any change to blur, opacity or animations, in Normal mode. Results repeat to
+within about 0.2 dropped frames per switch.

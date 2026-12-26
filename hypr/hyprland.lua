@@ -13,6 +13,7 @@
 --   conf/animations.lua   curves and springs (smooth, no bounce)
 --   conf/keybinds.lua     keybindings
 --   conf/rules.lua        window and layer rules
+--   conf/motion.lua       window blur rests while windows move
 --   conf/lib.lua          shared helpers (settings, theme colours)
 --
 -- Generated / shared files (keep these names, other tools use them):
@@ -23,7 +24,7 @@
 
 local modules = {
     "monitors", "env", "autostart", "appearance", "layouts",
-    "input", "system", "animations", "keybinds", "rules", "traditional",
+    "input", "system", "animations", "keybinds", "rules", "motion", "traditional",
 }
 
 -- A broken module is reported and skipped; the rest still load.

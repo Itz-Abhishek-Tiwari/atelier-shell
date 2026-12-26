@@ -39,8 +39,9 @@ hl.config({
         -- one blur for all windows (and the shell's popups)
         blur = {
             enabled           = win.blur,
-            -- size 9 with 3 passes looks the same as size 7 with 4 passes for ~half the GPU
-            -- work (measured); each extra pass roughly doubles the cost on this iGPU.
+            -- With xray the blurred wallpaper is cached, so size and passes cost next to nothing
+            -- per frame (1, 2 and 3 passes measured the same). Drawing the blurred windows is the
+            -- expensive part, so conf/motion.lua rests it while they move.
             size              = win.blur_size,
             passes            = win.blur_passes,
             vibrancy          = win.blur_vibrancy,
