@@ -254,6 +254,20 @@ Item {
             onClicked: bar.openGit(bar.centerOf(gitCell))      // the Git drawer
         }
 
+        // mic / camera / screen in use (services/Privacy.qml); click opens the Privacy drawer
+        Repeater {
+            model: Settings.bar.showPrivacy ? Privacy.inUse : []
+            Cell {
+                id: privacyCell
+                required property var modelData
+                active: bar.activeOverlay === "privacy"
+                accessibleLabel: modelData.label
+                icon: modelData.icon
+                tint: Atelier[modelData.color]
+                onClicked: bar.openPrivacy(bar.centerOf(privacyCell))
+            }
+        }
+
         // performance mode, only while it isn't Normal; click goes back to Normal
         Cell {
             visible: Perf.mode !== "normal"

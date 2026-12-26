@@ -356,6 +356,20 @@ Item {
                 onContainsMouseChanged: bar.setHover("git", gitBox, containsMouse) }      // …or hover it
         }
 
+        // mic / camera / screen in use (services/Privacy.qml); click opens the Privacy drawer
+        Repeater {
+            model: Settings.bar.showPrivacy ? Privacy.inUse : []
+            Glyph {
+                id: privacyCell
+                required property var modelData
+                active: bar.activeOverlay === "privacy"
+                accessibleLabel: modelData.label
+                icon: modelData.icon
+                tint: Atelier[modelData.color]
+                onClicked: bar.openPrivacy(bar.centerOf(privacyCell))
+            }
+        }
+
         // performance mode, only while it isn't Normal; click goes back to Normal
         Glyph {
             visible: Perf.mode !== "normal"

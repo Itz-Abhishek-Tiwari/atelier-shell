@@ -50,7 +50,8 @@ Singleton {
         .concat(Recorder.recording ? [{ kind: "screen", name: "Atelier recorder", pid: 0, nodeId: -1, muted: false }] : [])
 
     // Apps that open a camera straight through V4L2 (Atelier's own camera drawer, ffmpeg, …) never
-    // appear in PipeWire, so /dev/video* holders are polled from /proc/*/fd. The ffmpeg that feeds the iPhone
+    // appear in PipeWire, so /dev/video* holders are read from /proc/*/fd, but only when the
+    // drivers' open counts say a camera was opened or closed (see cameraWatch). The ffmpeg that feeds the iPhone
     // placeholder picture into the loopback device is a writer, not a viewer, and is skipped.
     property var v4lList: []
     readonly property var cameraList: {
@@ -66,6 +67,13 @@ Singleton {
     readonly property bool screen: screenList.length > 0
     readonly property bool camera: cameraList.length > 0
     readonly property bool any: entries.length > 0
+
+    // one icon per kind in use, for the bar (Dock and Gauge designs)
+    readonly property var inUse: [
+        { on: mic, icon: "󰍬", color: "peach", label: "Microphone in use" },
+        { on: camera, icon: "󰄀", color: "green", label: "Camera in use" },
+        { on: screen, icon: "󰍹", color: "red", label: "Screen is being shared or recorded" }
+    ].filter(k => k.on)
 
     // one line per kind in use, for the bar tooltip
     function names(list) { return list.map(e => e.name).filter((a, i, l) => l.indexOf(a) === i).join(", "); }
@@ -108,11 +116,25 @@ Singleton {
             }
         }
     }
+    // The webcam and loopback drivers count how often their devices are open. Reading those two
+    // numbers is free; the /proc pass (~25 ms CPU) runs only when they change, and while a camera
+    // is in use (another app can take over with the count unchanged).
+    property string _opens: ""
+    FileView { id: uvcOpens; path: "/sys/module/uvcvideo/refcnt"; blockLoading: true; printErrors: false }
+    FileView { id: loopOpens; path: "/sys/module/v4l2loopback/refcnt"; blockLoading: true; printErrors: false }
     Timer {
-        interval: 5000      // each pass reads all of /proc (~25 ms CPU)
+        id: cameraWatch
+        interval: 3000
         repeat: true
         running: Settings.bar.showPrivacy
         triggeredOnStart: true
-        onTriggered: if (!v4lProbe.running) v4lProbe.running = true
+        onTriggered: {
+            uvcOpens.reload();
+            loopOpens.reload();
+            const now = uvcOpens.text().trim() + "/" + loopOpens.text().trim();
+            if ((now === root._opens && root.v4lList.length === 0) || v4lProbe.running) return;
+            root._opens = now;
+            v4lProbe.running = true;
+        }
     }
 }
