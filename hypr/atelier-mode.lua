@@ -80,8 +80,10 @@ M.defaults = {
 local json = dofile(HOME .. "/.config/hypr/conf/json.lua")
 M.SETTINGS_JSON = HOME .. "/.config/atelier/settings.json"
 
-local function round(x) return math.floor((tonumber(x) or 0) + 0.5) end
-local function clamp(x, lo, hi) return math.max(lo, math.min(hi, tonumber(x) or lo)) end
+-- nil in, nil out: a key missing from settings.json must fall through to M.defaults, not become 0
+local function round(x) x = tonumber(x); return x and math.floor(x + 0.5) end
+local function clamp(x, lo, hi) x = tonumber(x); return x and math.max(lo, math.min(hi, x)) end
+local function flag(b, yes, no) if b == nil then return nil elseif b then return yes else return no end end
 local function trim(s) return (tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
 -- defaults under values, recursively (so a partial `input` keeps the other input defaults)
 local function fill(t, d)
@@ -95,12 +97,12 @@ M.fill = fill
 -- Screen edges the shell frame covers (bar, frame, dock). Same rule as Atelier.inset* in the shell.
 local function inset(a, dock, edge)
     local bar = ({ left = 1, right = 1, top = 1, bottom = 1 })[a.barPosition] and a.barPosition or "left"
-    if edge == "bottom" and a.layout == "classic" and bar ~= "bottom" then return round((dock.iconSize or 40) + 14) end
+    if edge == "bottom" and a.layout == "classic" and bar ~= "bottom" then return round((tonumber(dock.iconSize) or 40) + 14) end
     local barW = (a.layout == "classic" and bar == "top") and 32 or a.barWidth
     local fe = type(a.frameEdges) == "table" and a.frameEdges or {}
-    if edge == bar then return round(barW) end
+    if edge == bar then return round(barW) or 0 end
     if type(fe[edge]) == "number" then return round(math.max(0, fe[edge])) end
-    return round(a.frame)
+    return round(a.frame) or 0
 end
 
 local CAPS = { escape = "caps:escape", ctrl = "ctrl:nocaps", swapescape = "caps:swapescape", off = "caps:none" }
@@ -112,11 +114,15 @@ function M.from_shell(s)
         local glass = a.glassMatchWindows and w.activeOpacity or a.glass
         t.gaps_in, t.gaps_out = round(w.gapsIn), round(w.gapsOut)
         -- linked: concentric with the shell frame (frame rounding − screen-edge gap)
-        t.rounding = a.linkRounding and math.max(0, round(a.rounding - w.gapsOut)) or round(w.rounding)
+        if a.linkRounding ~= false and a.rounding and w.gapsOut then
+            t.rounding = math.max(0, round(a.rounding - w.gapsOut))
+        else
+            t.rounding = round(w.rounding)
+        end
         t.active_opacity, t.inactive_opacity = w.activeOpacity, w.inactiveOpacity
         t.blur, t.blur_passes, t.blur_size = w.blur, round(w.blurPasses), round(w.blurSize)
         t.blur_vibrancy, t.blur_noise, t.blur_contrast, t.blur_brightness = w.blurVibrancy, w.blurNoise, w.blurContrast, w.blurBrightness
-        t.blur_xray = not w.blurBehind      -- blurBehind = blur real windows behind (xray off)
+        t.blur_xray = flag(w.blurBehind, false, true)      -- blurBehind = blur real windows behind (xray off)
         t.blur_popups, t.dim_inactive, t.dim_strength = w.blurPopups, w.dimInactive, w.dimStrength
         t.solid_apps, t.solid_fullscreen, t.shell_blur = w.solidApps, w.solidFullscreen, a.shellBlur
         t.shadow, t.animations = w.shadow, w.animations
@@ -154,9 +160,9 @@ function M.from_shell(s)
             repeat_rate = round(i.repeatRate), repeat_delay = round(i.repeatDelay), numlock_by_default = i.numlock,
             sensitivity = clamp(i.sensitivity, -1, 1), accel_profile = i.accelProfile == "flat" and "flat" or "adaptive",
             natural_scroll = i.naturalScroll, scroll_factor = i.scrollFactor, left_handed = i.leftHanded,
-            follow_mouse = i.followMouse and 1 or 0,
+            follow_mouse = flag(i.followMouse, 1, 0),
             touchpad = { natural_scroll = i.tpNatural, scroll_factor = i.tpScroll, tap_to_click = i.tpTap,
-                         clickfinger_behavior = i.tpClickfinger, disable_while_typing = i.tpDwt, drag_lock = i.tpDragLock and 1 or 0 },
+                         clickfinger_behavior = i.tpClickfinger, disable_while_typing = i.tpDwt, drag_lock = flag(i.tpDragLock, 1, 0) },
         }
         t.mouse_curve = i.mouseCurve
         local function fingers(n, d) return (n == 3 or n == 4) and n or d end

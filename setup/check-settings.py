@@ -73,7 +73,8 @@ local t = M.from_shell(json.read(arg[2]))
 local ignore = {}
 for k in arg[4]:gmatch("[^,]+") do ignore[k] = true end
 local bad = 0
-local function cmp(a, d, path)
+local cmp
+function cmp(a, d, path)
     if type(d) == "table" and type(a) == "table" then
         for k, v in pairs(d) do cmp(a[k], v, path .. "." .. k) end
     elseif a == nil then
@@ -84,9 +85,46 @@ local function cmp(a, d, path)
         bad = bad + 1; print(path .. ": Settings.qml gives " .. tostring(a) .. ", M.defaults has " .. tostring(d))
     end
 end
+function cmp_all(t, label)
+    for k, d in pairs(M.defaults) do if not ignore[k] then cmp(t[k], d, label .. k) end end
+end
 local n = 0
 for k, d in pairs(M.defaults) do if not ignore[k] then cmp(t[k], d, k); n = n + 1 end end
-if bad == 0 then print(n .. " Hyprland defaults match Settings.qml") end
+-- a partial file (hand-edited, or older than a new setting): with any one key missing, or a whole
+-- section empty, Hyprland must still get the default, never 0 / nil
+local function partial(what)
+    local before = bad
+    cmp_all(M.fill(M.from_shell(what.s), M.defaults), what.label)
+    return bad == before
+end
+if bad == 0 then
+    local full = json.read(arg[2])
+    for name, section in pairs(full) do
+        full[name] = {}
+        partial({ s = full, label = "[" .. name .. " empty] " })
+        full[name] = section
+        local keys = {}
+        for key in pairs(section) do keys[#keys + 1] = key end
+        for _, key in ipairs(keys) do
+            local v = section[key]
+            section[key] = nil
+            partial({ s = full, label = "[no " .. name .. "." .. key .. "] " })
+            section[key] = v
+        end
+    end
+end
+-- on/off settings whose Hyprland value is worded the other way round or is a number
+if bad == 0 then
+    local full = json.read(arg[2])
+    for _, on in ipairs({ true, false }) do
+        full.windows.blurBehind, full.input.followMouse, full.input.tpDragLock = on, on, on
+        local t = M.from_shell(full)
+        cmp(t.blur_xray, not on, "blurBehind=" .. tostring(on) .. " blur_xray")
+        cmp(t.input.follow_mouse, on and 1 or 0, "followMouse=" .. tostring(on))
+        cmp(t.input.touchpad.drag_lock, on and 1 or 0, "tpDragLock=" .. tostring(on))
+    end
+end
+if bad == 0 then print(n .. " Hyprland defaults match Settings.qml, also with keys missing") end
 os.exit(bad == 0 and 0 or 1)
 """
         sp = os.path.join(tmp, "cmp.lua")
