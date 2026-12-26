@@ -1,6 +1,7 @@
 -- Autostart (once, at login)
 hl.on("hyprland.start", function()
-    hl.exec_cmd("quickshell")                -- bar, wallpaper, OSD, notifications, lock screen
+    -- bar, wallpaper, OSD, notifications, lock screen
+    hl.exec_cmd(os.getenv("HOME") .. "/.config/quickshell/scripts/start.sh")
     -- dim / lock / screen off / suspend: the shell's file from Settings → Idle & sleep, else hypridle.conf
     hl.exec_cmd([[sh -c 'c="$HOME/.config/atelier/hypridle.conf"; if [ -f "$c" ]; then exec hypridle -c "$c"; else exec hypridle; fi']])
     local t = require("conf.lib").theme

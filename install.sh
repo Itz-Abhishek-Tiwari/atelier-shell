@@ -543,7 +543,7 @@ post_install() {
     [ -n "${SYS_BACKUP:-}" ] && echo -e "  Previous /etc files saved in: ${C_CYAN}$SYS_BACKUP${C_RESET}"
     echo ""
     ${NEED_REBOOT:-false} && echo -e "  ${C_YELLOW}Reboot${C_RESET} to load the new kernel modules (iPhone camera, NVIDIA) and the login screen."
-    echo -e "  Reload the shell:      ${C_MAGENTA}qs kill; quickshell -d${C_RESET}  (or restart Hyprland)"
+    echo -e "  Reload the shell:      ${C_MAGENTA}~/.config/quickshell/scripts/start.sh restart${C_RESET}  (or restart Hyprland)"
     echo -e "  Reload Hyprland:       ${C_MAGENTA}hyprctl reload${C_RESET}"
     echo -e "  Apply a theme:         ${C_MAGENTA}atelier-theme apply <id>${C_RESET}   (list: ${C_MAGENTA}atelier-theme list${C_RESET})"
     echo ""
