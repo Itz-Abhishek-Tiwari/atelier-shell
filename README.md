@@ -187,7 +187,8 @@ games and an optional hand-written `~/.config/atelier/games.json`
 
 *Game mode automatically* (Settings → Behavior, on by default): focusing a game (Steam, gamescope,
 Lutris, Heroic, ...) switches to Game mode, and closing it switches back. Leaving any mode restores
-your power profile, Do Not Disturb and caffeine exactly as they were.
+your power profile, Do Not Disturb and caffeine exactly as they were. While a mode other than Normal
+is on, the bar shows its icon; click it to go back to Normal.
 
 ```bash
 qs ipc call mode set game|dev|saver|normal      # also: cycle, toggleGame, toggleDev, toggleSaver, get
@@ -207,7 +208,8 @@ qs ipc call mode set game|dev|saver|normal      # also: cycle, toggleGame, toggl
 | Keyboard shortcuts (all keys, searchable; also Control center → Shortcuts) | `SUPER + Shift + /` |
 | Scrolling layout: scroll / column width / move column / fit | `SUPER + Ctrl + ←→` · `SUPER + R` · `SUPER + [ ]` · `SUPER + .` |
 | Settings app | `SUPER + ,` |
-| Terminal / file manager (whatever Settings → Default apps picked) | `SUPER + T` / `SUPER + E` |
+| Terminal / file manager / browser (whatever Settings → Default apps picked) | `SUPER + T` / `SUPER + E` / `SUPER + F` |
+| Volume down, up, mute / brightness down, up | the hardware keys, or `SUPER + F11`, `F12`, `F10` / `SUPER + F1`, `F3` (the bare F-keys go to the app) |
 | Default apps: browser, files, editor, pictures, video, music, PDF, archives, terminal | Settings → Default apps (writes `~/.config/mimeapps.list`; `quickshell/scripts/default-apps.py list\|set`) |
 | Power menu | `SUPER + Backspace` |
 | Clipboard history | `SUPER + Shift + V` |

@@ -14,11 +14,12 @@ local lib  = require("conf.lib")
 local HOME = lib.HOME
 local cfg  = lib.win.binds or {}
 
--- Super+T / Super+E start whatever Settings → Default apps picked (read at key press, so a
+-- Super+T / Super+E / Super+F start whatever Settings → Default apps picked (read at key press, so a
 -- change applies without a reload)
 local defaults    = HOME .. "/.config/quickshell/scripts/default-apps.py open "
 local terminal    = defaults .. "terminal"
 local fileManager = defaults .. "files"
+local browser     = defaults .. "browser"
 local mainMod     = "SUPER"
 local qs          = "qs ipc call "
 
@@ -79,8 +80,7 @@ end
 -- Apps
 bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal),    "Apps · Terminal")
 bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager), "Apps · File manager")
-bind(mainMod .. " + F", hl.dsp.exec_cmd("firefox"),   "Apps · Browser")
-bind(mainMod .. " + A", hl.dsp.exec_cmd("waypaper"),  "Apps · Waypaper")
+bind(mainMod .. " + F", hl.dsp.exec_cmd(browser),     "Apps · Browser")
 -- Mouse side buttons
 bind("mouse:275", hl.dsp.exec_cmd(qs .. "record toggle"), "Capture · Record an area / stop @ Mouse back button")
 bind("mouse:276", hl.dsp.exec_cmd(HOME .. "/.local/bin/atelier-music"),       "Apps · Atelier Music @ Mouse forward button")
@@ -104,7 +104,7 @@ bind(mainMod .. " + slash",         hl.dsp.exec_cmd(qs .. "keyboard toggle"),   
 bind(mainMod .. " + BackSpace",     hl.dsp.exec_cmd(qs .. "power toggle"),         "Shell · Power menu")
 bind(mainMod .. " + Shift + M",     hl.dsp.exec_cmd(qs .. "sysmon toggle"),        "Shell · System monitor")
 bind(mainMod .. " + Alt + N",       hl.dsp.exec_cmd(qs .. "scratchpad toggle"),    "Shell · Scratchpad")
-bind(mainMod .. " + Alt + Y",       hl.dsp.exec_cmd(HOME .. "/.local/bin/atelier-music"),              "Apps · Atelier Music (YouTube Music)")
+bind(mainMod .. " + Alt + Y",       hl.dsp.exec_cmd(HOME .. "/.local/bin/atelier-music"),              "Apps · Atelier Music")
 bind(mainMod .. " + Alt + T",       hl.dsp.exec_cmd(qs .. "timers toggle"),        "Shell · Timers & pomodoro")
 bind(mainMod .. " + Alt + O",       hl.dsp.exec_cmd(qs .. "ports toggle"),         "Shell · Listening ports")
 bind(mainMod .. " + Shift + X",     hl.dsp.exec_cmd(qs .. "colorpicker pick"),     "Shell · Pick a colour")
@@ -113,7 +113,6 @@ bind("ALT + Tab",                   hl.dsp.exec_cmd(qs .. "switcher next"),     
 bind("ALT + SHIFT + Tab",           hl.dsp.exec_cmd(qs .. "switcher prev"))
 hl.bind("Alt_L", hl.dsp.exec_cmd(qs .. "switcher commit"), { release = true, ignore_mods = true })
 bind(mainMod .. " + L",             hl.dsp.exec_cmd(qs .. "lock lock || hyprlock"), "Shell · Lock")
-bind("Ctrl + Alt + W",              hl.dsp.exec_cmd("killall waybar || waybar"))
 
 -- Modes & look
 bind(mainMod .. " + Shift + G", hl.dsp.exec_cmd(qs .. "mode toggleGame"),   "Modes · Game mode")
@@ -175,9 +174,9 @@ bind(mainMod .. " + grave",      hl.dsp.focus({ workspace = "previous" }), "Work
 bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }), "Workspaces · Next / previous @ Super + Scroll")
 bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 
--- Scratchpad (special workspace)
-bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"),          "Workspaces · Scratchpad")
-bind(mainMod .. " + Shift + S", hl.dsp.window.move({ workspace = "special:magic" }), "Workspaces · Move window to scratchpad")
+-- Hidden workspace (Hyprland's special workspace; "Scratchpad" is the shell's quick note, Super+Alt+N)
+bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"),          "Workspaces · Show / hide hidden workspace")
+bind(mainMod .. " + Shift + S", hl.dsp.window.move({ workspace = "special:magic" }), "Workspaces · Move window to hidden workspace")
 
 -- Screenshots & recording (built into the shell: freeze -> pick -> save + copy + preview)
 bind("Print",                   hl.dsp.exec_cmd(qs .. "screenshot region"), "Capture · Screenshot an area")
@@ -195,18 +194,19 @@ bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), nil,            
 bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), "Media · Play / pause",   { locked = true })
 bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   "Media · Previous track", { locked = true })
 
--- Volume & brightness: hardware keys and the bare F-keys do the same thing, through the
--- shell's OSD (no notify-send popups). Work on the lock screen too.
+-- Volume & brightness: the hardware keys, or Super + the F-key they are printed on, through the
+-- shell's OSD (no notify-send popups). Work on the lock screen too. Never bind the bare F-keys:
+-- apps need them (F1 help, F3 find next, F10-F12 debugger, fullscreen, devtools).
 local media_keys = {
-    { { "XF86AudioRaiseVolume",  "F12" }, qs .. "osd volumeUp",       true,  "Media · Volume up" },
-    { { "XF86AudioLowerVolume",  "F11" }, qs .. "osd volumeDown",     true,  "Media · Volume down" },
-    { { "XF86AudioMute",         "F10" }, qs .. "osd mute",           false, "Media · Mute" },
-    { { "XF86MonBrightnessUp",   "F3"  }, qs .. "osd brightnessUp",   true,  "Media · Brightness up" },
-    { { "XF86MonBrightnessDown", "F1"  }, qs .. "osd brightnessDown", true,  "Media · Brightness down" },
+    { { "XF86AudioRaiseVolume",  "SUPER + F12" }, qs .. "osd volumeUp",       true,  "Media · Volume up" },
+    { { "XF86AudioLowerVolume",  "SUPER + F11" }, qs .. "osd volumeDown",     true,  "Media · Volume down" },
+    { { "XF86AudioMute",         "SUPER + F10" }, qs .. "osd mute",           false, "Media · Mute" },
+    { { "XF86MonBrightnessUp",   "SUPER + F3"  }, qs .. "osd brightnessUp",   true,  "Media · Brightness up" },
+    { { "XF86MonBrightnessDown", "SUPER + F1"  }, qs .. "osd brightnessDown", true,  "Media · Brightness down" },
 }
 for _, m in ipairs(media_keys) do
     for i, key in ipairs(m[1]) do
-        -- describe the F-key (the hardware key shows the same action next to it)
+        -- describe the Super combo (the hardware key shows the same action next to it)
         bind(key, hl.dsp.exec_cmd(m[2]), i == 2 and m[4] or nil, { locked = true, repeating = m[3] })
     end
 end

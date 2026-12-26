@@ -6,7 +6,9 @@
                                              make <app> the default for every type of <category> it
                                              supports (writes ~/.config/mimeapps.list)
     default-apps.py terminal                 print the chosen terminal's command
-    default-apps.py open terminal|files      start the chosen terminal / file manager (Super+T, Super+E)
+    default-apps.py open terminal|files|browser
+                                             start the chosen terminal / file manager / browser
+                                             (Super+T, Super+E, Super+F)
 
 Writes the freedesktop "[Default Applications]" of ~/.config/mimeapps.list, which xdg-open,
 GTK/GIO, Qt/KDE and Electron apps all read. The terminal lives in Atelier's settings.json
@@ -346,6 +348,17 @@ def cmd_set(cid, did):
     write_defaults({m: did for m in mimes})
 
 
+def open_browser():
+    apps = entries()
+    did = default_for("x-scheme-handler/https", [read_defaults(p) for p in mimeapps_chain()], apps)
+    if not did:
+        sys.exit("no web browser installed")
+    if shutil.which("gtk-launch"):
+        os.execvp("gtk-launch", ["gtk-launch", did])
+    cmd = exec_cmd(apps[did])
+    os.execvp(cmd, [cmd])
+
+
 def main():
     a = sys.argv[1:]
     if a[:1] == ["list"]:
@@ -354,10 +367,12 @@ def main():
         cmd_set(a[1], a[2])
     elif a[:1] == ["terminal"]:
         print(current_terminal())
-    elif a[:1] == ["open"] and len(a) == 2 and a[1] in ("terminal", "files"):
+    elif a[:1] == ["open"] and len(a) == 2 and a[1] in ("terminal", "files", "browser"):
         if a[1] == "terminal":
             cmd = current_terminal()
             os.execvp(cmd, [cmd])
+        if a[1] == "browser":
+            open_browser()
         os.execvp("xdg-open", ["xdg-open", str(HOME)])
     else:
         print(__doc__)

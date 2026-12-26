@@ -254,6 +254,15 @@ Item {
             onClicked: bar.openGit(bar.centerOf(gitCell))      // the Git drawer
         }
 
+        // performance mode, only while it isn't Normal; click goes back to Normal
+        Cell {
+            visible: Perf.mode !== "normal"
+            accessibleLabel: Perf.label + " is on. Back to Normal"
+            icon: Perf.infoOf(Perf.mode).icon
+            tint: Perf.infoOf(Perf.mode).tint
+            onClicked: Perf.set("normal")
+        }
+
         // recording: red dot + time, click to stop
         Item {
             visible: Recorder.recording

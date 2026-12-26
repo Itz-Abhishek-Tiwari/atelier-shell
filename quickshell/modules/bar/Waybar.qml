@@ -551,6 +551,21 @@ Item {
             }
         }
 
+        // Performance mode, only while it isn't Normal; click goes back to Normal
+        Pill { bar: _waybarP;
+            Layout.alignment: bar.crossAlign
+            visible: Perf.mode !== "normal"
+            pad: 7
+            clickable: true
+            color: Qt.alpha(Perf.infoOf(Perf.mode).tint, 0.18)
+            onClicked: Perf.set("normal")
+            Text {
+                text: Perf.infoOf(Perf.mode).icon
+                font.family: Atelier.font; font.pixelSize: Atelier.iconSm
+                color: Perf.infoOf(Perf.mode).tint
+            }
+        }
+
         // Recording → red dot + timer; click to stop
         Pill { bar: _waybarP;
             id: recPill
