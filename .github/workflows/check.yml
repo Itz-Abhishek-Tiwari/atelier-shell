@@ -1,0 +1,21 @@
+# Static checks on every push and pull request: the same `setup/check.sh --repo` you run locally.
+# Runs in an Arch container so qmllint, shellcheck and luac match the desktop's versions.
+# Without a running Quickshell, QML is checked for syntax only (see setup/check-qml.py).
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  repo:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install tools
+        run: pacman -Syu --noconfirm --needed git python lua shellcheck qt6-declarative ruff
+      - uses: actions/checkout@v4
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: setup/check.sh --repo
+        run: bash setup/check.sh --repo

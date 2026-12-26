@@ -23,7 +23,7 @@ else
 fi
 
 echo "Python"
-mapfile -t py < <(git ls-files '*.py'; echo theming/atelier-theme)
+mapfile -t py < <(git ls-files --cached --others --exclude-standard '*.py'; echo theming/atelier-theme)
 pyfail=0
 for f in "${py[@]}"; do
     python3 -I -c "import ast,sys; ast.parse(open(sys.argv[1]).read(), sys.argv[1])" "$f" 2>/dev/null || { fail "syntax: $f"; pyfail=1; }
@@ -33,8 +33,24 @@ python3 -I quickshell/scripts/plugins-scan.py examples/plugins 2>/dev/null | pyt
     && ok "plugin scanner outputs valid JSON" || fail "quickshell/scripts/plugins-scan.py does not output JSON"
 out=$(python3 -I setup/check-standins.py 2>&1) && ok "greeter + music stand-ins match the shell's tokens and components" \
     || fail "stand-ins out of step with the shell (missing tokens or component links):"$'\n'"$out"
+out=$(python3 -I theming/tests/test_golden.py 2>&1) && ok "$out" \
+    || fail "theme engine output changed (theming/tests/test_golden.py; --update if intended):"$'\n'"$out"
+if command -v ruff >/dev/null; then
+    out=$(ruff check -q --no-cache --select F,E9 theming/atelier_theme 2>&1) && ok "ruff: no undefined or unused names in the theme engine" \
+        || fail "ruff (theme engine):"$'\n'"$out"
+fi
+out=$(python3 -I setup/check-drawers.py 2>&1) && ok "$out" || fail "drawer names that match no drawer in shell.qml:"$'\n'"$out"
 out=$(python3 -I setup/check-weights.py 2>&1) && ok "no mono text asks SpaceMono for a weight it lacks" \
     || fail "mono text with an in-between weight (renders italic):"$'\n'"$out"
+
+echo "QML"
+qerr=$(mktemp)
+out=$(python3 -I setup/check-qml.py 2>"$qerr"); rc=$?
+summary=$(tr '\n' ';' <"$qerr" | sed 's/;$//; s/;/; /g'); rm -f "$qerr"
+[ $rc -eq 0 ] && ok "qmllint: no syntax, type or import errors ($summary)" || fail "qmllint (setup/check-qml.py):"$'\n'"$out"
+
+echo "Settings"
+out=$(python3 -I setup/check-settings.py 2>&1) && ok "$out" || fail "Hyprland defaults differ from Settings.qml (hypr/atelier-mode.lua M.defaults):"$'\n'"$out"
 
 echo "Lua (Hyprland config)"
 luafail=0
@@ -68,6 +84,17 @@ if command -v qs >/dev/null && qs list >/dev/null 2>&1; then
     [ "$n" -eq 0 ] && ok "Quickshell log has no errors" || fail "Quickshell log has $n error line(s): qs log | grep -E 'ERROR|ReferenceError|TypeError'"
 else
     note "Quickshell is not running; skipped"
+fi
+# the login screen runs from a copy (greeter/install.sh), which doesn't follow the repo
+gd=/etc/greetd/atelier-greeter
+if [ -d "$gd" ]; then
+    drift=0
+    for f in shell.qml session.sh kiosk.sh; do cmp -s "greeter/$f" "$gd/$f" || drift=$((drift + 1)); done
+    for d in config services components modules; do
+        drift=$((drift + $(diff -rq "greeter/$d" "$gd/$d" 2>/dev/null | grep -c .)))
+    done
+    [ $drift -eq 0 ] && ok "installed login screen matches the repo" \
+        || note "installed login screen differs from the repo in $drift place(s): sudo greeter/install.sh --refresh"
 fi
 failed=$(systemctl --failed --no-legend 2>/dev/null; systemctl --user --failed --no-legend 2>/dev/null)
 [ -z "$failed" ] && ok "no failed systemd units" || fail "failed units:"$'\n'"$failed"
