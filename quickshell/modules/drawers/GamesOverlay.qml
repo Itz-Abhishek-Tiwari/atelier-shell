@@ -320,8 +320,8 @@ Item {
                             id: playRow
                             anchors.centerIn: parent
                             spacing: Atelier.space2
-                            Text { text: "󰐊"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.onSelected }
-                            Text { text: "Play"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wStrong; color: Atelier.onSelected }
+                            Text { text: "󰐊"; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: Atelier.selectedInk }
+                            Text { text: "Play"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wStrong; color: Atelier.selectedInk }
                         }
                         MouseArea {
                             id: playMa
@@ -474,8 +474,8 @@ Item {
             id: plRow
             anchors.centerIn: parent
             spacing: 6
-            Text { visible: pl.icon !== ""; text: pl.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: pl.on ? Atelier.onSelected : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
-            Text { text: pl.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: pl.on ? Atelier.onSelected : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
+            Text { visible: pl.icon !== ""; text: pl.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: pl.on ? Atelier.selectedInk : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: pl.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: pl.on ? Atelier.selectedInk : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
         }
         MouseArea { id: plMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: pl.clicked() }
     }

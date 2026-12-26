@@ -645,7 +645,7 @@ Item {
                                 anchors.margins: Atelier.space2
                                 width: 24; height: 24; radius: Atelier.radiusMd
                                 color: Atelier.selected
-                                Text { anchors.centerIn: parent; text: "󰄬"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.onSelected }
+                                Text { anchors.centerIn: parent; text: "󰄬"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.selectedInk }
                             }
 
                             // Wallhaven: already saved
@@ -728,7 +728,7 @@ Item {
                             color: tile.ticked ? Atelier.selected : Qt.rgba(0, 0, 0, 0.5)
                             border.width: tile.ticked ? 0 : 1.5
                             border.color: "white"
-                            Text { anchors.centerIn: parent; visible: tile.ticked; text: "󰄬"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.onSelected }
+                            Text { anchors.centerIn: parent; visible: tile.ticked; text: "󰄬"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.selectedInk }
                             MouseArea {
                                 anchors.fill: parent
                                 anchors.margins: -6
@@ -834,7 +834,7 @@ Item {
         color: on ? Atelier.selected : Atelier.container
         Behavior on color { CAnim {} }
         StateLayer { mouseArea: rbMa }
-        Text { anchors.centerIn: parent; text: rb.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: rb.on ? Atelier.onSelected : rbMa.containsMouse ? Atelier.text : Atelier.subtext1 }
+        Text { anchors.centerIn: parent; text: rb.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: rb.on ? Atelier.selectedInk : rbMa.containsMouse ? Atelier.text : Atelier.subtext1 }
         MouseArea { id: rbMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: rb.clicked() }
     }
     component Chip: Rectangle {
@@ -853,8 +853,8 @@ Item {
             id: chRow
             anchors.centerIn: parent
             spacing: 6
-            Text { visible: ch.icon !== ""; text: ch.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: ch.on ? Atelier.onSelected : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
-            Text { text: ch.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: ch.on ? Atelier.onSelected : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
+            Text { visible: ch.icon !== ""; text: ch.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: ch.on ? Atelier.selectedInk : Atelier.subtext; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: ch.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: ch.on ? Atelier.selectedInk : Atelier.text; anchors.verticalCenter: parent.verticalCenter }
         }
         MouseArea { id: chMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: ch.clicked() }
     }

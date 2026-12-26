@@ -362,7 +362,7 @@ Item {
                 font.family: Atelier.font
                 font.pixelSize: Atelier.fsSm
                 font.bold: true
-                color: card.current ? Atelier.onSelected : Atelier.text
+                color: card.current ? Atelier.selectedInk : Atelier.text
                 Behavior on color { CAnim {} }
             }
         }

@@ -46,7 +46,7 @@ SettingRow {
                         font.family: Atelier.fontUi
                         font.pixelSize: Atelier.fsMd
                         font.weight: Atelier.wStrong
-                        color: parent.on ? Atelier.onSelected : Atelier.text
+                        color: parent.on ? Atelier.selectedInk : Atelier.text
                         Behavior on color { CAnim {} }
                     }
                     MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: segment.activated() }

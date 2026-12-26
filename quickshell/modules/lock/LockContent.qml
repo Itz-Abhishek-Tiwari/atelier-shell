@@ -254,7 +254,7 @@ Item {
                                         visible: parent.today; color: Atelier.selected }
                                     Text { anchors.centerIn: parent; visible: parent.day >= 1 && parent.day <= monthCard.days; text: parent.day
                                         font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: parent.today ? Atelier.wStrong : Atelier.wBody
-                                        color: parent.today ? Atelier.onSelected : Atelier.text }
+                                        color: parent.today ? Atelier.selectedInk : Atelier.text }
                                 }
                             }
                         }

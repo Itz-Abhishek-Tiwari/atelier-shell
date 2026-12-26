@@ -373,7 +373,7 @@ Item {
                         anchors.horizontalCenterOffset: root.playing ? 0 : 2
                         text: root.playing ? "󰏤" : "󰐊"
                         font.family: Atelier.font; font.pixelSize: 22
-                        color: Atelier.onSelected
+                        color: Atelier.selectedInk
                     }
                     MouseArea { id: playMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: if (root.hasPlayer) root.player.togglePlaying() }
                 }
@@ -423,7 +423,7 @@ Item {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: modelData.identity
                                 font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Atelier.wStrong
-                                color: parent.parent.on ? Atelier.onSelected : Atelier.text
+                                color: parent.parent.on ? Atelier.selectedInk : Atelier.text
                                 Behavior on color { CAnim {} }
                             }
                         }
@@ -637,7 +637,7 @@ Item {
                             Rectangle {
                                 implicitWidth: 32; implicitHeight: 32; radius: Atelier.radiusLg
                                 color: od.on ? Atelier.selected : Atelier.containerHigh
-                                Text { anchors.centerIn: parent; text: root.sinkIcon(od.modelData); font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: od.on ? Atelier.onSelected : Atelier.text }
+                                Text { anchors.centerIn: parent; text: root.sinkIcon(od.modelData); font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: od.on ? Atelier.selectedInk : Atelier.text }
                             }
                             Text {
                                 Layout.fillWidth: true

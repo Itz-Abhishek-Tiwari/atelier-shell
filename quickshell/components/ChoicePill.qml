@@ -23,16 +23,16 @@ ActionSurface {
     scale: Atelier.zoom(cpMa.pressed ? 0.96 : 1)
     Behavior on color { CAnim {} }
     Behavior on scale { Anim { type: "fastSpatial" } }
-    StateLayer { mouseArea: cpMa; color: cp.on ? Atelier.onSelected : Atelier.text }
+    StateLayer { mouseArea: cpMa; color: cp.on ? Atelier.selectedInk : Atelier.text }
     Row {
         id: cpRow
         anchors.centerIn: parent
         spacing: 6
         Text { anchors.verticalCenter: parent.verticalCenter; visible: cp.icon !== ""; text: cp.icon
-               font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: cp.on ? Atelier.onSelected : Atelier.subtext }
+               font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: cp.on ? Atelier.selectedInk : Atelier.subtext }
         Text { anchors.verticalCenter: parent.verticalCenter; text: cp.label
                font.family: cp.mono ? Atelier.font : Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: cp.mono ? Atelier.wMono : Atelier.wStrong
-               color: cp.on ? Atelier.onSelected : Atelier.text }
+               color: cp.on ? Atelier.selectedInk : Atelier.text }
     }
     MouseArea { id: cpMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: cp.activated() }
 }

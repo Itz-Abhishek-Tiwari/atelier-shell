@@ -36,8 +36,8 @@ Rectangle {
                 Column {   // the widget, as two lines
                     visible: parent.on
                     anchors.centerIn: parent; spacing: 2
-                    Rectangle { width: 22; height: 5; radius: 2; color: Atelier.onSelected }
-                    Rectangle { width: 14; height: 2; radius: 1; color: Qt.alpha(Atelier.onSelected, 0.7) }
+                    Rectangle { width: 22; height: 5; radius: 2; color: Atelier.selectedInk }
+                    Rectangle { width: 14; height: 2; radius: 1; color: Qt.alpha(Atelier.selectedInk, 0.7) }
                 }
                 MouseArea { id: cellMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                     onClicked: pad.picked(parent.ch, parent.cv) }

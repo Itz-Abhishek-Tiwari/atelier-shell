@@ -155,7 +155,7 @@ Item {
                 WideKey {
                     width: parent.keyW * 3 + 12
                     label: root.lockRoot.checking ? "Checking…" : "Unlock"; small: true
-                    fill: Atelier.accent; tint: Atelier.onSelected
+                    fill: Atelier.accent; tint: Atelier.selectedInk
                     onTap: root.enter()
                 }
             }

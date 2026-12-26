@@ -176,16 +176,24 @@ Singleton {
     // (no "onAccent" alias: QML reads on+Capital names as signal handlers, so a property called
     // onAccent came out black and every chip/switch/OSD using it had black text on its fill)
     readonly property color accentFill: fill(accent)
-    // THE "on / selected" look, everywhere: the theme's accent as it is, with ink picked for
-    // contrast (dark on light accents, white on deep ones). accentFill (a darkened accent with
-    // light ink) stays only for things that are not a selection.
+    // THE "on / selected" look, everywhere: tonal, like M3's secondary container. A quiet
+    // accent-tinted surface with accent-tinted ink (7:1), worked out per theme in OKLCH by
+    // atelier-theme (resolved → selected/onSelected). A raw accent as a big fill shouted on some
+    // themes (Gruvbox yellow) and went chalky on others (Nord).
+    // primary / primaryInk: the one solid, strong action of a view (main buttons, switch tracks):
+    // the accent with tamed lightness and chroma. Both fall back to a blend for old theme files.
     // text-coloured ink at three strengths (instead of a different alpha in every file):
     // faint = tracks, dividers, empty fills · dim = disabled, placeholders · soft = secondary
     readonly property color inkFaint: Qt.alpha(c.text, 0.14)
     readonly property color inkDim: Qt.alpha(c.text, 0.3)
     readonly property color inkSoft: Qt.alpha(c.text, 0.55)
-    readonly property color selected: accent
-    readonly property color onSelected: inkOn(accent)
+    readonly property color selected: c.selected || Qt.tint(c.base, Qt.alpha(accent, 0.24))
+    readonly property color selectedInk: c.onSelected || Qt.tint(accent, Qt.alpha(c.text, 0.5))
+    readonly property color redSelected: c.redSelected || Qt.tint(c.base, Qt.alpha(c.red, 0.24))
+    readonly property color redSelectedInk: c.redOnSelected || Qt.tint(c.red, Qt.alpha(c.text, 0.5))
+    readonly property color primary: c.primary || accent
+    readonly property color primaryInk: c.onPrimary || inkOn(accent)
+    readonly property color accent2: c.accent2 || accent
     function luminance(col) {
         const f = u => u <= 0.04045 ? u / 12.92 : Math.pow((u + 0.055) / 1.055, 2.4);
         return 0.2126 * f(col.r) + 0.7152 * f(col.g) + 0.0722 * f(col.b);

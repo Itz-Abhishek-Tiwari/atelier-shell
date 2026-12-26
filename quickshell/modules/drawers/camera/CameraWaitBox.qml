@@ -93,10 +93,10 @@ Column {
             anchors.centerIn: parent
             spacing: Atelier.space2
             Text { anchors.verticalCenter: parent.verticalCenter; text: waitBox.failed ? "\u{F0450}" : "󰄜"
-                font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: Atelier.onSelected }
+                font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: Atelier.selectedInk }
             Text { anchors.verticalCenter: parent.verticalCenter
                 text: waitBox.failed ? "Try again" : "Connect iPhone"
-                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: Atelier.onSelected }
+                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: Atelier.selectedInk }
         }
         MouseArea { id: cbMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
             onClicked: waitBox.failed ? win.retry() : PhoneCam.start("drawer") }

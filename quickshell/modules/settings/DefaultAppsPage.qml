@@ -216,13 +216,13 @@ ColumnLayout {
                         Text {
                             text: opt.modelData.name
                             font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel
-                            color: opt.on ? Atelier.onSelected : Atelier.text
+                            color: opt.on ? Atelier.selectedInk : Atelier.text
                             Behavior on color { CAnim {} }
                         }
                         Text {
                             visible: opt.on
                             text: "󰄬"
-                            font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: Atelier.onSelected
+                            font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: Atelier.selectedInk
                         }
                     }
                     MouseArea {

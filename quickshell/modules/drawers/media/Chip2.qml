@@ -33,7 +33,7 @@ Rectangle {
         anchors.centerIn: parent
         text: c2.label
         font.family: c2.mono ? Atelier.font : Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: c2.mono ? Atelier.wMono : Atelier.wStrong
-        color: c2.on ? Atelier.onSelected : Atelier.text
+        color: c2.on ? Atelier.selectedInk : Atelier.text
         Behavior on color { CAnim {} }
     }
     MouseArea { id: c2Ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: c2.clicked() }

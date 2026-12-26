@@ -299,7 +299,7 @@ Item {
                             color: root.always ? Atelier.selected : "transparent"
                             border.width: root.always ? 0 : 1.5; border.color: Atelier.overlay0
                             Behavior on color { CAnim {} }
-                            Text { anchors.centerIn: parent; visible: root.always; text: "\u{F012C}"; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: Atelier.onSelected }
+                            Text { anchors.centerIn: parent; visible: root.always; text: "\u{F012C}"; font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: Atelier.selectedInk }
                         }
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
@@ -344,7 +344,7 @@ Item {
             anchors.centerIn: parent
             text: b.label
             font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong
-            color: b.primary ? Atelier.onSelected : Atelier.text
+            color: b.primary ? Atelier.selectedInk : Atelier.text
             Behavior on color { CAnim {} }
         }
         MouseArea { id: bMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: b.clicked() }

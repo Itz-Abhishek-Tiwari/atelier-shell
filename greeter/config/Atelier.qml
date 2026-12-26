@@ -85,9 +85,8 @@ Singleton {
 
     readonly property color onFill: isLight ? c.base : c.text
     readonly property color accentFill: fill(accent)
-    // THE "on / selected" look, everywhere: the theme's accent as it is, with ink picked for
-    // contrast (dark on light accents, white on deep ones). accentFill (a darkened accent with
-    // light ink) stays only for things that are not a selection.
+    // THE "on / selected" look, as the shell's: tonal (accent-tinted container + 7:1 ink, from
+    // atelier-theme); primary/primaryInk for the one solid action. Blends for old colour files.
     // text-coloured ink at three strengths (instead of a different alpha in every file):
     // faint = tracks, dividers, empty fills · dim = disabled, placeholders · soft = secondary
     readonly property color hover: Qt.alpha(c.text, 0.05)      // as the shell's
@@ -95,8 +94,10 @@ Singleton {
     readonly property color inkFaint: Qt.alpha(c.text, 0.14)
     readonly property color inkDim: Qt.alpha(c.text, 0.3)
     readonly property color inkSoft: Qt.alpha(c.text, 0.55)
-    readonly property color selected: accent
-    readonly property color onSelected: inkOn(accent)
+    readonly property color selected: c.selected || Qt.tint(c.base, Qt.alpha(accent, 0.24))
+    readonly property color selectedInk: c.onSelected || Qt.tint(accent, Qt.alpha(c.text, 0.5))
+    readonly property color primary: c.primary || accent
+    readonly property color primaryInk: c.onPrimary || inkOn(accent)
     function luminance(col) {
         const f = u => u <= 0.04045 ? u / 12.92 : Math.pow((u + 0.055) / 1.055, 2.4);
         return 0.2126 * f(col.r) + 0.7152 * f(col.g) + 0.0722 * f(col.b);

@@ -141,7 +141,7 @@ Item {
                 color: Atelier.selected
                 scale: Atelier.zoom(logoMa.pressed ? 0.9 : logoMa.containsMouse ? 1.06 : 1)
                 Behavior on scale { Anim { type: "fastSpatial" } }
-                Text { anchors.centerIn: parent; text: "󰣇"; font.family: Atelier.font; font.pixelSize: 15; color: Atelier.onSelected }
+                Text { anchors.centerIn: parent; text: "󰣇"; font.family: Atelier.font; font.pixelSize: 15; color: Atelier.selectedInk }
             }
             MouseArea { id: logoMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: bar.openLauncher() }
         }

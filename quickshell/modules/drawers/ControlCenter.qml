@@ -173,13 +173,13 @@ Item {
         Settings.controlCenter.layout = layouts[(layouts.indexOf(layoutName) + 1) % layouts.length];
     }
     property string hint: ""                 // the hovered switch's status (icons / tiles)
-    // "On" for tiles, icon buttons and chips: a soft tonal wash of the accent (or red for
-    // recording) with the glyph in that colour, not a solid saturated fill (too loud)
-    // "On" is the theme's own accent, solid, with dark (or white) ink picked for contrast, like a
-    // phone's control centre. A faint tint vanished in muted themes; a darkened fill looked muddy.
-    function tone(red, hovered) { const f = red ? Atelier.red : Atelier.accent; return hovered ? Qt.lighter(f, 1.07) : f; }
-    function toneInk(red) { return Atelier.inkOn(red ? Atelier.red : Atelier.accent); }
-    function toneEdge(red) { return tone(red, false); }
+    // "On" for tiles, icon buttons and chips: the shared tonal selection (Atelier.selected, an
+    // opaque accent-tinted container a clear step off the surface, with 7:1 accent-tinted ink),
+    // or its red twin while recording. A solid raw accent shouted on bright themes and went
+    // chalky on pale ones; an alpha wash vanished on muted ones.
+    function tone(red, hovered) { const f = red ? Atelier.redSelected : Atelier.selected; return hovered ? Qt.tint(f, Qt.alpha(toneInk(red), 0.06)) : f; }
+    function toneInk(red) { return red ? Atelier.redSelectedInk : Atelier.selectedInk; }
+    function toneEdge(red) { return Qt.alpha(red ? Atelier.red : Atelier.accent, 0.35); }
 
     // every shortcut the user can pick (Settings → Appearance → Control center)
     readonly property var allShortcuts: [
@@ -520,10 +520,9 @@ Item {
                     }
                     Rectangle {
                         implicitWidth: upTxt.implicitWidth + 20; implicitHeight: 28; radius: Atelier.radiusMd
-                        color: root.tone(false, upMa.containsMouse)
-                        border.width: 1; border.color: root.toneEdge(false)
+                        color: upMa.containsMouse ? Qt.tint(Atelier.primary, Qt.alpha(Atelier.primaryInk, 0.08)) : Atelier.primary
                         Text { id: upTxt; anchors.centerIn: parent; text: "Update"
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: root.toneInk(false) }
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: Atelier.primaryInk }
                     }
                 }
             }

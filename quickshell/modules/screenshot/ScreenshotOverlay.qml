@@ -400,8 +400,8 @@ Scope {
                             id: modeRow
                             anchors.centerIn: parent
                             spacing: 6
-                            Text { text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: parent.parent.on ? Atelier.onSelected : Atelier.text }
-                            Text { text: modelData.label; font.family: Atelier.font; font.pixelSize: Atelier.fsSm; font.bold: true; color: parent.parent.on ? Atelier.onSelected : Atelier.text }
+                            Text { text: modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsXl; color: parent.parent.on ? Atelier.selectedInk : Atelier.text }
+                            Text { text: modelData.label; font.family: Atelier.font; font.pixelSize: Atelier.fsSm; font.bold: true; color: parent.parent.on ? Atelier.selectedInk : Atelier.text }
                         }
                         MouseArea { id: modeMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.mode = modelData.id }
                     }
