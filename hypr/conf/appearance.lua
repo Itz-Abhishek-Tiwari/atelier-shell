@@ -41,7 +41,7 @@ hl.config({
             enabled           = win.blur,
             -- With xray the blurred wallpaper is cached, so size and passes cost next to nothing
             -- per frame (1, 2 and 3 passes measured the same). Drawing the blurred windows is the
-            -- expensive part, so conf/motion.lua rests it while they move.
+            -- expensive part, so conf/motion.lua rests it as a workspace switch starts.
             size              = win.blur_size,
             passes            = win.blur_passes,
             vibrancy          = win.blur_vibrancy,

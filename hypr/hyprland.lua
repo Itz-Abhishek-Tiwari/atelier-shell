@@ -13,7 +13,7 @@
 --   conf/animations.lua   curves and springs (smooth, no bounce)
 --   conf/keybinds.lua     keybindings
 --   conf/rules.lua        window and layer rules
---   conf/motion.lua       window blur rests while windows move
+--   conf/motion.lua       window blur rests as a workspace switch starts
 --   conf/lib.lua          shared helpers (settings, theme colours)
 --
 -- Generated / shared files (keep these names, other tools use them):

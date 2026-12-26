@@ -159,20 +159,29 @@ bind(mainMod .. " + bracketleft",  hl.dsp.layout("swapcol l"),       "Layout · 
 bind(mainMod .. " + bracketright", hl.dsp.layout("swapcol r"),       "Layout · Move column right")
 bind(mainMod .. " + period",       hl.dsp.layout("fit active"),      "Layout · Fit column on screen")
 
+-- Go to a workspace, resting window blur while the switch starts (conf/motion.lua)
+local function go(workspace)
+    local focus = hl.dsp.focus({ workspace = workspace })
+    return function()
+        if atelier_rest_blur then atelier_rest_blur() end
+        hl.dispatch(focus)
+    end
+end
+
 -- Workspaces 1-10: go / move window / move window silently
 for i = 1, 10 do
     local key = i % 10
     local first = i == 1
-    bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }),
+    bind(mainMod .. " + " .. key, go(i),
         first and "Workspaces · Go to workspace @ Super + 1 … 0" or nil)
     bind(mainMod .. " + Shift + " .. key, hl.dsp.window.move({ workspace = i }),
         first and "Workspaces · Move window there @ Super + Shift + 1 … 0" or nil)
     bind(mainMod .. " + Alt + " .. key, hl.dsp.window.move({ workspace = i, follow = false }),
         first and "Workspaces · Send window, stay here @ Super + Alt + 1 … 0" or nil)
 end
-bind(mainMod .. " + grave",      hl.dsp.focus({ workspace = "previous" }), "Workspaces · Previous workspace")
-bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }), "Workspaces · Next / previous @ Super + Scroll")
-bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+bind(mainMod .. " + grave",      go("previous"), "Workspaces · Previous workspace")
+bind(mainMod .. " + mouse_down", go("e+1"), "Workspaces · Next / previous @ Super + Scroll")
+bind(mainMod .. " + mouse_up",   go("e-1"))
 
 -- Hidden workspace (Hyprland's special workspace; "Scratchpad" is the shell's quick note, Super+Alt+N)
 bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"),          "Workspaces · Show / hide hidden workspace")

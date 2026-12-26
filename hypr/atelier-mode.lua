@@ -346,12 +346,6 @@ function M.animations(mode, k)
         end
     end
     hl.animation({ leaf = "borderangle", enabled = false })   -- no looping gradient
-    -- how long windows are in motion at most, in ms: conf/motion.lua rests their blur for that long
-    local longest = 0
-    for _, leaf in ipairs({ "windowsIn", "windowsOut", "windowsMove", "workspaces", "specialWorkspace" }) do
-        if set[leaf] then longest = math.max(longest, set[leaf][1] * k * 100) end
-    end
-    atelier_motion_ms = math.floor(longest + 0.5)
 end
 
 -- one mode's settings from Settings → Modes, filled in from the defaults

@@ -72,7 +72,10 @@ def main():
         for i in range(runs * 2):
             marks.append(time.time() * 1000)
             if not windows:
-                hypr("dispatch", "hl.dsp.focus({ workspace = %d })" % (other if i % 2 == 0 else start))
+                # what the shortcut runs, so it includes the blur rest (conf/motion.lua)
+                out = hypr("dispatch", 'atelier_bind_action("SUPER + %d")' % ((other if i % 2 == 0 else start) % 10))
+                if out.strip() != "ok":
+                    sys.exit(f"dispatch failed: {out}")
                 time.sleep(0.9)
             elif i % 2 == 0:
                 term = subprocess.Popen(["kitty", "--class", "atelier-bench", "sleep", "20"], stderr=subprocess.DEVNULL)
