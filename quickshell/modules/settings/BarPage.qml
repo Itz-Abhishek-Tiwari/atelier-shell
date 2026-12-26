@@ -47,8 +47,8 @@ ColumnLayout {
         }
         SettingTiles {
             label: "Bar design"
-            description: "Pills groups everything into rounded blocks. Gauge shows volume and battery as rings, the song playing and a big clock. Dock is a bare icon rail."
-            options: [{ id: "pills", label: "Pills" }, { id: "gauge", label: "Gauge" }, { id: "dock", label: "Dock" }]
+            description: "Pills groups everything into rounded blocks. Dock is a bare icon rail."
+            options: [{ id: "pills", label: "Pills" }, { id: "dock", label: "Dock" }]
             value: Settings.bar.design
             onPicked: (id) => Settings.bar.design = id
             tileHeight: 108
@@ -62,8 +62,6 @@ ColumnLayout {
                     readonly property var shapes: ({
                         pills: { top: [[7,7,3.5,"accent"], [0,4], [14,24,7,"pill"], [0,3], [14,16,7,"pill"]],
                                  bottom: [[14,12,6,"pill"], [0,4], [6,6,3,"red"]] },
-                        gauge: { top: [[9,9,3,"fill"], [0,5], [2,5,1,"accent"], [0,3], [5,5,2.5,"text"], [0,3], [5,5,2.5,"faint"], [0,5], [7,7,3.5,"peach"]],
-                                 bottom: [[10,10,5,"gring"], [0,4], [10,3,1,"text"], [0,2], [10,3,1,"accent"], [0,4], [10,10,5,"bring"], [0,3], [10,10,5,"ring"], [0,4], [6,6,3,"red"]] },
                         dock:  { top: [[7,7,3.5,"accent"], [0,5], [3,9,1.5,"accent"], [0,2], [3,3,1.5,"text"], [0,2], [3,3,1.5,"faint"], [0,5], [7,7,3.5,"peach"], [0,3], [7,7,3.5,"green"]],
                                  bottom: [[7,7,3.5,"sky"], [0,3], [7,7,3.5,"red"]] }
                     })
@@ -98,8 +96,6 @@ ColumnLayout {
                                             radius: parent.modelData[2] || 0
                                             color: pv.col(parent.modelData[3] || "")
                                             opacity: parent.modelData[3] === "faint" ? 0.6 : 1
-                                                            border.width: ["ring", "gring", "bring"].indexOf(parent.modelData[3]) >= 0 ? 1.5 : 0
-                                            border.color: parent.modelData[3] === "gring" ? Atelier.green : parent.modelData[3] === "bring" ? Atelier.blue : Atelier.inkSoft
                                         }
                                     }
                                 }

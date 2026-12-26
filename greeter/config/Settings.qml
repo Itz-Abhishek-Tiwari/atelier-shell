@@ -7,7 +7,7 @@ import qs.services
 // lock.json (greeter-sync.sh copies them out of ~/.config/atelier/settings.json). Read-only here.
 Singleton {
     readonly property var lock: Object.assign({ theme: "atelier", clock: "system", coverGlow: true }, GreeterData.s.lock || {})
-    readonly property var lockStyle: Object.assign({ size: 0.72, cupertinoWeight: "bold", cupertinoTint: "white", cupertinoWidgets: true, cupertinoNotifs: "pile", hyperGradient: "accent", hyperWeight: "regular", hyperCards: true, harmonyCalendar: true, harmonyAccent: false, harmonyWeekStart: "mon", oxygenShelf: "bottom", oxygenAccent: "red", oxygenSeconds: false, materialLayout: "grid", materialShrink: true, dotColor: "white", dotSeconds: true, dotBackground: "mono" },
+    readonly property var lockStyle: Object.assign({ size: 0.72, cupertinoWeight: "bold", cupertinoTint: "white", cupertinoWidgets: true, cupertinoNotifs: "pile" },
         GreeterData.s.lockStyle || {})
     readonly property var notifications: Object.assign({ lockShowCount: true }, GreeterData.s.notifications || {})
     readonly property var widgets: Object.assign({ weatherLocation: "", weatherUnits: "metric" }, GreeterData.s.widgets || {})

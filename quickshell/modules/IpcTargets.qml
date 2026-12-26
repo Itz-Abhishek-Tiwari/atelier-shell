@@ -327,7 +327,7 @@ Scope {
         target: "lock"
         function lock(): void { shellRoot.closeAllOverlays(); lockScreen.lock(); }
         function preview(): void { shellRoot.closeAllOverlays(); lockScreen.preview(); }   // try the design, no real lock
-        // try a built-in style without switching to it: cupertino, hyper, harmony, oxygen, material, dot, atelier
+        // try a built-in style without switching to it: atelier, cupertino, or a plugin's
         function previewStyle(style: string): void { shellRoot.closeAllOverlays(); lockScreen.previewStyle(style); }
         function isLocked(): bool { return lockScreen.isLocked; }
         function previewAuth(): void { shellRoot.closeAllOverlays(); lockScreen.previewAuth(); }

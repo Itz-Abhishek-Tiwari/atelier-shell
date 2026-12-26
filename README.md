@@ -143,7 +143,7 @@ ones with `git show 34f093d~1:<path> > <path>` (or delete them and re-run `./ins
 ## Login screen (Quickshell instead of SDDM)
 
 The `greeter/` folder is a Quickshell login screen built on **greetd**. It looks exactly like
-your lock screen: it loads the same style files (Atelier or a phone style, whichever
+your lock screen: it loads the same style files (Atelier or Cupertino, whichever
 Settings → Lock screen uses, with the same options), on your wallpaper and in your theme. A small
 pill in the top-left corner picks the person (F1) and the desktop session (F2).
 

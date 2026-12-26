@@ -95,7 +95,7 @@ Singleton {
             }
 
             property JsonObject bar: JsonObject {
-                property string design: "pills"         // pills (the original) | gauge (ring gauges, cover art, big clock) | dock (bare icon rail with dots)
+                property string design: "pills"         // pills (the original) | dock (bare icon rail with dots)
                 property string style: "pills"          // pills (round, filled) | square (rounded-square tiles) | accent (accent-filled) | outline (accent line, no fill) | flat (no backgrounds, wider gaps)
                 property int minWorkspaces: 5
                 property bool showTitle: true           // vertical window title
@@ -219,7 +219,7 @@ Singleton {
             }
 
             property JsonObject controlCenter: JsonObject {   // modules/drawers/ControlCenter.qml
-                property string layout: "list"          // list | tiles | icons | cards
+                property string layout: "list"          // list | tiles | icons
                 property string header: "auto"          // auto (the layout decides) | full (big clock) | compact (one line)
                 property var shortcuts: ["screenshot", "record", "wallpaper", "theme", "keyboard", "keybinds"]
                 property int notifLimit: 4              // notifications shown before "Show N more"
@@ -402,35 +402,20 @@ Singleton {
             }
 
             property JsonObject lock: JsonObject {
-                // atelier (LockContent.qml) | a phone style (PhoneLock.qml):
-                // cupertino, hyper, harmony, oxygen, material, dot, terminal, analog, aurora, poster, flip, split, hud
+                // atelier (LockContent.qml) | cupertino (PhoneLock.qml) | a plugin's lock style
                 property string theme: "atelier"
                 property string clock: "system"             // system (General → 24-hour clock) | 12 | 24, for every built-in style
                 property bool coverGlow: true               // the playing song's cover tints the background, every style
                 property bool touchKeys: false              // a touch keyboard on the lock screen (phones: no hardware keyboard)
             }
 
-            // the phone-inspired lock styles (modules/lock/PhoneLock.qml), each one's own options
+            // Cupertino's options (modules/lock/PhoneLock.qml); plugin faces use the size too
             property JsonObject lockStyle: JsonObject {
-                property real size: 0.72                    // every style's text and widgets, 0.5 … 1.1
+                property real size: 0.72                    // text and widgets, 0.5 … 1.1
                 property string cupertinoWeight: "bold"     // regular | bold | heavy
                 property string cupertinoTint: "white"      // white | soft | accent
                 property bool cupertinoWidgets: true        // the round gauges under the clock
                 property string cupertinoNotifs: "pile"     // pile | list | count
-                property string hyperGradient: "accent"     // accent | sunset | ocean | mono
-                property string hyperWeight: "regular"      // thin | regular | bold
-                property bool hyperCards: true              // weather / battery / notifications cards
-                property bool harmonyCalendar: true         // the month on the right
-                property bool harmonyAccent: false          // the big day number in the accent colour
-                property string harmonyWeekStart: "mon"     // mon | sun
-                property string oxygenShelf: "bottom"       // bottom | top
-                property string oxygenAccent: "red"         // red | theme
-                property bool oxygenSeconds: false
-                property string materialLayout: "grid"      // grid (2×2) | line
-                property bool materialShrink: true          // smaller tiles while there are notifications
-                property string dotColor: "white"           // white | red | theme
-                property bool dotSeconds: true              // the 60-dot seconds bar
-                property string dotBackground: "mono"       // mono (black & white wallpaper) | black
             }
 
             property JsonObject greeter: JsonObject {
@@ -558,18 +543,6 @@ Singleton {
     // The lock screens this shell ships (Settings → Lock screen, Settings → Login screen)
     readonly property var lockStyles: [
         { id: "atelier",   name: "Atelier",   note: "Glass panel, this shell's own" },
-        { id: "cupertino", name: "Cupertino", note: "iOS-style" },
-        { id: "hyper",     name: "Hyper",     note: "Xiaomi HyperOS-style" },
-        { id: "harmony",   name: "Harmony",   note: "Huawei HarmonyOS-style" },
-        { id: "oxygen",    name: "Oxygen",    note: "OnePlus OxygenOS-style" },
-        { id: "material",  name: "Material",  note: "Pixel, Material You-style" },
-        { id: "dot",       name: "Dot",       note: "Nothing OS-style" },
-        { id: "terminal",  name: "Terminal",  note: "Full-screen terminal, pixel clock" },
-        { id: "analog",    name: "Analog",    note: "Designer wall clock, paper white" },
-        { id: "aurora",    name: "Aurora",    note: "Night sky, mountains, aurora" },
-        { id: "poster",    name: "Poster",    note: "Huge flat-colour numerals" },
-        { id: "flip",      name: "Flip",      note: "Flip-card clock that really flips" },
-        { id: "split",     name: "Split",     note: "Slanted panel, clear wallpaper" },
-        { id: "hud",       name: "HUD",       note: "Thin-lined dashboard grid" }
+        { id: "cupertino", name: "Cupertino", note: "iOS-style" }
     ]
 }

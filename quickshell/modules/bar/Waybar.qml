@@ -34,7 +34,6 @@ Item {
     signal openWallpaper()
     signal openControlCenter()
     signal openNotifications()
-    signal openMedia()
 
     // ── Open on hover (Settings → Bar → Behaviour) ──────────────────────────
     // hoverTarget: which hover-capable item the pointer is on ("wifi" | "bluetooth" | "calendar" | "git" | "").
@@ -78,7 +77,7 @@ Item {
     readonly property bool vertical: Atelier.barVertical
     readonly property int crossAlign: vertical ? Qt.AlignHCenter : Qt.AlignVCenter
     // Settings → Bar → Style: how the groups are drawn (the flat top bar is always borderless)
-    readonly property bool alt: !Atelier.flatBar && (Settings.bar.design === "gauge" || Settings.bar.design === "dock")
+    readonly property bool alt: !Atelier.flatBar && Settings.bar.design === "dock"
     readonly property string barStyle: Atelier.flatBar ? "flat" : Settings.bar.style
     readonly property color pillFill: barStyle === "flat" || barStyle === "outline" ? "transparent"
         : barStyle === "accent" ? Qt.alpha(Atelier.accent, 0.26)
@@ -171,15 +170,13 @@ Item {
     }
 
     // ── Layout: a column on the left/right, a row on the top/bottom ──────────
-    // alternative designs (Settings → Bar → Bar design) replace the whole pill layout
+    // the Dock design (Settings → Bar → Bar design) replaces the whole pill layout
     Loader {
         id: altLoader
         readonly property var host: bar     // `bar: bar` inside BarAlt would bind to itself
         anchors.fill: parent
         active: bar.alt
-        sourceComponent: Settings.bar.design === "gauge" ? gaugeBar : dockBar
-        Component { id: dockBar; BarAlt { bar: altLoader.host } }
-        Component { id: gaugeBar; BarGauge { bar: altLoader.host; onOpenMedia: altLoader.host.openMedia() } }
+        sourceComponent: Component { BarAlt { bar: altLoader.host } }
         onItemChanged: bar.altItem = item
     }
 

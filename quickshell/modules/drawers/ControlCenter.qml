@@ -150,23 +150,19 @@ Item {
         if (d === "sound") root.requestOverlay("settings:sound");
         else if (d) root.requestOverlay(d);
     }
-    readonly property var layouts: ["list", "tiles", "icons", "cards", "bento", "chips", "sections"]
+    readonly property var layouts: ["list", "tiles", "icons"]
     readonly property string layoutName: layouts.indexOf(Settings.controlCenter.layout) >= 0
         ? Settings.controlCenter.layout : "list"
     // Each layout restyles the whole drawer, not only the switches:
     //   header   full (big clock) | compact (one line)   — unless Settings picks one ("auto" = this)
     //   weather  full (with the forecast) | slim (now only)
     //   cards    card (bordered) | flat (no box, sits on the glass)
-    //   mode     tiles | icons | chips | segment
-    //   shortcuts squares | round | chips | rows
+    //   mode     tiles | icons | segment
+    //   shortcuts squares | round | rows
     readonly property var looks: ({
         list:     { header: "compact", weather: "slim", cards: "flat", mode: "segment", shortcuts: "rows" },
         tiles:    { header: "full",    weather: "full", cards: "card", mode: "tiles",   shortcuts: "squares" },
-        icons:    { header: "compact", weather: "slim", cards: "card", mode: "icons",   shortcuts: "round" },
-        cards:    { header: "full",    weather: "full", cards: "card", mode: "chips",   shortcuts: "chips" },
-        bento:    { header: "full",    weather: "full", cards: "card", mode: "tiles",   shortcuts: "squares" },
-        chips:    { header: "compact", weather: "slim", cards: "flat", mode: "chips",   shortcuts: "chips" },
-        sections: { header: "full",    weather: "full", cards: "card", mode: "segment", shortcuts: "rows" }
+        icons:    { header: "compact", weather: "slim", cards: "card", mode: "icons",   shortcuts: "round" }
     })
     readonly property var look: looks[layoutName] || looks.tiles
     readonly property bool compactHeader: Settings.controlCenter.header === "compact"
@@ -480,15 +476,11 @@ Item {
             Loader {
                 Layout.fillWidth: true
                 sourceComponent: root.layoutName === "tiles" ? tilesLayout
-                               : root.layoutName === "icons" ? iconsLayout
-                               : root.layoutName === "cards" ? cardsLayout
-                               : root.layoutName === "bento" ? bentoLayout
-                               : root.layoutName === "chips" ? chipsLayout
-                               : root.layoutName === "sections" ? sectionsLayout : listLayout
+                               : root.layoutName === "icons" ? iconsLayout : listLayout
             }
             // status of the hovered switch (tiles / icons: their labels are one word)
             Text {
-                visible: ["tiles", "icons", "bento", "chips", "sections"].indexOf(root.layoutName) >= 0
+                visible: root.layoutName !== "list"
                 Layout.fillWidth: true
                 // takes no space: it draws into the normal gap under the switches, so the gap above
                 // "Mode" matches every other section instead of being twice as tall
@@ -505,7 +497,7 @@ Item {
             // ── Brightness and volume ─────────────────────────────────────────
             ColumnLayout {
                 Layout.fillWidth: true
-                Layout.topMargin: ["tiles", "icons", "bento", "chips", "sections"].indexOf(root.layoutName) >= 0 ? -18 : 0   // the hint line above adds a gap
+                Layout.topMargin: root.layoutName !== "list" ? -18 : 0   // the hint line above adds a gap
                 spacing: Atelier.space2
                 LevelSlider {
                     Layout.fillWidth: true
@@ -556,7 +548,7 @@ Item {
                     }
                 }
                 // one tile per mode: glyph over a short name, the active one tinted in its own colour
-                // the picker follows the layout's look: tiles | icons | chips | segment
+                // the picker follows the layout's look: tiles | icons | segment
                 // segment: one bordered track holding the options; the other looks have no track
                 Rectangle {
                     Layout.fillWidth: true
@@ -580,7 +572,7 @@ Item {
                                 required property var modelData
                                 readonly property bool on: Perf.mode === modelData.id
                                 width: seg.cell
-                                height: seg.kind === "tiles" ? 60 : seg.kind === "icons" ? 42 : seg.kind === "chips" ? 34 : 30
+                                height: seg.kind === "tiles" ? 60 : seg.kind === "icons" ? 42 : 30
                                 radius: seg.kind === "segment" ? Math.max(2, Atelier.radiusMd - 3) : Atelier.radiusMd
                                 // the same "on" look as every other tile (accent tone), not the mode's own colour
                                 color: on ? root.tone(false, tileMa.containsMouse) : seg.kind === "segment" ? "transparent" : Atelier.container
@@ -590,17 +582,14 @@ Item {
                                 scale: Atelier.zoom(tileMa.pressed ? 0.95 : 1)
                                 Behavior on color { CAnim {} }
                                 Behavior on scale { Anim { type: "fastSpatial" } }
-                                // tiles: glyph over the name · icons: the glyph only · chips: glyph + name in a line ·
+                                // tiles: glyph over the name · icons: the glyph only ·
                                 // segment: the name only
-                                Row {
-                                    visible: seg.kind === "chips" || seg.kind === "segment"
+                                Text {
+                                    visible: seg.kind === "segment"
                                     anchors.centerIn: parent
-                                    spacing: 6
-                                    Text { visible: seg.kind === "chips"; anchors.verticalCenter: parent.verticalCenter; text: tile.modelData.icon
-                                           font.family: Atelier.font; font.pixelSize: Atelier.iconSm; color: tile.on ? root.toneInk(false) : Atelier.subtext }
-                                    Text { anchors.verticalCenter: parent.verticalCenter; text: tile.modelData.short
-                                           font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: tile.on ? Atelier.wStrong : Atelier.wLabel
-                                           color: tile.on ? root.toneInk(false) : Atelier.subtext }
+                                    text: tile.modelData.short
+                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: tile.on ? Atelier.wStrong : Atelier.wLabel
+                                    color: tile.on ? root.toneInk(false) : Atelier.subtext
                                 }
                                 Text {
                                     visible: seg.kind === "icons"
@@ -634,11 +623,11 @@ Item {
 
             // ── Actions: things that open or run, picked in Settings (up to six). No box around them, so
             // they never read as switches ──
-            // squares: icon box over a word · round: icon only · chips / rows: below
+            // squares: icon box over a word · round: icon only · rows: below
             SectionLabel { root: _controlCenterP; visible: root.shortcuts.length > 0; text: "Actions"; Layout.bottomMargin: -12 }
             Row {
                 id: shortcutRow
-                visible: root.shortcuts.length > 0 && (root.look.shortcuts === "squares" || root.look.shortcuts === "round")
+                visible: root.shortcuts.length > 0 && root.look.shortcuts !== "rows"
                 Layout.fillWidth: true
                 Repeater {
                     model: root.shortcuts
@@ -680,11 +669,11 @@ Item {
                     }
                 }
             }
-            // chips (icon + word, wrapping) and rows (two columns of icon + name)
+            // rows: two columns of icon + name
             GridLayout {
-                visible: root.shortcuts.length > 0 && (root.look.shortcuts === "chips" || root.look.shortcuts === "rows")
+                visible: root.shortcuts.length > 0 && root.look.shortcuts === "rows"
                 Layout.fillWidth: true
-                columns: root.look.shortcuts === "rows" ? 2 : Math.min(root.shortcuts.length, 3)
+                columns: 2
                 rowSpacing: Atelier.space2
                 columnSpacing: Atelier.space2
                 Repeater {
@@ -694,7 +683,7 @@ Item {
                         required property var modelData
                         Layout.fillWidth: true
                         Layout.preferredWidth: 1
-                        implicitHeight: root.look.shortcuts === "rows" ? 38 : 32
+                        implicitHeight: 38
                         radius: Atelier.radiusSm
                         color: scItemMa.containsMouse ? Atelier.containerHigh : root.flatCards ? "transparent" : Atelier.container
                         border.width: root.flatCards ? 0 : 1
@@ -886,16 +875,4 @@ Item {
 
     // ═══ Layout: ICONS — slim Wi-Fi/Bluetooth chips + round buttons, labels on hover ═══
     Component { id: iconsLayout; IconsLayout { root: _controlCenterP } }
-
-    // ═══ Layout: CARDS — a connections card on the left, a column of chips on the right ═══
-    Component { id: cardsLayout; CardsLayout { root: _controlCenterP } }
-
-    // ═══ Layout: BENTO — a big Wi-Fi tile, mixed sizes around it ═══
-    Component { id: bentoLayout; BentoLayout { root: _controlCenterP } }
-
-    // ═══ Layout: CHIPS — small icon + word chips that wrap: the most compact ═══
-    Component { id: chipsLayout; ChipsLayout { root: _controlCenterP } }
-
-    // ═══ Layout: SECTIONS — square tiles grouped under their category ═══
-    Component { id: sectionsLayout; SectionsLayout { root: _controlCenterP } }
 }

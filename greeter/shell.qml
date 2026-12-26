@@ -11,7 +11,7 @@ import qs.modules.lock
 
 // Atelier login screen: a Quickshell greeter for greetd that looks exactly like your lock
 // screen. It loads the SAME style files (modules/lock → the shell's quickshell/modules/lock):
-// Atelier or one of the phone styles, whichever Settings → Lock screen uses, with the
+// Atelier or Cupertino, whichever Settings → Lock screen uses, with the
 // same options. A small pill in the top-left corner picks the person and the desktop session.
 //
 //   greetd -> cage -> quickshell -p /etc/greetd/atelier-greeter/shell.qml -> session.sh -> session
@@ -214,7 +214,7 @@ ShellRoot {
     }
 
     // ── the style in use on your lock screen ─────────────────────────────────
-    readonly property var phoneStyles: ["cupertino", "hyper", "harmony", "oxygen", "material", "dot", "terminal", "analog", "aurora", "poster", "flip", "split", "hud"]
+    readonly property var phoneStyles: ["cupertino"]
     readonly property string style: Settings.lock.theme
     Component { id: atelierUi; LockContent { lockRoot: greeterAuth } }
     Component { id: phoneUi; PhoneLock { lockRoot: greeterAuth } }

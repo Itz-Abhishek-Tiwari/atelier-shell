@@ -74,7 +74,7 @@ fi
 if [[ -z $only || $only == controlcenter ]]; then
     echo "control center"
     was=$(qs ipc call settings get controlCenter layout)
-    for l in list tiles icons cards bento chips sections; do
+    for l in list tiles icons; do
         qs ipc call settings set controlCenter layout "\"$l\"" >/dev/null
         qs ipc call controlcenter open >/dev/null; sleep 1.4; snap "cc-$l" qs ipc call controlcenter close
     done
@@ -83,7 +83,7 @@ fi
 
 if [[ -z $only || $only == lock ]]; then
     echo "lock styles (previews: nothing is actually locked)"
-    for s in atelier cupertino hyper harmony oxygen material dot terminal analog aurora poster flip split hud; do
+    for s in atelier cupertino; do
         qs ipc call lock previewStyle "$s" >/dev/null 2>&1; sleep 2
         mon=$(focused); grim -o "$mon" "$out/lock-$s.png"; echo "  lock-$s"
         qs ipc call lock stopPreview >/dev/null 2>&1; sleep 0.6

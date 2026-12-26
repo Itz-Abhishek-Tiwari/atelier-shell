@@ -68,7 +68,7 @@ Singleton {
     readonly property bool camera: cameraList.length > 0
     readonly property bool any: entries.length > 0
 
-    // one icon per kind in use, for the bar (Dock and Gauge designs)
+    // one icon per kind in use, for the bar (Dock design)
     readonly property var inUse: [
         { on: mic, icon: "󰍬", color: "peach", label: "Microphone in use" },
         { on: camera, icon: "󰄀", color: "green", label: "Camera in use" },

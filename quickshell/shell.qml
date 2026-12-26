@@ -198,7 +198,6 @@ ShellRoot {
                 onOpenWallpaper: shellRoot.toggleOverlay("wallpaper", 0, frame.screen)
                 onOpenControlCenter: shellRoot.toggleOverlay("controlcenter", 0, frame.screen)
                 onOpenNotifications: shellRoot.toggleOverlay("notifications", 0, frame.screen)
-                onOpenMedia: shellRoot.toggleOverlay("media", 0, frame.screen)
                 onHoverOpen: (name, centerY) => { shellRoot.barZones = zones(); shellRoot.hoverOverlay(name, centerY, frame.screen); }
                 onHoverTargetChanged: {
                     shellRoot.barHover = hoverTarget;

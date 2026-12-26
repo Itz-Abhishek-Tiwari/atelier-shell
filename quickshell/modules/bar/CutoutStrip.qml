@@ -184,7 +184,7 @@ Item {
 
         Rectangle { anchors.horizontalCenter: parent.horizontalCenter; width: root.cell - 8; height: 1; color: Atelier.outline }
 
-        // now playing: the cover inside a progress ring (BarGauge's look)
+        // now playing: the cover inside a progress ring
         Item {
             visible: !!root.player
             anchors.horizontalCenter: parent.horizontalCenter

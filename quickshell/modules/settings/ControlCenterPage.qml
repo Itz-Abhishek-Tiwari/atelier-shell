@@ -28,8 +28,7 @@ ColumnLayout {
             Settings.controlCenter.shortcuts = next.slice(0, 6);
         }
         SettingChoice { label: "Layout"; description: "How the switches are drawn"; tint: Atelier.lavender
-            options: [{ id: "list", label: "List" }, { id: "tiles", label: "Tiles" }, { id: "icons", label: "Icons" }, { id: "cards", label: "Cards" },
-                      { id: "bento", label: "Bento" }, { id: "chips", label: "Chips" }, { id: "sections", label: "Sections" }]
+            options: [{ id: "list", label: "List" }, { id: "tiles", label: "Tiles" }, { id: "icons", label: "Icons" }]
             value: Settings.controlCenter.layout; onPicked: (id) => Settings.controlCenter.layout = id }
         SettingChoice { label: "Header"; description: "Big clock with the date, or one compact line. Match layout: each layout picks"; tint: Atelier.lavender
             options: [{ id: "auto", label: "Match layout" }, { id: "full", label: "Big clock" }, { id: "compact", label: "Compact" }]

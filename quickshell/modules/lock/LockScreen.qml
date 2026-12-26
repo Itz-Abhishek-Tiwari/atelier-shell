@@ -57,9 +57,9 @@ Scope {
     // the shared Weather service fetches ahead of time, so the lock shows it from the first frame
     readonly property string weather: Weather.line
 
-    // built-in looks: a phone style = PhoneLock.qml, "atelier" = LockContent.qml (also the
-    // fallback for an unknown id, e.g. the removed "depth")
-    readonly property var phoneStyles: ["cupertino", "hyper", "harmony", "oxygen", "material", "dot", "terminal", "analog", "aurora", "poster", "flip", "split", "hud"]
+    // built-in looks: "cupertino" and plugin faces = PhoneLock.qml, "atelier" = LockContent.qml (also the
+    // fallback for an unknown id, e.g. a style removed since)
+    readonly property var phoneStyles: ["cupertino"]
     function isPlugin(t) { return !!Plugins.lockFile(t); }
     function isBuiltin(t) { return !t || t === "atelier" || phoneStyles.indexOf(t) >= 0 || isPlugin(t); }
     // the preview can show another style than the one in use (Settings → a card's Preview)
