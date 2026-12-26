@@ -19,7 +19,7 @@ Text {
     property var root: null        // ControlCenter.qml's root, always passed in
     readonly property var _sectionLabelP: root      // handed to children (`root: root` would bind theirs to itself)
     font.family: Atelier.fontUi
-    font.pixelSize: Atelier.fsMicro
+    font.pixelSize: Atelier.fsSm
     font.weight: Atelier.wStrong
     font.letterSpacing: 1.3
     font.capitalization: Font.AllUppercase

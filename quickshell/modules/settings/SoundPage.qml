@@ -80,7 +80,7 @@ ColumnLayout {
             visible: !page.source
             Layout.topMargin: 12; Layout.bottomMargin: 12
             text: "No microphone found"
-            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext
         }
         VolumeRow {
             visible: !!page.source
@@ -119,7 +119,7 @@ ColumnLayout {
             visible: page.playing.length + page.recording.length === 0
             Layout.topMargin: 14; Layout.bottomMargin: 14
             text: "Apps that play or record sound show up here"
-            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext
         }
         Repeater {
             model: page.playing.concat(page.recording)
@@ -139,7 +139,7 @@ ColumnLayout {
         Layout.leftMargin: 4
         wrapMode: Text.Wrap
         text: "Pipewire remembers the device and each app's volume. The volume keys and the OSD change the output above."
-        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext
+        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
     }
 
     // a device or app: mute button, name, slider, percentage
@@ -176,9 +176,9 @@ ColumnLayout {
                 RowLayout {
                     Layout.fillWidth: true
                     Text { Layout.fillWidth: true; text: vr.label; elide: Text.ElideRight
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsBody; font.weight: Atelier.wLabel; color: Atelier.text }
                     Text { visible: vr.description !== ""; Layout.maximumWidth: 220; text: vr.description; elide: Text.ElideRight
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
                 }
                 // slim bar with a gradient fill (0–150 %)
                 Item {
@@ -220,7 +220,7 @@ ColumnLayout {
                 Layout.preferredWidth: 44
                 horizontalAlignment: Text.AlignRight
                 text: Math.round(vr.vol * 100) + "%"
-                font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: vr.vol > 1 ? Atelier.peach : Atelier.subtext1
+                font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: vr.vol > 1 ? Atelier.peach : Atelier.subtext1
             }
         }
     }

@@ -92,7 +92,7 @@ SettingRow {
             horizontalAlignment: Text.AlignRight
             text: root.zeroText !== "" && root.value === 0 ? root.zeroText : root.value.toFixed(root.decimals) + root.suffix
             font.family: Atelier.font
-            font.pixelSize: Atelier.fsMd
+            font.pixelSize: Atelier.fsLg
             color: Atelier.subtext1
         }
     }

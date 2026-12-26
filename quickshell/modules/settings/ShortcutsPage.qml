@@ -158,11 +158,11 @@ ColumnLayout {
                         id: q
                         anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14
                         verticalAlignment: Text.AlignVCenter
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.text
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.text
                         clip: true
                         onTextChanged: page.query = text
                         Text { anchors.verticalCenter: parent.verticalCenter; visible: !q.text; text: "Name or keys"
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext; opacity: 0.6 }
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext; opacity: 0.6 }
                     }
                 }
                 Chip { visible: Object.keys(page.overrides).length > 0; icon: "󰦛"; text: "Reset all"; tint: Atelier.red
@@ -184,7 +184,7 @@ ColumnLayout {
             visible: page.custom.length === 0
             Layout.topMargin: 12; Layout.bottomMargin: 4
             text: "Run any command from a key combination"
-            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext
         }
         Repeater {
             model: page.custom
@@ -251,14 +251,14 @@ ColumnLayout {
     Text {
         visible: page.binds.length === 0
         text: "Shortcuts appear here once Hyprland has loaded conf/keybinds.lua"
-        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
+        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext
     }
     Text {
         Layout.fillWidth: true
         Layout.leftMargin: 4
         wrapMode: Text.Wrap
         text: "Click the keys to record new ones, Esc cancels. Combos Hyprland already uses never reach this window, so turn the other shortcut off first. Groups like Super + 1 … 0 stay as they are in hypr/conf/keybinds.lua."
-        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext
+        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
     }
 
     // keycaps of a combo; click to record a new one
@@ -278,8 +278,8 @@ ColumnLayout {
             id: capsRow
             anchors.centerIn: parent
             spacing: Atelier.space1
-            Text { visible: kb.active; text: "Press keys…"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.accent }
-            Text { visible: !kb.active && kb.combo === ""; text: "Off"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
+            Text { visible: kb.active; text: "Press keys…"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.accent }
+            Text { visible: !kb.active && kb.combo === ""; text: "Off"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
             Repeater {
                 model: kb.active ? [] : page.caps(kb.combo)
                 Keycap {
@@ -308,13 +308,13 @@ ColumnLayout {
             id: fin
             anchors.fill: parent; anchors.leftMargin: Atelier.space3; anchors.rightMargin: Atelier.space3
             verticalAlignment: Text.AlignVCenter
-            font.family: f.mono ? Atelier.font : Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.text
+            font.family: f.mono ? Atelier.font : Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.text
             clip: true; selectByMouse: true
             text: f.text
             onEditingFinished: if (text !== f.text) f.committed(text)
             Connections { target: f; function onTextChanged() { if (!fin.activeFocus) fin.text = f.text; } }
             Text { anchors.verticalCenter: parent.verticalCenter; visible: !fin.text && !fin.activeFocus; text: f.placeholder
-                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext; opacity: 0.6 }
+                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext; opacity: 0.6 }
         }
     }
 }

@@ -78,6 +78,7 @@ Singleton {
     readonly property int fsSm: 11      // captions, chips
     readonly property int fsMd: 12      // body
     readonly property int fsLg: 13      // emphasised body, buttons
+    readonly property int fsBody: 14    // text you read or act on in roomy panels (Settings, control center)
     readonly property int fsXl: 15      // card and drawer titles
     readonly property int fsHead: 17    // drawer / section headings
     readonly property int fsTitle: 22   // page titles

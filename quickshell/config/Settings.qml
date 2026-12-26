@@ -161,7 +161,7 @@ Singleton {
                 property string weatherLocation: ""     // "" = auto (by IP)
                 property string weatherUnits: "metric"  // metric | imperial
                 property string tasksFile: "~/day_plan.md"
-                // Independent card widgets, configured from Settings → Widget Studio.
+                // Independent card widgets, configured from Settings → Appearance → Desktop.
                 property bool cardsEnabled: true
                 property bool cardsWeather: true
                 property bool cardsSystem: true
@@ -221,7 +221,7 @@ Singleton {
             property JsonObject controlCenter: JsonObject {   // modules/drawers/ControlCenter.qml
                 property string layout: "list"          // list | tiles | icons | cards
                 property string header: "auto"          // auto (the layout decides) | full (big clock) | compact (one line)
-                property var shortcuts: ["screenshot", "wallpaper", "theme", "keyboard", "keybinds"]
+                property var shortcuts: ["screenshot", "record", "wallpaper", "theme", "keyboard", "keybinds"]
                 property int notifLimit: 4              // notifications shown before "Show N more"
             }
 
@@ -453,7 +453,7 @@ Singleton {
         return p && p.startsWith("~") ? Paths.home + p.slice(1) : p;
     }
 
-    // Settings → Atelier / Traditional. Each layout keeps its own bar edge (Atelier: left,
+    // Settings → Windows → Layout. Each layout keeps its own bar edge (Atelier: left,
     // Traditional: top) and file manager (Dolphin / Nautilus): leaving a layout remembers its
     // edge, entering one restores both. Either layout's values can be edited while the other is
     // in use; only the active one's are applied right away.

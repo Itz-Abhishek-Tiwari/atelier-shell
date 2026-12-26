@@ -307,11 +307,11 @@ ColumnLayout {
                         anchors.centerIn: parent
                         spacing: 2
                         Text { anchors.horizontalCenter: parent.horizontalCenter; text: box.b.name
-                            font.family: Atelier.font; font.pixelSize: Atelier.fsMd; font.bold: true; color: Atelier.text }
+                            font.family: Atelier.font; font.pixelSize: Atelier.fsLg; font.bold: true; color: Atelier.text }
                         Text { anchors.horizontalCenter: parent.horizontalCenter; visible: box.height > 44
                             text: box.live ? box.live.x + ", " + box.live.y
                                 : box.b.mon.width + "×" + box.b.mon.height + (box.b.mon.scale !== 1 ? " · " + (Math.round(box.b.mon.scale * 100) / 100) + "×" : "")
-                            font.family: Atelier.font; font.pixelSize: Atelier.fsMicro; color: Atelier.subtext }
+                            font.family: Atelier.font; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
                     }
                     MouseArea {
                         id: dragMa
@@ -419,7 +419,7 @@ ColumnLayout {
     Text {
         visible: page.mons.length === 0 || page.monitorError !== ""
         text: page.monitorError || "Looking for displays…"
-        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
+        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext
     }
 
     // Show controls for the selected connector.

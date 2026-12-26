@@ -9,13 +9,13 @@ import qs.components
 import qs.config
 import qs.services
 
-// The dock of the Traditional layout (Settings → Bar → Layout). The frame turns its bottom edge
+// The dock of the Traditional layout (Settings → Windows → Layout). The frame turns its bottom edge
 // into a bar (Atelier.insetBottom = dockHeight), one surface with the rest of the frame; this
 // window only puts the app icons in it: app grid · kept apps · (divider) other open apps.
 //   click: open the app, or bring its window forward (again: its next window); a minimised
 //          window (title bar −) comes back to the workspace you're on
 //   middle-click: new window · right-click: New window · Keep in dock / Remove · Quit
-// Icons magnify under the pointer (Settings → Dock). Windows come from the Wayland toplevel list
+// Icons magnify under the pointer (Settings → Windows → Layout). Windows come from the Wayland toplevel list
 // (live, no polling). Hyprland keeps room for it (hypr/atelier-mode.lua, reserved) unless it auto-hides.
 // It lives in the frame's window (Frame.qml), so the bar and its icons are one surface.
 Item {

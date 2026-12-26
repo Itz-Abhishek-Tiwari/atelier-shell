@@ -15,8 +15,8 @@ import qs.services
 // window, render thread or GL context of its own), edits settings.json live through the
 // Settings singleton. Open with Super+, · `qs ipc call settings open <page>` ·
 // the launcher ("settings") · the control center's gear.
-// Layout follows desktop system-settings apps: searchable, grouped sidebar; one page at a
-// time in a centred column; one accent colour for every control.
+// Layout follows desktop system-settings apps: a searchable sidebar of sections, each section's
+// pages as tabs, one page at a time in a centred column; one accent colour for every control.
 Item {
     id: win
     visible: false
@@ -51,89 +51,101 @@ Item {
         Component.onCompleted: setSource(Qt.resolvedUrl(entry.page), Object.assign({ win: host }, entry.props || {}))
     }
 
-    readonly property var pages: basePages.concat(pluginsPage, Plugins.settingsPages)
-    readonly property var pluginsPage: ({ id: "plugins", page: "PluginsPage.qml", group: "Plugins", icon: "󰐱", label: "Plugins", sub: "Load your own styles, widgets and pages",
-          keys: "plugins extensions mods add-ons user custom load" })
-    readonly property var basePages: [
-        { id: "profile", page: "AccountPage.qml",       group: "Personalise", icon: "󰀄", label: "Profile",           sub: "Picture, name and greetings",
-          keys: "profile picture photo avatar face image name display greeting account user login full computer hostname" },
-        { id: "appearance", page: "AppearancePage.qml",    group: "Personalise", icon: "󰏘", label: "Appearance",        sub: "Theme, wallpaper, glass, blur and shadows",
-          keys: "theme colour color wallpaper roundness corners frame border glass opacity blur transparency translucent vibrancy dim solid shadows windows control center layout tiles icons cards list header shortcuts 24-hour clock time shell" },
-        { id: "animations", page: "AnimationsPage.qml",    group: "Personalise", icon: "󰓅", label: "Animations",        sub: "Shell, windows, workspaces, pop-ups and wallpaper",
-          keys: "animations animation motion speed bouncy smooth overshoot reduce motion still windows open close pop in slide genie gnomed fade workspaces switch notifications pop-ups wallpaper transition wipe grow zoom spread login intro sign in" },
-        { id: "bar", page: "BarPage.qml",           group: "Personalise", icon: "󰍜", label: "Bar",               sub: "Position, sections and pinned apps",
-          keys: "bar panel position workspaces tray clock pinned apps hover logo power title" },
-        { id: "widgets", page: "WidgetsPage.qml",       group: "Personalise", icon: "󰕮", label: "Desktop",           sub: "The clock and text on your wallpaper",
-          keys: "desktop widget clock date weather greeting tasks media music font shadow colour color accent icons glass frosted blur card" },
-        { id: "widgetstudio", page: "WidgetStudioPage.qml",  group: "Personalise", icon: "󰄄", label: "Widget Studio",     sub: "A separate set of desktop cards",
-          keys: "widgets cards desktop clock weather system pulse focus music size scale" },
-        { id: "controlcenter", page: "ControlCenterPage.qml", group: "Personalise", icon: "󰒓", label: "Control center",    sub: "Switches layout, header and shortcuts",
-          keys: "control center quick settings toggles tiles icons cards list header shortcuts notifications" },
-        { id: "notifications", page: "NotificationsPage.qml", group: "Personalise", icon: "󰂚", label: "Notifications",     sub: "Pop-ups and Do Not Disturb",
-          keys: "notifications pop-ups popups do not disturb dnd toasts status caps lock num lock keyboard layout sound output headphones vpn wireguard charger" },
-        { id: "lock", page: "LockPage.qml",          group: "Personalise", icon: "󰌾", label: "Lock screen",       sub: "Fourteen built-in styles and their options",
-          keys: "lock screen themes styles notifications privacy" },
-        { id: "login", page: "LoginPage.qml",         group: "Personalise", icon: "󰍂", label: "Login screen",      sub: "Matches your lock screen; sync and boot options",
-          keys: "login greeter greetd sddm boot quiet sync" },
-        { id: "atelier", page: "LayoutPage.qml", props: { which: "atelier" },       group: "Layouts",     icon: "󰕰", label: "Atelier",           sub: "Tiling windows, bar on the side",
-          keys: "atelier layout tiling tile dwindle master scrolling monocle split bar position file manager dolphin" },
-        { id: "classic", page: "LayoutPage.qml", props: { which: "classic" },       group: "Layouts",     icon: "󰖯", label: "Traditional",       sub: "Floating windows, menu bar and dock",
-          keys: "traditional classic layout floating title bar buttons menu bar global menu dock shelf magnify trash downloads file manager nautilus" },
-        { id: "windows", page: "WindowsPage.qml",       group: "Workspace",   icon: "󰖲", label: "Windows",           sub: "Tiling, gaps and corners",
-          keys: "windows tiling layout dwindle master scrolling monocle gaps rounding corners hyprland" },
-        { id: "modes", page: "ModesPage.qml",         group: "Workspace",   icon: "󰊗", label: "Modes",             sub: "Normal, Programming, Game and Battery saver",
-          keys: "modes performance game programming dev developer blur opacity opaque shadows animations tearing power profile do not disturb dnd caffeine awake widgets auto detect steam games mode" },
-        { id: "shortcuts", page: "ShortcutsPage.qml",     group: "Workspace",   icon: "󰘳", label: "Shortcuts",         sub: "Change keys and add your own",
-          keys: "shortcuts keybinds keybindings hotkeys keys bind rebind custom command" },
-        { id: "defaults", page: "DefaultAppsPage.qml",      group: "Workspace",   icon: "󰀻", label: "Default apps",      sub: "Which app opens what, and web search",
-          keys: "default apps applications open with browser web email mail file manager folders text editor code images pictures photos viewer video player music audio pdf documents archives zip terminal mime xdg search engine google duckduckgo bing" },
-        { id: "tools", page: "ToolsPage.qml",         group: "Workspace",   icon: "󰦬", label: "Tools",             sub: "Screen recording, emoji & GIFs, focus timer",
-          keys: "tools screen recording record fps sound folder emoji emoticon gif gifs giphy tenor skin tone timer pomodoro focus break stopwatch" },
-        { id: "displays", page: "DisplaysPage.qml",      group: "Hardware",    icon: "󰍺", label: "Displays",          sub: "Monitors, night light, volume pop-up",
-          keys: "monitor monitors screen resolution refresh rate hz scale rotation rotate portrait mirror hdmi external vrr freesync position arrangement night light warmth schedule osd on-screen display volume brightness pop-up" },
-        { id: "sound", page: "SoundPage.qml",         group: "Hardware",    icon: "󰕾", label: "Sound",             sub: "Output, microphone and app volumes",
-          keys: "sound audio volume speaker headphones output input microphone mic mute apps pipewire bluetooth" },
-        { id: "input", page: "InputPage.qml",         group: "Hardware",    icon: "󰌌", label: "Keyboard & mouse",  sub: "Layouts, key repeat, pointer, touchpad",
-          keys: "keyboard layout language repeat delay caps lock escape numlock mouse pointer speed sensitivity acceleration scroll natural touchpad trackpad tap click left-handed focus" },
-        { id: "power", page: "PowerPage.qml",         group: "Hardware",    icon: "󰂄", label: "Power & battery",   sub: "Sleep, keep awake, battery alerts",
-          keys: "power battery sleep suspend idle dim lock screen off caffeine awake low critical charger alerts" },
-        { id: "phone", page: "PhonePage.qml",         group: "Hardware",    icon: "󰏲", label: "iPhone",            sub: "Use your iPhone as a webcam",
-          keys: "iphone phone camera webcam droidcam usb hotspot wifi" },
-        { id: "installer", page: "InstallerPage.qml",     group: "System",      icon: "󰏓", label: "Install & remove",  sub: "Get apps from Arch and the AUR, remove them",
-          keys: "install installer uninstall uninstaller remove delete apps applications software store packages package pacman aur yay paru download get" },
-        { id: "storage", page: "StoragePage.qml",       group: "System",      icon: "󰋊", label: "Storage",           sub: "Disk use, clean up, drives",
-          keys: "storage disk space clean trash cache folders drives usb sd card eject" },
-        { id: "profiles", page: "ProfilesPage.qml",      group: "System",      icon: "󰆓", label: "Backup & profiles", sub: "Save, switch and back up your setup",
-          keys: "profiles profile backup export import save restore docked laptop hot-plug automatic switch" },
-        { id: "about", page: "AboutPage.qml",         group: "System",      icon: "󰋽", label: "About",             sub: "This laptop, updates, reset",
-          keys: "about version files reset json hardware specs specifications laptop model computer cpu processor gpu graphics ram memory disk ssd storage battery health cycles display screen wifi bios updates pacman aur check" }
+    // ── What is where ───────────────────────────────────────────────────────
+    // The sidebar lists sections; a section's pages are the tabs under its title. A page's `id` is its
+    // address (`settings:<id>`, `qs ipc call settings open <id>`), `keys` are extra search words.
+    // Adding a page = one entry here + its file.
+    readonly property var baseSections: [
+        { id: "look", icon: "󰏘", label: "Appearance", pages: [
+            { id: "appearance", page: "AppearancePage.qml", label: "Theme", sub: "Theme, wallpaper, corners, frame and glass",
+              keys: "theme colour color wallpaper roundness corners rounding frame border thickness glass opacity blur transparency shadows edge spectrum 24-hour clock time shell dark light" },
+            { id: "animations", page: "AnimationsPage.qml", label: "Animations", sub: "How the bar, drawers, pop-ups and wallpaper move",
+              keys: "animations animation motion speed bouncy smooth overshoot reduce motion still drawers workspaces notifications pop-ups wallpaper transition wipe grow zoom spread login intro sign in squish" },
+            { id: "widgets", page: "WidgetsPage.qml", label: "Desktop", sub: "The clock, text and cards on your wallpaper",
+              keys: "desktop widget widgets studio cards clock date weather greeting tasks media music system pulse focus font shadow colour color accent icons glass frosted blur card size scale" } ] },
+        { id: "panels", icon: "󰍜", label: "Bar & panels", pages: [
+            { id: "bar", page: "BarPage.qml", label: "Bar", sub: "Position, design, sections and pinned apps",
+              keys: "bar panel position workspaces tray clock pinned apps hover logo power title git privacy" },
+            { id: "controlcenter", page: "ControlCenterPage.qml", label: "Control center", sub: "Layout, header and action buttons",
+              keys: "control center quick settings toggles tiles icons cards list header shortcuts actions buttons record screenshot" },
+            { id: "notifications", page: "NotificationsPage.qml", label: "Notifications", sub: "Pop-ups, history and status toasts",
+              keys: "notifications pop-ups popups do not disturb dnd toasts status caps lock num lock keyboard layout sound output headphones vpn wireguard charger history position group" } ] },
+        { id: "windows", icon: "󰖲", label: "Windows", pages: [
+            { id: "windows", page: "WindowsPage.qml", label: "Look", sub: "Gaps, corners, transparency, blur, shadows and motion",
+              keys: "windows gaps rounding corners hyprland opacity transparent translucent transparency solid blur vibrancy grain shadows dim unfocused animations open close pop in slide genie fade workspaces switch speed" },
+            { id: "layout", page: "LayoutPage.qml", label: "Layout", sub: "Tiling or floating, and what goes with it",
+              keys: "atelier traditional classic layout tiling tile dwindle master scrolling monocle split floating title bar buttons menu bar global menu dock shelf magnify trash downloads file manager bar position" } ] },
+        { id: "screen", icon: "󰍺", label: "Display & sound", pages: [
+            { id: "displays", page: "DisplaysPage.qml", label: "Displays", sub: "Monitors, night light and the volume pop-up",
+              keys: "monitor monitors screen resolution refresh rate hz scale rotation rotate portrait mirror hdmi external vrr freesync position arrangement night light warmth schedule osd on-screen display volume brightness pop-up" },
+            { id: "sound", page: "SoundPage.qml", label: "Sound", sub: "Output, microphone and app volumes",
+              keys: "sound audio volume speaker headphones earphones output input microphone mic mute apps pipewire bluetooth" } ] },
+        { id: "keys", icon: "󰌌", label: "Keyboard & mouse", pages: [
+            { id: "input", page: "InputPage.qml", label: "Devices", sub: "Layouts, key repeat, pointer, touchpad and gestures",
+              keys: "keyboard layout language repeat delay caps lock escape numlock mouse pointer speed sensitivity acceleration scroll natural touchpad trackpad tap click left-handed focus gestures swipe pinch" },
+            { id: "shortcuts", page: "ShortcutsPage.qml", label: "Shortcuts", sub: "Change keys and add your own",
+              keys: "shortcuts keybinds keybindings hotkeys keys bind rebind custom command" } ] },
+        { id: "energy", icon: "󰂄", label: "Power & modes", pages: [
+            { id: "power", page: "PowerPage.qml", label: "Power", sub: "Sleep, keep awake, battery alerts and screen time",
+              keys: "power battery sleep suspend idle dim lock screen off caffeine awake low critical alerts screen time" },
+            { id: "modes", page: "ModesPage.qml", label: "Modes", sub: "Normal, Programming, Game and Battery saver",
+              keys: "modes performance game programming dev developer blur opacity opaque shadows animations tearing power profile do not disturb dnd caffeine awake widgets auto detect steam games mode" } ] },
+        { id: "locklogin", icon: "󰌾", label: "Lock & login", pages: [
+            { id: "lock", page: "LockPage.qml", label: "Lock screen", sub: "Its style, clock and notifications",
+              keys: "lock screen themes styles notifications privacy" },
+            { id: "login", page: "LoginPage.qml", label: "Login screen", sub: "Matches your lock screen; sync and boot options",
+              keys: "login greeter greetd sddm boot quiet sync" } ] },
+        { id: "apps", icon: "󰀻", label: "Apps", pages: [
+            { id: "defaults", page: "DefaultAppsPage.qml", label: "Default apps", sub: "Which app opens what, web search, install and remove",
+              keys: "default apps applications open with browser web email mail file manager folders text editor code images pictures photos viewer video player music audio pdf documents archives zip terminal mime xdg search engine google duckduckgo bing install installer uninstall remove software store packages package pacman aur yay paru download get" },
+            { id: "tools", page: "ToolsPage.qml", label: "Tools", sub: "Screen recording, emoji and GIFs, focus timer",
+              keys: "tools screen recording record fps sound folder emoji emoticon gif gifs giphy tenor skin tone timer pomodoro focus break stopwatch" },
+            { id: "phone", page: "PhonePage.qml", label: "iPhone", sub: "Use your iPhone as a webcam",
+              keys: "iphone phone camera webcam droidcam usb hotspot wifi" } ] },
+        { id: "you", icon: "󰀄", label: "Profile & backup", pages: [
+            { id: "profile", page: "AccountPage.qml", label: "Profile", sub: "Picture, name and greetings",
+              keys: "profile picture photo avatar face image name display greeting account user login full computer hostname" },
+            { id: "profiles", page: "ProfilesPage.qml", label: "Backup", sub: "Save, switch and back up your setup",
+              keys: "profiles profile backup export import save restore docked laptop hot-plug automatic switch" } ] },
+        { id: "system", icon: "󰋽", label: "System", pages: [
+            { id: "about", page: "AboutPage.qml", label: "About", sub: "This laptop, updates and reset",
+              keys: "about version files reset json hardware specs specifications laptop model computer cpu processor gpu graphics ram memory disk ssd battery health cycles display screen wifi bios updates pacman aur check" },
+            { id: "storage", page: "StoragePage.qml", label: "Storage", sub: "Disk use, clean up and drives",
+              keys: "storage disk space clean trash cache folders drives usb sd card eject" },
+            { id: "plugins", page: "PluginsPage.qml", label: "Plugins", sub: "Add your own styles, widgets and pages",
+              keys: "plugins extensions mods add-ons user custom load" } ] }
     ]
+    // pages that plugins bring get a section of their own
+    readonly property var sections: Plugins.settingsPages.length === 0 ? baseSections
+        : baseSections.concat([{ id: "pluginpages", icon: "󰐱", label: "From plugins", pages: Plugins.settingsPages }])
+    readonly property var basePages: baseSections.reduce((all, s) => all.concat(s.pages), [])   // (V4 has no flatMap)
+    readonly property var pages: sections.reduce((all, s) => all.concat(s.pages), [])
+    readonly property var section: sections.find(s => s.pages.some(p => p.id === page)) || sections[0]
     readonly property var current: pages.find(p => p.id === page) || pages[0]
 
-    // sidebar search: matches page names, descriptions and the settings on them
+    // sidebar search: finds pages by name, description and the settings on them
     property string query: ""
     readonly property var matches: {
-        const q = query.trim().toLowerCase();
-        if (!q) return pages;
-        return pages.filter(p => (p.label + " " + p.sub + " " + p.keys).toLowerCase().includes(q));
-    }
-    // sidebar rows: a group header before the first page of each group
-    readonly property var sideRows: {
+        const words = query.trim().toLowerCase().split(/\s+/).filter(w => w);
         const out = [];
-        let g = "";
-        for (const p of matches) {
-            if (p.group !== g) { g = p.group; out.push({ header: g }); }
-            out.push(p);
+        for (const s of sections) for (const p of s.pages) {
+            const hay = (s.label + " " + p.label + " " + p.sub + " " + p.keys).toLowerCase();
+            if (!words.every(w => hay.includes(w))) continue;
+            // best first: the page's name, then its description, then the settings on it
+            const has = (t) => words.some(w => t.toLowerCase().includes(w));
+            out.push({ id: p.id, icon: s.icon, label: p.label, sub: s.label, rank: has(p.label) ? 0 : has(p.sub) ? 1 : 2, n: out.length });
         }
-        return out;
+        return out.sort((a, b) => a.rank - b.rank || a.n - b.n);
+    }
+    readonly property bool searching: query.trim() !== ""
+    // sidebar rows: the sections, or the pages found
+    readonly property var sideRows: searching ? matches
+        : sections.map(s => ({ id: s.pages[0].id, section: s.id, icon: s.icon, label: s.label, sub: "" }))
+    function stepTab(d) {
+        const p = section.pages, i = p.findIndex(x => x.id === page);
+        page = p[(i + d + p.length) % p.length].id;
     }
 
-    readonly property var layoutInfo: ({
-        dwindle: "Splits the space in half for each new window",
-        master: "One big window plus a stack of the others",
-        scrolling: "Windows in columns on an endless horizontal strip",
-        monocle: "One window at a time, full size"
-    })
     readonly property var searchPresets: [
         { id: "https://duckduckgo.com/?q=", label: "DuckDuckGo" },
         { id: "https://www.google.com/search?q=", label: "Google" },
@@ -144,7 +156,10 @@ Item {
 
     function toggle() { if (visible && animActive) close(); else open(); }
     function open(p) {
-        const old = { behavior: "appearance", general: "appearance", display: "power" };   // pages that were renamed or merged
+        // pages that were renamed or merged
+        const old = { behavior: "appearance", general: "appearance", display: "power", atelier: "layout", classic: "layout",
+                      installer: "defaults", widgetstudio: "widgets" };
+        searchIn.text = "";
         if (p) page = old[p] || (pages.some(x => x.id === p) ? p : page);
         if (!animActive) openedAt = Date.now();
         visible = true;
@@ -180,8 +195,9 @@ Item {
 
     property bool confirmReset: false
     Timer { id: resetTimer; interval: 4000; onTriggered: win.confirmReset = false }
+    function armReset() { confirmReset = true; resetTimer.restart(); }
 
-    Process { id: opener }
+    function openPath(path) { Quickshell.execDetached(["xdg-open", path]); }
 
     // outside click closes (the drawer body below swallows its own clicks)
     MouseArea { anchors.fill: parent; onClicked: win.close() }
@@ -200,8 +216,11 @@ Item {
         MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons; onWheel: (w) => w.accepted = false }   // no click-through to the closer
         // Esc closes; ignore auto-repeat and keys in the first moment (the opening key may still be held)
         Keys.onEscapePressed: (e) => { if (!e.isAutoRepeat && Date.now() - win.openedAt > 350) win.close(); }
-        Keys.onPressed: (e) => {          // Ctrl+F jumps to search
-            if (e.key === Qt.Key_F && (e.modifiers & Qt.ControlModifier)) { searchIn.forceActiveFocus(); e.accepted = true; }
+        Keys.onPressed: (e) => {          // Ctrl+F jumps to search, Ctrl+Tab through the tabs
+            if (!(e.modifiers & Qt.ControlModifier)) return;
+            if (e.key === Qt.Key_F) { searchIn.forceActiveFocus(); e.accepted = true; }
+            else if (e.key === Qt.Key_Tab) { win.stepTab(1); e.accepted = true; }          // Ctrl+Tab: next tab
+            else if (e.key === Qt.Key_Backtab) { win.stepTab(-1); e.accepted = true; }
         }
 
         // ── Sidebar ─────────────────────────────────────────────────────────
@@ -211,7 +230,7 @@ Item {
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.margins: Atelier.space2
-            width: 240
+            width: 232
             radius: Atelier.radiusMd
             // one surface with the page: a faint tint, no box of its own (the boxed sidebar
             // inside a second panel was what made Settings read like a web dashboard)
@@ -237,7 +256,7 @@ Item {
                     ColumnLayout {
                         spacing: 0
                         Text { text: Atelier.userName; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wStrong; color: Atelier.text }
-                        Text { text: "Settings · " + Atelier.themeName; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
+                        Text { text: "Settings · " + Atelier.themeName; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
                     }
                 }
 
@@ -253,19 +272,19 @@ Item {
                     Text {
                         anchors.left: parent.left; anchors.leftMargin: 11
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "󰍉"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.subtext
+                        text: "󰍉"; font.family: Atelier.font; font.pixelSize: Atelier.fsBody; color: Atelier.subtext
                     }
                     TextInput {
                         id: searchIn
                         anchors.fill: parent
                         anchors.leftMargin: 32; anchors.rightMargin: 10
                         verticalAlignment: Text.AlignVCenter
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg
                         color: Atelier.text
                         clip: true
                         selectByMouse: true
                         onTextChanged: win.query = text
-                        Keys.onReturnPressed: if (win.matches.length) { win.page = win.matches[0].id; text = ""; }
+                        Keys.onReturnPressed: if (win.searching && win.matches.length) { win.page = win.matches[0].id; text = ""; keys.forceActiveFocus(); }
                         Keys.onEscapePressed: (e) => { if (text) { text = ""; e.accepted = true; } else e.accepted = false; }
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
@@ -308,71 +327,67 @@ Item {
 
                         Repeater {
                             model: win.sideRows
-                            Item {
+                            ActionSurface {
                                 id: srow
                                 required property var modelData
-                                required property int index
-                                readonly property bool isHeader: !!modelData.header
-                                readonly property bool on: !isHeader && win.page === modelData.id
-                            // keep the open page in view (opened by IPC/launcher further down the list)
-                            onOnChanged: if (on) Qt.callLater(() => {
-                                if (y < sideScroll.contentY) sideScroll.contentY = y;
-                                else if (y + height > sideScroll.contentY + sideScroll.height)
-                                    sideScroll.contentY = y + height - sideScroll.height;
-                            })
-                                Layout.fillWidth: true
-                                implicitHeight: isHeader ? (index === 0 ? 22 : 32) : 36
-
-                                Text {
-                                    visible: srow.isHeader
-                                    anchors.left: parent.left; anchors.leftMargin: 10
-                                    anchors.bottom: parent.bottom; anchors.bottomMargin: 5
-                                    text: srow.modelData.header || ""
-                                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Atelier.wStrong
-                                    color: Atelier.subtext
+                                readonly property bool on: win.searching ? win.page === modelData.id : win.section.id === modelData.section
+                                accessibleLabel: modelData.label
+                                checkable: true
+                                checked: on
+                                onActivated: {
+                                    win.page = modelData.id;
+                                    if (win.searching) { searchIn.text = ""; keys.forceActiveFocus(); }
                                 }
+                                Layout.fillWidth: true
+                                implicitHeight: modelData.sub ? 48 : 40
+                                radius: Atelier.radiusSm
+                                color: on ? Atelier.selected : "transparent"
+                                Behavior on color { CAnim {} }
+                                StateLayer { mouseArea: ma }
 
-                                Rectangle {
-                                    visible: !srow.isHeader
+                                RowLayout {
                                     anchors.fill: parent
-                                    radius: Atelier.radiusSm
-                                    color: srow.on ? Atelier.selected : "transparent"
-                                    Behavior on color { CAnim {} }
-                                    StateLayer { mouseArea: ma }
-
-                                    RowLayout {
-                                        anchors.fill: parent
-                                        anchors.leftMargin: 10
-                                        anchors.rightMargin: 10
-                                        spacing: 11
-                                        Text {
-                                            Layout.preferredWidth: 18
-                                            horizontalAlignment: Text.AlignHCenter
-                                            text: srow.modelData.icon || ""
-                                            font.family: Atelier.font; font.pixelSize: Atelier.fsXl
-                                            color: srow.on ? Atelier.selectedInk : Atelier.subtext1
-                                            Behavior on color { CAnim {} }
-                                        }
+                                    anchors.leftMargin: 10
+                                    anchors.rightMargin: 10
+                                    spacing: 11
+                                    Text {
+                                        Layout.preferredWidth: 18
+                                        horizontalAlignment: Text.AlignHCenter
+                                        text: srow.modelData.icon
+                                        font.family: Atelier.font; font.pixelSize: Atelier.fsXl
+                                        color: srow.on ? Atelier.selectedInk : Atelier.subtext1
+                                        Behavior on color { CAnim {} }
+                                    }
+                                    ColumnLayout {
+                                        Layout.fillWidth: true
+                                        spacing: 0
                                         Text {
                                             Layout.fillWidth: true
-                                            text: srow.modelData.label || ""
-                                            font.family: Atelier.fontUi
-                                            font.pixelSize: Atelier.fsLg
+                                            text: srow.modelData.label
+                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsBody
                                             font.weight: srow.on ? Atelier.wStrong : Atelier.wBody
                                             color: srow.on ? Atelier.selectedInk : Atelier.subtext1
                                             Behavior on color { CAnim {} }
                                             elide: Text.ElideRight
                                         }
+                                        Text {        // search results: the section it is in
+                                            visible: text !== ""
+                                            Layout.fillWidth: true
+                                            text: srow.modelData.sub
+                                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd
+                                            color: srow.on ? Qt.alpha(Atelier.selectedInk, 0.7) : Atelier.subtext
+                                            elide: Text.ElideRight
+                                        }
                                     }
-                                    MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.page = srow.modelData.id }
                                 }
+                                MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: srow.activated() }
                             }
                         }
                         Text {
-                            visible: win.matches.length === 0
+                            visible: win.searching && win.matches.length === 0
                             Layout.margins: 10
                             text: "No settings match"
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext
                         }
                     }
                 }
@@ -380,7 +395,7 @@ Item {
                     Layout.margins: 10
                     text: "Changes are saved automatically"
                     font.family: Atelier.fontUi
-                    font.pixelSize: Atelier.fsMicro
+                    font.pixelSize: Atelier.fsSm
                     color: Atelier.subtext
                     opacity: 0.7
                 }
@@ -407,8 +422,8 @@ Item {
                         x: Math.max(28, (parent.width - pageCol.width) / 2)
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 2
-                        Text { text: win.current.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsTitle; font.weight: Atelier.wStrong; color: Atelier.text }
-                        Text { text: win.current.sub; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
+                        Text { text: win.section.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsTitle; font.weight: Atelier.wStrong; color: Atelier.text }
+                        Text { text: win.current.sub; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
                     }
                     Rectangle {
                         anchors.right: parent.right; anchors.rightMargin: Atelier.space4
@@ -416,9 +431,22 @@ Item {
                         implicitWidth: 28; implicitHeight: 28; radius: Atelier.radiusMd
                         color: closeMa.containsMouse ? Qt.alpha(Atelier.red, 0.2) : Atelier.container
                         Behavior on color { CAnim {} }
-                        Text { anchors.centerIn: parent; text: "󰅖"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: closeMa.containsMouse ? Atelier.red : Atelier.subtext }
+                        Text { anchors.centerIn: parent; text: "󰅖"; font.family: Atelier.font; font.pixelSize: Atelier.fsBody; color: closeMa.containsMouse ? Atelier.red : Atelier.subtext }
                         MouseArea { id: closeMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: win.close() }
                     }
+                }
+
+                // the section's pages
+                Segmented {
+                    visible: win.section.pages.length > 1
+                    Layout.leftMargin: Math.max(28, (parent.width - pageCol.width) / 2)
+                    Layout.bottomMargin: 8
+                    implicitWidth: pageCol.width
+                    stretch: true
+                    barHeight: 38
+                    model: win.section.pages.map(p => ({ id: p.id, label: p.label }))
+                    current: win.page
+                    onPicked: (id) => win.page = id
                 }
 
                 Flickable {
@@ -444,7 +472,7 @@ Item {
 
                         // every built-in page, from the `pages` list above (one entry = one page)
                         Repeater {
-                            model: win.basePages.concat(win.pluginsPage)
+                            model: win.basePages
                             delegate: PageSlot {
                                 required property var modelData
                                 entry: modelData

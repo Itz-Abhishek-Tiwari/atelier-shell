@@ -33,7 +33,7 @@ SettingRow {
         currentIndex: indexOfValue(choice.value)
         displayText: currentIndex >= 0 ? currentText : choice.value
         font.family: Atelier.fontUi
-        font.pixelSize: Atelier.fsMd
+        font.pixelSize: Atelier.fsLg
         Accessible.name: choice.label
         onActivated: index => choice.picked(valueAt(index))
 
@@ -54,7 +54,7 @@ SettingRow {
             anchors.verticalCenter: parent.verticalCenter
             text: "󰅀"
             font.family: Atelier.font
-            font.pixelSize: Atelier.fsMd
+            font.pixelSize: Atelier.fsLg
             color: Atelier.subtext
         }
         delegate: Controls.ItemDelegate {

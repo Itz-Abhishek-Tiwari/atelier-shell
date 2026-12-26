@@ -13,7 +13,7 @@ ColumnLayout {
     spacing: 20
 
     SettingCard {
-        title: "Desktop widget"
+        title: "Clock & text"
         SettingSwitch { label: "Show on the desktop"; description: "Clock and a few lines of text on empty workspaces (hidden in Game mode)"
             checked: Settings.widgets.enabled; onToggled: (v) => Settings.widgets.enabled = v }
         // position: click a spot on the little screen
@@ -140,5 +140,43 @@ ColumnLayout {
         SettingChoice { label: "Shadow"
             options: [{ id: "off", label: "Off" }, { id: "soft", label: "Soft" }, { id: "strong", label: "Strong" }]
             value: Settings.widgets.shadow; onPicked: (id) => Settings.widgets.shadow = id }
+    }
+
+    // a separate set of cards (modules/desktop/DesktopCards.qml)
+    SettingCard {
+        title: "Desktop cards"
+        SettingSwitch {
+            label: "Show cards"
+            description: "Clock, weather, system pulse and a focus tile, in the upper-right corner"
+            checked: Settings.widgets.cardsEnabled
+            onToggled: (value) => Settings.widgets.cardsEnabled = value
+        }
+        SettingSlider {
+            enabled: Settings.widgets.cardsEnabled; opacity: enabled ? 1 : 0.5
+            label: "Card size"; from: 0.8; to: 1.3; step: 0.05; decimals: 2; suffix: "×"
+            value: Settings.widgets.cardsScale
+            onMoved: (value) => Settings.widgets.cardsScale = value
+        }
+        SettingSwitch {
+            enabled: Settings.widgets.cardsEnabled
+            label: "Weather"
+            description: "Current conditions from your existing weather location"
+            checked: Settings.widgets.cardsWeather
+            onToggled: (value) => Settings.widgets.cardsWeather = value
+        }
+        SettingSwitch {
+            enabled: Settings.widgets.cardsEnabled
+            label: "System pulse"
+            description: "Live CPU and memory use"
+            checked: Settings.widgets.cardsSystem
+            onToggled: (value) => Settings.widgets.cardsSystem = value
+        }
+        SettingSwitch {
+            enabled: Settings.widgets.cardsEnabled
+            label: "Focus and music"
+            description: "Shows the playing track, or a quiet focus prompt"
+            checked: Settings.widgets.cardsFocus
+            onToggled: (value) => Settings.widgets.cardsFocus = value
+        }
     }
 }

@@ -30,7 +30,7 @@ ColumnLayout {
         rowSpacing: Atelier.space2
         columnSpacing: Atelier.space2
         Repeater {
-            model: ["adguard", "dnd", "night", "awake", "record", "airdrop", "phonecam", "mic"]
+            model: ["adguard", "dnd", "night", "dark", "awake", "airdrop", "phonecam", "mic"]
             QuickTile { root: _tilesLayoutP; required property var modelData; tid: modelData }
         }
     }

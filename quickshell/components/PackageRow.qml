@@ -5,7 +5,7 @@ import qs.components
 import qs.config
 import qs.services
 
-// One package in a list (Settings → Install & remove, the Software drawer): icon (or a glyph) · name,
+// One package in a list (the Software drawer): icon (or a glyph) · name,
 // source chip, description, version · Install / Remove. State and actions live in services/Packages.qml.
 Item {
     id: row

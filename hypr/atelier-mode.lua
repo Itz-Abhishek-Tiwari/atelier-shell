@@ -25,9 +25,9 @@ local M = {}
 M.defaults = {
     gaps_in = 5, gaps_out = 10, rounding = 14, active_opacity = 0.95, inactive_opacity = 0.90,
     blur = true, blur_passes = 2, shadow = true, animations = true,
-    -- Settings → Animations (Normal mode only): speed multiplier, window and workspace styles
+    -- Settings → Windows → Motion (Normal mode only): speed multiplier, window and workspace styles
     anim = { speed = 1, windows = "popin", workspaces = "slide" },
-    -- blur look (Settings → Appearance → Windows)
+    -- blur look (Settings → Windows)
     blur_size = 9, blur_vibrancy = 0.17, blur_noise = 0.012, blur_contrast = 0.95, blur_brightness = 0.90,
     blur_xray = true,            -- true: windows blur only the wallpaper (cheap); false: whatever is behind them
     blur_popups = true,          -- menus and tooltips blur too
@@ -52,7 +52,7 @@ M.defaults = {
         },
     },
     mouse_curve = true,          -- macOS-style acceleration curve on the 2.4 GHz mouse
-    shell_layout = "atelier",    -- Settings → Bar → Layout: "classic" = Traditional (conf/traditional.lua)
+    shell_layout = "atelier",    -- Settings → Windows → Layout: "classic" = Traditional (conf/traditional.lua)
     titlebar_buttons = "right",  -- Traditional title bars: left | right
     -- Settings → Keyboard & mouse → Touchpad gestures (registered in conf/input.lua)
     gestures = {
@@ -303,7 +303,7 @@ M.motion = {
     },
 }
 
--- Normal mode with the user's choices from Settings → Animations laid over it
+-- Normal mode with the user's choices from Settings → Windows → Motion laid over it
 local WINDOW_STYLES = {
     popin  = { "popin 92%", "popin 94%" },
     slide  = { "slide", "slide" },

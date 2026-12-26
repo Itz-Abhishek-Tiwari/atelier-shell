@@ -65,8 +65,8 @@ fi
 
 if [[ -z $only || $only == settings ]]; then
     echo "settings"
-    for p in profile appearance bar widgets controlcenter notifications lock login atelier windows modes shortcuts \
-             defaults displays input sound power phone storage profiles plugins tools installer about; do
+    for p in appearance animations widgets bar controlcenter notifications windows layout displays sound input shortcuts \
+             power modes lock login defaults tools phone profile profiles about storage plugins; do
         qs ipc call settings open "$p" >/dev/null 2>&1; sleep 1.2; snap "settings-$p" qs ipc call settings close
     done
 fi

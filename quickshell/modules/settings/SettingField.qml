@@ -31,7 +31,7 @@ SettingRow {
             passwordCharacter: "•"
             verticalAlignment: Text.AlignVCenter
             font.family: Atelier.fontUi
-            font.pixelSize: Atelier.fsMd
+            font.pixelSize: Atelier.fsLg
             color: Atelier.text
             clip: true
             selectByMouse: true
@@ -46,7 +46,7 @@ SettingRow {
                 visible: !input.text && !input.activeFocus
                 text: root.placeholder
                 font.family: Atelier.fontUi
-                font.pixelSize: Atelier.fsMd
+                font.pixelSize: Atelier.fsLg
                 color: Atelier.subtext
             }
         }

@@ -55,7 +55,7 @@ Item {
                 Layout.fillWidth: true
                 text: row.label.trim()
                 font.family: Atelier.fontUi
-                font.pixelSize: Atelier.fsLg
+                font.pixelSize: Atelier.fsBody
                 font.weight: Atelier.wLabel
                 color: Atelier.text
                 elide: Text.ElideRight
@@ -65,7 +65,7 @@ Item {
                 visible: text.length > 0
                 text: row.description
                 font.family: Atelier.fontUi
-                font.pixelSize: Atelier.fsMd
+                font.pixelSize: Atelier.fsLg
                 color: Atelier.subtext
                 wrapMode: Text.Wrap
             }

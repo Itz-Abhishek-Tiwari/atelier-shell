@@ -48,7 +48,7 @@ AtelierBase {
     readonly property int barWidth: flatBar ? 32 : Settings.appearance.barWidth   // bar thickness (part of the frame)
     readonly property int frame: Settings.appearance.frame          // border thickness on top/right/bottom
     readonly property int barEndInset: Math.max(0, Settings.appearance.barEndInset || 0)   // bar ends clear of rounded corners
-    // Traditional layout (Settings → Bar → Layout): floating windows with title bars, and the
+    // Traditional layout (Settings → Windows → Layout): floating windows with title bars, and the
     // bottom frame edge becomes a bar holding the dock (part of the frame, like the top bar).
     // Not while the bar itself is on the bottom edge.
     readonly property bool classic: Settings.appearance.layout === "classic"

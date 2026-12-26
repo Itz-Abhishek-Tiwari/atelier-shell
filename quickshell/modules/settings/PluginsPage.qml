@@ -50,7 +50,7 @@ ColumnLayout {
             text: Plugins.status
             color: Plugins.status.indexOf("Failed") === 0 ? Atelier.red : Atelier.subtext
             Behavior on color { CAnim {} }
-            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg
         }
     }
 
@@ -62,7 +62,7 @@ ColumnLayout {
             Layout.fillWidth: true
             wrapMode: Text.Wrap
             text: "A plugin is code that runs inside your shell, with your permissions. Read its files before you approve it. Editing a plugin's files asks for approval again."
-            color: Atelier.subtext; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd
+            color: Atelier.subtext; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg
         }
         Repeater {
             id: pending
@@ -149,6 +149,6 @@ ColumnLayout {
         Layout.fillWidth: true
         wrapMode: Text.Wrap
         text: "No plugins yet. Install one above, or copy a folder into the plugins folder and press Reload. See docs/guide/plugins.md for how to write your own."
-        color: Atelier.subtext; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd
+        color: Atelier.subtext; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg
     }
 }

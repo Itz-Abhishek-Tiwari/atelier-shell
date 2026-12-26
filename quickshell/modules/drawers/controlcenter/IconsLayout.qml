@@ -44,7 +44,7 @@ ColumnLayout {
                     Rectangle {     // the round part toggles; the rest opens the menu
                         implicitWidth: 28; implicitHeight: 28; radius: Atelier.radiusMd
                         color: parent.parent.d.on ? root.tone(false, true) : Atelier.containerHigh
-                        Text { anchors.centerIn: parent; text: parent.parent.parent.d.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsLg
+                        Text { anchors.centerIn: parent; text: parent.parent.parent.d.icon; font.family: Atelier.font; font.pixelSize: Atelier.fsBody
                             color: parent.parent.parent.d.on ? root.toneInk(false) : Atelier.subtext }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.act(parent.parent.parent.modelData) }
                     }
@@ -52,7 +52,7 @@ ColumnLayout {
                         Layout.fillWidth: true
                         text: parent.parent.d.on && parent.parent.d.sub !== "On" ? parent.parent.d.sub : parent.parent.d.label
                         elide: Text.ElideRight
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel
                         color: parent.parent.d.on ? Atelier.text : Atelier.subtext
                         Behavior on color { CAnim {} }
                     }
@@ -64,7 +64,7 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: (width - 8 * 40) / 7
         Repeater {
-            model: ["adguard", "dnd", "night", "awake", "record", "airdrop", "phonecam", "mic"]
+            model: ["adguard", "dnd", "night", "dark", "awake", "airdrop", "phonecam", "mic"]
             Rectangle {
                 required property var modelData
                 readonly property var d: root.t(modelData)

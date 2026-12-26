@@ -68,9 +68,9 @@ Item {
                 Layout.fillWidth: true
                 spacing: 2
                 Text { Layout.fillWidth: true; text: root.label; elide: Text.ElideRight
-                       font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
+                       font.family: Atelier.fontUi; font.pixelSize: Atelier.fsBody; font.weight: Atelier.wLabel; color: Atelier.text }
                 Text { Layout.fillWidth: true; text: root.hovered ? root.currentLabel : (root.description || root.currentLabel)
-                       wrapMode: Text.Wrap; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
+                       wrapMode: Text.Wrap; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
             }
             // custom hex
             Rectangle {
@@ -88,7 +88,7 @@ Item {
                         id: hex
                         anchors.verticalCenter: parent.verticalCenter
                         width: 58
-                        font.family: Atelier.font; font.pixelSize: Atelier.fsSm; color: Atelier.text
+                        font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: Atelier.text
                         maximumLength: 7
                         selectByMouse: true
                         text: root.value.startsWith("#") ? root.value.toUpperCase() : ""
@@ -148,7 +148,7 @@ Item {
                             anchors.centerIn: parent
                             visible: sw.id_ === "auto" || sw.id_ === "text"
                             text: sw.id_ === "auto" ? "A" : "T"
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMicro; font.weight: Atelier.wStrong
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; font.weight: Atelier.wStrong
                             color: sw.id_ === "text" ? Atelier.base : Atelier.text
                             Behavior on color { CAnim {} }
                         }

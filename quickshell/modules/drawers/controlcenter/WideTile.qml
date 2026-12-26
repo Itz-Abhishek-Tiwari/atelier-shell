@@ -53,10 +53,10 @@ ActionSurface {
             Layout.minimumWidth: 0
             spacing: 0
             Text { Layout.fillWidth: true; text: wt.d.label; elide: Text.ElideRight
-                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong
+                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsBody; font.weight: Atelier.wStrong
                 color: wt.on ? root.toneInk(false) : Atelier.text }
             Text { Layout.fillWidth: true; text: wt.d.sub; elide: Text.ElideRight
-                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
+                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd
                 color: wt.on ? Qt.alpha(root.toneInk(false), 0.7) : Atelier.subtext }
         }
         ActionSurface {
@@ -67,7 +67,7 @@ ActionSurface {
             color: "transparent"
             Behavior on color { CAnim {} }
             StateLayer { mouseArea: detMa }
-            Text { anchors.centerIn: parent; text: "󰅂"; font.family: Atelier.font; font.pixelSize: Atelier.fsLg
+            Text { anchors.centerIn: parent; text: "󰅂"; font.family: Atelier.font; font.pixelSize: Atelier.fsBody
                 color: wt.on ? root.toneInk(false) : Atelier.subtext }
             MouseArea { id: detMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: detailsButton.activated() }
         }

@@ -71,7 +71,7 @@ ColumnLayout {
                     id: tryIn
                     anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14
                     verticalAlignment: Text.AlignVCenter
-                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.text
+                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.text
                     clip: true; selectByMouse: true
                 }
             }

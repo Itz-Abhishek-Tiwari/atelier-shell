@@ -63,13 +63,13 @@ ColumnLayout {
                         id: nameIn
                         anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14
                         verticalAlignment: Text.AlignVCenter
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.text
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.text
                         clip: true; selectByMouse: true
                         maximumLength: 40
                         onTextChanged: page.newName = text
                         onAccepted: saveChip.clicked()
                         Text { anchors.verticalCenter: parent.verticalCenter; visible: !nameIn.text; text: "e.g. Docked"
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext; opacity: 0.6 }
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext; opacity: 0.6 }
                     }
                 }
                 Chip {
@@ -99,7 +99,7 @@ ColumnLayout {
             visible: Profiles.list.length === 0
             Layout.topMargin: 14; Layout.bottomMargin: 14
             text: "No profiles yet. Save one above, e.g. “Laptop” and “Docked”."
-            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext
         }
         Repeater {
             model: Profiles.list
@@ -129,12 +129,12 @@ ColumnLayout {
                             Layout.fillWidth: true
                             spacing: 2
                             Text { text: pr.modelData.name + (pr.isActive ? "  ·  in use" : ""); elide: Text.ElideRight; Layout.fillWidth: true
-                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel; color: Atelier.text }
+                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsBody; font.weight: Atelier.wLabel; color: Atelier.text }
                             Text {
                                 Layout.fillWidth: true; elide: Text.ElideRight
                                 text: [page.when(pr.modelData.saved), pr.modelData.theme, pr.modelData.wallpaper ? pr.modelData.wallpaper.split("/").pop() : ""]
                                     .filter(x => x).join(" · ")
-                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext
+                                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
                             }
                         }
                         Chip { icon: "󰄬"; text: "Use"; tint: Atelier.green; interactive: true; implicitHeight: 30

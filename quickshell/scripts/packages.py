@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package data for Settings → Install & remove (pacman + AUR through yay or paru).
+"""Package data for the Software drawer (pacman + AUR through yay or paru).
 
     packages.py search <words>   JSON: repo matches (pacman -Ss, instant), best first
     packages.py aur <words>      JSON: AUR matches (the AUR web API, the same query yay sends)

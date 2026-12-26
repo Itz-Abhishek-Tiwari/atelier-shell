@@ -5,10 +5,9 @@ import qs.components
 import qs.config
 import qs.services
 
-// Settings → Animations: every motion setting in one place.
+// Settings → Animations: the shell's motion.
 //   Shell     Settings.motion (on/off, feel, drawers, press, workspaces, pop-ups, login intro) + general.animSpeed
-//   Windows   Settings.windows.animations / animSpeed / animWindows / animWorkspaces, applied by
-//             Hyprland (hypr/atelier-mode.lua M.normal_motion, Normal mode only)
+//   Windows   on their own page (WindowsPage.qml)
 //   Wallpaper Settings.appearance.wall* (modules/background/Background.qml)
 ColumnLayout {
     id: page
@@ -25,13 +24,13 @@ ColumnLayout {
         SettingRow {
             label: (page.modeNames[Perf.mode] || "This") + " mode is on"
             description: Perf.saver ? "Nothing animates in Battery saver. These settings apply again in Normal mode"
-                : "It uses its own quicker motion (Settings → Modes). Feel and the window styles below apply in Normal mode"
+                : "It uses its own quicker motion (Settings → Power & modes). These apply in Normal mode"
             Chip { icon: "󰊗"; text: "Modes"; tint: Atelier.peach; interactive: true; implicitHeight: 30; onClicked: page.win.page = "modes" }
         }
     }
 
     SettingCard {
-        title: "Shell"; icon: "󰓅"; tint: Atelier.accent
+        title: "Bar & drawers"; icon: "󰓅"; tint: Atelier.accent
         SettingSwitch { label: "Shell animations"; description: "Drawers, pop-ups, the bar and the control center. Off: everything changes instantly"
             checked: Settings.motion.shell; onToggled: (v) => Settings.motion.shell = v }
         SettingSlider { visible: Settings.motion.shell
@@ -54,7 +53,7 @@ ColumnLayout {
     }
 
     SettingCard {
-        title: "Bar"; icon: "󰕮"; tint: Atelier.teal
+        title: "Workspaces"; icon: "󰕮"; tint: Atelier.teal
         visible: Settings.motion.shell
         SettingChoice { label: "Workspace indicator"; tint: Atelier.teal
             description: ({ slide: "Glides to the workspace you switch to", stretch: "Stretches toward the new workspace, then pulls its tail in",
@@ -64,23 +63,9 @@ ColumnLayout {
     }
 
     SettingCard {
-        title: "Windows"; icon: "󰖲"; tint: Atelier.green
-        SettingSwitch { label: "Window animations"; description: "Opening, closing, moving and switching workspaces"; tint: Atelier.green
-            checked: Settings.windows.animations; onToggled: (v) => Settings.windows.animations = v }
-        SettingSlider { visible: Settings.windows.animations; tint: Atelier.green
-            label: "Speed"; description: "1.0 is the default; higher is faster"; from: 0.5; to: 2; step: 0.1; decimals: 1; suffix: "×"
-            value: Settings.windows.animSpeed; onMoved: (v) => Settings.windows.animSpeed = v }
-        SettingChoice { visible: Settings.windows.animations; tint: Atelier.green
-            label: "Opening and closing"
-            description: ({ popin: "Windows grow in from slightly smaller", slide: "Windows slide in from the nearest edge",
-                            gnomed: "Windows unfold from their middle, like a genie", fade: "Windows only fade, nothing moves" })[Settings.windows.animWindows] || ""
-            options: [{ id: "popin", label: "Pop in" }, { id: "slide", label: "Slide" }, { id: "gnomed", label: "Genie" }, { id: "fade", label: "Fade" }]
-            value: Settings.windows.animWindows; onPicked: (id) => Settings.windows.animWindows = id }
-        SettingChoice { visible: Settings.windows.animations; tint: Atelier.green
-            label: "Switching workspaces"
-            options: [{ id: "slide", label: "Slide" }, { id: "slidevert", label: "Slide up" }, { id: "slidefade", label: "Slide + fade" },
-                      { id: "fade", label: "Fade" }, { id: "none", label: "None" }]
-            value: Settings.windows.animWorkspaces; onPicked: (id) => Settings.windows.animWorkspaces = id }
+        title: "Windows"
+        SettingRow { label: "Window animations"; description: "Opening, closing and switching workspaces are with the other window options"
+            Chip { icon: "󰖲"; text: "Windows"; tint: Atelier.accent; interactive: true; implicitHeight: 30; onClicked: page.win.page = "windows" } }
     }
 
     SettingCard {

@@ -28,7 +28,7 @@ Rectangle {
     width: tipText.implicitWidth + 14; height: 22; radius: Atelier.radiusSm
     color: Atelier.base
     border.width: 1; border.color: Atelier.outline
-    Text { id: tipText; anchors.centerIn: parent; text: tip.text; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.text }
+    Text { id: tipText; anchors.centerIn: parent; text: tip.text; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.text }
     Timer { id: tipDelay; property bool done: false; interval: 550; running: tip.shown && !done; onTriggered: done = true }
     onShownChanged: if (!shown) tipDelay.done = false
 }

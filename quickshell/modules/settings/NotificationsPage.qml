@@ -14,15 +14,21 @@ ColumnLayout {
 
     SettingCard {
         title: "Notifications"; icon: "󰂚"; tint: Atelier.yellow
-        SettingSwitch { label: "Do Not Disturb"; description: "Notifications still arrive in the control center, without pop-ups"; tint: Atelier.yellow
+        SettingSwitch { label: "Do Not Disturb"; description: "Notifications still arrive in the notification center, without pop-ups"; tint: Atelier.yellow
             checked: Notifs.dnd; onToggled: (v) => Notifs.dnd = v }
         SettingSlider { label: "Pop-up duration"; description: "Apps can ask for longer; critical ones stay"; from: 2; to: 15; step: 1; suffix: " s"; tint: Atelier.yellow
             value: Settings.notifications.popupSeconds; onMoved: (v) => Settings.notifications.popupSeconds = v }
         SettingSlider { label: "Pop-ups at once"; from: 1; to: 8; step: 1; tint: Atelier.yellow
             value: Settings.notifications.maxPopups; onMoved: (v) => Settings.notifications.maxPopups = v }
-        SettingChoice { label: "Clear history after"; description: "Old notifications leave the control center by themselves"; tint: Atelier.yellow
+        SettingChoice { label: "Clear history after"; description: "Old notifications leave the notification center by themselves"; tint: Atelier.yellow
             options: [{ id: "0", label: "Never" }, { id: "1", label: "1 hour" }, { id: "6", label: "6 hours" }, { id: "24", label: "1 day" }]
             value: String(Settings.notifications.historyHours); onPicked: (id) => Settings.notifications.historyHours = parseInt(id) }
+    }
+
+    SettingCard {
+        title: "Notification center"
+        SettingSlider { label: "Shown at first"; description: "The rest behind \"Show more\""; from: 1; to: 10; step: 1
+            value: Settings.controlCenter.notifLimit; onMoved: (v) => Settings.controlCenter.notifLimit = Math.round(v) }
     }
 
     SettingCard {
@@ -31,7 +37,7 @@ ColumnLayout {
             checked: Settings.battery.chargerToast; onToggled: (v) => Settings.battery.chargerToast = v }
         SettingSwitch { label: "Caps Lock and Num Lock"; description: "Shows whether the key turned it on or off"; tint: Atelier.yellow
             checked: Settings.notifications.toastLocks; onToggled: (v) => Settings.notifications.toastLocks = v }
-        SettingSwitch { label: "Keyboard layout"; description: "When you switch layouts (only with more than one, see Input)"; tint: Atelier.yellow
+        SettingSwitch { label: "Keyboard layout"; description: "When you switch layouts (only with more than one, see Keyboard & mouse)"; tint: Atelier.yellow
             checked: Settings.notifications.toastLayout; onToggled: (v) => Settings.notifications.toastLayout = v }
         SettingSwitch { label: "Sound output"; description: "When sound moves to headphones, a Bluetooth headset or the speakers"; tint: Atelier.yellow
             checked: Settings.notifications.toastAudio; onToggled: (v) => Settings.notifications.toastAudio = v }
@@ -57,7 +63,7 @@ ColumnLayout {
             checked: Settings.notifications.showSource; onToggled: (v) => Settings.notifications.showSource = v }
         SettingRow {
             label: "Try it"
-            description: Notifs.dnd ? "Do Not Disturb is on, so it only shows up in the control center" : "Sends a sample notification"
+            description: Notifs.dnd ? "Do Not Disturb is on, so it only shows up in the notification center" : "Sends a sample notification"
             RowLayout {
                 spacing: 6
                 Chip { icon: "󰂚"; text: "Send one"; tint: Atelier.accent; interactive: true; implicitHeight: 30

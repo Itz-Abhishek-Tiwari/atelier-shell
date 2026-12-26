@@ -170,7 +170,7 @@ If a login ever fails: `Ctrl+Alt+F3`, log in, then
 ## Performance modes (Game / Programming / Battery saver)
 
 The UI keeps the same look; the work behind it changes. Switch in the control center, in
-*Settings → Behavior → Performance modes*, with keys, or over IPC.
+*Settings → Power & modes → Modes*, with keys, or over IPC.
 
 | Mode | Key | What it does |
 |---|---|---|
@@ -185,7 +185,7 @@ games and an optional hand-written `~/.config/atelier/games.json`
 (`[{"title": "…", "command": "…", "cover": "/path.jpg"}]`). Cover art is downloaded once into
 `~/.cache/atelier/game-art`. Arrow keys or a click to choose, Enter to play, type to search, Tab to switch source.
 
-*Game mode automatically* (Settings → Behavior, on by default): focusing a game (Steam, gamescope,
+*Game mode automatically* (Settings → Power & modes, on by default): focusing a game (Steam, gamescope,
 Lutris, Heroic, ...) switches to Game mode, and closing it switches back. Leaving any mode restores
 your power profile, Do Not Disturb and caffeine exactly as they were. While a mode other than Normal
 is on, the bar shows its icon; click it to go back to Normal.
@@ -218,14 +218,14 @@ qs ipc call mode set game|dev|saver|normal      # also: cycle, toggleGame, toggl
 | On-screen keyboard | `SUPER + /` |
 | Game library | `SUPER + G` |
 | Record screen (pick an area / stop) | `SUPER + Shift + R` (whole screen: `SUPER + Alt + R`, or `R` in the screenshot picker) |
-| Night light | `SUPER + Shift + N` (schedule and warmth in Settings → Appearance) |
+| Night light | `SUPER + Shift + N` (schedule and warmth in Settings → Display & sound) |
 | Music drawer | hover the middle of the top screen edge, or `SUPER + M` |
 | System monitor (CPU, memory, GPU, network, apps with kill, battery health and charge limit) | `SUPER + Shift + M` |
 | Scratchpad: a quick note, saved as you type (`qs ipc call scratchpad append "text"`) | `SUPER + Alt + N` |
 | Atelier Music: a YouTube Music app in the shell's design (`apps/music`, also in the app launcher). Home with a personal *For you* mix, search, queue, radio, synced lyrics and a fullscreen player (F11); every song you play is cached for offline use and any song can be downloaded (`/mnt/games/AtelierMusic`, set in `~/.config/atelier/music.json`). It shows up in the Music drawer with an *Up next* tab, and keeps playing when the window is closed | `SUPER + Alt + Y` |
 | Timers, stopwatch and pomodoro | `SUPER + Alt + T` (`qs ipc call timers start "10m tea"`) |
 | Colour picker (click any pixel, copies the hex; history drawer: `qs ipc call colorpicker toggle`) | `SUPER + Shift + X` |
-| Software: find, install and remove apps (Arch repos + AUR; same as Settings → Install & remove) | launcher → "Software", or `qs ipc call software toggle` |
+| Software: find, install and remove apps (Arch repos + AUR; also in Settings → Apps) | launcher → "Software", or `qs ipc call software toggle` |
 | Alt-Tab window switcher | hold `ALT`, tap `Tab` (`Shift + Tab` goes back); release `ALT` to switch |
 | Reload shell | `~/.config/quickshell/scripts/start.sh restart` |
 | Reload Hyprland | automatic on save (avoid `hyprctl reload`: it makes the cursor hitch) |
@@ -240,13 +240,17 @@ Add your own as JSON in `theming/themes/` or `~/.config/atelier/themes/`.
 The Settings app (`SUPER + ,`, a drawer from the right edge) configures the machine, not just the shell. Everything applies
 live and is saved in `~/.config/atelier/settings.json`, which Hyprland also reads at login (`hypr/atelier-mode.lua`).
 
+The sidebar has ten sections (Appearance, Bar & panels, Windows, Display & sound, Keyboard & mouse, Power & modes,
+Lock & login, Apps, Profile & backup, System); a section's pages are the tabs at the top. Search with `Ctrl+F`, next tab
+with `Ctrl+Tab`.
+
 | Page | What it does |
 |---|---|
 | **Displays** | Resolution, refresh rate, scale, rotation, position, mirroring and VRR for each connector. Every change asks *Keep these settings?* and reverts by itself after 15 s. |
 | **Keyboard & mouse** | Layouts and how to switch between them, Caps Lock remap, key repeat, pointer speed and acceleration, natural scrolling, touchpad tap/click/drag options, focus follows mouse. |
 | **Sound** | Default output and microphone, their volume and mute, and the volume of each app that is playing or recording. |
 | **Shortcuts** | Record new keys for any built-in shortcut or turn it off (conflicts are flagged), and add your own key → command shortcuts. |
-| **Profiles** | Save all settings plus the theme and wallpaper under a name, switch between profiles, export or import one as a file, and switch automatically when a display is plugged in (e.g. *Docked* when `HDMI-A-1` connects). |
+| **Backup** | Save all settings plus the theme and wallpaper under a name, switch between profiles, export or import one as a file, and switch automatically when a display is plugged in (e.g. *Docked* when `HDMI-A-1` connects). |
 
 From scripts: `qs ipc call profiles list|save <name>|apply <name>|active`, and
 `qs ipc call settings open displays|input|sound|shortcuts|profiles`.

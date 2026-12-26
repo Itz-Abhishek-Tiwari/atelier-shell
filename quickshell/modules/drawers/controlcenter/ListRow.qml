@@ -55,7 +55,7 @@ Item {
         }
         Text {
             text: lr.d.label
-            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsBody; font.weight: Atelier.wLabel
             color: Atelier.text
         }
         Text {
@@ -64,14 +64,14 @@ Item {
             horizontalAlignment: Text.AlignRight
             text: lr.status
             elide: Text.ElideRight
-            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd
             color: lr.d.warn ? Atelier.peach : Atelier.subtext
             Behavior on color { CAnim {} }
         }
         Text {    // a chevron where there's more (Wi-Fi networks, Bluetooth devices, night light…)
             visible: lr.d.details !== ""
             text: "󰅂"
-            font.family: Atelier.font; font.pixelSize: Atelier.fsMd
+            font.family: Atelier.font; font.pixelSize: Atelier.fsLg
             color: chMa.containsMouse ? Atelier.text : Atelier.subtext
             MouseArea { id: chMa; anchors.fill: parent; anchors.margins: -8; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.details(lr.tid) }
         }

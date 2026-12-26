@@ -21,7 +21,7 @@ Flow {
     Layout.fillWidth: true
     spacing: Atelier.space2
     Repeater {
-        model: ["wifi", "bluetooth", "adguard", "dnd", "night", "awake", "record", "airdrop", "phonecam", "mic"]
+        model: ["wifi", "bluetooth", "adguard", "dnd", "night", "dark", "awake", "airdrop", "phonecam", "mic"]
         ActionSurface {
             id: ch
             required property var modelData
@@ -47,7 +47,7 @@ Flow {
                 Text { anchors.verticalCenter: parent.verticalCenter; text: ch.d.icon; font.family: Atelier.font; font.pixelSize: Atelier.iconSm
                        color: ch.on ? flow.root.toneInk(ch.d.red) : (ch.d.warn ? Atelier.peach : Atelier.subtext) }
                 Text { anchors.verticalCenter: parent.verticalCenter; text: ch.d.short
-                       font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel
+                       font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel
                        color: ch.on ? flow.root.toneInk(ch.d.red) : Atelier.subtext }
             }
             Rectangle {      // needs attention: the same dot as the tiles

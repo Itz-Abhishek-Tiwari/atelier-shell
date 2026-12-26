@@ -5,7 +5,7 @@ import qs.config
 import qs.services
 
 // Software: find apps in the Arch repos and the AUR, install them, and remove what you installed.
-// The same data and actions as Settings → Install & remove (services/Packages.qml). Installing and
+// Data and actions: services/Packages.qml. Installing and
 // removing open a terminal: sudo / yay ask for the password there and pacman shows what will change.
 // Open: IPC `software toggle|open|close` · launcher "Software".
 Item {

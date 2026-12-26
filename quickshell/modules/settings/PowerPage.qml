@@ -58,7 +58,5 @@ ColumnLayout {
             value: Settings.battery.low; onMoved: (v) => Settings.battery.low = Math.round(v) }
         SettingSlider { visible: Settings.battery.alerts; label: "Critical at"; from: 3; to: 15; step: 1; suffix: "%"; tint: Atelier.yellow
             value: Settings.battery.critical; onMoved: (v) => Settings.battery.critical = Math.round(v) }
-        SettingSwitch { label: "Charger toast"; description: "\"Charging · 64%\" when you plug in or unplug"; tint: Atelier.yellow
-            checked: Settings.battery.chargerToast; onToggled: (v) => Settings.battery.chargerToast = v }
     }
 }

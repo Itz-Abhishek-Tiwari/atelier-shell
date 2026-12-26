@@ -433,7 +433,7 @@ Finish checklist (do all, in order):
 3. `qs ipc call plugins reload` then `qs ipc call plugins list`. The plugin should be listed as `off <id>  (not approved)` with no `!` error.
 4. Approve and run it: `qs ipc call plugins enable <id>`; `list` should now say `on  <id>`.
 5. Look for errors: `qs log | grep -v DEBUG | tail -30`. Fix any `Type … unavailable`, `ReferenceError`, `TypeError`, or `… is not defined`. Also read Settings → Plugins: a row says "Problem: …" if a file failed to load.
-6. Test each slot by eye: bar item appears (both orientations if you can), widget on the desktop, Settings page in the sidebar under "Plugins", lock card in Settings → Lock screen (use its Preview), launcher entry (open launcher, type the title), control tile.
+6. Test each slot by eye: bar item appears (both orientations if you can), widget on the desktop, Settings page in the sidebar under "From plugins", lock card in Settings → Lock screen (use its Preview), launcher entry (open launcher, type the title), control tile.
 7. After every edit to any file, the plugin loses approval: run `qs ipc call plugins enable <id>` again. If a changed QML file still shows the old version, restart Quickshell (changes to cached QML are not always picked up by a reload; this behaviour has not been verified).
 8. Check both a dark and a light theme if you used custom colours.
 

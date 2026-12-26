@@ -59,9 +59,9 @@ ColumnLayout {
                     Text { visible: !!about.hw.device.name; text: about.hw.device.name || ""
                         font.family: Atelier.fontUi; font.pixelSize: Atelier.fsXl; font.weight: Atelier.wLabel; color: Atelier.text }
                     Text { visible: !!about.hw.device.summary; text: about.hw.device.summary || ""
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext1 }
-                    Text { text: (about.sys[1] || "") + " · Atelier desktop"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
-                    Text { visible: !!about.sys[6]; text: "Up " + (about.sys[6] || ""); font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext; opacity: 0.8 }
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext1 }
+                    Text { text: (about.sys[1] || "") + " · Atelier desktop"; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext }
+                    Text { visible: !!about.sys[6]; text: "Up " + (about.sys[6] || ""); font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext; opacity: 0.8 }
                 }
             }
         }
@@ -103,7 +103,7 @@ ColumnLayout {
                             }
                         }
                         text: modelData[1] || "…"
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext1
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext1
                         horizontalAlignment: Text.AlignRight
                         elide: Text.ElideRight
                         }
@@ -112,7 +112,7 @@ ColumnLayout {
                             Layout.maximumWidth: 420
                             visible: !!modelData[2]
                             text: hwRow.copied ? "Copied" : (modelData[2] || "")
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext
                             elide: Text.ElideRight
                             horizontalAlignment: Text.AlignRight
                         }
@@ -143,13 +143,13 @@ ColumnLayout {
             label: "settings.json"
             description: Settings.path
             Chip { icon: "󰏫"; text: "Open"; tint: Atelier.lavender; interactive: true; implicitHeight: 32
-                onClicked: { opener.command = ["xdg-open", Settings.path]; opener.running = true; } }
+                onClicked: win.openPath(Settings.path) }
         }
         SettingRow {
             label: "Shell folder"
             description: Quickshell.shellDir
             Chip { icon: "󰉋"; text: "Open"; tint: Atelier.lavender; interactive: true; implicitHeight: 32
-                onClicked: { opener.command = ["xdg-open", Quickshell.shellDir]; opener.running = true; } }
+                onClicked: win.openPath(Quickshell.shellDir) }
         }
     }
     SettingCard {
@@ -165,7 +165,7 @@ ColumnLayout {
                 implicitHeight: 32
                 onClicked: {
                     if (win.confirmReset) { Settings.reset(); win.confirmReset = false; }
-                    else { win.confirmReset = true; resetTimer.restart(); }
+                    else win.armReset();
                 }
             }
         }

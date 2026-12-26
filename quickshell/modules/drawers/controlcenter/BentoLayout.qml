@@ -32,7 +32,7 @@ GridLayout {
     QuickTile { root: _bentoLayoutP; tid: "adguard"; implicitHeight: 52 }
     QuickTile { root: _bentoLayoutP; tid: "mic"; implicitHeight: 52 }
     Repeater {
-        model: ["dnd", "night", "awake", "record", "airdrop", "phonecam"]
+        model: ["dnd", "night", "dark", "awake", "airdrop", "phonecam"]
         QuickTile { root: _bentoLayoutP; required property var modelData; tid: modelData
                     Layout.columnSpan: index < 2 ? 2 : 1; Layout.preferredWidth: index < 2 ? 2 : 1
                     required property int index }

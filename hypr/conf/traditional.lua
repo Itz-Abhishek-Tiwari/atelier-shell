@@ -1,4 +1,4 @@
--- Traditional layout (Settings → Bar → Layout): floating windows with title bars, like a classic
+-- Traditional layout (Settings → Windows → Layout): floating windows with title bars, like a classic
 -- desktop. The Atelier layout keeps tiling. Applied at config load and live by the Settings app
 -- (`hyprctl eval atelier_apply_traditional(t)`), never by a config reload.
 --   · every window floats, centred (one window rule, switched on/off)

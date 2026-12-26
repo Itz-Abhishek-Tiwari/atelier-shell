@@ -4,7 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.config
 
-// Install and remove software (pacman + the AUR through yay/paru). Used by Settings → Install & remove
+// Install and remove software (pacman + the AUR through yay/paru). Used by Settings → Apps
 // and by the Software drawer, so both show the same search, the same installed list and the same state.
 // Data from scripts/packages.py (read-only). Installing and removing run in the terminal
 // (Settings.behavior.terminal): sudo / yay ask for the password there and pacman shows what will change.

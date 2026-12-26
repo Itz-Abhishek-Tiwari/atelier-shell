@@ -89,7 +89,7 @@ ColumnLayout {
                     Layout.alignment: Qt.AlignBottom
                     Layout.bottomMargin: 5
                     text: storage.d.total ? "of " + Fmt.bytes(storage.total) + " used" : "Measuring…"
-                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext
+                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsBody; color: Atelier.subtext
                 }
                 Item { Layout.fillWidth: true }
                 Chip { visible: !!storage.d.free; icon: "󰄬"; text: Fmt.bytes(storage.d.free) + " free"; tint: Atelier.green }
@@ -127,8 +127,8 @@ ColumnLayout {
                         required property var modelData
                         spacing: 6
                         Rectangle { anchors.verticalCenter: parent.verticalCenter; width: 8; height: 8; radius: 4; color: storage.col(modelData.color) }
-                        Text { text: modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext1 }
-                        Text { text: Fmt.bytes(modelData.bytes); font.family: Atelier.font; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
+                        Text { text: modelData.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext1 }
+                        Text { text: Fmt.bytes(modelData.bytes); font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
                     }
                 }
             }
@@ -144,7 +144,7 @@ ColumnLayout {
                               + Fmt.bytes(storage.d.compressionSaved) + ", so the bar shows each share of what is really used. "
                             : "")
                         + (storage.scanning ? "Scanning…" : storage.d.scannedAt ? "Scanned " + Fmt.ago(storage.d.scannedAt * 1000) + "." : "")
-                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext
+                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
                 }
                 Chip {
                     icon: "󰑐"; text: storage.scanning ? "Scanning…" : "Rescan"; tint: Atelier.teal
@@ -208,7 +208,7 @@ ColumnLayout {
                         Layout.fillWidth: true
                         wrapMode: Text.Wrap
                         text: "Trash, AUR build files, thumbnails and developer download caches (pip, npm, Go, pnpm, Cargo). They come back by themselves when needed."
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
                     }
                 }
                 Rectangle {
@@ -225,7 +225,7 @@ ColumnLayout {
                         id: cleanLabel
                         anchors.centerIn: parent
                         text: quickProc.running ? "Cleaning…" : quick.ask ? "Click to confirm" : "Clean now"
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: Atelier.onFill
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsBody; font.weight: Atelier.wStrong; color: Atelier.onFill
                     }
                     MouseArea {
                         anchors.fill: parent
@@ -272,7 +272,7 @@ ColumnLayout {
                         Layout.preferredWidth: 64
                         horizontalAlignment: Text.AlignRight
                         text: Fmt.bytes(catRow.modelData.bytes)
-                        font.family: Atelier.font; font.pixelSize: Atelier.fsMd; font.bold: true; color: Atelier.text
+                        font.family: Atelier.font; font.pixelSize: Atelier.fsLg; font.bold: true; color: Atelier.text
                     }
                     Chip {
                         icon: catRow.modelData.icon; text: "Open"; tint: storage.col(catRow.modelData.color)
@@ -300,7 +300,7 @@ ColumnLayout {
                 label: modelData.name
                 RowLayout {
                     spacing: 10
-                    Text { text: Fmt.bytes(bigRow.modelData.bytes); font.family: Atelier.font; font.pixelSize: Atelier.fsMd; font.bold: true; color: Atelier.text }
+                    Text { text: Fmt.bytes(bigRow.modelData.bytes); font.family: Atelier.font; font.pixelSize: Atelier.fsLg; font.bold: true; color: Atelier.text }
                     Chip { icon: "󰉋"; text: "Open"; tint: Atelier.peach; interactive: true; implicitHeight: 28
                         onClicked: storage.openFolder(bigRow.modelData.path) }
                 }

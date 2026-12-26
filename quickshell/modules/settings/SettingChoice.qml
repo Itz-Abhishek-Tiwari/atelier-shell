@@ -44,7 +44,7 @@ SettingRow {
                         anchors.centerIn: parent
                         text: modelData.label
                         font.family: Atelier.fontUi
-                        font.pixelSize: Atelier.fsMd
+                        font.pixelSize: Atelier.fsLg
                         font.weight: Atelier.wStrong
                         color: parent.on ? Atelier.selectedInk : Atelier.text
                         Behavior on color { CAnim {} }

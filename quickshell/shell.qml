@@ -236,7 +236,7 @@ ShellRoot {
         onRequestOverlay: (name) => shellRoot.toggleOverlay(name, 0, desktopWidgets.screen)
     }
 
-    // Independent card widgets configured from Settings → Widget Studio.
+    // Independent card widgets configured from Settings → Appearance → Desktop.
     DesktopCards {}
 
     // User plugins' desktop widgets (docs/guide/plugins.md)

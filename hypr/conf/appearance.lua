@@ -51,7 +51,7 @@ hl.config({
             -- behind them on every redraw. Tiled windows only have the wallpaper behind them, so
             -- they look the same; this is what kept the GPU busy whenever VS Code (or any app)
             -- was redrawing in Normal mode. (Pop-ups still blur real windows: rules.lua.)
-            -- (Settings → Appearance → "Blur what's behind" turns it off: real blur, more GPU)
+            -- (Settings → Windows → "Blur what's behind" turns it off: real blur, more GPU)
             xray              = win.blur_xray,
             noise             = win.blur_noise,
             contrast          = win.blur_contrast,

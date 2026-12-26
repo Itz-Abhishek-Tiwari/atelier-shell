@@ -173,7 +173,7 @@ ColumnLayout {
             Layout.topMargin: 12
             Layout.bottomMargin: 6
             text: "Icon is any Nerd Font glyph (copy one from nerdfonts.com/cheat-sheet). The command runs in a shell, so \"firefox || chromium\" works."
-            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext; wrapMode: Text.Wrap
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext; wrapMode: Text.Wrap
         }
         Repeater {
             model: Settings.bar.pinned
@@ -229,7 +229,7 @@ ColumnLayout {
                         anchors.fill: parent
                         anchors.leftMargin: 14; anchors.rightMargin: 14
                         verticalAlignment: Text.AlignVCenter
-                        font.family: Atelier.font; font.pixelSize: Atelier.fsMd
+                        font.family: Atelier.font; font.pixelSize: Atelier.fsLg
                         color: Atelier.text
                         clip: true
                         selectByMouse: true

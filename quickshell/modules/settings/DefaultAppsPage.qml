@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.components
 import qs.config
+import qs.services
 
 // Settings → Default apps: which app opens links, folders, text, pictures, videos, music, PDFs
 // and archives, plus the terminal. Backed by scripts/default-apps.py, which reads the installed
@@ -70,6 +71,20 @@ ColumnLayout {
         onExited: page.refresh()
     }
 
+    // finding, installing and removing apps is the Software drawer's job
+    readonly property bool shown: !!win && win.visible && win.page === "defaults"
+    onShownChanged: if (shown) Packages.ensureReady()
+    SettingCard {
+        title: "Install & remove"
+        SettingRow {
+            label: "Software"
+            description: "Search the Arch repos and the AUR, install apps, and remove the ones you installed"
+                + (Packages.installed.length ? " · " + Packages.installed.filter(p => p.app !== "").length + " installed" : "")
+            Chip { icon: "󰏓"; text: "Open Software"; tint: Atelier.accent; interactive: true; implicitHeight: 32
+                   onClicked: page.win.requestOverlay("software") }
+        }
+    }
+
     SettingCard {
         title: "Internet"
         CategoryRow { cid: "browser" }
@@ -104,7 +119,7 @@ ColumnLayout {
         Layout.leftMargin: 4
         wrapMode: Text.Wrap
         text: "Saved in ~/.config/mimeapps.list, which every app's \"Open with\" follows. Only installed apps that can open the type are listed."
-        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext
+        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
     }
 
     // one category: the current app on the right; tap to list the alternatives below
@@ -153,7 +168,7 @@ ColumnLayout {
                     Text {
                         text: !page.loaded ? "…" : cr.current ? cr.current.name
                             : (cr.c && cr.c.currentName ? cr.c.currentName : "Not set")
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel
                         color: cr.current || (cr.c && cr.c.currentName) ? Atelier.text : Atelier.peach
                         Behavior on color { CAnim {} }
                         Layout.maximumWidth: 200
@@ -161,7 +176,7 @@ ColumnLayout {
                     }
                     Text {
                         text: cr.open ? "󰅃" : "󰅀"
-                        font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.subtext
+                        font.family: Atelier.font; font.pixelSize: Atelier.fsBody; color: Atelier.subtext
                     }
                 }
                 MouseArea {
@@ -185,7 +200,7 @@ ColumnLayout {
             Text {
                 visible: cr.c && cr.c.apps.length === 0
                 text: "No installed app can open these. Install one (see the README's app list)."
-                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
+                font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext
             }
 
             Repeater {
@@ -216,14 +231,14 @@ ColumnLayout {
                         }
                         Text {
                             text: opt.modelData.name
-                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wLabel
+                            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wLabel
                             color: opt.on ? Atelier.selectedInk : Atelier.text
                             Behavior on color { CAnim {} }
                         }
                         Text {
                             visible: opt.on
                             text: "󰄬"
-                            font.family: Atelier.font; font.pixelSize: Atelier.fsMd; color: Atelier.selectedInk
+                            font.family: Atelier.font; font.pixelSize: Atelier.fsLg; color: Atelier.selectedInk
                         }
                     }
                     MouseArea {
@@ -241,8 +256,6 @@ ColumnLayout {
     // Web search (was inline in SettingsApp.qml)
     SettingCard {
         title: "Web search"; icon: "󰒓"
-        SettingRow { label: "Default apps"; description: "Browser, file manager, editor, players, terminal"
-            Chip { icon: "󰅂"; text: "Open"; tint: Atelier.subtext; interactive: true; implicitHeight: 28; onClicked: win.page = "defaults" } }
         SettingChoice { label: "Web search"; description: "The launcher's ? search"
             options: win.searchPresets
             value: win.customSearch ? "custom" : Settings.behavior.searchUrl

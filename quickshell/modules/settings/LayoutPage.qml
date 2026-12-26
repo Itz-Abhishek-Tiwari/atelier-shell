@@ -4,16 +4,14 @@ import Quickshell
 import qs.components
 import qs.config
 
-// Settings → Atelier / Traditional: one page per desktop layout, with only that layout's
-// settings. Either page can be edited while the other layout is in use; "Use this layout"
-// switches (Settings.setLayout, which also restores the layout's bar edge and file manager).
-//
-//   which: "atelier" (tiling, bar on the left) | "classic" (Traditional: floating windows with
-//          title bars, a menu bar on top and a dock)
+// Settings → Windows → Layout: pick the desktop layout (Atelier: tiling, bar on the left; Traditional:
+// floating windows with title bars, a menu bar and a dock) and set what belongs to it. Looking at the
+// other layout doesn't switch to it: "Use …" does (Settings.setLayout, which also restores that
+// layout's bar edge and file manager).
 ColumnLayout {
     property var win                 // the Settings window, set by SettingsApp (unused here)
     id: page
-    property string which: "atelier"
+    property string which: Settings.appearance.layout === "classic" ? "classic" : "atelier"
     readonly property bool classic: which === "classic"
     readonly property bool inUse: Settings.appearance.layout === which
     readonly property string barEdge: Settings.layoutBarOf(which)
@@ -34,23 +32,17 @@ ColumnLayout {
 
     // ── the layout itself ───────────────────────────────────────────────────
     SettingCard {
-        title: "Layout"
-        icon: page.classic ? "󰖯" : "󰕰"
-        tint: Atelier.blue
-        highlighted: page.inUse
+        title: "Desktop layout"
+        SettingTiles {
+            options: [{ id: "atelier", label: "Atelier" }, { id: "classic", label: "Traditional" }]
+            value: page.which
+            onPicked: (id) => page.which = id
+            preview: thumb
+        }
         RowLayout {
             Layout.fillWidth: true
+            Layout.bottomMargin: Atelier.space3
             spacing: Atelier.space4
-            Item {   // a picture of the layout
-                Layout.preferredWidth: 150
-                Layout.preferredHeight: 92
-                Loader {
-                    anchors.fill: parent
-                    sourceComponent: thumb
-                    readonly property var option: ({ id: page.which })
-                    readonly property bool selected: page.inUse
-                }
-            }
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: Atelier.space2
@@ -60,12 +52,12 @@ ColumnLayout {
                     text: page.classic
                         ? "Windows float and overlap, with title bars (close · maximise · minimise). A menu bar along the top names the focused app; a dock along the bottom holds your apps."
                         : "Windows tile: every new window takes a share of the screen and nothing overlaps. The bar runs down the side; everything opens from the keyboard or the bar."
-                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
+                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; color: Atelier.subtext
                 }
                 Text {
                     visible: page.inUse
                     text: "󰄬  In use"
-                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: Atelier.accent
+                    font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: Atelier.accent
                 }
                 PrimaryButton {
                     visible: !page.inUse
@@ -157,7 +149,7 @@ ColumnLayout {
             visible: Settings.windows.layout === "monocle"
             Layout.fillWidth: true
             text: "Monocle has no options: every window is full-size and you switch between them."
-            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext; wrapMode: Text.Wrap
+            font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext; wrapMode: Text.Wrap
         }
     }
 

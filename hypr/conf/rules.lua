@@ -5,7 +5,7 @@ local any_of = require("conf.lib").any_of
 
 -- Solid (fully opaque): video, image viewers, games, creative apps, fullscreen.
 -- Delete an app from this list if you want it see-through like everything else.
--- Settings → Appearance → Windows can switch both off (every app translucent and blurred); the
+-- Settings → Windows can switch both off (every app translucent and blurred); the
 -- handles live in the global `atelier_solid` so the shell toggles them without a reload.
 local lwin = require("conf.lib").win
 atelier_solid = {}

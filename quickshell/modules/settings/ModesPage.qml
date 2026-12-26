@@ -64,9 +64,9 @@ ColumnLayout {
                         Text { anchors.centerIn: parent; text: card.modelData.icon; font.family: Atelier.font; font.pixelSize: Atelier.iconMd; color: card.modelData.tint }
                     }
                     Text { text: card.modelData.label; width: parent.width; elide: Text.ElideRight
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Atelier.wStrong; color: Atelier.text }
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsLg; font.weight: Atelier.wStrong; color: Atelier.text }
                     Text { text: card.modelData.blurb; width: parent.width; wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideRight
-                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext }
+                        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext }
                 }
                 // GPU cost: five small pips along the bottom edge
                 Row {
@@ -88,7 +88,7 @@ ColumnLayout {
     Text {
         Layout.leftMargin: 4
         text: "The bars on each card show how hard the mode works the GPU. Normal is your own look from Appearance and Windows."
-        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsSm; color: Atelier.subtext
+        font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; color: Atelier.subtext
         wrapMode: Text.Wrap; Layout.fillWidth: true
     }
 
