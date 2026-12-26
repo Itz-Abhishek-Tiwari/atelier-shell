@@ -422,7 +422,10 @@ restore_untracked() {
 }
 
 # setup/seed/config/<path> -> ~/.config/<path>, copied only when missing. These are files the app
-# (or atelier-theme) rewrites itself, so a symlink would be replaced on the first save.
+# (or atelier-theme) rewrites itself, so they are not tracked in git where they land: a symlink
+# would be replaced on the first save, and a tracked copy would change on every theme switch.
+# Some land inside a linked folder (e.g. ~/.config/qt6ct -> config/qt6ct); .gitignore covers those.
+# @HOME@ in a seed file is replaced with your home folder.
 seed_files() {
     local root="$SCRIPT_DIR/setup/seed/config" f rel dest n=0
     [ -d "$root" ] || return 0
@@ -430,7 +433,12 @@ seed_files() {
         rel="${f#"$root"/}"; dest="$CONF/$rel"
         [ -e "$dest" ] && continue
         run mkdir -p "$(dirname "$dest")"
-        run cp -a "$f" "$dest"
+        if grep -Iq '@HOME@' "$f" 2>/dev/null; then
+            if $DRY_RUN; then echo -e "${C_MAGENTA}[dry-run]${C_RESET} render $f -> $dest"
+            else sed "s#@HOME@#$HOME#g" "$f" > "$dest"; fi
+        else
+            run cp -a "$f" "$dest"
+        fi
         n=$((n + 1))
     done < <(find "$root" -type f -print0)
     [ "$n" -gt 0 ] && log_success "Seeded $n app settings file(s) (Atelier state, VS Code, Vesktop, default apps, Spicetify...)" \

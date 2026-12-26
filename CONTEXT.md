@@ -19,6 +19,7 @@ Quickshell Atelier is an Arch Linux desktop configuration built around Hyprland 
 
 - The installer links the desktop shell and Hyprland trees into `~/.config/quickshell` and `~/.config/hypr`. On an installed machine, editing a linked file can affect the live session, and live settings can update files in the checkout.
 - Shell preferences persist in `~/.config/atelier/settings.json`. Settings also writes compositor values to `~/.config/hypr/atelier-settings.lua`, which Hyprland reads at startup. Check both paths when changing a preference that applies to the compositor.
+- Generated and machine-local files are git-ignored even where they sit inside linked folders: `hypr/theme.lua`, `hypr/atelier-settings.lua`, kitty/GTK/qt colour files, qt5ct/qt6ct.conf, GTK settings.ini (see the block in `.gitignore`). This machine's hardware goes in `~/.config/atelier/host.lua` (example: `setup/host.example.lua`). `config/starship.toml` is a template; the themed copy is `~/.config/atelier/starship.toml`.
 - App-managed files under `setup/seed/config/` are copied only when missing. Seed changes affect initial setup. The installed greeter has its own deployed files and reads synchronized appearance data from `/var/lib/atelier-greeter`.
 - Local wallpapers under `hypr/wall/` may be absent from a fresh clone.
 

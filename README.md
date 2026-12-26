@@ -121,6 +121,21 @@ install.sh     sets all of it up
 | `theming/atelier-theme`, `local/bin/prime-run`, `local/bin/audiotube`, `config/scripts/adguard-dns.sh` | `~/.local/bin/<name>` |
 | `local/share/kio/servicemenus/atelier-airdrop.desktop` | Dolphin's "Send with AirDrop" menu |
 
+### Not in git: generated and machine-local files
+
+Some files inside the linked folders are written by tools, so git ignores them (listed in `.gitignore`), and
+switching a theme or saving a setting leaves `git status` clean:
+
+| File | Written by |
+|---|---|
+| `hypr/theme.lua`, `config/kitty/theme.conf`, `config/gtk-*/gtk*.css`, `config/qt*ct/colors/atelier.conf`, `~/.config/atelier/starship.toml` | `atelier-theme apply` (the installer runs it) |
+| `hypr/atelier-settings.lua` (window look, input, monitors, binds) | the Settings app, on the shell's first start and every change |
+| `config/qt5ct/qt5ct.conf`, `config/qt6ct/qt6ct.conf`, `config/gtk-*/settings.ini` | copied once from `setup/seed/config/` (`@HOME@` filled in), then owned by the apps and the theme engine |
+| `~/.config/atelier/host.lua` | you: this machine's hardware, e.g. the mouse that gets the custom curve. Start from `setup/host.example.lua` |
+
+`config/starship.toml` is the prompt template: edit it, then `atelier-theme apply <id>` writes the themed copy that zsh uses.
+`setup/check.sh --repo` fails if a generated file or a hard-coded `/home/<you>/` path gets committed again.
+
 ## Login screen (Quickshell instead of SDDM)
 
 The `greeter/` folder is a Quickshell login screen built on **greetd**. It looks exactly like
@@ -217,7 +232,7 @@ Add your own as JSON in `theming/themes/` or `~/.config/atelier/themes/`.
 ## Hardware settings and profiles
 
 The Settings app (`SUPER + ,`, a drawer from the right edge) configures the machine, not just the shell. Everything applies
-live and is also written to `hypr/atelier-settings.lua`, so it holds at the next login.
+live and is also written to `hypr/atelier-settings.lua` (generated, not in git), so it holds at the next login.
 
 | Page | What it does |
 |---|---|

@@ -66,6 +66,8 @@ ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 [[ -r /usr/share/fzf/completion.zsh ]] && source /usr/share/fzf/completion.zsh
 
 ### --- Prompt & tools ---
+# the themed copy written by atelier-theme; the linked ~/.config/starship.toml is its template
+[[ -r ~/.config/atelier/starship.toml ]] && export STARSHIP_CONFIG=~/.config/atelier/starship.toml
 command -v starship >/dev/null && eval "$(starship init zsh)"
 command -v zoxide   >/dev/null && eval "$(zoxide init zsh --cmd cd)"   # `cd foo` jumps to your most-used "foo"; `cdi` picks with fzf
 command -v rbenv    >/dev/null && eval "$(rbenv init -)"

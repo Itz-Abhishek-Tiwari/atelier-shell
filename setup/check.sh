@@ -46,6 +46,11 @@ echo "Repo"
 git fetch -q origin 2>/dev/null
 ahead=$(git rev-list --count '@{u}..HEAD' 2>/dev/null || echo "?")
 [ "$ahead" = "0" ] && ok "everything is pushed" || note "$ahead commit(s) not pushed"
+# generated / machine-local files must stay out of git (see the block in .gitignore)
+gen=$(git ls-files -ci --exclude-from=.gitignore)
+[ -z "$gen" ] && ok "no generated or machine-local files tracked" || fail "tracked but listed in .gitignore (git rm --cached them):"$'\n'"$gen"
+home=$(git grep -l "/home/$(id -un)/" -- ':!docs' ':!*.md' 2>/dev/null)
+[ -z "$home" ] && ok "no hard-coded home folder in tracked files" || fail "hard-coded /home/$(id -un)/ (use \$HOME or @HOME@ in a seed):"$'\n'"$home"
 broken=$(find greeter quickshell hypr config -xtype l 2>/dev/null)
 [ -z "$broken" ] && ok "no broken symlinks" || fail "broken symlinks:"$'\n'"$broken"
 

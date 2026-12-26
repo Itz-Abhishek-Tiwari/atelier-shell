@@ -255,7 +255,12 @@ end
 
 -- Settings → Keyboard & mouse. Used by conf/input.lua at load and by the shell live:
 --   hyprctl eval 'dofile(os.getenv("HOME") .. "/.config/hypr/atelier-mode.lua").apply_input()'
-M.MOUSE = "mosart-semi.-2.4g-keyboard-mouse-1"     -- the 2.4 GHz mouse with the macOS-style curve
+-- This machine's hardware lives outside the repo, in ~/.config/atelier/host.lua (optional; see
+-- setup/host.example.lua). `mouse` = the `hyprctl devices` name that gets the macOS-style curve.
+function M.host()
+    local ok, h = pcall(dofile, HOME .. "/.config/atelier/host.lua")
+    return (ok and type(h) == "table") and h or {}
+end
 M.MOUSE_CURVE = "custom 0.25 0.0 0.18 0.417 0.686 0.975 1.278 1.59 1.909 2.233 2.562 2.893 3.227"
 function M.apply_input(t)
     t = t or M.settings()
@@ -267,10 +272,13 @@ function M.apply_input(t)
         workspace_swipe_create_new = g.create_new ~= false,
         workspace_swipe_distance   = math.floor(tonumber(g.distance) or 300),
     } })
-    hl.device({
-        name          = M.MOUSE,
-        accel_profile = t.mouse_curve ~= false and M.MOUSE_CURVE or (input.accel_profile or "adaptive"),
-    })
+    local host = M.host()
+    if type(host.mouse) == "string" and host.mouse ~= "" then
+        hl.device({
+            name          = host.mouse,
+            accel_profile = t.mouse_curve ~= false and (host.mouse_curve or M.MOUSE_CURVE) or (input.accel_profile or "adaptive"),
+        })
+    end
 end
 
 -- Settings → Displays. `forget` = outputs that lost their saved settings (back to preferred/auto).
