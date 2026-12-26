@@ -325,15 +325,59 @@ quickshell-atelier/
      env-var override. Options for later: a git clean filter that drops the block, or giving up
      live Zed recolouring. `config/btop/btop.conf` and `config/vesktop/settings/settings.json`
      are rewritten by their apps but rarely change; same treatment (seed) if they start to churn.
-2. **Add `qmllint` and CI** (finding 9) before refactoring, so the next steps are checked.
-3. **`Paths.qml`** and move `sh -c` bodies into scripts (finding 7). Mechanical, low risk.
-4. **Shared `Atelier` module** (finding 4). Delete the stand-in copies and symlinks.
-5. **Settings schema + version + HyprBridge; Hyprland reads JSON** (findings 2, 3). The biggest
-   step. Do it one section at a time (`windows` first), keeping the old Lua file written in
-   parallel until Hyprland has switched over.
-6. **Drawer and page registries** (findings 5, 6). Keep the old IPC target names as aliases.
-7. **Theme engine package + golden tests** (finding 8).
-8. **Docs reorganisation** (finding 10), last, because steps 5–6 change what it says.
+2. **Add `qmllint` and CI** (finding 9). ✅ **Done 26 Dec 2026.** `setup/check-qml.py` lints the
+   shell, login screen and music app (fails on syntax errors and unknown types/imports; style
+   warnings only with `--all`). `.github/workflows/check.yml` runs `setup/check.sh --repo` in an
+   Arch container on every push. Not yet seen running on GitHub (nothing pushed).
+3. **`Paths.qml`** and move `sh -c` bodies into scripts (finding 7). ✅ **Done.** `config/Paths.qml`
+   (`home`, `config`, `cache`, `script()`, …) replaced `Quickshell.env("HOME")` and
+   `shellDir + "/scripts/…"` in 42 files. The 8 biggest inline shell programs are now
+   shellchecked scripts in `quickshell/scripts/` (greeter status, clipboard thumbnails, GIF
+   export, lock screenshot, system info, wallpaper list, hypridle restart, camera users). About
+   60 one-line `sh -c` calls stay inline on purpose: they pass values as arguments, so quoting
+   is safe. Fixed on the way: `Plugins.openFolder` quoting. Polling timers were not merged.
+4. **Shared `Atelier` module** (finding 4). ✅ **Done.** `quickshell/config/AtelierBase.qml` is the
+   one design system (theme loading, type/spacing scales, palette roles, motion). The shell,
+   login screen and music app each have a short `config/Atelier.qml` that extends it with their
+   own inputs (the base is symlinked into the other two trees). `check-standins.py` checks the
+   rest of the shared components.
+5. **Settings schema + version; Hyprland reads JSON** (findings 2, 3). ✅ **Done.** Hyprland reads
+   `~/.config/atelier/settings.json` itself (`hypr/conf/json.lua`; `M.from_shell` in
+   `atelier-mode.lua` is the one mapping). `Settings.qml` no longer generates Lua (731 → 575
+   lines); on save it runs `apply_live()` through `hyprctl eval`, which applies changed parts
+   live and reloads only when monitors or gestures change. `atelier-settings.lua` is no longer
+   written. `settings.json` has a `version` with a `migrations` table. `setup/check-settings.py`
+   fails if the Lua defaults differ from `Settings.qml`'s. A Hyprland setting is now 3 edits
+   (Settings property, `from_shell` line, default), down from 5–6. Switched in one go rather
+   than section by section; tested live with gaps, key repeat and the frame size (which moves
+   the reserved area). The keybinds live-apply path was not exercised.
+   Fixed afterwards: the shell's glass blur threshold is a layer rule Hyprland only builds at
+   load, so a glass/window-opacity change left the old threshold until the next login;
+   `apply_live` now reloads the config when that threshold changes (`M.glass_cut`).
+6. **Drawer and page registries** (findings 5, 6). ✅ **Done.** Each `LazyDrawer` declares its
+   `name`; the name map and the close handling are built from those (27 hand-written close
+   handlers and the separate map are gone). `qs ipc call drawers toggle|open|close|list <name>`
+   reaches any drawer; the per-drawer targets stay for keybinds. Instead of name constants,
+   `setup/check-drawers.py` checks all ~190 drawer-name uses against the drawers and fails on a
+   typo. Drawers read `Atelier.isLight` themselves (23 pass-throughs removed). Settings pages are
+   one list: each entry names its file, and a Repeater builds them (the two pages that were
+   partly inline in `SettingsApp.qml` now hold their own cards).
+7. **Theme engine package + golden tests** (finding 8). ✅ **Done.** `theming/atelier_theme/`:
+   `core`, `colour`, `system`, `engine`, `wallpaper`, `cli`, and one file per app in `targets/`.
+   `theming/atelier-theme` is now a 10-line launcher, so `~/.local/bin/atelier-theme` is
+   unchanged. `theming/tests/test_golden.py` applies 3 themes in a throwaway HOME (system
+   lookups go through `ATELIER_SYSROOT`, commands are stubbed) and compares all 27 files each
+   writes; the split was proven byte-identical by it. Spotify is the one target it can't reach
+   (needs spicetify). `ruff` checks the package for broken imports.
+8. **Docs reorganisation** (finding 10). ✅ **Done.** `docs/guide/` (plugins), `docs/notes/`
+   (dated one-offs), `docs/dev/README.md` (the recipes for drawers, settings, pages, theme
+   targets, and what each check catches; until now they lived only in the untracked
+   `.claude/skills`). `docs/Quickshell Atelier.html` removed; `index.html` is the one preview
+   page. This review stays at `docs/` while it is in use.
+   Smaller items (finding 11): `check.sh` now warns when the installed login screen differs from
+   the repo. Not done: fetching the GTK themes instead of the tarball (needs upstream release
+   URLs and a fresh-install test), splitting `install.sh`. `IconBtn` and `IconButton` in the
+   music app are not duplicates (vector icon vs. the shell's glyph button).
 
 Steps 1–3 are about a day of work together. Step 5 is the one that needs care and testing on
 the real session (Hyprland reload, every Settings page).

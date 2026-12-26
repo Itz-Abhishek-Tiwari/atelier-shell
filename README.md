@@ -105,7 +105,7 @@ local/         bin/ and share/ (launchers, Dolphin menu)                  → ~/
 system/        etc/ (→ /etc), nvidia/, boot/grub, boot/refind, boot/plymouth (boot animation)   installed with sudo
 setup/         what the installer reads: packages/, seed/ (copied once),
                the GTK themes tarball, VS Code extensions
-docs/          screenshots and the preview page
+docs/          guides (guide/), developer notes (dev/), dated notes (notes/), screenshots
 install.sh     sets all of it up
 ```
 
@@ -129,12 +129,16 @@ switching a theme or saving a setting leaves `git status` clean:
 | File | Written by |
 |---|---|
 | `hypr/theme.lua`, `config/kitty/theme.conf`, `config/gtk-*/gtk*.css`, `config/qt*ct/colors/atelier.conf`, `~/.config/atelier/starship.toml` | `atelier-theme apply` (the installer runs it) |
-| `hypr/atelier-settings.lua` (window look, input, monitors, binds) | the Settings app, on the shell's first start and every change |
 | `config/qt5ct/qt5ct.conf`, `config/qt6ct/qt6ct.conf`, `config/gtk-*/settings.ini` | copied once from `setup/seed/config/` (`@HOME@` filled in), then owned by the apps and the theme engine |
 | `~/.config/atelier/host.lua` | you: this machine's hardware, e.g. the mouse that gets the custom curve. Start from `setup/host.example.lua` |
 
 `config/starship.toml` is the prompt template: edit it, then `atelier-theme apply <id>` writes the themed copy that zsh uses.
 `setup/check.sh --repo` fails if a generated file or a hard-coded `/home/<you>/` path gets committed again.
+
+These files were tracked before commit `34f093d`, so checking out an older commit and coming back (or updating
+an older clone past it) makes git delete them. To get them back: `mkdir -p config/gtk-4.0`, restore the seeded
+ones with `git show 34f093d~1:<path> > <path>` (or delete them and re-run `./install.sh`), run
+`atelier-theme apply "$(atelier-theme current)"`.
 
 ## Login screen (Quickshell instead of SDDM)
 
@@ -232,7 +236,7 @@ Add your own as JSON in `theming/themes/` or `~/.config/atelier/themes/`.
 ## Hardware settings and profiles
 
 The Settings app (`SUPER + ,`, a drawer from the right edge) configures the machine, not just the shell. Everything applies
-live and is also written to `hypr/atelier-settings.lua` (generated, not in git), so it holds at the next login.
+live and is saved in `~/.config/atelier/settings.json`, which Hyprland also reads at login (`hypr/atelier-mode.lua`).
 
 | Page | What it does |
 |---|---|
@@ -251,7 +255,7 @@ Add your own lock styles, desktop widgets, bar items, launcher actions, control-
 touching the shell. Settings → **Plugins** installs one from a git URL, a `.zip` or a folder (it stays off until you
 read and approve it), switches it on or off, or removes it. Or drop a folder into `~/.config/atelier/plugins/` and press
 Reload. A plugin is a `plugin.json` plus QML files that follow the theme; `examples/plugins/hello/` has one of each, and
-[docs/plugins.md](docs/plugins.md) is the guide. From scripts: `qs ipc call plugins list|reload|enable|disable|install|remove`.
+[docs/guide/plugins.md](docs/guide/plugins.md) is the guide. From scripts: `qs ipc call plugins list|reload|enable|disable|install|remove`.
 Plugins are code that runs inside your shell: only install ones you trust.
 
 ## Android apps (optional)
