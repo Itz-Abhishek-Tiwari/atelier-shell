@@ -1,0 +1,94 @@
+/**
+ * @name Atelier
+ * @author atelier-theme
+ * @description Follows the system Atelier theme (Tokyo Night). Generated — edits are overwritten.
+ * @version 1.0.0
+ */
+:root, .theme-dark, .theme-light, .theme-darker, .theme-midnight, .visual-refresh {
+  --atelier-accent: #7aa2f7;
+  /* visual-refresh surfaces */
+  --background-base-lowest: #13131a !important;
+  --background-base-lower: #16161e !important;
+  --background-base-low: #16161e !important;
+  --background-surface-high: #292e42 !important;
+  --background-surface-higher: #292e42 !important;
+  --background-surface-highest: #3b4261 !important;
+  --chat-background-default: #1a1b26 !important;
+  --app-frame-background: #13131a !important;
+  --bg-base-primary: #1a1b26 !important;
+  --bg-base-secondary: #16161e !important;
+  --bg-base-tertiary: #13131a !important;
+  --bg-surface-overlay: #16161e !important;
+  --bg-surface-raised: #292e42 !important;
+  --modal-background: #1a1b26 !important;
+  --modal-footer-background: #16161e !important;
+  --input-background: #292e42 !important;
+  --chat-input-container-background: #292e42 !important;
+  /* legacy surfaces */
+  --background-primary: #1a1b26 !important;
+  --background-secondary: #16161e !important;
+  --background-secondary-alt: #13131a !important;
+  --background-tertiary: #13131a !important;
+  --background-floating: #16161e !important;
+  --background-nested-floating: #292e42 !important;
+  --background-accent: #3b4261 !important;
+  --background-mobile-primary: #1a1b26 !important;
+  --background-mobile-secondary: #16161e !important;
+  --channeltextarea-background: #292e42 !important;
+  --deprecated-card-bg: #292e42 !important;
+  --background-mod-subtle: rgba(86, 95, 137, .12) !important;
+  --background-mod-normal: rgba(86, 95, 137, .2) !important;
+  --background-mod-strong: rgba(86, 95, 137, .3) !important;
+  --background-modifier-hover: rgba(86, 95, 137, .14) !important;
+  --background-modifier-active: rgba(86, 95, 137, .22) !important;
+  --background-modifier-selected: rgba(86, 95, 137, .28) !important;
+  --background-modifier-accent: rgba(86, 95, 137, .2) !important;
+  --border-subtle: rgba(86, 95, 137, .18) !important;
+  --border-normal: rgba(86, 95, 137, .26) !important;
+  --border-strong: rgba(86, 95, 137, .36) !important;
+  /* text */
+  --text-default: #c0caf5 !important;
+  --text-normal: #c0caf5 !important;
+  --text-strong: #c0caf5 !important;
+  --text-subtle: #9aa5ce !important;
+  --text-muted: #737aa2 !important;
+  --text-link: #7aa2f7 !important;
+  --text-positive: #9ece6a !important;
+  --text-warning: #e0af68 !important;
+  --text-danger: #f7768e !important;
+  --text-brand: #7aa2f7 !important;
+  --header-primary: #c0caf5 !important;
+  --header-secondary: #9aa5ce !important;
+  --channels-default: #737aa2 !important;
+  --channel-icon: #737aa2 !important;
+  --interactive-normal: #9aa5ce !important;
+  --interactive-hover: #c0caf5 !important;
+  --interactive-active: #c0caf5 !important;
+  --interactive-muted: #414868 !important;
+  --icon-default: #9aa5ce !important;
+  --icon-strong: #c0caf5 !important;
+  --icon-muted: #565f89 !important;
+  /* accent */
+  --brand-experiment: #7aa2f7 !important;
+  --brand-500: #7aa2f7 !important;
+  --brand-560: #7aa2f7 !important;
+  --brand-600: #7aa2f7 !important;
+  --button-filled-brand-background: #2e509d !important;
+  --button-filled-brand-background-hover: #4f5188 !important;
+  --button-filled-brand-text: #c0caf5 !important;
+  --control-brand-foreground: #7aa2f7 !important;
+  --control-brand-foreground-new: #7aa2f7 !important;
+  --mention-foreground: #7aa2f7 !important;
+  --mention-background: rgba(122, 162, 247, .14) !important;
+  --info-positive-foreground: #9ece6a !important;
+  --info-warning-foreground: #e0af68 !important;
+  --info-danger-foreground: #f7768e !important;
+  --status-positive: #9ece6a !important;
+  --status-warning: #e0af68 !important;
+  --status-danger: #f7768e !important;
+  --scrollbar-auto-thumb: #3b4261 !important;
+  --scrollbar-thin-thumb: #3b4261 !important;
+  --scrollbar-auto-track: transparent !important;
+}
+.theme-light, .theme-dark { color-scheme: dark; }
+::selection { background: rgba(122, 162, 247, .32); }
