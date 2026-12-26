@@ -9,7 +9,7 @@ import qs.config
 // Short toasts when something changes on its own (Settings → Notifications → Status toasts).
 // The charger one lives in Battery.qml. Nothing here polls:
 //  - Caps Lock / Num Lock: a pass-through keybind (hypr/conf/keybinds.lua) calls
-//    `qs ipc call status lock caps|num`; we then read the LED state once from `hyprctl devices`
+//    `status capsLock|numLock`; we then read the LED state once from `hyprctl devices`
 //  - keyboard layout: Hyprland's `activelayout` event (only with more than one layout)
 //  - audio output: PipeWire's default sink changing (plugging headphones, a Bluetooth headset)
 //  - VPN: `ip monitor link` wakes us on any link change; one `ip -d link` then looks for
@@ -26,7 +26,9 @@ Singleton {
 
     // ── Caps Lock / Num Lock ────────────────────────────────────────────────
     property string lockKey: ""         // "caps" | "num": the key just pressed
+    readonly property alias ipc: statusIpc     // modules/Shortcuts.qml calls it too
     IpcHandler {
+        id: statusIpc
         target: "status"
         // called by the Caps_Lock / Num_Lock binds; the LED flips just after the key event
         function lock(key: string): void {
@@ -34,6 +36,8 @@ Singleton {
             root.lockKey = key;
             lockRead.restart();
         }
+        function capsLock(): void { lock("caps"); }
+        function numLock(): void { lock("num"); }
     }
     Timer { id: lockRead; interval: 120; onTriggered: lockProc.running = true }
     Process {

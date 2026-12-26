@@ -30,6 +30,7 @@ KNOWN = [
     re.compile(r"not declared as singleton in qmldir"),     # Quickshell's generated qmldir omits it
     re.compile(r'"(BluetoothAdapter|FileViewAdapter)"'),    # types its plugins don't describe
     re.compile(r"Type margins is used but it is not resolved"),
+    re.compile(r"PostReloadHook was not found|Type GlobalShortcut is used but"),   # its base type is internal
 ]
 FATAL_IDS = {"syntax", "import", "missing-type", "unresolved-type", "unresolved-alias"}
 

@@ -8,7 +8,7 @@ committing: it runs every check named below, and CI runs it on each push
 The repo is also the live config (`~/.config/quickshell` and `~/.config/hypr` link here), so a
 saved QML file reloads the running shell and a saved `hypr/` file reloads Hyprland. A **new**
 QML file (a new type) needs a full restart:
-`pkill -x quickshell; hyprctl dispatch 'hl.dsp.exec_cmd("quickshell -d")'`. Errors: `qs log | grep ERROR`.
+`quickshell/scripts/start.sh restart` (it also sets the memory options the shell needs). Errors: `qs log | grep ERROR`.
 
 ## Shared pieces
 
@@ -32,6 +32,11 @@ QML file (a new type) needs a full restart:
    `setup/check-drawers.py` fails on any drawer name in the QML that no drawer has.
 3. Full restart (new type). Add a dedicated IPC target in `modules/IpcTargets.qml` only if it
    needs extra functions.
+
+A shortcut for it: `bind(mainMod .. " + X", shell("foo toggle"), "Shell · Foo")` in
+`hypr/conf/keybinds.lua`, then list `"foo toggle"` in `quickshell/modules/Shortcuts.qml` and its handler
+in `modules/IpcTargets.qml` (`targets`). It reaches the running shell directly; `qs ipc call` starts a
+process on every press.
 
 ## Add a setting
 
@@ -67,6 +72,7 @@ an optional `property var win` (the Settings window). It is built the first time
 | `setup/check-qml.py` | QML syntax errors, unknown types and imports (`qmllint`; types need the shell running once for its build dir) |
 | `setup/check-settings.py` | Hyprland defaults that differ from `Settings.qml` |
 | `setup/check-drawers.py` | drawer names that match no drawer |
+| `setup/check-shortcuts.py` | keybinds and gestures that ask the shell for an action it lacks |
 | `setup/check-standins.py` | login screen / music app using a token or component the shared base lacks |
 | `theming/tests/test_golden.py` | any change in what the theme engine writes |
 | `setup/check.sh` | all of the above, plus shellcheck, Python/Lua syntax, tracked files that should be ignored, and `/home/<you>` paths in tracked files |

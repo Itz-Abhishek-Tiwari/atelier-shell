@@ -7,7 +7,7 @@ import qs.components
 import qs.config
 import qs.services
 
-// Every `qs ipc call <target> <fn>` the shell answers (keybinds, scripts, the CLI), moved out
+// Every `qs ipc call <target> <fn>` the shell answers (scripts, the CLI; keybinds via Shortcuts.qml), moved out
 // of shell.qml so that file is only the layout. shell.qml passes in the objects these reach
 // (the root for toggleOverlay/activeOverlay, and the drawers / popups by name), so the
 // handlers read exactly as they did there.
@@ -28,6 +28,20 @@ Scope {
     required property var toastPopup
     required property var wallpaperOverlay
     required property var windowSwitcher
+
+    // Keybinds and gestures run these same functions, without a process (modules/Shortcuts.qml)
+    Shortcuts {
+        targets: ({
+            apps: appsIpc, camera: cameraIpc, clipboard: clipboardIpc, colorpicker: colorpickerIpc,
+            controlcenter: controlcenterIpc, emoji: emojiIpc, games: gamesIpc, keybinds: keybindsIpc,
+            keyboard: keyboardIpc, launcher: launcherIpc, media: mediaIpc, mode: modeIpc,
+            nightlight: nightlightIpc, notifications: notificationsIpc, osd: osdIpc,
+            overview: overviewIpc, ports: portsIpc, power: powerIpc, record: recordIpc,
+            scratchpad: scratchpadIpc, screenshot: screenshotIpc, settings: settingsIpc,
+            switcher: switcherIpc, sysmon: sysmonIpc, timers: timersIpc, wallpaper: wallpaperIpc,
+            status: StatusToasts.ipc
+        })
+    }
 
     // Lazy drawers (components/LazyDrawer.qml):
     //   qs ipc call drawers toggle|open|close <name>   any drawer by its name in shell.qml (`list`)
@@ -79,6 +93,7 @@ Scope {
     }
 
     IpcHandler {
+        id: powerIpc
         target: "power"
         function toggle() { shellRoot.toggleOverlay("power"); }
         function open() { if (shellRoot.activeOverlay !== "power") shellRoot.toggleOverlay("power"); }
@@ -86,6 +101,7 @@ Scope {
     }
 
     IpcHandler {
+        id: launcherIpc
         target: "launcher"
         function search(query: string): void {
             if (shellRoot.activeOverlay !== "launcher") shellRoot.toggleOverlay("launcher");
@@ -97,6 +113,7 @@ Scope {
     }
 
     IpcHandler {
+        id: clipboardIpc
         target: "clipboard"
         function toggle() { shellRoot.toggleOverlay("clipboard"); }
         function open() { if (shellRoot.activeOverlay !== "clipboard") shellRoot.toggleOverlay("clipboard"); }
@@ -104,6 +121,7 @@ Scope {
     }
 
     IpcHandler {
+        id: appsIpc
         target: "apps"
         function toggle(): void { shellRoot.toggleOverlay("apps"); }
         function open(): void { if (shellRoot.activeOverlay !== "apps") shellRoot.toggleOverlay("apps"); }
@@ -116,6 +134,7 @@ Scope {
         function count(): int { return Updates.count; }
     }
     IpcHandler {
+        id: sysmonIpc
         target: "sysmon"
         function toggle(): void { shellRoot.toggleOverlay("sysmon"); }
         function open(): void { if (shellRoot.activeOverlay !== "sysmon") shellRoot.toggleOverlay("sysmon"); }
@@ -126,6 +145,7 @@ Scope {
         }
     }
     IpcHandler {
+        id: portsIpc
         target: "ports"
         function toggle(): void { shellRoot.toggleOverlay("ports"); }
         function open(): void { if (shellRoot.activeOverlay !== "ports") shellRoot.toggleOverlay("ports"); }
@@ -138,6 +158,7 @@ Scope {
         function close(): void { if (shellRoot.activeOverlay === "software") shellRoot.closeAllOverlays(); }
     }
     IpcHandler {
+        id: scratchpadIpc
         target: "scratchpad"
         function toggle(): void { shellRoot.toggleOverlay("scratchpad"); }
         function open(): void { if (shellRoot.activeOverlay !== "scratchpad") shellRoot.toggleOverlay("scratchpad"); }
@@ -147,6 +168,7 @@ Scope {
         function clear(): void { Scratchpad.clear(); }
     }
     IpcHandler {
+        id: timersIpc
         target: "timers"
         function toggle(): void { shellRoot.toggleOverlay("timers"); }
         function open(): void { if (shellRoot.activeOverlay !== "timers") shellRoot.toggleOverlay("timers"); }
@@ -168,6 +190,7 @@ Scope {
         function count(): int { return Timers.runningCount; }
     }
     IpcHandler {
+        id: colorpickerIpc
         target: "colorpicker"
         function pick(): void { shellRoot.closeAllOverlays(); ColorPicker.pick(); }
         function toggle(): void { shellRoot.toggleOverlay("colors"); }
@@ -177,6 +200,7 @@ Scope {
         function clear(): void { ColorPicker.clear(); }
     }
     IpcHandler {
+        id: switcherIpc
         target: "switcher"
         function _go(d: int): void {
             if (shellRoot.activeOverlay !== "switcher") { shellRoot.closeAllOverlays(); shellRoot.activeOverlay = "switcher"; }
@@ -203,6 +227,7 @@ Scope {
     }
 
     IpcHandler {
+        id: emojiIpc
         target: "emoji"
         function toggle(): void { shellRoot.toggleOverlay("emoji"); }
         function gifs(): void { shellRoot.toggleOverlay("gifs"); }
@@ -214,6 +239,7 @@ Scope {
     }
 
     IpcHandler {
+        id: keybindsIpc
         target: "keybinds"
         function toggle(): void { shellRoot.toggleOverlay("keybinds"); }
         function open(): void { if (shellRoot.activeOverlay !== "keybinds") shellRoot.toggleOverlay("keybinds"); }
@@ -221,6 +247,7 @@ Scope {
     }
 
     IpcHandler {
+        id: controlcenterIpc
         target: "controlcenter"
         function toggle(): void { shellRoot.toggleOverlay("controlcenter"); }
         function open(): void { if (shellRoot.activeOverlay !== "controlcenter") shellRoot.toggleOverlay("controlcenter"); }
@@ -228,6 +255,7 @@ Scope {
     }
 
     IpcHandler {
+        id: overviewIpc
         target: "overview"
         function toggle(): void { shellRoot.toggleOverlay("overview"); }
         function open(): void { if (shellRoot.activeOverlay !== "overview") shellRoot.toggleOverlay("overview"); }
@@ -235,6 +263,7 @@ Scope {
     }
 
     IpcHandler {
+        id: gamesIpc
         target: "games"
         function toggle(): void { shellRoot.toggleOverlay("games"); }
         function open(): void { if (shellRoot.activeOverlay !== "games") shellRoot.toggleOverlay("games"); }
@@ -246,6 +275,7 @@ Scope {
     }
 
     IpcHandler {
+        id: keyboardIpc
         target: "keyboard"
         function toggle(): void { osk.toggle(); }
         function open(): void { osk.open(); }
@@ -259,6 +289,7 @@ Scope {
     }
 
     IpcHandler {
+        id: settingsIpc
         target: "settings"
         function toggle(): void { shellRoot.toggleOverlay("settings"); }
         function open(page: string): void { shellRoot.toggleOverlay("settings:" + page); }     // page: any id in SettingsApp.pages (appearance, bar, widgets, windows, tools, displays, power, …)
@@ -313,6 +344,7 @@ Scope {
     }
 
     IpcHandler {
+        id: cameraIpc
         target: "camera"
         function toggle(): void { shellRoot.toggleOverlay("camera"); }
         function open(): void  { if (shellRoot.activeOverlay !== "camera") shellRoot.toggleOverlay("camera"); }
@@ -336,6 +368,7 @@ Scope {
     }
 
     IpcHandler {
+        id: screenshotIpc
         target: "screenshot"
         function region(): void { shellRoot.toggleOverlay("screenshot"); }
         function window(): void { shellRoot.toggleOverlay("screenshot-window"); }
@@ -346,6 +379,7 @@ Scope {
     }
 
     IpcHandler {
+        id: mediaIpc
         target: "media"
         function toggle(): void { shellRoot.toggleOverlay("media"); }
         function open(): void { if (shellRoot.activeOverlay !== "media") shellRoot.toggleOverlay("media"); }
@@ -355,6 +389,7 @@ Scope {
     }
 
     IpcHandler {
+        id: recordIpc
         target: "record"
         function toggle(): void { shellRoot.toggleOverlay("record"); }          // pick a region, or stop
         function region(): void { if (!Recorder.recording) shellRoot.toggleOverlay("record"); }
@@ -374,6 +409,7 @@ Scope {
     }
 
     IpcHandler {
+        id: nightlightIpc
         target: "nightlight"
         function toggle(): void { NightLight.toggle(); }
         function on(): void { NightLight.set(true); }
@@ -393,6 +429,7 @@ Scope {
     }
 
     IpcHandler {
+        id: osdIpc
         target: "osd"
         function brightnessUp(): void { osd.brightnessStep(0.05); }
         function brightnessDown(): void { osd.brightnessStep(-0.05); }
@@ -407,6 +444,7 @@ Scope {
     }
 
     IpcHandler {
+        id: modeIpc
         target: "mode"
         function set(name: string): void { Perf.set(name); }
         function cycle(): void { Perf.cycle(); }
@@ -426,6 +464,7 @@ Scope {
     }
 
     IpcHandler {
+        id: notificationsIpc
         target: "notifications"
         function toggle(): void { shellRoot.toggleOverlay("notifications"); }
         function open(): void { if (shellRoot.activeOverlay !== "notifications") shellRoot.toggleOverlay("notifications"); }
@@ -446,6 +485,7 @@ Scope {
     }
 
     IpcHandler {
+        id: wallpaperIpc
         target: "wallpaper"
         function set(path: string): void { Wallpaper.set(path); }
         function next(): void { Wallpaper.next(); }          // Super+Alt+Right

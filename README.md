@@ -227,7 +227,7 @@ qs ipc call mode set game|dev|saver|normal      # also: cycle, toggleGame, toggl
 | Colour picker (click any pixel, copies the hex; history drawer: `qs ipc call colorpicker toggle`) | `SUPER + Shift + X` |
 | Software: find, install and remove apps (Arch repos + AUR; same as Settings → Install & remove) | launcher → "Software", or `qs ipc call software toggle` |
 | Alt-Tab window switcher | hold `ALT`, tap `Tab` (`Shift + Tab` goes back); release `ALT` to switch |
-| Reload shell | `qs kill; quickshell -d` |
+| Reload shell | `~/.config/quickshell/scripts/start.sh restart` |
 | Reload Hyprland | automatic on save (avoid `hyprctl reload`: it makes the cursor hitch) |
 | List / apply theme | `atelier-theme list` / `atelier-theme apply tokyo-night` |
 | Light/dark toggle | `atelier-theme toggle-mode` |

@@ -21,7 +21,7 @@ local terminal    = defaults .. "terminal"
 local fileManager = defaults .. "files"
 local browser     = defaults .. "browser"
 local mainMod     = "SUPER"
-local qs          = "qs ipc call "
+local shell       = lib.shell
 
 atelier_binds = { list = {}, by_id = {}, custom = {}, custom_actions = {}, other = {} }
 
@@ -82,44 +82,44 @@ bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal),    "Apps · Terminal")
 bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager), "Apps · File manager")
 bind(mainMod .. " + F", hl.dsp.exec_cmd(browser),     "Apps · Browser")
 -- Mouse side buttons
-bind("mouse:275", hl.dsp.exec_cmd(qs .. "record toggle"), "Capture · Record an area / stop @ Mouse back button")
+bind("mouse:275", shell("record toggle"), "Capture · Record an area / stop @ Mouse back button")
 bind("mouse:276", hl.dsp.exec_cmd(HOME .. "/.local/bin/atelier-music"),       "Apps · Atelier Music @ Mouse forward button")
 
 -- Shell
-bind(mainMod .. " + SPACE",         hl.dsp.exec_cmd(qs .. "launcher toggle"),      "Shell · Launcher")
-bind(mainMod .. " + D",             hl.dsp.exec_cmd(qs .. "apps toggle"),          "Shell · App grid")
-bind(mainMod .. " + C",             hl.dsp.exec_cmd(qs .. "controlcenter toggle"), "Shell · Control center")
-bind(mainMod .. " + N",             hl.dsp.exec_cmd(qs .. "notifications toggle"), "Shell · Notifications")
-bind(mainMod .. " + Shift + slash", hl.dsp.exec_cmd(qs .. "keybinds toggle"),      "Shell · Keyboard shortcuts")
-bind(mainMod .. " + comma",         hl.dsp.exec_cmd(qs .. "settings toggle"),      "Shell · Settings")
-bind(mainMod .. " + Shift + C",     hl.dsp.exec_cmd(qs .. "camera toggle"),        "Shell · Camera")
-bind(mainMod .. " + Tab",           hl.dsp.exec_cmd(qs .. "overview toggle"),      "Shell · Overview")
-bind(mainMod .. " + Shift + V",     hl.dsp.exec_cmd(qs .. "clipboard toggle"),     "Shell · Clipboard history")
-bind(mainMod .. " + semicolon",       hl.dsp.exec_cmd(qs .. "emoji toggle"),         "Shell · Emoji picker")
-bind(mainMod .. " + Shift + semicolon", hl.dsp.exec_cmd(qs .. "emoji gifs"),         "Shell · GIF finder")
-bind(mainMod .. " + M",             hl.dsp.exec_cmd(qs .. "media toggle"),         "Shell · Music")
-bind(mainMod .. " + G",             hl.dsp.exec_cmd(qs .. "games toggle"),         "Shell · Game library")
-bind(mainMod .. " + Alt + W",       hl.dsp.exec_cmd(qs .. "wallpaper toggle"),     "Shell · Wallpapers")
-bind(mainMod .. " + slash",         hl.dsp.exec_cmd(qs .. "keyboard toggle"),      "Shell · On-screen keyboard")
-bind(mainMod .. " + BackSpace",     hl.dsp.exec_cmd(qs .. "power toggle"),         "Shell · Power menu")
-bind(mainMod .. " + Shift + M",     hl.dsp.exec_cmd(qs .. "sysmon toggle"),        "Shell · System monitor")
-bind(mainMod .. " + Alt + N",       hl.dsp.exec_cmd(qs .. "scratchpad toggle"),    "Shell · Scratchpad")
+bind(mainMod .. " + SPACE",         shell("launcher toggle"),      "Shell · Launcher")
+bind(mainMod .. " + D",             shell("apps toggle"),          "Shell · App grid")
+bind(mainMod .. " + C",             shell("controlcenter toggle"), "Shell · Control center")
+bind(mainMod .. " + N",             shell("notifications toggle"), "Shell · Notifications")
+bind(mainMod .. " + Shift + slash", shell("keybinds toggle"),      "Shell · Keyboard shortcuts")
+bind(mainMod .. " + comma",         shell("settings toggle"),      "Shell · Settings")
+bind(mainMod .. " + Shift + C",     shell("camera toggle"),        "Shell · Camera")
+bind(mainMod .. " + Tab",           shell("overview toggle"),      "Shell · Overview")
+bind(mainMod .. " + Shift + V",     shell("clipboard toggle"),     "Shell · Clipboard history")
+bind(mainMod .. " + semicolon",       shell("emoji toggle"),         "Shell · Emoji picker")
+bind(mainMod .. " + Shift + semicolon", shell("emoji gifs"),         "Shell · GIF finder")
+bind(mainMod .. " + M",             shell("media toggle"),         "Shell · Music")
+bind(mainMod .. " + G",             shell("games toggle"),         "Shell · Game library")
+bind(mainMod .. " + Alt + W",       shell("wallpaper toggle"),     "Shell · Wallpapers")
+bind(mainMod .. " + slash",         shell("keyboard toggle"),      "Shell · On-screen keyboard")
+bind(mainMod .. " + BackSpace",     shell("power toggle"),         "Shell · Power menu")
+bind(mainMod .. " + Shift + M",     shell("sysmon toggle"),        "Shell · System monitor")
+bind(mainMod .. " + Alt + N",       shell("scratchpad toggle"),    "Shell · Scratchpad")
 bind(mainMod .. " + Alt + Y",       hl.dsp.exec_cmd(HOME .. "/.local/bin/atelier-music"),              "Apps · Atelier Music")
-bind(mainMod .. " + Alt + T",       hl.dsp.exec_cmd(qs .. "timers toggle"),        "Shell · Timers & pomodoro")
-bind(mainMod .. " + Alt + O",       hl.dsp.exec_cmd(qs .. "ports toggle"),         "Shell · Listening ports")
-bind(mainMod .. " + Shift + X",     hl.dsp.exec_cmd(qs .. "colorpicker pick"),     "Shell · Pick a colour")
+bind(mainMod .. " + Alt + T",       shell("timers toggle"),        "Shell · Timers & pomodoro")
+bind(mainMod .. " + Alt + O",       shell("ports toggle"),         "Shell · Listening ports")
+bind(mainMod .. " + Shift + X",     shell("colorpicker pick"),     "Shell · Pick a colour")
 -- Alt+Tab window switcher: hold Alt, tap Tab; letting go of Alt focuses the highlighted window
-bind("ALT + Tab",                   hl.dsp.exec_cmd(qs .. "switcher next"),        "Windows · Switch window @ Alt + Tab")
-bind("ALT + SHIFT + Tab",           hl.dsp.exec_cmd(qs .. "switcher prev"))
-hl.bind("Alt_L", hl.dsp.exec_cmd(qs .. "switcher commit"), { release = true, ignore_mods = true })
-bind(mainMod .. " + L",             hl.dsp.exec_cmd(qs .. "lock lock || hyprlock"), "Shell · Lock")
+bind("ALT + Tab",                   shell("switcher next"),        "Windows · Switch window @ Alt + Tab")
+bind("ALT + SHIFT + Tab",           shell("switcher prev"))
+hl.bind("Alt_L", shell("switcher commit"), { release = true, ignore_mods = true })
+bind(mainMod .. " + L",             hl.dsp.exec_cmd("qs ipc call lock lock || hyprlock"), "Shell · Lock")   -- a process, so it can fall back
 
 -- Modes & look
-bind(mainMod .. " + Shift + G", hl.dsp.exec_cmd(qs .. "mode toggleGame"),   "Modes · Game mode")
-bind(mainMod .. " + Shift + D", hl.dsp.exec_cmd(qs .. "mode toggleDev"),    "Modes · Programming mode")
-bind(mainMod .. " + Shift + B", hl.dsp.exec_cmd(qs .. "mode toggleSaver"),  "Modes · Battery saver")
+bind(mainMod .. " + Shift + G", shell("mode toggleGame"),   "Modes · Game mode")
+bind(mainMod .. " + Shift + D", shell("mode toggleDev"),    "Modes · Programming mode")
+bind(mainMod .. " + Shift + B", shell("mode toggleSaver"),  "Modes · Battery saver")
 bind(mainMod .. " + Shift + T", hl.dsp.exec_cmd(HOME .. "/.local/bin/atelier-theme toggle-mode"), "Modes · Light / dark")
-bind(mainMod .. " + Shift + N", hl.dsp.exec_cmd(qs .. "nightlight toggle"), "Modes · Night light")
+bind(mainMod .. " + Shift + N", shell("nightlight toggle"), "Modes · Night light")
 bind(mainMod .. " + Shift + F", hl.dsp.exec_cmd(HOME .. "/.config/scripts/focus_mode.py"), "Modes · Focus mode")
 
 -- Windows
@@ -148,7 +148,7 @@ bind(mainMod .. " + X",         hl.dsp.window.resize(), "Windows · Resize (hold
 
 -- Layouts. Scrolling is built into Hyprland; its messages are ignored by the other layouts.
 -- Super+arrows already focus the next column and scroll the strip to it.
-bind(mainMod .. " + Alt + SPACE", hl.dsp.exec_cmd(qs .. "settings cycleLayout"), "Layout · Next layout")
+bind(mainMod .. " + Alt + SPACE", shell("settings cycleLayout"), "Layout · Next layout")
 bind(mainMod .. " + Ctrl + left",       hl.dsp.layout("move -col"), "Layout · Scroll columns @ Super + Ctrl + ← →")
 bind(mainMod .. " + Ctrl + right",      hl.dsp.layout("move +col"))
 bind(mainMod .. " + Ctrl + mouse_up",   hl.dsp.layout("move -col"), "Layout · Scroll columns @ Super + Ctrl + Scroll")
@@ -188,14 +188,14 @@ bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"),       
 bind(mainMod .. " + Shift + S", hl.dsp.window.move({ workspace = "special:magic" }), "Workspaces · Move window to hidden workspace")
 
 -- Screenshots & recording (built into the shell: freeze -> pick -> save + copy + preview)
-bind("Print",                   hl.dsp.exec_cmd(qs .. "screenshot region"), "Capture · Screenshot an area")
-bind(mainMod .. " + P",         hl.dsp.exec_cmd(qs .. "screenshot region"), "Capture · Screenshot an area")
-bind(mainMod .. " + Ctrl + P",  hl.dsp.exec_cmd(qs .. "screenshot window"), "Capture · Screenshot a window")
-bind("Shift + Print",           hl.dsp.exec_cmd(qs .. "screenshot screen"), "Capture · Screenshot the screen")
-bind(mainMod .. " + Alt + P",   hl.dsp.exec_cmd(qs .. "screenshot screen"), "Capture · Screenshot the screen")
-bind(mainMod .. " + Shift + R", hl.dsp.exec_cmd(qs .. "record toggle"),     "Capture · Record an area / stop")
-bind(mainMod .. " + Alt + R",   hl.dsp.exec_cmd(qs .. "record screen"),     "Capture · Record the screen")
-bind(mainMod .. " + Alt + Shift + R",   hl.dsp.exec_cmd(qs .. "record gif"),        "Capture · Record an area as GIF")
+bind("Print",                   shell("screenshot region"), "Capture · Screenshot an area")
+bind(mainMod .. " + P",         shell("screenshot region"), "Capture · Screenshot an area")
+bind(mainMod .. " + Ctrl + P",  shell("screenshot window"), "Capture · Screenshot a window")
+bind("Shift + Print",           shell("screenshot screen"), "Capture · Screenshot the screen")
+bind(mainMod .. " + Alt + P",   shell("screenshot screen"), "Capture · Screenshot the screen")
+bind(mainMod .. " + Shift + R", shell("record toggle"),     "Capture · Record an area / stop")
+bind(mainMod .. " + Alt + R",   shell("record screen"),     "Capture · Record the screen")
+bind(mainMod .. " + Alt + Shift + R",   shell("record gif"),        "Capture · Record an area as GIF")
 
 -- Media
 bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       "Media · Next track",     { locked = true })
@@ -207,28 +207,28 @@ bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   "Media · Previo
 -- shell's OSD (no notify-send popups). Work on the lock screen too. Never bind the bare F-keys:
 -- apps need them (F1 help, F3 find next, F10-F12 debugger, fullscreen, devtools).
 local media_keys = {
-    { { "XF86AudioRaiseVolume",  "SUPER + F12" }, qs .. "osd volumeUp",       true,  "Media · Volume up" },
-    { { "XF86AudioLowerVolume",  "SUPER + F11" }, qs .. "osd volumeDown",     true,  "Media · Volume down" },
-    { { "XF86AudioMute",         "SUPER + F10" }, qs .. "osd mute",           false, "Media · Mute" },
-    { { "XF86MonBrightnessUp",   "SUPER + F3"  }, qs .. "osd brightnessUp",   true,  "Media · Brightness up" },
-    { { "XF86MonBrightnessDown", "SUPER + F1"  }, qs .. "osd brightnessDown", true,  "Media · Brightness down" },
+    { { "XF86AudioRaiseVolume",  "SUPER + F12" }, shell("osd volumeUp"),       true,  "Media · Volume up" },
+    { { "XF86AudioLowerVolume",  "SUPER + F11" }, shell("osd volumeDown"),     true,  "Media · Volume down" },
+    { { "XF86AudioMute",         "SUPER + F10" }, shell("osd mute"),           false, "Media · Mute" },
+    { { "XF86MonBrightnessUp",   "SUPER + F3"  }, shell("osd brightnessUp"),   true,  "Media · Brightness up" },
+    { { "XF86MonBrightnessDown", "SUPER + F1"  }, shell("osd brightnessDown"), true,  "Media · Brightness down" },
 }
 for _, m in ipairs(media_keys) do
     for i, key in ipairs(m[1]) do
         -- describe the Super combo (the hardware key shows the same action next to it)
-        bind(key, hl.dsp.exec_cmd(m[2]), i == 2 and m[4] or nil, { locked = true, repeating = m[3] })
+        bind(key, m[2], i == 2 and m[4] or nil, { locked = true, repeating = m[3] })
     end
 end
 -- Caps Lock / Num Lock still do their job (non_consuming); the shell shows a toast with the new state
-bind("Caps_Lock", hl.dsp.exec_cmd(qs .. "status lock caps"), nil, { locked = true, non_consuming = true, ignore_mods = true })
-bind("Num_Lock",  hl.dsp.exec_cmd(qs .. "status lock num"),  nil, { locked = true, non_consuming = true, ignore_mods = true })
+bind("Caps_Lock", shell("status capsLock"), nil, { locked = true, non_consuming = true, ignore_mods = true })
+bind("Num_Lock",  shell("status numLock"),  nil, { locked = true, non_consuming = true, ignore_mods = true })
 bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), "Media · Mute microphone", { locked = true })
 
 -- Wallpapers
 -- the shell draws the wallpaper (with the transition from Settings), no picker needed
-bind(mainMod .. " + Alt + Left",  hl.dsp.exec_cmd(qs .. "wallpaper prev"),   "Wallpaper · Previous")
-bind(mainMod .. " + Alt + Right", hl.dsp.exec_cmd(qs .. "wallpaper next"),   "Wallpaper · Next")
-bind(mainMod .. " + Alt + I",     hl.dsp.exec_cmd(qs .. "wallpaper random"), "Wallpaper · Random")
+bind(mainMod .. " + Alt + Left",  shell("wallpaper prev"),   "Wallpaper · Previous")
+bind(mainMod .. " + Alt + Right", shell("wallpaper next"),   "Wallpaper · Next")
+bind(mainMod .. " + Alt + I",     shell("wallpaper random"), "Wallpaper · Random")
 
 --------------------------------------------------------------------------------
 -- Settings → Shortcuts: your own shortcuts, live rebinding, and the registry dump

@@ -13,6 +13,11 @@ end
 -- {"a", "b"} -> "^(a|b)$": one regex per rule instead of one rule per app
 function M.any_of(list) return "^(" .. table.concat(list, "|") .. ")$" end
 
+-- An action in the shell, "<target> <function>": the same as `qs ipc call launcher toggle`, but sent
+-- straight to the running shell instead of starting a process for each key press. New names go in
+-- quickshell/modules/Shortcuts.qml (setup/check-shortcuts.py checks them).
+function M.shell(call) return hl.dsp.global("atelier:" .. call:gsub(" ", "-")) end
+
 -- Performance modes + Settings-app values (+ their defaults): ../atelier-mode.lua
 M.mode = M.load_table(M.CONF .. "/atelier-mode.lua")
 M.win  = M.mode and M.mode.settings() or {}

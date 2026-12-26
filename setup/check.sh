@@ -40,6 +40,7 @@ if command -v ruff >/dev/null; then
         || fail "ruff (theme engine):"$'\n'"$out"
 fi
 out=$(python3 -I setup/check-drawers.py 2>&1) && ok "$out" || fail "drawer names that match no drawer in shell.qml:"$'\n'"$out"
+out=$(python3 -I setup/check-shortcuts.py 2>&1) && ok "$out" || fail "keybinds that ask the shell for something it lacks:"$'\n'"$out"
 out=$(python3 -I setup/check-weights.py 2>&1) && ok "no mono text asks SpaceMono for a weight it lacks" \
     || fail "mono text with an in-between weight (renders italic):"$'\n'"$out"
 
