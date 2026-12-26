@@ -12,7 +12,7 @@ import qs.config
 Singleton {
     id: root
 
-    readonly property string path: Quickshell.env("HOME") + "/.config/atelier/hypridle.conf"
+    readonly property string path: Paths.atelier + "/hypridle.conf"
 
     function listener(seconds: int, onTimeout: string, onResume: string): string {
         if (!(seconds > 0)) return "";
@@ -57,9 +57,7 @@ Singleton {
             if (!Settings.ready) return;
             if (file.text() === root.text) return;      // unchanged: leave hypridle alone
             file.setText(root.text);
-            Quickshell.execDetached(["sh", "-c",
-                'pkill -x hypridle; for _ in 1 2 3 4 5 6 7 8 9 10; do pgrep -x hypridle >/dev/null || break; sleep 0.1; done; exec hypridle -q -c "$1"',
-                "sh", root.path]);
+            Quickshell.execDetached([Paths.script("restart-hypridle.sh"), root.path]);
         }
     }
     onTextChanged: apply.restart()

@@ -31,16 +31,7 @@ Singleton {
     function refresh(): void { statusProc.running = true; }
     Process {
         id: statusProc
-        command: ["sh", "-c",
-            "repo=$(dirname \"$(readlink -f \"$1\")\"); echo \"repo=$repo\"; "
-            + "[ -f \"$2/shell.qml\" ] && echo installed=1; "
-            + "cmp -s \"$repo/greeter/shell.qml\" \"$2/shell.qml\" && cmp -s \"$repo/greeter/session.sh\" \"$2/session.sh\" "
-            + "&& grep -q QT_WAYLAND_DISABLE_WINDOWDECORATION /etc/greetd/config.toml 2>/dev/null && echo uptodate=1; "
-            + "[ \"$(systemctl is-enabled greetd.service 2>/dev/null)\" = enabled ] && echo active=1; "
-            + "[ -d \"$3\" ] && [ -w \"$3\" ] && echo writable=1; "
-            + "grep -qw quiet /proc/cmdline && echo quiet=1; "
-            + "echo \"synced=$(cat \"$3/.synced\" 2>/dev/null || echo 0)\"",
-            "sh", Quickshell.shellDir, root.installDir, root.dataDir]
+        command: [Paths.script("greeter-status.sh"), Quickshell.shellDir, root.installDir, root.dataDir]
         stdout: StdioCollector {
             onStreamFinished: {
                 const kv = {};
@@ -91,7 +82,7 @@ Singleton {
     }
     Process {
         id: syncProc
-        command: [Quickshell.shellDir + "/scripts/greeter-sync.sh", root.dataDir]
+        command: [Paths.script("greeter-sync.sh"), root.dataDir]
         stdout: StdioCollector { onStreamFinished: root.lastSyncResult = text.trim().split("\n").join(" · ") }
         onExited: { root.syncing = false; root.refresh(); }
     }

@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import qs.config
 import Quickshell.Io
 import Quickshell.Bluetooth
 
@@ -37,7 +38,7 @@ Singleton {
     function openApp(): void { Quickshell.execDetached(["tether-gtk"]); }
 
     FileView {
-        path: Quickshell.env("HOME") + "/.config/tether/bluetooth.json"
+        path: Paths.config + "/tether/bluetooth.json"
         watchChanges: true
         printErrors: false
         onFileChanged: reload()

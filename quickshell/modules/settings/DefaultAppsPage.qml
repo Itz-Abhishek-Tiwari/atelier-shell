@@ -11,6 +11,7 @@ import qs.config
 // The terminal is Settings.behavior.terminal (Super+T, the launcher's $ command).
 ColumnLayout {
     id: page
+    property var win                 // the Settings window (search presets), set by SettingsApp
     Layout.fillWidth: true
     spacing: 20
 
@@ -43,7 +44,7 @@ ColumnLayout {
     function choose(cid, appId) {
         page.expanded = "";
         setProc.cid = cid;
-        setProc.command = ["python3", Quickshell.shellDir + "/scripts/default-apps.py", "set", cid, appId];
+        setProc.command = ["python3", Paths.script("default-apps.py"), "set", cid, appId];
         setProc.running = true;
         if (cid === "files") Settings.rememberFiles(appId);   // per layout (Settings.setLayout)
     }
@@ -52,7 +53,7 @@ ColumnLayout {
 
     Process {
         id: listProc
-        command: ["python3", Quickshell.shellDir + "/scripts/default-apps.py", "list"]
+        command: ["python3", Paths.script("default-apps.py"), "list"]
         stdout: StdioCollector {
             onStreamFinished: {
                 try { page.cats = JSON.parse(text); page.loaded = true; } catch (e) { console.warn("default-apps:", e); }
@@ -235,5 +236,19 @@ ColumnLayout {
                 }
             }
         }
+    }
+
+    // Web search (was inline in SettingsApp.qml)
+    SettingCard {
+        title: "Web search"; icon: "󰒓"
+        SettingRow { label: "Default apps"; description: "Browser, file manager, editor, players, terminal"
+            Chip { icon: "󰅂"; text: "Open"; tint: Atelier.subtext; interactive: true; implicitHeight: 28; onClicked: win.page = "defaults" } }
+        SettingChoice { label: "Web search"; description: "The launcher's ? search"
+            options: win.searchPresets
+            value: win.customSearch ? "custom" : Settings.behavior.searchUrl
+            onPicked: (id) => { if (id !== "custom") Settings.behavior.searchUrl = id; else if (!win.customSearch) Settings.behavior.searchUrl = "https://"; } }
+        SettingField { visible: win.customSearch; label: "Search URL"; description: "Your query is added at the end"; fieldWidth: 300
+            placeholder: "https://example.com/search?q="
+            text: Settings.behavior.searchUrl; onCommitted: (t) => Settings.behavior.searchUrl = t.trim() || "https://duckduckgo.com/?q=" }
     }
 }

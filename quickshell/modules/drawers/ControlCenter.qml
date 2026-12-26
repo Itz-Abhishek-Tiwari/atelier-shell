@@ -52,7 +52,7 @@ Item {
 
     // ── AdGuard DNS (config/scripts/adguard-dns.sh → ~/.local/bin/adguard-dns) ──
     property string adguard: "off"          // on | family | off
-    readonly property string adguardCli: Quickshell.env("HOME") + "/.local/bin/adguard-dns"
+    readonly property string adguardCli: Paths.bin("adguard-dns")
     Process {
         id: adguardGet
         command: [root.adguardCli, "status"]

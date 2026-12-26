@@ -5,9 +5,10 @@ import Quickshell.Io
 import qs.components
 import qs.config
 
-// Settings → Keyboard & mouse. Everything is Settings.input, written to atelier-settings.lua and
+// Settings → Keyboard & mouse. Everything is Settings.input, read by Hyprland from settings.json and
 // applied live by Settings.qml (atelier-mode.lua M.apply_input).
 ColumnLayout {
+    property var win                 // the Settings window, set by SettingsApp (unused here)
     id: page
     Layout.fillWidth: true
     spacing: 20

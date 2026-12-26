@@ -26,7 +26,7 @@ Item {
 
 
 
-    property bool isLight: false
+    property bool isLight: Atelier.isLight
     property bool animActive: false
 
     signal closedSignal()
@@ -309,7 +309,7 @@ Item {
         answerView.contentY = 0;
         const prompt = "Give the direct answer first, in plain text. Default to one short paragraph unless the question asks for more. Do not use tools.\n\n" + question;
         const commands = {
-            Gemini: ["python3", Quickshell.shellDir + "/scripts/gemini-question.py", prompt],
+            Gemini: ["python3", Paths.script("gemini-question.py"), prompt],
             Claude: ["claude", "-p", "--model", "haiku", "--tools", "", "--strict-mcp-config", "--no-session-persistence", "--", prompt],
             Codex: ["codex", "--ask-for-approval", "never", "exec", "--ignore-user-config", "--skip-git-repo-check",
                     "--ephemeral", "--sandbox", "read-only", "--color", "never", "--", prompt]

@@ -26,11 +26,10 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: Atelier.radiusLg
+        // selection is the fill alone: a 1-px border here sat 10 px from the icon tile and read as
+        // a ring around it
         color: row.isCurrent ? Qt.alpha(row.tint, 0.13) : (rowMa.containsMouse ? launchRoot.colRowHover : "transparent")
-        border.width: 1
-        border.color: row.isCurrent ? Qt.alpha(row.tint, 0.35) : "transparent"
         Behavior on color { CAnim {} }
-        Behavior on border.color { CAnim {} }
     }
 
     RowLayout {
@@ -55,8 +54,12 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 visible: row.modelData.kind !== "app"
-                radius: Atelier.radiusMd
-                color: row.modelData.color ? Qt.alpha(row.modelData.color, 0.18) : "transparent"
+                // concentric with the row's corner (row radius minus the 9-px inset), and a solid tone
+                // of the icon's colour: a translucent one let the blurred wallpaper through (muddy grey)
+                radius: Math.max(Atelier.radiusSm, Atelier.radiusLg - 9)
+                color: row.modelData.color
+                    ? Qt.tint(Atelier.isLight ? Atelier.base : Atelier.mantle, Qt.alpha(row.modelData.color, Atelier.isLight ? 0.2 : 0.17))
+                    : "transparent"
 
                 Text {
                     anchors.centerIn: parent

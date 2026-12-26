@@ -5,7 +5,7 @@
 -- (kitty: background_opacity 1.0, ghostty: background-opacity = 1) so nothing stacks on top.
 -- The only exceptions are in rules.lua: video/games/creative apps and fullscreen stay solid.
 --
--- The numbers come from the Settings app (Super+, → Appearance), saved in ../atelier-settings.lua,
+-- The numbers come from the Settings app (Super+, → Appearance), saved in ~/.config/atelier/settings.json,
 -- and are applied live. Defaults are in ../atelier-mode.lua.
 local lib   = require("conf.lib")
 local win   = lib.win

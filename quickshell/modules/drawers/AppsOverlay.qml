@@ -18,7 +18,7 @@ Item {
     anchors.fill: parent    // fills the shared DrawerHost window
     readonly property Item bodyItem: drawer
 
-    property bool isLight: false
+    property bool isLight: Atelier.isLight
     property bool animActive: false
     property real openedAt: 0
 

@@ -70,12 +70,11 @@ ShellRoot {
     property string edgeHover: ""         // "media" while the pointer is on the top-edge sensor
 
     // every lazy drawer by name (the `drawers` IPC target)
-    readonly property var lazyDrawers: ({ overview: overviewOverlay, games: gamesOverlay, theme: themeOverlay,
-        controlcenter: controlCenter, notifications: notificationCenter, wifi: wifiOverlay, bluetooth: bluetoothOverlay, power: powerOverlay,
-        launcher: launcherOverlay, apps: appsOverlay, camera: cameraOverlay, clipboard: clipboardOverlay,
-        media: mediaOverlay, keybinds: keybindsOverlay, sysmon: sysMonOverlay, timers: timerOverlay, scratchpad: scratchpadOverlay,
-        colors: colorPickerOverlay, switcher: windowSwitcher, calendar: calendarOverlay,
-        wallpaper: wallpaperOverlay, git: gitOverlay, emoji: emojiOverlay, ports: portsOverlay, software: softwareOverlay, settings: settingsApp, privacy: privacyOverlay })
+    readonly property var lazyDrawers: {
+        const m = {};
+        for (const d of drawerLayer.children) if (d.name) m[d.name] = d;
+        return m;
+    }
 
     // Drawers are built on demand (components/LazyDrawer.qml). The bar's hover icons prefetch
     // theirs as soon as the pointer reaches them, so the hover-open itself never waits.
@@ -240,7 +239,7 @@ ShellRoot {
     // Independent card widgets configured from Settings → Widget Studio.
     DesktopCards {}
 
-    // User plugins' desktop widgets (docs/plugins.md)
+    // User plugins' desktop widgets (docs/guide/plugins.md)
     PluginWidgets {}
 
     // audio spectrum along the bottom edge while music plays (its own thin window, only then)
@@ -282,17 +281,29 @@ ShellRoot {
     }
 
     Item {
+        id: drawerLayer
         parent: shellRoot.drawerHost?.contentItem ?? null
         anchors.fill: parent
+        // every LazyDrawer here is a drawer: `name` is what toggleOverlay/IPC/activeOverlay use
+        // (setup/check-drawers.py checks the names used elsewhere against these). When one closes
+        // itself (Esc, click outside), it stops being the active overlay.
+        Component.onCompleted: {
+            for (const d of children) {
+                if (!d.name) continue;
+                const drawer = d;
+                drawer.closed.connect(() => {
+                    if (shellRoot.activeOverlay === drawer.name || drawer.aliases.indexOf(shellRoot.activeOverlay) >= 0)
+                        shellRoot.activeOverlay = "";
+                });
+            }
+        }
 
         // Desktop overview (Super+Tab)
         LazyDrawer {
             id: overviewOverlay
+            name: "overview"
             sourceComponent: Component {
                 OverviewOverlay {
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "overview") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
@@ -300,11 +311,9 @@ ShellRoot {
         // Game library, bottom drawer (Super+G)
         LazyDrawer {
             id: gamesOverlay
+            name: "games"
             sourceComponent: Component {
                 GamesOverlay {
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "games") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
@@ -312,278 +321,228 @@ ShellRoot {
         // Theme picker (system-wide themes via `atelier-theme`)
         LazyDrawer {
             id: themeOverlay
+            name: "theme"
             sourceComponent: Component {
                 ThemeOverlay {
                     onToastRequested: (msg, icon, clr) => toastPopup.showToast(msg, icon, clr)
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "theme") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
         // Control center: toggles, sliders, notification history (music lives in the top-edge drawer)
         LazyDrawer {
             id: controlCenter
+            name: "controlcenter"
             persistent: true
             sourceComponent: Component {
                 ControlCenter {
                     onRequestOverlay: (name) => shellRoot.toggleOverlay(name, 0, shellRoot.drawerScreen)
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "controlcenter") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
         // Notification history: its own drawer on the left edge, apart from the control center
         LazyDrawer {
             id: notificationCenter
+            name: "notifications"
             sourceComponent: Component {
                 NotificationCenter {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: { if (shellRoot.activeOverlay === "notifications") shellRoot.activeOverlay = ""; }
                 }
             }
         }
         // 2. Native Quickshell Overlays (Mutually Exclusive Slide-Out Drawers)
         LazyDrawer {
             id: wifiOverlay
+            name: "wifi"
             sourceComponent: Component {
                 WifiOverlay {
-                    isLight: shellRoot.isLight
                     onToastRequested: (msg, icon, clr) => toastPopup.showToast(msg, icon, clr)
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "wifi") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
         LazyDrawer {
             id: bluetoothOverlay
+            name: "bluetooth"
             sourceComponent: Component {
                 BluetoothOverlay {
-                    isLight: shellRoot.isLight
                     onToastRequested: (msg, icon, clr) => toastPopup.showToast(msg, icon, clr)
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "bluetooth") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
         LazyDrawer {
             id: privacyOverlay
+            name: "privacy"
             sourceComponent: Component {
                 PrivacyOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: { if (shellRoot.activeOverlay === "privacy") shellRoot.activeOverlay = ""; }
                 }
             }
         }
         LazyDrawer {
             id: powerOverlay
+            name: "power"
             sourceComponent: Component {
                 PowerOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "power") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
         LazyDrawer {
             id: launcherOverlay
+            name: "launcher"
             persistent: true
             sourceComponent: Component {
                 LauncherOverlay {
-                    isLight: shellRoot.isLight
                     onRequestOverlay: (name) => shellRoot.toggleOverlay(name, 0, shellRoot.drawerScreen)
                     onToastRequested: (msg, icon, clr) => toastPopup.showToast(msg, icon, clr)
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "launcher") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
         // App grid (bar logo, Super+D)
         LazyDrawer {
             id: appsOverlay
+            name: "apps"
             persistent: true
             sourceComponent: Component {
                 AppsOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "apps") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
         // Camera (Super+Shift+C): top drawer under the webcam; camera only on while it's open
         LazyDrawer {
             id: cameraOverlay
+            name: "camera"
             sourceComponent: Component {
                 CameraOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: { if (shellRoot.activeOverlay === "camera") shellRoot.activeOverlay = ""; }
                 }
             }
         }
         LazyDrawer {
             id: clipboardOverlay
+            name: "clipboard"
             sourceComponent: Component {
                 ClipboardOverlay {
-                    isLight: shellRoot.isLight
                     onItemCopied: (msg) => toastPopup.showToast(msg, "󰅌", Atelier.blue)
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "clipboard") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
         // Music drawer (top edge: hover the middle of the top edge, Super+M)
         LazyDrawer {
             id: mediaOverlay
+            name: "media"
             persistent: true
             hold: item !== null && item.sleepAt > 0   // its sleep timer keeps running
             sourceComponent: Component {
                 MediaOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "media") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
         LazyDrawer {
             id: keybindsOverlay
+            name: "keybinds"
             sourceComponent: Component {
                 KeybindsOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "keybinds") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
         LazyDrawer {
             id: sysMonOverlay
+            name: "sysmon"
             sourceComponent: Component {
                 SysMonOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: { if (shellRoot.activeOverlay === "sysmon") shellRoot.activeOverlay = ""; }
                 }
             }
         }
         LazyDrawer {
             id: scratchpadOverlay
+            name: "scratchpad"
             sourceComponent: Component {
                 ScratchpadOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: { if (shellRoot.activeOverlay === "scratchpad") shellRoot.activeOverlay = ""; }
                 }
             }
         }
         LazyDrawer {
             id: timerOverlay
+            name: "timers"
             sourceComponent: Component {
                 TimerOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: { if (shellRoot.activeOverlay === "timers") shellRoot.activeOverlay = ""; }
                 }
             }
         }
         LazyDrawer {
             id: portsOverlay
+            name: "ports"
             sourceComponent: Component {
                 PortsOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: { if (shellRoot.activeOverlay === "ports") shellRoot.activeOverlay = ""; }
                 }
             }
         }
         LazyDrawer {
             id: softwareOverlay
+            name: "software"
             sourceComponent: Component {
                 SoftwareOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: { if (shellRoot.activeOverlay === "software") shellRoot.activeOverlay = ""; }
                 }
             }
         }
         LazyDrawer {
             id: colorPickerOverlay
+            name: "colors"
             sourceComponent: Component {
                 ColorPickerOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: { if (shellRoot.activeOverlay === "colors") shellRoot.activeOverlay = ""; }
                 }
             }
         }
         LazyDrawer {
             id: windowSwitcher
+            name: "switcher"
             persistent: true
             sourceComponent: Component {
                 WindowSwitcher {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: { if (shellRoot.activeOverlay === "switcher") shellRoot.activeOverlay = ""; }
                 }
             }
         }
         LazyDrawer {
             id: gitOverlay
+            name: "git"
             sourceComponent: Component {
                 GitOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: { if (shellRoot.activeOverlay === "git") shellRoot.activeOverlay = ""; }
                 }
             }
         }
         LazyDrawer {
             id: calendarOverlay
+            name: "calendar"
             sourceComponent: Component {
                 CalendarOverlay {
-                    isLight: shellRoot.isLight
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "calendar") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
         LazyDrawer {
             id: wallpaperOverlay
+            name: "wallpaper"
             hold: item !== null && item.batchRunning === true     // a closed picker finishes its downloads
             sourceComponent: Component {
                 WallpaperOverlay {
-                    isLight: shellRoot.isLight
                     onWallpaperApplied: (name) => toastPopup.showToast("Wallpaper: " + name, "󰸉", Atelier.accent)
                     onToastRequested: (msg, icon, clr) => toastPopup.showToast(msg, icon, clr)
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "wallpaper") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
         // Emoji picker + GIF finder (bottom edge; Super+; / Super+Shift+;)
         LazyDrawer {
             id: emojiOverlay
+            name: "emoji"
+            aliases: ["gifs"]          // the GIF tab of the same drawer
             sourceComponent: Component {
                 EmojiOverlay {
-                    isLight: shellRoot.isLight
                     onToastRequested: (msg, icon, clr) => toastPopup.showToast(msg, icon, clr)
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "emoji" || shellRoot.activeOverlay === "gifs") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }
         // Settings (right-edge drawer; edits settings.json live)
         LazyDrawer {
             id: settingsApp
+            name: "settings"
             sourceComponent: Component {
                 SettingsApp {
-                    isLight: shellRoot.isLight
                     onRequestOverlay: (name) => shellRoot.toggleOverlay(name, 0, shellRoot.drawerScreen)
-                    onClosedSignal: {
-                        if (shellRoot.activeOverlay === "settings") shellRoot.activeOverlay = "";
-                    }
                 }
             }
         }

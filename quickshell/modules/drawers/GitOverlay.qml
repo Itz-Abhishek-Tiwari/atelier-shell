@@ -56,7 +56,7 @@ Item {
 
     function refresh() {
         if (!repo) { info = ({}); return; }
-        infoProc.command = ["python3", "-I", Quickshell.shellDir + "/scripts/gitinfo.py", repo];
+        infoProc.command = ["python3", "-I", Paths.script("gitinfo.py"), repo];
         infoProc.running = true;
     }
 

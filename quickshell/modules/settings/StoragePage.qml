@@ -14,8 +14,8 @@ ColumnLayout {
     Layout.fillWidth: true
     spacing: 20
 
-    readonly property string script: Quickshell.shellDir + "/scripts/storage.py"
-    readonly property string foldersScript: Quickshell.shellDir + "/scripts/home-folders.sh"
+    readonly property string script: Paths.script("storage.py")
+    readonly property string foldersScript: Paths.script("home-folders.sh")
     property var d: ({})
     property bool scanning: false
     property var folders: []          // [{path, exists}]
@@ -168,7 +168,7 @@ ColumnLayout {
         Timer { id: quickAsk; interval: 4000; onTriggered: quick.ask = false }
         Process {
             id: quickProc
-            command: [Quickshell.shellDir + "/scripts/cleanup.sh"].concat(quick.withPacman ? ["--pacman"] : [])
+            command: [Paths.script("cleanup.sh")].concat(quick.withPacman ? ["--pacman"] : [])
             stdout: StdioCollector {
                 onStreamFinished: {
                     try {
@@ -380,7 +380,7 @@ ColumnLayout {
                     tint: modelData.exists ? Atelier.mauve : Atelier.subtext
                     interactive: modelData.exists
                     implicitHeight: 30
-                    onClicked: storage.openFolder(Quickshell.env("HOME") + "/" + modelData.path)
+                    onClicked: storage.openFolder(Paths.home + "/" + modelData.path)
                 }
             }
         }

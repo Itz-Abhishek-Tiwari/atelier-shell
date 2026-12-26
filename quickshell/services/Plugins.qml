@@ -4,13 +4,13 @@ import Quickshell
 import Quickshell.Io
 import qs.config
 
-// User plugins: folders in ~/.config/atelier/plugins/<id>/ with a plugin.json (see docs/plugins.md).
+// User plugins: folders in ~/.config/atelier/plugins/<id>/ with a plugin.json (see docs/guide/plugins.md).
 // Extension points: lockStyles, desktopWidgets, settingsPages, barItems, launcherActions, controlTiles.
 // A plugin runs only when it is switched on AND approved (its files hash matches .trusted).
 Singleton {
     id: root
 
-    readonly property string dir: Quickshell.env("HOME") + "/.config/atelier/plugins"
+    readonly property string dir: Paths.atelier + "/plugins"
     property var all: []                       // every plugin found, enabled or not
     readonly property var active: all.filter(p => p.enabled && p.trusted && !p.error)
     property string status: ""                 // result line of the last install / remove / approve
@@ -72,7 +72,7 @@ Singleton {
     }
     FileView {
         id: store
-        path: Quickshell.env("HOME") + "/.config/atelier/plugin-data.json"
+        path: Paths.atelier + "/plugin-data.json"
         printErrors: false
         onLoaded: { try { root.data = JSON.parse(text()); } catch (e) { root.data = ({}); } }
     }
@@ -92,10 +92,10 @@ Singleton {
     function remove(id) { ctl(["remove", id]); }
     function ctl(args) {
         status = "Working…";
-        ctlProc.command = [Quickshell.shellDir + "/scripts/plugins-install.py"].concat(args, [dir]);
+        ctlProc.command = [Paths.script("plugins-install.py")].concat(args, [dir]);
         ctlProc.running = true;
     }
-    function openFolder() { Quickshell.execDetached(["sh", "-c", "mkdir -p '" + dir + "' && xdg-open '" + dir + "'"]); }
+    function openFolder() { Quickshell.execDetached(["sh", "-c", 'mkdir -p "$1" && xdg-open "$1"', "sh", dir]); }
 
     Timer { id: reloadSoon; interval: 250; onTriggered: root.reload() }
 
@@ -107,7 +107,7 @@ Singleton {
 
     Process {
         id: scan
-        command: [Quickshell.shellDir + "/scripts/plugins-scan.py", root.dir]
+        command: [Paths.script("plugins-scan.py"), root.dir]
         running: true
         stdout: StdioCollector {
             onStreamFinished: {

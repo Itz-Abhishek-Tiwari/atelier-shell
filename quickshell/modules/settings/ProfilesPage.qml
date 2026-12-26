@@ -8,6 +8,7 @@ import qs.services
 // Settings → Profiles: save everything (all settings + theme + wallpaper) under a name, switch
 // between them, back them up as one file, and switch automatically when a display is plugged in.
 ColumnLayout {
+    property var win                 // the Settings window, set by SettingsApp (unused here)
     id: page
     Layout.fillWidth: true
     spacing: 20

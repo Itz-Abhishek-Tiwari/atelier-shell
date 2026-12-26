@@ -67,7 +67,7 @@ PanelWindow {
 
     // Hyprland re-blurs the whole screen on every frame while the wallpaper changes (its blur
     // caches the still wallpaper): blur pauses for the transition (scripts/wallblur.sh).
-    readonly property string wallblur: Quickshell.shellDir + "/scripts/wallblur.sh"
+    readonly property string wallblur: Paths.script("wallblur.sh")
     function blur(on) {
         Quickshell.execDetached([wallblur, on ? "on" : "off"]);
         if (on) blurSafety.stop(); else blurSafety.restart();

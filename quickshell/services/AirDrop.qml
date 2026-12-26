@@ -20,7 +20,7 @@ Singleton {
 
     readonly property bool available: owlyCheck.found
     readonly property bool enabled: Settings.airdrop.enabled
-    readonly property string folder: (Settings.airdrop.folder || "~/Downloads/AirDrop").replace(/^~/, Quickshell.env("HOME"))
+    readonly property string folder: (Settings.airdrop.folder || "~/Downloads/AirDrop").replace(/^~/, Paths.home)
 
     // radio: off | starting | up | error
     property string radioState: "off"

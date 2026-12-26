@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import qs.config
 import qs.services
 
-// Bar items from user plugins (docs/plugins.md), placed just before the power button.
+// Bar items from user plugins (docs/guide/plugins.md), placed just before the power button.
 // A plugin item sets its own implicit size and can read Atelier.barVertical to lay itself out.
 Repeater {
     model: Plugins.barItems

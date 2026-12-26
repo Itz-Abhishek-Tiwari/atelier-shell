@@ -56,12 +56,7 @@ Item {
                 // (and drop the files of entries that have left the history)
                 if (thumbProc.running) thumbProc.again = true;      // reopened mid-pass: list again when it ends
                 else {
-                    thumbProc.command = ["sh", "-c",
-                        'd="$1"; shift; mkdir -p "$d"; '
-                        + 'keep=" $(cliphist list | cut -f1 | tr "\\n" " ")"; '
-                        + 'for f in "$d"/*.img; do [ -e "$f" ] || continue; i="${f##*/}"; case "$keep" in *" ${i%.img} "*) ;; *) rm -f -- "$f" ;; esac; done; '
-                        + 'for id in "$@"; do f="$d/$id.img"; [ -s "$f" ] || printf "%s\\t\\n" "$id" | cliphist decode > "$f" 2>/dev/null; done',
-                        "sh", clipRoot.thumbDir].concat(ids);
+                    thumbProc.command = [Paths.script("clip-thumbs.sh"), clipRoot.thumbDir].concat(ids);
                     thumbProc.running = true;
                 }
             }

@@ -6,12 +6,14 @@ import Quickshell.Io
 import Quickshell.Wayland
 import qs.components
 import qs.config
+import qs.services
 
 // Settings → Displays. Lists every output Hyprland knows (`hyprctl -j monitors all`); a change
 // writes that output's entry in Settings.displays.monitors. Settings.qml saves the monitor
 // rules and reloads Hyprland, which applies them through conf/monitors.lua. Every change asks
 // "Keep these settings?" and goes back by itself after 15 s, so a bad mode can't strand you.
 ColumnLayout {
+    property var win                 // the Settings window, set by SettingsApp (unused here)
     id: page
     Layout.fillWidth: true
     spacing: 18
@@ -513,6 +515,31 @@ ColumnLayout {
                 value: card.e && card.e.vrr !== undefined ? String(card.e.vrr) : (card.m.vrr ? "1" : "0")
                 onPicked: (id) => page.change(card.m, { vrr: parseInt(id) })
             }
+        }
+    }
+
+    // Night light and the volume / brightness pop-up (were inline in SettingsApp.qml)
+    ColumnLayout {
+        Layout.fillWidth: true
+        Layout.topMargin: 2
+        spacing: 20
+        SettingCard {
+            title: "Night light"; icon: "󰖔"; tint: Atelier.peach
+            SettingSwitch { label: "Night light"; description: NightLight.available ? "Warmer colours, easier on the eyes at night (Super+Shift+N)" : "Needs hyprsunset: sudo pacman -S hyprsunset"; tint: Atelier.peach
+                checked: NightLight.active; onToggled: (v) => NightLight.set(v) }
+            SettingSlider { label: "Warmth"; description: "Lower is warmer"; from: 2500; to: 6000; step: 100; suffix: " K"; tint: Atelier.peach
+                value: Settings.nightLight.temperature; onMoved: (v) => Settings.nightLight.temperature = Math.round(v) }
+            SettingSwitch { label: "On a schedule"; description: "Turns on and off by itself at the times below"; tint: Atelier.peach
+                checked: Settings.nightLight.schedule; onToggled: (v) => Settings.nightLight.schedule = v }
+            SettingField { visible: Settings.nightLight.schedule; label: "From"; description: "24-hour time, e.g. 20:00"; placeholder: "20:00"; fieldWidth: 90
+                text: Settings.nightLight.from; onCommitted: (t) => { if (/^\d{1,2}:\d{2}$/.test(t.trim())) Settings.nightLight.from = t.trim(); } }
+            SettingField { visible: Settings.nightLight.schedule; label: "To"; description: "24-hour time, e.g. 07:00"; placeholder: "07:00"; fieldWidth: 90
+                text: Settings.nightLight.to; onCommitted: (t) => { if (/^\d{1,2}:\d{2}$/.test(t.trim())) Settings.nightLight.to = t.trim(); } }
+        }
+        SettingCard {
+            title: "On-screen display"; icon: "󰕾"; tint: Atelier.accent
+            SettingSlider { label: "Volume/brightness display time"; from: 0.5; to: 4; step: 0.1; decimals: 1; suffix: " s"; tint: Atelier.accent
+                value: Settings.behavior.osdSeconds; onMoved: (v) => Settings.behavior.osdSeconds = v }
         }
     }
 }

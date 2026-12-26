@@ -29,7 +29,7 @@ Singleton {
     function refresh(): void { proc.running = false; proc.running = true; }
     Process {
         id: proc
-        command: [Quickshell.shellDir + "/scripts/weather-detail.sh", Settings.widgets.weatherLocation, Settings.widgets.weatherUnits]
+        command: [Paths.script("weather-detail.sh"), Settings.widgets.weatherLocation, Settings.widgets.weatherUnits]
         stdout: StdioCollector { onStreamFinished: { try { const j = JSON.parse(text); if (j.ok) root.w = j; } catch (e) {} } }
     }
     readonly property string _key: Settings.widgets.weatherLocation + "|" + Settings.widgets.weatherUnits

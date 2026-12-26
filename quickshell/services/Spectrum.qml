@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import qs.config
 import Quickshell.Io
 
 // Audio spectrum for the edge visualizer (modules/spectrum/EdgeSpectrum.qml): `bars` is a list
@@ -17,7 +18,7 @@ Singleton {
     Process {
         id: proc
         running: root.active
-        command: ["cava", "-p", Quickshell.shellDir + "/scripts/cava-spectrum.conf"]
+        command: ["cava", "-p", Paths.script("cava-spectrum.conf")]
         stdout: SplitParser {
             onRead: (line) => {
                 // an unchanged frame (silence, a held note) would redraw for nothing: skip it

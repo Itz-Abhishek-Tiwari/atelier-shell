@@ -152,7 +152,7 @@ Item {
                             : AirDrop.phase === "receiving" ? AirDrop.kindOf(AirDrop.files) + " · " + Fmt.bytes(AirDrop.totalBytes)
                                 + " · about " + (AirDrop.secondsLeft >= 60 ? Math.ceil(AirDrop.secondsLeft / 60) + " min" : AirDrop.secondsLeft + " s") + " left"
                             : AirDrop.phase === "done" ? (AirDrop.saved.length === 1 ? AirDrop.saved[0].split("/").pop() : AirDrop.saved.length + " items")
-                                + " · " + AirDrop.folder.replace(Quickshell.env("HOME"), "~")
+                                + " · " + AirDrop.folder.replace(Paths.home, "~")
                             : AirDrop.phase === "failed" ? (AirDrop.error || "Something went wrong")
                             : ""
                         visible: text !== ""

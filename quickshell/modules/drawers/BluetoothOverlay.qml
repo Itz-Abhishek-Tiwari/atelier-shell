@@ -15,7 +15,7 @@ Item {
 
 
 
-    property bool isLight: false
+    property bool isLight: Atelier.isLight
 
     // Functional state
     property bool btPowered: false

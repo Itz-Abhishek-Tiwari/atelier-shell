@@ -13,7 +13,7 @@ Item {
     visible: false
     anchors.fill: parent
 
-    property bool isLight: false
+    property bool isLight: Atelier.isLight
     property bool animActive: false
     property bool showAll: false
     property real openedAt: 0

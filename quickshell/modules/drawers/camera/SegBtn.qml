@@ -18,16 +18,16 @@ Item {
     property string key
     property string glyph
     property string label
-    readonly property bool on: camRoot.camWin.source === key
+    readonly property bool on: (camRoot?.camWin?.source ?? "") === key
     width: sbRow.implicitWidth + 26; height: 28
     Row {
         id: sbRow
         anchors.centerIn: parent
         spacing: 7
         Text { anchors.verticalCenter: parent.verticalCenter; text: sb.glyph; font.family: Atelier.font; font.pixelSize: Atelier.iconSm
-            color: sb.on ? camRoot.camWin.inkOnLight : "white" }
+            color: sb.on ? (camRoot?.camWin?.inkOnLight ?? "white") : "white" }
         Text { anchors.verticalCenter: parent.verticalCenter; text: sb.label; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd
-            font.weight: Atelier.wStrong; color: sb.on ? camRoot.camWin.inkOnLight : "white" }
+            font.weight: Atelier.wStrong; color: sb.on ? (camRoot?.camWin?.inkOnLight ?? "white") : "white" }
     }
     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: camRoot.camWin.pickSource(sb.key) }
 }

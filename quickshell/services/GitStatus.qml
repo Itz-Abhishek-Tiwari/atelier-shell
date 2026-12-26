@@ -30,7 +30,7 @@ Singleton {
 
     function refresh() {
         if (!enabled || pid <= 0) { repo = ""; return; }
-        if (!proc.running) { proc.command = [Quickshell.shellDir + "/scripts/gitstatus.sh", String(pid)]; proc.running = true; }
+        if (!proc.running) { proc.command = [Paths.script("gitstatus.sh"), String(pid)]; proc.running = true; }
     }
 
     Process {

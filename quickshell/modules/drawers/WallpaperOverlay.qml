@@ -32,7 +32,7 @@ Item {
     property bool isLoading: false
     property string downloading: ""
     readonly property string activeWallpaperPath: Wallpaper.current
-    readonly property string script: Quickshell.shellDir + "/scripts/wallpaper_service.py"
+    readonly property string script: Paths.script("wallpaper_service.py")
 
     signal wallpaperApplied(string name)
     signal toastRequested(string msg, string icon, color clr)
@@ -468,7 +468,7 @@ Item {
                     }
                 }
                 RoundBtn { icon: "󰒝"; visible: wallRoot.activeTab === "local"; onClicked: wallRoot.shuffle() }
-                RoundBtn { icon: "󰉋"; onClicked: { Quickshell.execDetached(["xdg-open", Quickshell.env("HOME") + "/.config/hypr/wall"]); wallRoot.close(); } }
+                RoundBtn { icon: "󰉋"; onClicked: { Quickshell.execDetached(["xdg-open", Paths.hypr + "/wall"]); wallRoot.close(); } }
             }
 
             // ── Wallhaven: sort · topics · anime · colour (one scrolling row) ─

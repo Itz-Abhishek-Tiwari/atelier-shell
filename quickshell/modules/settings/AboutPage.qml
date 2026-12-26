@@ -28,7 +28,7 @@ ColumnLayout {
 
     Process {
         id: sysProc
-        command: ["sh", "-c", "cat /etc/hostname; . /etc/os-release; echo \"$PRETTY_NAME\"; uname -r; hyprctl version | head -1 | cut -d' ' -f2; grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ *//; s/ with .*//'; awk '/MemTotal/ {printf \"%.0f GB\", $2/1048576}' /proc/meminfo; uptime -p | sed 's/^up //'"]
+        command: [Paths.script("sysinfo.sh")]
         stdout: StdioCollector { onStreamFinished: about.sys = text.trim().split("\n") }
     }
     property var sys: []
@@ -36,7 +36,7 @@ ColumnLayout {
     property var hw: ({ device: {}, groups: [] })
     Process {
         id: hwProc
-        command: ["python3", Quickshell.shellDir + "/scripts/hardware.py"]
+        command: ["python3", Paths.script("hardware.py")]
         stdout: StdioCollector { onStreamFinished: { try { about.hw = JSON.parse(text); } catch (e) {} } }
     }
 

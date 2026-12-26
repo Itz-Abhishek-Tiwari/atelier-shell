@@ -142,7 +142,7 @@ Item {
                         anchors.centerIn: parent
                         text: modelData.label + "  " + modelData.n
                         font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd; font.weight: Font.DemiBold
-                        color: parent.on ? Atelier.onSelected : Atelier.text
+                        color: parent.on ? Atelier.selectedInk : Atelier.text
                         Behavior on color { CAnim {} }
                     }
                     MouseArea { id: fma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.filter = modelData.id }

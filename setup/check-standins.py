@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check the greeter's and the music app's stand-ins against the shell's design system.
 
-greeter/ and apps/music/ each have their own config/Atelier.qml and reuse shell files through
-symlinks (components, lock modules). Two things break them silently, and both happened:
+greeter/ and apps/music/ each have a thin config/Atelier.qml over the shared AtelierBase.qml and
+reuse shell files through symlinks (components, lock modules, AtelierBase.qml). Two things break them silently, and both happened:
   1. a shared file uses an Atelier token the stand-in Atelier.qml doesn't define;
   2. a shared component uses another shell component that isn't linked into that tree.
 Prints one line per problem and exits 1 if there are any.
@@ -29,11 +29,12 @@ def members(atelier_qml):
 
 for root in ROOTS:
     base = os.path.join(REPO, root)
-    defined = members(os.path.join(base, "config", "Atelier.qml"))
+    # tokens = the app's Atelier.qml (its inputs and extras) + the shared AtelierBase.qml it links
+    defined = members(os.path.join(base, "config", "Atelier.qml")) | members(os.path.join(base, "config", "AtelierBase.qml"))
     local_types = {f[:-4] for f in os.listdir(os.path.join(base, "components")) if f.endswith(".qml")}
     for dirpath, _dirs, files in os.walk(base, followlinks=True):
         for name in files:
-            if not name.endswith(".qml") or name == "Atelier.qml":
+            if not name.endswith(".qml") or name in ("Atelier.qml", "AtelierBase.qml"):
                 continue
             path = os.path.join(dirpath, name)
             rel = os.path.relpath(path, REPO)

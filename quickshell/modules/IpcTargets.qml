@@ -29,10 +29,23 @@ Scope {
     required property var wallpaperOverlay
     required property var windowSwitcher
 
-    // Lazy drawers (components/LazyDrawer.qml), for the perf-audit skill:
-    //   qs ipc call drawers status | warmAll | dropAll
+    // Lazy drawers (components/LazyDrawer.qml):
+    //   qs ipc call drawers toggle|open|close <name>   any drawer by its name in shell.qml (`list`)
+    //   qs ipc call drawers status | warmAll | dropAll  (perf-audit skill)
+    // The per-drawer targets below (`qs ipc call wifi toggle`) stay for keybinds and scripts.
     IpcHandler {
         target: "drawers"
+        function list(): string { return Object.keys(shellRoot.lazyDrawers).sort().join("\n"); }
+        function toggle(name: string): string {
+            if (!shellRoot.lazyDrawers[name]) return "no drawer " + name + " (qs ipc call drawers list)";
+            shellRoot.toggleOverlay(name); return "";
+        }
+        function open(name: string): string {
+            if (!shellRoot.lazyDrawers[name]) return "no drawer " + name + " (qs ipc call drawers list)";
+            if (shellRoot.activeOverlay !== name) shellRoot.toggleOverlay(name);
+            return "";
+        }
+        function close(name: string): void { if (shellRoot.activeOverlay === name) shellRoot.closeAllOverlays(); }
         function status(): string {
             return Object.keys(shellRoot.lazyDrawers).map(k => k + (shellRoot.lazyDrawers[k].item ? (shellRoot.lazyDrawers[k].persistent ? " persistent" : " loaded") : " -")).join("\n");
         }
@@ -428,7 +441,7 @@ Scope {
         function toggle(): void { shellRoot.toggleOverlay("theme"); }      // open/close the picker
         function mode(): void { SysState.toggleTheme(); }                  // light <-> dark
         function cycle(): void { SysState.toggleTheme(); }
-        function apply(id: string): void { Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/atelier-theme", "apply", id]); }
+        function apply(id: string): void { Quickshell.execDetached([Paths.bin("atelier-theme"), "apply", id]); }
         function current(): string { return Atelier.themeId; }
     }
 

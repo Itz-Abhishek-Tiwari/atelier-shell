@@ -6,8 +6,8 @@ import Quickshell.Io
 // All user-tweakable shell settings, persisted in ~/.config/atelier/settings.json.
 // Edited by the Settings app (SettingsApp.qml) or by hand; the file is watched, so
 // changes apply live. Every property has a default, so a missing/partial file is fine.
-// Windows/Hyprland values are also written to ~/.config/hypr/atelier-settings.lua (read at
-// login by hyprland.lua) and applied to the running compositor with `hyprctl eval`.
+// Hyprland reads the same file (hypr/atelier-mode.lua maps it to its own option names) at login,
+// and re-applies what changed after each save (apply_live, via `hyprctl eval`).
 Singleton {
     id: root
 
@@ -40,7 +40,7 @@ Singleton {
     readonly property var drives: adapter.drives
     readonly property var lockStyle: adapter.lockStyle
 
-    readonly property string path: Quickshell.env("HOME") + "/.config/atelier/settings.json"
+    readonly property string path: Paths.atelier + "/settings.json"
     property bool ready: false                  // true once the file has been read (or created)
 
     FileView {
@@ -50,11 +50,14 @@ Singleton {
         printErrors: false
         onFileChanged: reload()
         onAdapterUpdated: writeAdapter()
-        onLoaded: root.ready = true
+        onSaved: hyprApply.restart()
+        onLoaded: { if (!root.migrate()) { root.ready = true; hyprApply.restart(); } }
         onLoadFailed: (err) => { writeAdapter(); root.ready = true; }   // first run: create the file with defaults
 
         adapter: JsonAdapter {
             id: adapter
+
+            property int version: 0                 // file format version: see migrate()
 
             property JsonObject general: JsonObject {
                 property string userName: ""            // "" = use the login name
@@ -447,7 +450,7 @@ Singleton {
 
     // ── helpers ─────────────────────────────────────────────────────────────
     function expand(p: string): string {
-        return p && p.startsWith("~") ? Quickshell.env("HOME") + p.slice(1) : p;
+        return p && p.startsWith("~") ? Paths.home + p.slice(1) : p;
     }
 
     // Settings → Atelier / Traditional. Each layout keeps its own bar edge (Atelier: left,
@@ -463,7 +466,7 @@ Singleton {
     function layoutFilesOf(l: string): string { return (adapter.appearance.layoutFiles || {})[l] || layoutDefaults.files[l]; }
     function _applyFiles(id: string): void {
         // a layout switch is not a new default for fresh installs: leave the repo's seed alone
-        Quickshell.execDetached(["env", "ATELIER_NO_SEED=1", "python3", Quickshell.shellDir + "/scripts/default-apps.py", "set", "files", id]);
+        Quickshell.execDetached(["env", "ATELIER_NO_SEED=1", "python3", Paths.script("default-apps.py"), "set", "files", id]);
     }
     function setLayoutBar(l: string, edge: string): void {
         const a = adapter.appearance;
@@ -516,200 +519,41 @@ Singleton {
         ? Math.max(0, Math.round(adapter.appearance.rounding - adapter.windows.gapsOut))
         : Math.round(adapter.windows.rounding)
 
-    // JS value → Lua literal (strings, numbers, booleans, arrays, objects)
-    function lua(v) {
-        if (v === null || v === undefined) return "nil";
-        if (typeof v === "string") return '"' + v.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n") + '"';
-        if (typeof v === "number") return isFinite(v) ? String(Math.round(v * 1000) / 1000) : "0";
-        if (typeof v === "boolean") return v ? "true" : "false";
-        if (Array.isArray(v)) return "{ " + v.map(x => root.lua(x)).join(", ") + " }";
-        const keys = Object.keys(v);
-        return keys.length ? "{ " + keys.map(k => "[" + root.lua(k) + "] = " + root.lua(v[k])).join(", ") + " }" : "{}";
-    }
-    readonly property var capsOptions: ({ escape: "caps:escape", ctrl: "ctrl:nocaps", swapescape: "caps:swapescape", off: "caps:none" })
-    readonly property string luaInput: {
-        const i = adapter.input;
-        const opts = [root.capsOptions[i.capsLock] || "", i.layoutSwitch || ""]
-            .concat((i.kbOptions || "").split(",").map(x => x.trim())).filter(x => x).join(",");
-        return "    input = " + root.lua({
-            kb_layout: i.kbLayout.trim() || "us", kb_variant: i.kbVariant.trim(), kb_options: opts,
-            repeat_rate: Math.round(i.repeatRate), repeat_delay: Math.round(i.repeatDelay), numlock_by_default: i.numlock,
-            sensitivity: Math.max(-1, Math.min(1, i.sensitivity)), accel_profile: i.accelProfile === "flat" ? "flat" : "adaptive",
-            natural_scroll: i.naturalScroll, scroll_factor: i.scrollFactor, left_handed: i.leftHanded,
-            follow_mouse: i.followMouse ? 1 : 0,
-            touchpad: { natural_scroll: i.tpNatural, scroll_factor: i.tpScroll, tap_to_click: i.tpTap,
-                        clickfinger_behavior: i.tpClickfinger, disable_while_typing: i.tpDwt, drag_lock: i.tpDragLock ? 1 : 0 }
-        }) + ",\n    mouse_curve = " + i.mouseCurve + ",\n" + root.luaGestures;
-    }
-    // registration (on/off, finger counts) needs a config reload; the rest applies live
-    readonly property string luaGestureReg: {
-        const i = adapter.input;
-        const f = (n, d) => (n === 3 || n === 4) ? n : d;
-        return "workspace = " + i.gestureWorkspace + ", workspace_fingers = " + f(i.gestureFingers, 3)
-            + ", overview = " + i.gestureOverview + ", launcher = " + i.gestureLauncher + ", pinch_fingers = " + f(i.pinchFingers, 4);
-    }
-    readonly property string luaGestures: {
-        const i = adapter.input;
-        return "    gestures = { " + root.luaGestureReg + ", invert = " + i.gestureInvert + ", create_new = " + i.gestureCreateNew
-            + ", distance = " + Math.round(Math.max(100, Math.min(1000, i.gestureDistance))) + " },\n";
-    }
-    readonly property string luaMonitorList: {
-        const list = (adapter.displays.monitors || []).filter(m => m && m.output).map(m => {
-            const o = { output: String(m.output), mode: m.mode || "preferred", position: m.position || "auto",
-                        scale: m.scale === undefined ? "auto" : m.scale, transform: Math.round(m.transform || 0) };
-            if (m.vrr !== undefined) o.vrr = Math.round(m.vrr);
-            if (m.disabled) o.disabled = true;
-            if (m.mirror) o.mirror = String(m.mirror);
-            return o;
-        });
-        return root.lua(list);
-    }
-    readonly property string luaBinds: {
-        const k = adapter.keybinds;
-        const ov = {};
-        for (const id in (k.overrides || {})) if (typeof k.overrides[id] === "string") ov[id] = k.overrides[id];
-        const custom = (k.custom || []).filter(c => c && c.keys && c.cmd)
-            .map(c => ({ keys: String(c.keys), cmd: String(c.cmd), label: String(c.label || "") }));
-        return "    binds = { overrides = " + root.lua(ov) + ", custom = " + root.lua(custom) + " },\n";
-    }
-
-    // the compositor half of Programming / Game / Battery saver mode
-    readonly property string luaModes: {
-        const m = adapter.modes;
-        const mode = (p) => "{ opaque = " + m[p + "Opaque"] + ", blur = \"" + m[p + "Blur"] + "\", shadows = " + m[p + "Shadows"]
-            + ", animations = " + (p === "saver" ? "false" : m[p + "Animations"]) + (p === "dev" ? ", dim = " + m.devDim + ", anim_speed = " + Number(m.devAnimSpeed).toFixed(2)
-                                                                 : p === "saver" ? ", dim = " + m.saverDim
-                                                                 : ", tearing = " + m.gameTearing) + " }";
-        return "    modes = {\n        dev = " + mode("dev") + ",\n        game = " + mode("game") + ",\n        saver = " + mode("saver") + ",\n    },\n";
-    }
-    readonly property string hyprLua: {
-        const w = adapter.windows;
-        return "-- Generated by the Quickshell Settings app. Edit in the app (or settings.json).\n"
-            + "return {\n"
-            + "    gaps_in = " + Math.round(w.gapsIn) + ", gaps_out = " + Math.round(w.gapsOut) + ",\n"
-            + "    rounding = " + Math.round(root.windowRounding) + ",\n"
-            + "    active_opacity = " + w.activeOpacity.toFixed(2) + ", inactive_opacity = " + w.inactiveOpacity.toFixed(2) + ",\n"
-            + "    blur = " + w.blur + ", blur_passes = " + Math.round(w.blurPasses) + ",\n"
-            + "    blur_size = " + Math.round(w.blurSize) + ", blur_vibrancy = " + w.blurVibrancy.toFixed(2)
-            + ", blur_noise = " + w.blurNoise.toFixed(3) + ", blur_contrast = " + w.blurContrast.toFixed(2)
-            + ", blur_brightness = " + w.blurBrightness.toFixed(2) + ",\n"
-            + "    blur_xray = " + !w.blurBehind + ", blur_popups = " + w.blurPopups
-            + ", dim_inactive = " + w.dimInactive + ", dim_strength = " + w.dimStrength.toFixed(2) + ",\n"
-            + "    solid_apps = " + w.solidApps + ", solid_fullscreen = " + w.solidFullscreen
-            + ", shell_blur = " + adapter.appearance.shellBlur + ",\n"
-            + "    shadow = " + w.shadow + ", animations = " + w.animations + ",\n"
-            + "    anim = { speed = " + Math.max(0.25, w.animSpeed).toFixed(2) + ", windows = \"" + w.animWindows
-            + "\", workspaces = \"" + w.animWorkspaces + "\" },\n"
-            + "    layout = \"" + w.layout + "\",\n"
-            + "    dwindle_preserve_split = " + w.dwindlePreserveSplit + ", dwindle_smart_split = " + w.dwindleSmartSplit + ",\n"
-            + "    master_orientation = \"" + w.masterOrientation + "\", master_mfact = " + w.masterFactor.toFixed(2)
-            + ", master_new_on_top = " + w.masterNewOnTop + ",\n"
-            + "    scroll_column_width = " + w.scrollColumnWidth.toFixed(2) + ",\n"
-            + "    shell_layout = \"" + (adapter.appearance.layout === "classic" ? "classic" : "atelier") + "\", titlebar_buttons = \""
-            + (adapter.appearance.titlebarButtons === "left" ? "left" : "right") + "\",   -- conf/traditional.lua\n"
-            + "    shell_glass = " + Math.min(1, root.shellGlass).toFixed(2) + ",   -- shell surface opacity: blur threshold in conf/rules.lua\n"
-            + "    reserved = { top = " + root._inset("top") + ", right = " + root._inset("right")
-            + ", bottom = " + root._inset("bottom") + ", left = " + root._inset("left") + " },   -- shell frame: conf/monitors.lua\n"
-            + "    -- Settings → Modes (atelier-mode.lua)\n" + root.luaModes
-            + "    -- Settings → Keyboard & mouse (conf/input.lua)\n" + root.luaInput
-            + "    -- Settings → Displays (conf/monitors.lua)\n    monitors = " + root.luaMonitorList + ",\n"
-            + "    -- Settings → Shortcuts (conf/keybinds.lua)\n" + root.luaBinds
-            + "}\n";
-    }
-    // Screen edges the shell frame covers. Hyprland reserves them per monitor (conf/monitors.lua),
-    // which replaced four 1×1 exclusive-zone windows (each cost a render thread + GL context).
-    // Same rule as Atelier.inset*; computed here because Atelier depends on Settings.
-    function _inset(edge) {
-        const a = adapter.appearance;
-        const bar = ["left", "right", "top", "bottom"].indexOf(a.barPosition) >= 0 ? a.barPosition : "left";
-        // Traditional: the bottom edge is the dock bar (same rule as Atelier.insetBottom)
-        if (edge === "bottom" && a.layout === "classic" && bar !== "bottom") return Math.round(adapter.dock.iconSize + 14);
-        // Traditional with the bar on top: the slim flat bar (same rule as Atelier.barWidth)
-        const barW = a.layout === "classic" && bar === "top" ? 32 : a.barWidth;
-        const fe = a.frameEdges || {};
-        return Math.round(edge === bar ? barW : typeof fe[edge] === "number" ? Math.max(0, fe[edge]) : a.frame);
-    }
-    property string _applied: ""
-    // the parts last applied live, so only what changed is re-applied (a monitor re-apply can modeset)
-    property string _appliedInput: ""
-    property string _appliedMonitors: ""
-    property string _appliedReserved: ""
-    property string _appliedBinds: ""
-    property string _appliedGestures: ""
-    property bool _reloadAfterSave: false
-
-    FileView {
-        id: hyprFile
-        path: Quickshell.env("HOME") + "/.config/hypr/atelier-settings.lua"
-        printErrors: false
-        onSaved: {
-            if (!root._reloadAfterSave) return;
-            root._reloadAfterSave = false;
-            hyprEval.command = ["hyprctl", "reload"];
-            hyprEval.running = true;
-        }
-        onSaveFailed: (error) => {
-            root._reloadAfterSave = false;
-            root._applied = "";
-            console.warn("Could not save Hyprland settings:", error);
-        }
-    }
+    // Hyprland reads settings.json itself (hypr/atelier-mode.lua: M.from_shell maps it to its own
+    // names). After each save, ask it to re-apply what changed: apply_live() compares with what it
+    // last applied, so a change on an unrelated page costs nothing.
     Process { id: hyprEval }
-
     Timer {
-        id: applyTimer
+        id: hyprApply
         interval: 250
         onTriggered: {
-            if (!root.ready || root.hyprLua === root._applied) return;
-            if (hyprEval.running || root._reloadAfterSave) { applyTimer.restart(); return; }
-            const first = root._applied === "";
-            root._applied = root.hyprLua;
-            const mode = 'local m = dofile(os.getenv("HOME") .. "/.config/hypr/atelier-mode.lua"); ';
-            let extra = "";
-            // input / monitors / binds were applied by the config at login; at shell start only
-            // remember them, afterwards re-apply each one only when it changed
-            if (root.luaInput !== root._appliedInput) {
-                if (!first) extra += "m.apply_input(t); ";
-                root._appliedInput = root.luaInput;
-            }
-            // Re-read monitor rules from disk so changes also take effect on disabled outputs.
-            const resKey = ["top", "right", "bottom", "left"].map(e => root._inset(e)).join(",");
-            const monitorReload = !first && (root.luaMonitorList !== root._appliedMonitors || resKey !== root._appliedReserved);
-            root._appliedReserved = resKey;
-            root._appliedMonitors = root.luaMonitorList;
-            if (root.luaBinds !== root._appliedBinds) {
-                if (!first) extra += "if atelier_apply_binds then atelier_apply_binds(t.binds) end; ";
-                root._appliedBinds = root.luaBinds;
-            }
-            // a gesture switched on/off or to other fingers: only a config reload re-registers them
-            // (it re-reads the file written above, so it also covers everything below)
-            const gestReload = !first && root.luaGestureReg !== root._appliedGestures;
-            root._appliedGestures = root.luaGestureReg;
-            root._reloadAfterSave = monitorReload || gestReload;
-            hyprFile.setText(root.hyprLua);
-            if (monitorReload || gestReload) return;
+            if (!root.ready) return;
+            if (hyprEval.running) { restart(); return; }
             hyprEval.command = ["hyprctl", "eval",
-                'local t = dofile(os.getenv("HOME") .. "/.config/hypr/atelier-settings.lua"); ' + mode + extra + 'hl.config({ '
-                + 'general = { gaps_in = t.gaps_in, gaps_out = t.gaps_out }, '
-                + 'decoration = { rounding = t.rounding, active_opacity = t.active_opacity, inactive_opacity = t.inactive_opacity, '
-                + 'dim_inactive = t.dim_inactive, dim_strength = t.dim_strength, '
-                + 'blur = { enabled = t.blur, passes = t.blur_passes, size = t.blur_size, vibrancy = t.blur_vibrancy, '
-                + 'noise = t.blur_noise, contrast = t.blur_contrast, brightness = t.blur_brightness, '
-                + 'xray = t.blur_xray, popups = t.blur_popups }, shadow = { enabled = t.shadow } }, '
-                + 'animations = { enabled = t.animations } }); '
-                + 'hl.config({ general = { layout = t.layout }, '
-                + 'dwindle = { preserve_split = t.dwindle_preserve_split, smart_split = t.dwindle_smart_split }, '
-                + 'master = { orientation = t.master_orientation, mfact = t.master_mfact, new_on_top = t.master_new_on_top }, '
-                + 'scrolling = { column_width = t.scroll_column_width } }); '
-                + 'if atelier_apply_solid then atelier_apply_solid(t) end; '
-                + 'if atelier_apply_shell_blur then atelier_apply_shell_blur(t) end; '
-                + 'if atelier_apply_traditional then atelier_apply_traditional(t) end; '
-                + 'if atelier_mode and atelier_mode ~= "normal" then m.apply(atelier_mode) else m.animations("normal", 1) end'];
+                'dofile(os.getenv("HOME") .. "/.config/hypr/atelier-mode.lua").apply_live()'];
             hyprEval.running = true;
         }
     }
-    onHyprLuaChanged: applyTimer.restart()
-    onReadyChanged: applyTimer.restart()
+
+    // ── File version ────────────────────────────────────────────────────────
+    // Bump `schemaVersion` when a key is renamed or changes meaning, and add a step below that
+    // rewrites older files, so nobody loses a saved value (an unknown old key is otherwise just
+    // ignored and the new one takes its default). Runs on every load, including Profiles → load.
+    readonly property int schemaVersion: 1
+    readonly property var migrations: ({
+        // 2: s => { s.windows = s.windows || {}; s.windows.newName = s.windows.oldName; delete s.windows.oldName; },
+    })
+    function migrate(): bool {
+        let s;
+        try { s = JSON.parse(file.text() || "{}"); } catch (e) { return false; }
+        const from = Number(s.version) || 0;
+        if (from >= schemaVersion) return false;
+        for (let v = from + 1; v <= schemaVersion; v++) if (root.migrations[v]) root.migrations[v](s);
+        s.version = schemaVersion;
+        file.setText(JSON.stringify(s, null, 4));
+        file.reload();
+        return true;
+    }
 
     // The lock screens this shell ships (Settings → Lock screen, Settings → Login screen)
     readonly property var lockStyles: [

@@ -11,6 +11,7 @@ import qs.config
 //   which: "atelier" (tiling, bar on the left) | "classic" (Traditional: floating windows with
 //          title bars, a menu bar on top and a dock)
 ColumnLayout {
+    property var win                 // the Settings window, set by SettingsApp (unused here)
     id: page
     property string which: "atelier"
     readonly property bool classic: which === "classic"

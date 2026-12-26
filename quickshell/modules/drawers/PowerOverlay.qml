@@ -14,7 +14,7 @@ Item {
 
 
 
-    property bool isLight: false
+    property bool isLight: Atelier.isLight
     property bool animActive: false
     property string uptimeStr: "…"
     property int selectedIndex: 0 // 0: Lock, 1: Sleep, 2: Logout, 3: Reboot, 4: Power

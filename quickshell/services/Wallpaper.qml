@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import qs.config
 import Quickshell.Io
 
 // Current wallpaper, rendered by Background.qml (replaces hyprpaper).
@@ -35,7 +36,7 @@ Singleton {
     }
     Process {
         id: themeProc
-        command: [Quickshell.env("HOME") + "/.local/bin/atelier-theme", "wallpaper", root.current]
+        command: [Paths.bin("atelier-theme"), "wallpaper", root.current]
     }
 
     // ── next / previous / random, straight from a key (no picker) ──
@@ -46,7 +47,7 @@ Singleton {
     function random(): void { stepMode = "random"; listProc.running = true; }
     Process {
         id: listProc
-        command: ["sh", "-c", 'for d in "$HOME/.config/hypr/wall" "$HOME/Pictures/Wallpapers"; do [ -d "$d" ] && find -L "$d" -maxdepth 1 -type f \\( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.webp" \\) -exec readlink -f {} +; done | sort -u']
+        command: [Paths.script("wallpapers.sh")]
         stdout: StdioCollector {
             onStreamFinished: {
                 const all = text.trim().split("\n").filter(l => l);
@@ -67,7 +68,7 @@ Singleton {
 
     FileView {
         id: stateFile
-        path: Quickshell.env("HOME") + "/.cache/current_wallpaper"
+        path: Paths.cache + "/current_wallpaper"
         watchChanges: true
         printErrors: false
         onFileChanged: reload()

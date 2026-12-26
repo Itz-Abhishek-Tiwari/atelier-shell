@@ -65,7 +65,7 @@ Scope {
     signal toastRequested(string msg, string icon, color clr)
     signal frozen()                          // the picker is up with the frozen frame
 
-    readonly property string script: Quickshell.shellDir + "/scripts/screenshot.py"
+    readonly property string script: Paths.script("screenshot.py")
     readonly property string frozenFile: Quickshell.cachePath("screenshot-freeze.png")
 
     // the monitor with focus

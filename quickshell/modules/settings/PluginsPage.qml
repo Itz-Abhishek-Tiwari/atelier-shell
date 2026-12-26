@@ -148,7 +148,7 @@ ColumnLayout {
         visible: Plugins.all.length === 0
         Layout.fillWidth: true
         wrapMode: Text.Wrap
-        text: "No plugins yet. Install one above, or copy a folder into the plugins folder and press Reload. See docs/plugins.md for how to write your own."
+        text: "No plugins yet. Install one above, or copy a folder into the plugins folder and press Reload. See docs/guide/plugins.md for how to write your own."
         color: Atelier.subtext; font.family: Atelier.fontUi; font.pixelSize: Atelier.fsMd
     }
 }

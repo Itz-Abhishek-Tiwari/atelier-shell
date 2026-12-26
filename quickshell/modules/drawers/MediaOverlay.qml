@@ -32,7 +32,7 @@ Item {
     anchors.fill: parent
     readonly property Item bodyItem: drawer      // input area when opened by hover (DrawerHost mask)
 
-    property bool isLight: false
+    property bool isLight: Atelier.isLight
     property bool animActive: false
     signal closedSignal()
 
@@ -90,7 +90,7 @@ Item {
         root.lyricsKey = root.trackKey;
         root.lyrics = []; root.plainLyrics = ""; root.lyricsState = "loading";
         lyricsProc.running = false;
-        lyricsProc.command = ["python3", "-I", Quickshell.shellDir + "/scripts/lyrics.py",
+        lyricsProc.command = ["python3", "-I", Paths.script("lyrics.py"),
                               root.artist, root.title, root.player.trackAlbum || "",
                               String(root.player.lengthSupported ? Math.round(root.player.length) : 0)];
         lyricsProc.running = true;

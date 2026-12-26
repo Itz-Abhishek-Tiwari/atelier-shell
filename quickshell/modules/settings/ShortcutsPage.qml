@@ -9,13 +9,14 @@ import qs.config
 // registry to ~/.cache/atelier/keybinds.json. New keys / "off" go to Settings.keybinds.overrides,
 // your own shortcuts to Settings.keybinds.custom; Settings.qml rebinds live (atelier_apply_binds).
 ColumnLayout {
+    property var win                 // the Settings window, set by SettingsApp (unused here)
     id: page
     Layout.fillWidth: true
     spacing: 20
 
     property var binds: []                       // [{ id, keys, default }]
     FileView {
-        path: Quickshell.env("HOME") + "/.cache/atelier/keybinds.json"
+        path: Paths.cache + "/atelier/keybinds.json"
         watchChanges: true
         printErrors: false
         onFileChanged: reload()

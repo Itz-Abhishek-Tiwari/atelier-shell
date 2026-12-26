@@ -17,7 +17,7 @@ Item {
 
 
 
-    property bool isLight: false
+    property bool isLight: Atelier.isLight
 
     // Functional state
     property bool wifiEnabled: true
@@ -203,7 +203,7 @@ Item {
         _pendingPw = pwd || "";
         connectProc.ssid = ssid;
         connectProc.withPassword = !!pwd;
-        connectProc.command = [Quickshell.shellDir + "/scripts/wifi-connect.sh", ssid];
+        connectProc.command = [Paths.script("wifi-connect.sh"), ssid];
         connectProc.running = true;
         toastRequested("Connecting to " + ssid + "…", "󰤨", Atelier.sky);
     }

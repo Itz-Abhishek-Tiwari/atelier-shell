@@ -37,7 +37,7 @@ Singleton {
         const file = _gif ? Quickshell.cachePath("gif-source.mp4")
                           : folder() + "/Recording_" + Qt.formatDateTime(new Date(), "yyyy-MM-dd_HH-mm-ss") + ".mp4";
         _src = file;
-        proc.command = [Quickshell.shellDir + "/scripts/record.sh", file, monitor, geometry || "",
+        proc.command = [Paths.script("record.sh"), file, monitor, geometry || "",
                         _gif ? "none" : Settings.recorder.audio, _gif ? "30" : String(Settings.recorder.fps)];
         proc.running = true;
     }
@@ -47,9 +47,7 @@ Singleton {
     function toGif(src) {
         const dst = folder() + "/Recording_" + Qt.formatDateTime(new Date(), "yyyy-MM-dd_HH-mm-ss") + ".gif";
         gifProc.dst = dst;
-        gifProc.command = ["sh", "-c",
-            'mkdir -p "$(dirname "$2")" && ffmpeg -y -loglevel error -i "$1" -vf "fps=15,scale=\'min(960,iw)\':-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" "$2" && rm -f "$1" && ' +
-            'printf "file://%s\\n" "$2" | wl-copy -t text/uri-list; echo "$2"', "sh", src, dst];
+        gifProc.command = [Paths.script("to-gif.sh"), src, dst];
         gifProc.running = true;
     }
     Process {

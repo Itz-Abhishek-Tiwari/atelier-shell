@@ -16,7 +16,7 @@
 --   conf/lib.lua          shared helpers (settings, theme colours)
 --
 -- Generated / shared files (keep these names, other tools use them):
---   atelier-settings.lua  written by the Settings app (gaps, rounding, opacity, blur, layout)
+--   ~/.config/atelier/settings.json  the Settings app's file, read via atelier-mode.lua (M.settings)
 --   theme.lua             written by `atelier-theme apply <id>` (border/shadow colours)
 --   atelier-mode.lua      Normal / Dev / Game modes + the animation set (used by the shell)
 --------------------------------------------------------------------------------

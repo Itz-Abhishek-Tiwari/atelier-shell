@@ -24,7 +24,7 @@ Item {
 
     signal requestOverlay(string name)
     signal closedSignal()
-    property bool isLight: false
+    property bool isLight: Atelier.isLight
     property bool animActive: false
     property real openedAt: 0
     // what the pages get as `win`: inside `AboutPage { win: win }` the right-hand `win` is the
@@ -38,70 +38,74 @@ Item {
     // pages on open made a cold open take ~450 ms (and started the Displays poll and the About
     // version checks even when you only wanted Appearance).
     component PageSlot: Loader {
-        required property string pid
+        required property var entry           // a `pages` entry: { id, page: "File.qml", props }
         required property string current      // win.page (an inline component cannot see win)
-        readonly property bool shown: current === pid
+        required property Item host
+        readonly property bool shown: current === entry.id
         property bool seen: false
         onShownChanged: if (shown) seen = true
         Layout.fillWidth: true
         visible: shown
         active: shown || seen
+        // built on first show (active), with the page's properties: the window + entry.props
+        Component.onCompleted: setSource(Qt.resolvedUrl(entry.page), Object.assign({ win: host }, entry.props || {}))
     }
+
     readonly property var pages: basePages.concat(pluginsPage, Plugins.settingsPages)
-    readonly property var pluginsPage: ({ id: "plugins", group: "Plugins", icon: "󰐱", label: "Plugins", sub: "Load your own styles, widgets and pages",
+    readonly property var pluginsPage: ({ id: "plugins", page: "PluginsPage.qml", group: "Plugins", icon: "󰐱", label: "Plugins", sub: "Load your own styles, widgets and pages",
           keys: "plugins extensions mods add-ons user custom load" })
     readonly property var basePages: [
-        { id: "profile",       group: "Personalise", icon: "󰀄", label: "Profile",           sub: "Picture, name and greetings",
+        { id: "profile", page: "AccountPage.qml",       group: "Personalise", icon: "󰀄", label: "Profile",           sub: "Picture, name and greetings",
           keys: "profile picture photo avatar face image name display greeting account user login full computer hostname" },
-        { id: "appearance",    group: "Personalise", icon: "󰏘", label: "Appearance",        sub: "Theme, wallpaper, glass, blur and shadows",
+        { id: "appearance", page: "AppearancePage.qml",    group: "Personalise", icon: "󰏘", label: "Appearance",        sub: "Theme, wallpaper, glass, blur and shadows",
           keys: "theme colour color wallpaper roundness corners frame border glass opacity blur transparency translucent vibrancy dim solid shadows windows control center layout tiles icons cards list header shortcuts 24-hour clock time shell" },
-        { id: "animations",    group: "Personalise", icon: "󰓅", label: "Animations",        sub: "Shell, windows, workspaces, pop-ups and wallpaper",
+        { id: "animations", page: "AnimationsPage.qml",    group: "Personalise", icon: "󰓅", label: "Animations",        sub: "Shell, windows, workspaces, pop-ups and wallpaper",
           keys: "animations animation motion speed bouncy smooth overshoot reduce motion still windows open close pop in slide genie gnomed fade workspaces switch notifications pop-ups wallpaper transition wipe grow zoom spread login intro sign in" },
-        { id: "bar",           group: "Personalise", icon: "󰍜", label: "Bar",               sub: "Position, sections and pinned apps",
+        { id: "bar", page: "BarPage.qml",           group: "Personalise", icon: "󰍜", label: "Bar",               sub: "Position, sections and pinned apps",
           keys: "bar panel position workspaces tray clock pinned apps hover logo power title" },
-        { id: "widgets",       group: "Personalise", icon: "󰕮", label: "Desktop",           sub: "The clock and text on your wallpaper",
+        { id: "widgets", page: "WidgetsPage.qml",       group: "Personalise", icon: "󰕮", label: "Desktop",           sub: "The clock and text on your wallpaper",
           keys: "desktop widget clock date weather greeting tasks media music font shadow colour color accent icons glass frosted blur card" },
-        { id: "widgetstudio",  group: "Personalise", icon: "󰄄", label: "Widget Studio",     sub: "A separate set of desktop cards",
+        { id: "widgetstudio", page: "WidgetStudioPage.qml",  group: "Personalise", icon: "󰄄", label: "Widget Studio",     sub: "A separate set of desktop cards",
           keys: "widgets cards desktop clock weather system pulse focus music size scale" },
-        { id: "controlcenter", group: "Personalise", icon: "󰒓", label: "Control center",    sub: "Switches layout, header and shortcuts",
+        { id: "controlcenter", page: "ControlCenterPage.qml", group: "Personalise", icon: "󰒓", label: "Control center",    sub: "Switches layout, header and shortcuts",
           keys: "control center quick settings toggles tiles icons cards list header shortcuts notifications" },
-        { id: "notifications", group: "Personalise", icon: "󰂚", label: "Notifications",     sub: "Pop-ups and Do Not Disturb",
+        { id: "notifications", page: "NotificationsPage.qml", group: "Personalise", icon: "󰂚", label: "Notifications",     sub: "Pop-ups and Do Not Disturb",
           keys: "notifications pop-ups popups do not disturb dnd toasts status caps lock num lock keyboard layout sound output headphones vpn wireguard charger" },
-        { id: "lock",          group: "Personalise", icon: "󰌾", label: "Lock screen",       sub: "Fourteen built-in styles and their options",
+        { id: "lock", page: "LockPage.qml",          group: "Personalise", icon: "󰌾", label: "Lock screen",       sub: "Fourteen built-in styles and their options",
           keys: "lock screen themes styles notifications privacy" },
-        { id: "login",         group: "Personalise", icon: "󰍂", label: "Login screen",      sub: "Matches your lock screen; sync and boot options",
+        { id: "login", page: "LoginPage.qml",         group: "Personalise", icon: "󰍂", label: "Login screen",      sub: "Matches your lock screen; sync and boot options",
           keys: "login greeter greetd sddm boot quiet sync" },
-        { id: "atelier",       group: "Layouts",     icon: "󰕰", label: "Atelier",           sub: "Tiling windows, bar on the side",
+        { id: "atelier", page: "LayoutPage.qml", props: { which: "atelier" },       group: "Layouts",     icon: "󰕰", label: "Atelier",           sub: "Tiling windows, bar on the side",
           keys: "atelier layout tiling tile dwindle master scrolling monocle split bar position file manager dolphin" },
-        { id: "classic",       group: "Layouts",     icon: "󰖯", label: "Traditional",       sub: "Floating windows, menu bar and dock",
+        { id: "classic", page: "LayoutPage.qml", props: { which: "classic" },       group: "Layouts",     icon: "󰖯", label: "Traditional",       sub: "Floating windows, menu bar and dock",
           keys: "traditional classic layout floating title bar buttons menu bar global menu dock shelf magnify trash downloads file manager nautilus" },
-        { id: "windows",       group: "Workspace",   icon: "󰖲", label: "Windows",           sub: "Tiling, gaps and corners",
+        { id: "windows", page: "WindowsPage.qml",       group: "Workspace",   icon: "󰖲", label: "Windows",           sub: "Tiling, gaps and corners",
           keys: "windows tiling layout dwindle master scrolling monocle gaps rounding corners hyprland" },
-        { id: "modes",         group: "Workspace",   icon: "󰊗", label: "Modes",             sub: "Normal, Programming, Game and Battery saver",
+        { id: "modes", page: "ModesPage.qml",         group: "Workspace",   icon: "󰊗", label: "Modes",             sub: "Normal, Programming, Game and Battery saver",
           keys: "modes performance game programming dev developer blur opacity opaque shadows animations tearing power profile do not disturb dnd caffeine awake widgets auto detect steam games mode" },
-        { id: "shortcuts",     group: "Workspace",   icon: "󰘳", label: "Shortcuts",         sub: "Change keys and add your own",
+        { id: "shortcuts", page: "ShortcutsPage.qml",     group: "Workspace",   icon: "󰘳", label: "Shortcuts",         sub: "Change keys and add your own",
           keys: "shortcuts keybinds keybindings hotkeys keys bind rebind custom command" },
-        { id: "defaults",      group: "Workspace",   icon: "󰀻", label: "Default apps",      sub: "Which app opens what, and web search",
+        { id: "defaults", page: "DefaultAppsPage.qml",      group: "Workspace",   icon: "󰀻", label: "Default apps",      sub: "Which app opens what, and web search",
           keys: "default apps applications open with browser web email mail file manager folders text editor code images pictures photos viewer video player music audio pdf documents archives zip terminal mime xdg search engine google duckduckgo bing" },
-        { id: "tools",         group: "Workspace",   icon: "󰦬", label: "Tools",             sub: "Screen recording, emoji & GIFs, focus timer",
+        { id: "tools", page: "ToolsPage.qml",         group: "Workspace",   icon: "󰦬", label: "Tools",             sub: "Screen recording, emoji & GIFs, focus timer",
           keys: "tools screen recording record fps sound folder emoji emoticon gif gifs giphy tenor skin tone timer pomodoro focus break stopwatch" },
-        { id: "displays",      group: "Hardware",    icon: "󰍺", label: "Displays",          sub: "Monitors, night light, volume pop-up",
+        { id: "displays", page: "DisplaysPage.qml",      group: "Hardware",    icon: "󰍺", label: "Displays",          sub: "Monitors, night light, volume pop-up",
           keys: "monitor monitors screen resolution refresh rate hz scale rotation rotate portrait mirror hdmi external vrr freesync position arrangement night light warmth schedule osd on-screen display volume brightness pop-up" },
-        { id: "sound",         group: "Hardware",    icon: "󰕾", label: "Sound",             sub: "Output, microphone and app volumes",
+        { id: "sound", page: "SoundPage.qml",         group: "Hardware",    icon: "󰕾", label: "Sound",             sub: "Output, microphone and app volumes",
           keys: "sound audio volume speaker headphones output input microphone mic mute apps pipewire bluetooth" },
-        { id: "input",         group: "Hardware",    icon: "󰌌", label: "Keyboard & mouse",  sub: "Layouts, key repeat, pointer, touchpad",
+        { id: "input", page: "InputPage.qml",         group: "Hardware",    icon: "󰌌", label: "Keyboard & mouse",  sub: "Layouts, key repeat, pointer, touchpad",
           keys: "keyboard layout language repeat delay caps lock escape numlock mouse pointer speed sensitivity acceleration scroll natural touchpad trackpad tap click left-handed focus" },
-        { id: "power",         group: "Hardware",    icon: "󰂄", label: "Power & battery",   sub: "Sleep, keep awake, battery alerts",
+        { id: "power", page: "PowerPage.qml",         group: "Hardware",    icon: "󰂄", label: "Power & battery",   sub: "Sleep, keep awake, battery alerts",
           keys: "power battery sleep suspend idle dim lock screen off caffeine awake low critical charger alerts" },
-        { id: "phone",         group: "Hardware",    icon: "󰏲", label: "iPhone",            sub: "Use your iPhone as a webcam",
+        { id: "phone", page: "PhonePage.qml",         group: "Hardware",    icon: "󰏲", label: "iPhone",            sub: "Use your iPhone as a webcam",
           keys: "iphone phone camera webcam droidcam usb hotspot wifi" },
-        { id: "installer",     group: "System",      icon: "󰏓", label: "Install & remove",  sub: "Get apps from Arch and the AUR, remove them",
+        { id: "installer", page: "InstallerPage.qml",     group: "System",      icon: "󰏓", label: "Install & remove",  sub: "Get apps from Arch and the AUR, remove them",
           keys: "install installer uninstall uninstaller remove delete apps applications software store packages package pacman aur yay paru download get" },
-        { id: "storage",       group: "System",      icon: "󰋊", label: "Storage",           sub: "Disk use, clean up, drives",
+        { id: "storage", page: "StoragePage.qml",       group: "System",      icon: "󰋊", label: "Storage",           sub: "Disk use, clean up, drives",
           keys: "storage disk space clean trash cache folders drives usb sd card eject" },
-        { id: "profiles",      group: "System",      icon: "󰆓", label: "Backup & profiles", sub: "Save, switch and back up your setup",
+        { id: "profiles", page: "ProfilesPage.qml",      group: "System",      icon: "󰆓", label: "Backup & profiles", sub: "Save, switch and back up your setup",
           keys: "profiles profile backup export import save restore docked laptop hot-plug automatic switch" },
-        { id: "about",         group: "System",      icon: "󰋽", label: "About",             sub: "This laptop, updates, reset",
+        { id: "about", page: "AboutPage.qml",         group: "System",      icon: "󰋽", label: "About",             sub: "This laptop, updates, reset",
           keys: "about version files reset json hardware specs specifications laptop model computer cpu processor gpu graphics ram memory disk ssd storage battery health cycles display screen wifi bios updates pacman aur check" }
     ]
     readonly property var current: pages.find(p => p.id === page) || pages[0]
@@ -438,96 +442,16 @@ Item {
                         spacing: 20
 
 
-                        PageSlot { current: win.page; pid: "appearance"; sourceComponent: Component { AppearancePage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "animations"; sourceComponent: Component { AnimationsPage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "bar"; sourceComponent: Component { BarPage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "widgets"; sourceComponent: Component { WidgetsPage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "widgetstudio"; sourceComponent: Component { WidgetStudioPage {} } }
-
-                        PageSlot { current: win.page; pid: "profile"; sourceComponent: Component { AccountPage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "windows"; sourceComponent: Component { WindowsPage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "controlcenter"; sourceComponent: Component { ControlCenterPage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "notifications"; sourceComponent: Component { NotificationsPage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "power"; sourceComponent: Component { PowerPage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "modes"; sourceComponent: Component { ModesPage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "lock"; sourceComponent: Component { LockPage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "login"; sourceComponent: Component { LoginPage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "tools"; sourceComponent: Component { ToolsPage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "phone"; sourceComponent: Component { PhonePage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "storage"; sourceComponent: Component { StoragePage { win: pageHost } } }
-
-                        PageSlot { current: win.page; pid: "installer"; sourceComponent: Component { InstallerPage { win: pageHost } } }
-
-                        // ═════════ Hardware + Profiles (own files) ═════════
-                        PageSlot {
-                            current: win.page
-                            pid: "displays"
-                            sourceComponent: Component { ColumnLayout {
-                            spacing: 20
-                            DisplaysPage { Layout.fillWidth: true }
-                            SettingCard {
-                                title: "Night light"; icon: "󰖔"; tint: Atelier.peach
-                                SettingSwitch { label: "Night light"; description: NightLight.available ? "Warmer colours, easier on the eyes at night (Super+Shift+N)" : "Needs hyprsunset: sudo pacman -S hyprsunset"; tint: Atelier.peach
-                                    checked: NightLight.active; onToggled: (v) => NightLight.set(v) }
-                                SettingSlider { label: "Warmth"; description: "Lower is warmer"; from: 2500; to: 6000; step: 100; suffix: " K"; tint: Atelier.peach
-                                    value: Settings.nightLight.temperature; onMoved: (v) => Settings.nightLight.temperature = Math.round(v) }
-                                SettingSwitch { label: "On a schedule"; description: "Turns on and off by itself at the times below"; tint: Atelier.peach
-                                    checked: Settings.nightLight.schedule; onToggled: (v) => Settings.nightLight.schedule = v }
-                                SettingField { visible: Settings.nightLight.schedule; label: "From"; description: "24-hour time, e.g. 20:00"; placeholder: "20:00"; fieldWidth: 90
-                                    text: Settings.nightLight.from; onCommitted: (t) => { if (/^\d{1,2}:\d{2}$/.test(t.trim())) Settings.nightLight.from = t.trim(); } }
-                                SettingField { visible: Settings.nightLight.schedule; label: "To"; description: "24-hour time, e.g. 07:00"; placeholder: "07:00"; fieldWidth: 90
-                                    text: Settings.nightLight.to; onCommitted: (t) => { if (/^\d{1,2}:\d{2}$/.test(t.trim())) Settings.nightLight.to = t.trim(); } }
+                        // every built-in page, from the `pages` list above (one entry = one page)
+                        Repeater {
+                            model: win.basePages.concat(win.pluginsPage)
+                            delegate: PageSlot {
+                                required property var modelData
+                                entry: modelData
+                                current: win.page
+                                host: pageHost
                             }
-                            SettingCard {
-                                title: "On-screen display"; icon: "󰕾"; tint: Atelier.accent
-                                SettingSlider { label: "Volume/brightness display time"; from: 0.5; to: 4; step: 0.1; decimals: 1; suffix: " s"; tint: Atelier.accent
-                                    value: Settings.behavior.osdSeconds; onMoved: (v) => Settings.behavior.osdSeconds = v }
-                            }
-                                                } }
                         }
-                        PageSlot { current: win.page; pid: "atelier"; sourceComponent: Component { LayoutPage { which: "atelier" } } }
-                        PageSlot { current: win.page; pid: "classic"; sourceComponent: Component { LayoutPage { which: "classic" } } }
-                        PageSlot { current: win.page; pid: "input"; sourceComponent: Component { InputPage {} } }
-                        PageSlot { current: win.page; pid: "sound"; sourceComponent: Component { SoundPage {} } }
-                        PageSlot {
-                            current: win.page
-                            pid: "defaults"
-                            sourceComponent: Component { ColumnLayout {
-                            spacing: 20
-                            DefaultAppsPage { Layout.fillWidth: true }
-                            SettingCard {
-                                title: "Web search"; icon: "󰒓"
-                                SettingRow { label: "Default apps"; description: "Browser, file manager, editor, players, terminal"
-                                    Chip { icon: "󰅂"; text: "Open"; tint: Atelier.subtext; interactive: true; implicitHeight: 28; onClicked: win.page = "defaults" } }
-                                SettingChoice { label: "Web search"; description: "The launcher's ? search"
-                                    options: win.searchPresets
-                                    value: win.customSearch ? "custom" : Settings.behavior.searchUrl
-                                    onPicked: (id) => { if (id !== "custom") Settings.behavior.searchUrl = id; else if (!win.customSearch) Settings.behavior.searchUrl = "https://"; } }
-                                SettingField { visible: win.customSearch; label: "Search URL"; description: "Your query is added at the end"; fieldWidth: 300
-                                    placeholder: "https://example.com/search?q="
-                                    text: Settings.behavior.searchUrl; onCommitted: (t) => Settings.behavior.searchUrl = t.trim() || "https://duckduckgo.com/?q=" }
-                            }
-                                                } }
-                        }
-                        PageSlot { current: win.page; pid: "shortcuts"; sourceComponent: Component { ShortcutsPage {} } }
-                        PageSlot { current: win.page; pid: "profiles"; sourceComponent: Component { ProfilesPage {} } }
-
-                        PageSlot { current: win.page; pid: "about"; sourceComponent: Component { AboutPage { win: pageHost } } }
-                        PageSlot { current: win.page; pid: "plugins"; sourceComponent: Component { PluginsPage { win: pageHost } } }
                         Repeater {
                             model: Plugins.settingsPages
                             delegate: Loader {

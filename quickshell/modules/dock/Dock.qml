@@ -16,7 +16,7 @@ import qs.services
 //          window (title bar −) comes back to the workspace you're on
 //   middle-click: new window · right-click: New window · Keep in dock / Remove · Quit
 // Icons magnify under the pointer (Settings → Dock). Windows come from the Wayland toplevel list
-// (live, no polling). Hyprland keeps room for it (Settings._inset) unless it auto-hides.
+// (live, no polling). Hyprland keeps room for it (hypr/atelier-mode.lua, reserved) unless it auto-hides.
 // It lives in the frame's window (Frame.qml), so the bar and its icons are one surface.
 Item {
     id: root

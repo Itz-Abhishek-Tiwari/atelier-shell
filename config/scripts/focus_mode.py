@@ -7,7 +7,7 @@
 
 Applied live with `hyprctl eval` (Hyprland's Lua config has no `hyprctl keyword`, and a reload
 would make the cursor hitch). Turning it off restores the Settings-app values from
-~/.config/hypr/atelier-settings.lua and the wallpaper that was set before.
+~/.config/atelier/settings.json (via atelier-mode.lua) and the wallpaper that was set before.
 Note: with a wallpaper-* theme active, the wallpaper swap also re-themes the desktop.
 """
 import json

@@ -16,7 +16,7 @@ Singleton {
 
     property var drives: []        // [{ path, disk, label, size, mount }]
     property bool seeded: false    // the first scan only records what's already there
-    readonly property string script: Quickshell.shellDir + "/scripts/drive.sh"
+    readonly property string script: Paths.script("drive.sh")
 
     function human(bytes): string {
         const b = Number(bytes) || 0;

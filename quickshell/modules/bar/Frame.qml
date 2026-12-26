@@ -210,6 +210,6 @@ Scope {
     }
 
     // Tiled windows sit inside the frame because Hyprland reserves these edges per monitor
-    // (hypr/conf/monitors.lua, values from Settings.qml → atelier-settings.lua). This used to be
+    // (hypr/conf/monitors.lua, values from settings.json via hypr/atelier-mode.lua). This used to be
     // four 1×1 exclusive-zone windows, each costing a render thread and a GL context.
 }

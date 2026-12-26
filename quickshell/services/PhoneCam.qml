@@ -46,7 +46,7 @@ Singleton {
         _wasLive = false;
         persist.wasRunning = true;
         persist.wasOwner = owner;
-        proc.command = [Quickshell.shellDir + "/scripts/iphonecam.sh", "run",
+        proc.command = [Paths.script("iphonecam.sh"), "run",
                         Settings.phone.mode || "auto", Settings.phone.wifiAddress || ""];
         proc.running = true;
     }
@@ -86,11 +86,11 @@ Singleton {
     }
 
     // a shell crash leaves the stream's iproxy/ffmpeg running and holding the phone: clear them
-    Process { id: reaper; command: [Quickshell.shellDir + "/scripts/iphonecam.sh", "reap"] }
+    Process { id: reaper; command: [Paths.script("iphonecam.sh"), "reap"] }
     // at start-up also clear an orphaned placeholder, then start ours (or resume the stream)
     Process {
         id: startReaper
-        command: [Quickshell.shellDir + "/scripts/iphonecam.sh", "reap", "all"]
+        command: [Paths.script("iphonecam.sh"), "reap", "all"]
         onExited: {
             // start the stream before `ready`, so the placeholder never grabs /dev/video11 first
             if (persist.wasRunning && Settings.phone.webcam) root._begin(persist.wasOwner === "drawer" ? "user" : (persist.wasOwner || "user"));

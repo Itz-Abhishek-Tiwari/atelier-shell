@@ -32,7 +32,7 @@ Item {
     signal closedSignal()
     signal toastRequested(string msg, string icon, color clr)
 
-    readonly property string scripts: Quickshell.shellDir + "/scripts/"
+    readonly property string scripts: Paths.scripts + "/"
     readonly property string query: emojiHeader.searchItem.text.trim().toLowerCase()
 
     // ── Open / close ────────────────────────────────────────────────────────

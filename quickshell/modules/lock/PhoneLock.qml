@@ -58,7 +58,7 @@ Item {
     // phone styles whose password screen is PhoneAuth.qml (Cupertino keeps the shared one below)
     readonly property bool ownAuth: ["hyper", "harmony", "oxygen", "material", "dot"].indexOf(variant) >= 0
     readonly property var pluginEntry: (Plugins.lockStyles.find(x => x.id === variant) || {}).entry || null
-    readonly property string pluginFile: Plugins.lockFile(variant)      // a user plugin's Face.qml (docs/plugins.md)
+    readonly property string pluginFile: Plugins.lockFile(variant)      // a user plugin's Face.qml (docs/guide/plugins.md)
     readonly property bool owns: pluginFile !== "" || ["poster", "flip", "split", "hud", "terminal", "analog", "aurora"].indexOf(variant) >= 0
 
     focus: !thumb

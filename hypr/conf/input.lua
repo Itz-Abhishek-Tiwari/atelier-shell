@@ -1,7 +1,7 @@
 -- Keyboard, touchpad, mice, gestures
 --
 -- Layout, repeat, pointer and touchpad options come from Settings → Keyboard & mouse
--- (atelier-settings.lua `input` table, defaults in atelier-mode.lua, which also applies them:
+-- (settings.json → `input` table, defaults in atelier-mode.lua, which also applies them:
 -- M.apply_input). Defaults are macOS-like: natural scrolling on the trackpad, finer/slower scroll
 -- steps, two-finger click = right click, three-finger click = middle click, and a custom
 -- acceleration curve on the 2.4 GHz mouse.

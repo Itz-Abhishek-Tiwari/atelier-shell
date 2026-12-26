@@ -17,6 +17,7 @@ config/btop/themes/atelier.theme
 # so they land in the checkout, but they change on every theme switch or Settings save.
 # Fresh installs get them from `atelier-theme apply` / the shell's first start / setup/seed/.
 hypr/theme.lua
+# no longer written (Hyprland reads settings.json); ignored for old checkouts
 hypr/atelier-settings.lua
 config/kitty/theme.conf
 config/gtk-3.0/gtk.css

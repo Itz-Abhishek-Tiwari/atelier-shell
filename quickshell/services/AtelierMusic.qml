@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import qs.config
 import Quickshell.Io
 
 // The Music drawer's line to Atelier Music (apps/music): its queue for the "Up next" tab.
@@ -20,7 +21,7 @@ Singleton {
 
     function jump(i) { send("jump", [i]); }
     function playNext(i) { send("jump", [i]); }
-    function openApp() { Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/atelier-music"]); }
+    function openApp() { Quickshell.execDetached([Paths.bin("atelier-music")]); }
 
     property int _id: 1
     function send(cmd, args) {
@@ -31,7 +32,7 @@ Singleton {
 
     Socket {
         id: sock
-        path: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/atelier-music.sock"
+        path: Paths.runtime + "/atelier-music.sock"
         connected: root.active
         parser: SplitParser {
             onRead: (line) => {

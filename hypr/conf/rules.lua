@@ -127,7 +127,10 @@ hl.window_rule({
 -- fully inside a drawer/frame get blur. The soft (anti-aliased) edge pixels are below it and
 -- blend straight into the window behind; at 0.5 they were blurred too and, with xray, showed the
 -- wallpaper as a 1-px coloured line along every drawer edge.
-local glass_cut = math.max(0.3, math.min(0.97, (require("conf.lib").win.shell_glass or 0.92) - 0.03))
+-- (atelier-mode.lua's apply_live reloads the config when this value changes.)
+local lib = require("conf.lib")
+local glass_cut = lib.mode and lib.mode.glass_cut(lib.win.shell_glass) or 0.89
+atelier_glass_cut = glass_cut   -- global, for checking: hyprctl eval 'error(atelier_glass_cut)'
 local layer_rules = {
     -- Quickshell (every "quickshell*" namespace): no compositor animation (the shell animates
     -- its own drawers), and a high alpha threshold so shadows are not blurred.

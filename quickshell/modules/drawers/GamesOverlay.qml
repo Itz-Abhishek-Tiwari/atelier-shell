@@ -119,7 +119,7 @@ Item {
 
     Process {
         id: scan
-        command: ["python3", "-I", Quickshell.shellDir + "/scripts/games.py"]
+        command: ["python3", "-I", Paths.script("games.py")]
         stdout: StdioCollector {
             onStreamFinished: {
                 let list = [], pending = 0;
@@ -139,7 +139,7 @@ Item {
     Process {
         id: fetchArt
         property bool triedThisOpen: false
-        command: ["python3", "-I", Quickshell.shellDir + "/scripts/games.py", "--fetch"]
+        command: ["python3", "-I", Paths.script("games.py"), "--fetch"]
         onExited: if (gv.visible) scan.running = true
     }
 

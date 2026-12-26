@@ -5,6 +5,7 @@ import qs.config
 
 // Controls for the independent card widgets. The original Desktop page stays unchanged.
 ColumnLayout {
+    property var win                 // the Settings window, set by SettingsApp (unused here)
     Layout.fillWidth: true
     spacing: 20
 

@@ -4,7 +4,7 @@ import Quickshell.Wayland
 import qs.config
 import qs.services
 
-// Desktop widgets from user plugins (docs/plugins.md): each one is a QML file whose root is an Item,
+// Desktop widgets from user plugins (docs/guide/plugins.md): each one is a QML file whose root is an Item,
 // shown on the wallpaper in its own click-through-by-default window (Bottom layer, behind windows).
 // Manifest keys: hAlign left|center|right, vAlign top|center|bottom, margin (px).
 Instantiator {

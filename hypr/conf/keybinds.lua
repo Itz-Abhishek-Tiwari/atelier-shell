@@ -6,7 +6,7 @@
 -- e.g. "Workspaces · Go to workspace @ Super + 1 … 0"). Binds without a description are hidden.
 --
 -- Settings → Shortcuts can give any single-combo described bind new keys (or turn it off) and
--- add your own: `binds.overrides` / `binds.custom` in atelier-settings.lua. Every editable bind
+-- add your own: Settings → Shortcuts (settings.json `keybinds`). Every editable bind
 -- is kept in the global `atelier_binds` registry so the shell can rebind live through
 -- `atelier_apply_binds(t)` (hyprctl eval) without a config reload; the registry is written to
 -- ~/.cache/atelier/keybinds.json for the Settings page.
@@ -258,7 +258,7 @@ local function bind_custom(list)
     end
 end
 
--- t = the `binds` table of atelier-settings.lua. Rebinds only what changed.
+-- t = the `binds` table from M.settings() (settings.json `keybinds`). Rebinds only what changed.
 function atelier_apply_binds(t)
     t = t or {}
     local ov = t.overrides or {}

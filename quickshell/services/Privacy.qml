@@ -97,7 +97,7 @@ Singleton {
     Process {
         id: v4lProbe
         // one pass over /proc/*/fd: ~13x cheaper than running fuser once per /dev/video* node
-        command: ["sh", "-c", "find /proc/[0-9]*/fd -lname '/dev/video*' 2>/dev/null | cut -d/ -f3 | sort -un | while read p; do echo \"$p $(cat /proc/$p/comm 2>/dev/null)\"; done"]
+        command: [Paths.script("camera-users.sh")]
         stdout: StdioCollector {
             onStreamFinished: {
                 const list = text.split("\n").filter(l => l.trim()).map(l => {

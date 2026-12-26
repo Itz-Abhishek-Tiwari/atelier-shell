@@ -51,7 +51,7 @@ Singleton {
 
     Process {
         id: proc
-        command: ["python3", "-I", Quickshell.shellDir + "/scripts/colorpick.py"]
+        command: ["python3", "-I", Paths.script("colorpick.py")]
         stdout: StdioCollector {
             onStreamFinished: {
                 root.picking = false;

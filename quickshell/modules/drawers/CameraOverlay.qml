@@ -35,8 +35,8 @@ Item {
     property bool animActive: false
     signal closedSignal()
 
-    readonly property string dir: (Quickshell.env("XDG_PICTURES_DIR") || (Quickshell.env("HOME") + "/Pictures")) + "/Camera"
-    readonly property string helper: Quickshell.shellDir + "/scripts/camera-gallery.sh"
+    readonly property string dir: Paths.pictures + "/Camera"
+    readonly property string helper: Paths.script("camera-gallery.sh")
     property string lastShot: ""            // newest photo/video path (kept across openings)
     property bool lastIsVideo: false
     property double shotStamp: 0            // bumps image caches when a file is rewritten (zoom crop)
@@ -68,7 +68,7 @@ Item {
 
     // the device's own camera through a helper (Settings.phone.ownCamera; the phone): runs while the drawer
     // shows the camera, and the camera part is rebuilt once frames flow, so Qt sees the new device
-    readonly property string ownCamera: Settings.phone.ownCamera.replace(/^~\//, Quickshell.env("HOME") + "/")
+    readonly property string ownCamera: Settings.phone.ownCamera.replace(/^~\//, Paths.home + "/")
     property bool ownReady: false
     // which of the device's cameras the helper feeds ("front" | "back", passed as its argument); kept
     // across openings. Switching stops the helper for a moment and starts it again with the other one

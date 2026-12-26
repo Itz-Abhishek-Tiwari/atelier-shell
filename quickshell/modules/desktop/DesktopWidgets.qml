@@ -62,7 +62,7 @@ PanelWindow {
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
     WlrLayershell.namespace: "quickshell-desktop-widgets"
 
-    readonly property string home: Quickshell.env("HOME")
+    readonly property string home: Paths.home
     readonly property string userName: Atelier.userName
 
     // ── Time ─────────────────────────────────────────────────────────────────
@@ -215,7 +215,7 @@ PanelWindow {
     Timer { id: lumaDebounce; interval: 400; onTriggered: { lumaProc.running = false; lumaProc.running = true; } }
     Process {
         id: lumaProc
-        command: ["python3", "-I", Quickshell.shellDir + "/scripts/wall-luma.py", Wallpaper.current].concat(root.box.map(String))
+        command: ["python3", "-I", Paths.script("wall-luma.py"), Wallpaper.current].concat(root.box.map(String))
         stdout: StdioCollector {
             onStreamFinished: {
                 try {

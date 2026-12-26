@@ -40,11 +40,7 @@ Scope {
     signal shotFailed(string error)
     function screenshot(output: string): void {
         if (shotProc.running) return;
-        shotProc.command = ["sh", "-c",
-            'd="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"; mkdir -p "$d" || exit 1; '
-            + 'f="$d/Screenshot_$(date +%Y-%m-%d_%H-%M-%S)_lock.png"; '
-            + 'if [ -n "$1" ]; then grim -o "$1" "$f"; else grim "$f"; fi || exit 2; '
-            + 'wl-copy --type image/png < "$f"; echo "$f"', "sh", output || ""];
+        shotProc.command = [Paths.script("lock-shot.sh"), output || ""];
         shotProc.running = true;
     }
     Process {

@@ -33,7 +33,7 @@ Item {
     signal closedSignal()
     signal toastRequested(string msg, string icon, color clr)
 
-    readonly property string cli: Quickshell.env("HOME") + "/.local/bin/atelier-theme"
+    readonly property string cli: Paths.bin("atelier-theme")
 
     function toggle() { if (visible && animActive) close(); else open(); }
     function open() {

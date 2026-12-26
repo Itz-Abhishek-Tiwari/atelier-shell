@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import qs.config
 import Quickshell.Io
 
 // Shared system status for the bar + control center: Wi-Fi (event-driven via
@@ -94,6 +95,6 @@ Singleton {
 
     // ── Theme: light <-> dark side of the current theme (atelier-theme) ──────
     function toggleTheme(): void {
-        Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/atelier-theme", "toggle-mode"]);
+        Quickshell.execDetached([Paths.bin("atelier-theme"), "toggle-mode"]);
     }
 }

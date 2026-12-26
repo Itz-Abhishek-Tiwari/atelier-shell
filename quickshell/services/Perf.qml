@@ -254,7 +254,7 @@ Singleton {
     // the saved mode (see _persist / _restore)
     FileView {
         id: store
-        path: Quickshell.env("HOME") + "/.config/atelier/mode"
+        path: Paths.atelier + "/mode"
         printErrors: false
         onLoaded: root._restore(text().trim())
         onLoadFailed: root._restore("")

@@ -16,6 +16,9 @@ function M.any_of(list) return "^(" .. table.concat(list, "|") .. ")$" end
 -- Performance modes + Settings-app values (+ their defaults): ../atelier-mode.lua
 M.mode = M.load_table(M.CONF .. "/atelier-mode.lua")
 M.win  = M.mode and M.mode.settings() or {}
+-- what this config load applied, so the shell's live apply (atelier-mode.lua M.apply_live) only
+-- re-applies what changes after it
+if M.mode then atelier_live = M.mode.live_parts(M.win) end
 
 -- Colours, written by `atelier-theme apply <id>`: ../theme.lua
 M.theme = M.load_table(M.CONF .. "/theme.lua") or {   -- fallback: Catppuccin Mocha

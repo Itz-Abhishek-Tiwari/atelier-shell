@@ -12,7 +12,7 @@ import qs.config
 Singleton {
     id: root
 
-    readonly property string script: Quickshell.shellDir + "/scripts/packages.py"
+    readonly property string script: Paths.script("packages.py")
 
     // ── Find ────────────────────────────────────────────────────────────────
     property string query: ""

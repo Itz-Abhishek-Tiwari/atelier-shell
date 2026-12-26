@@ -9,7 +9,8 @@ import qs.config
 //
 //   LazyDrawer {
 //       id: wifiOverlay
-//       sourceComponent: Component { WifiOverlay { onClosedSignal: ... } }
+//       name: "wifi"
+//       sourceComponent: Component { WifiOverlay { } }
 //   }
 //   wifiOverlay.open(y)              forwards to the drawer, building it first if needed
 //   wifiOverlay.call("setTab", "x")  any other function
@@ -22,6 +23,18 @@ import qs.config
 // prefetch(): build it in the background now (async), e.g. when the pointer reaches its icon.
 Loader {
     id: root
+
+    // the drawer's name: toggleOverlay("<name>"), `qs ipc call drawers …`, activeOverlay
+    property string name: ""
+    // other activeOverlay values this drawer shows (emoji's "gifs" tab)
+    property var aliases: []
+    // the drawer closed itself (its closedSignal); shell.qml then clears activeOverlay
+    signal closed()
+    Connections {
+        target: root.item
+        ignoreUnknownSignals: true
+        function onClosedSignal() { root.closed(); }
+    }
 
     property int keepAlive: 180000
     property bool persistent: false

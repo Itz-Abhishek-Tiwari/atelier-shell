@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import qs.config
 import Quickshell.Io
 
 // Live numbers for the system monitor drawer. scripts/sysmon.py streams one JSON line a second;
@@ -20,7 +21,7 @@ Singleton {
     Process {
         id: feed
         running: root.active
-        command: ["python3", "-I", Quickshell.shellDir + "/scripts/sysmon.py"]
+        command: ["python3", "-I", Paths.script("sysmon.py")]
         stdout: SplitParser {
             onRead: (line) => {
                 try {
@@ -39,7 +40,7 @@ Singleton {
     property bool limitBusy: false
     function setChargeLimit(on: bool): void {
         limitBusy = true;
-        limitProc.command = [Quickshell.shellDir + "/scripts/battery-limit.sh", on ? "on" : "off"];
+        limitProc.command = [Paths.script("battery-limit.sh"), on ? "on" : "off"];
         limitProc.running = true;
     }
     Process {

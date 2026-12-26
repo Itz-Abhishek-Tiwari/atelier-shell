@@ -11,10 +11,10 @@ import qs.config
 Singleton {
     id: root
 
-    readonly property string script: Quickshell.shellDir + "/scripts/avatar.py"
+    readonly property string script: Paths.script("avatar.py")
     property bool hasFace: false
     property int rev: 0
-    readonly property string faceUrl: hasFace ? "file://" + Quickshell.env("HOME") + "/.face?r=" + rev : ""
+    readonly property string faceUrl: hasFace ? "file://" + Paths.home + "/.face?r=" + rev : ""
     property string login: Quickshell.env("USER") || ""
     property string realName: ""
     property string host: ""
@@ -66,7 +66,7 @@ Singleton {
         id: pickProc
         command: ["zenity", "--file-selection", "--title=Choose a profile picture",
                   "--file-filter=Images | *.png *.jpg *.jpeg *.webp *.gif *.bmp *.PNG *.JPG *.JPEG *.WEBP",
-                  "--filename=" + Quickshell.env("HOME") + "/Pictures/"]
+                  "--filename=" + Paths.home + "/Pictures/"]
         stdout: StdioCollector {
             onStreamFinished: { const p = text.trim(); if (p) root.setFrom(p); }
         }

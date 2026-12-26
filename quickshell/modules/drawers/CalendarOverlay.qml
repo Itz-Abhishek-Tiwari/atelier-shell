@@ -14,7 +14,7 @@ Item {
 
 
 
-    property bool isLight: false
+    property bool isLight: Atelier.isLight
     property bool animActive: false
     property real centerY: 0
     property date viewDate: new Date()

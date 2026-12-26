@@ -9,6 +9,7 @@ import qs.config
 // that is playing or recording. All live Pipewire state, nothing saved in settings.json
 // (Pipewire / WirePlumber remember defaults and volumes themselves).
 ColumnLayout {
+    property var win                 // the Settings window, set by SettingsApp (unused here)
     id: page
     Layout.fillWidth: true
     spacing: 20

@@ -63,7 +63,7 @@ ColumnLayout {
                 Chip { icon: "󰂚"; text: "Send one"; tint: Atelier.accent; interactive: true; implicitHeight: 30
                     onClicked: Quickshell.execDetached(["notify-send", "-a", "Atelier", "-i", "preferences-system-notifications", "This is a notification", "Pop-ups look like this, for " + Settings.notifications.popupSeconds + " seconds."]) }
                 Chip { icon: "󰂞"; text: "Send all kinds"; tint: Atelier.accent; interactive: true; implicitHeight: 30
-                    onClicked: Quickshell.execDetached([Quickshell.shellDir + "/scripts/notify-test.sh"]) }
+                    onClicked: Quickshell.execDetached([Paths.script("notify-test.sh")]) }
             }
         }
     }

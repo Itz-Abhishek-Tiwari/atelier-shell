@@ -19,7 +19,7 @@ Singleton {
 
     function check(): void { if (!proc.running) proc.running = true; }
     function run(): void {
-        Quickshell.execDetached([Settings.behavior.terminal, "-e", Quickshell.shellDir + "/scripts/update-system.sh"]);
+        Quickshell.execDetached([Settings.behavior.terminal, "-e", Paths.script("update-system.sh")]);
     }
 
     function parse(text: string): void {
@@ -35,7 +35,7 @@ Singleton {
 
     Process {
         id: proc
-        command: [Quickshell.shellDir + "/scripts/updates.sh"]
+        command: [Paths.script("updates.sh")]
         stdout: StdioCollector { onStreamFinished: root.parse(text) }
     }
 

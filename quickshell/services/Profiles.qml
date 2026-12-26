@@ -13,7 +13,7 @@ import qs.config
 Singleton {
     id: root
 
-    readonly property string dir: Quickshell.env("HOME") + "/.config/atelier/profiles"
+    readonly property string dir: Paths.atelier + "/profiles"
     property var list: []                         // [{ name, saved, theme, wallpaper, settings }]
     property var auto: ({ enabled: false, rules: [], fallback: "" })
     property string active: ""                   // last profile applied (by hand or automatically)
@@ -90,7 +90,7 @@ Singleton {
         if (!p) return false;
         Settings.load(JSON.stringify(p.settings, null, 2));
         if (p.theme && p.theme !== Atelier.themeId) {
-            themer.command = [Quickshell.env("HOME") + "/.local/bin/atelier-theme", "apply", p.theme];
+            themer.command = [Paths.bin("atelier-theme"), "apply", p.theme];
             themer.running = true;
         }
         if (p.wallpaper && p.wallpaper !== Wallpaper.current) Wallpaper.set(p.wallpaper);
